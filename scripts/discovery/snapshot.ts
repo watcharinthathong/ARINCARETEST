@@ -6,6 +6,9 @@
  *
  * system: app | admin | pos | link | mc-cms | tele-cms | none (ไม่ login)
  * ต่อหน้าได้: <slug>.png, <slug>.aria.yml (accessibility tree), <slug>.fields.md (ตาราง element + selector แนะนำ)
+ * --follow: เก็บหน้าย่อยที่ลิงก์จากหน้าเป้าหมาย (path ขึ้นต้นเหมือนกัน เช่น create/edit/detail) รูปแบบ URL ละ 1 หน้า
+ *   ข้ามลิงก์ที่อาจเปลี่ยนข้อมูล (delete/cancel/approve/export/print/...) — เปิดหน้าอย่างเดียว ไม่กดปุ่มใด ๆ
+ * ได้ <out-dir>/README.md สรุปหน้าที่เก็บรอบนี้
  * HEADLESS=false จำเป็นสำหรับ app/pos (api-stg บล็อก HeadlessChrome); tele-cms ต้องกรอก OTP เองในหน้าต่าง (รอ 3 นาที)
  */
 import 'dotenv/config';
@@ -18,7 +21,9 @@ import { PosRegisterPage } from '../../pages/PosRegisterPage.js';
 import { TelepharmacyLoginPage, TELEPHARMACY_BASE } from '../../pages/TelepharmacyLoginPage.js';
 
 const env = process.env;
-const [system, outDir, ...targets] = process.argv.slice(2);
+const args = process.argv.slice(2);
+const follow = args.includes('--follow');
+const [system, outDir, ...targets] = args.filter((a) => a !== '--follow');
 if (!system || !outDir || !targets.length) {
   console.error('usage: npx tsx scripts/discovery/snapshot.ts <app|admin|pos|link|mc-cms|tele-cms|none> <out-dir> <url-or-path>...');
   process.exit(1);
@@ -74,45 +79,107 @@ const LOGIN: Record<string, (p: Page) => Promise<void>> = {
   none: async () => {},
 };
 
-/** element ที่โต้ตอบได้ + selector แนะนำ (ลำดับ: testid > id > name > label/placeholder > text) */
+/**
+ * element ที่โต้ตอบได้ + selector แนะนำ — ลำดับ: testid > id > name > placeholder > getByLabel > getByRole(name) > ไอคอน
+ * ตัด layout ที่ซ้ำทุกหน้า (sidebar/header/footer/breadcrumb) และ element ที่มองไม่เห็นออก (ดูครบได้ใน .aria.yml)
+ */
 function fields(page: Page) {
-  return page.locator('input, select, textarea, button, a[href], [role="button"], [role="tab"], [data-testid]').evaluateAll((els) =>
-    els.filter((e) => (e as HTMLElement).offsetParent !== null || e.tagName === 'INPUT').map((e) => {
+  return page.locator('input, select, textarea, button, a[href], [role="button"], [role="tab"], [data-testid]').evaluateAll((els) => {
+    const LAYOUT = 'nav, header, footer, aside, .sidebar, .main-sidebar, .navbar, .main-header, .main-footer, .breadcrumb';
+    const clean = (t?: string | null) => (t ?? '').trim().replace(/\s+/g, ' ').slice(0, 50);
+    const q = (t: string) => t.replace(/'/g, "\\'");
+    const shown = (e: Element) => (e as HTMLElement).offsetParent !== null;
+    return els.filter((e) => {
+      const el = e as HTMLInputElement;
+      if (el.type === 'hidden' || el.closest(LAYOUT)) return false;
+      // checkbox/radio แบบ custom มักซ่อน input ไว้ — นับเมื่อ label มองเห็น
+      return shown(el) || (['checkbox', 'radio'].includes(el.type) && !!el.labels?.[0] && shown(el.labels[0]));
+    }).map((e) => {
       const el = e as HTMLInputElement;
       const attr = (n: string) => el.getAttribute(n);
-      const label = (el.labels?.[0]?.innerText || attr('aria-label') || attr('placeholder') || el.innerText || '').trim().replace(/\s+/g, ' ').slice(0, 50);
       const tag = el.tagName.toLowerCase();
+      const isField = ['input', 'select', 'textarea'].includes(tag);
+      const ownLabel = clean(el.labels?.[0]?.innerText || attr('aria-label'));
+      // label ของ Vue/Bootstrap form ที่ไม่ได้ผูก for= : อยู่ใน .form-group เดียวกัน
+      const groupLabel = isField ? clean(el.closest('.form-group, .input-group, .form-item')?.querySelector('label')?.innerText) : '';
+      const text = tag === 'select' ? '' : clean(el.innerText || attr('value') || attr('title'));
+      const icon = (el.querySelector('i[class*="fa-"], i[class*="icon"]')?.className.match(/fa-(?!fw|lg|solid|regular)[\w-]+|icon-[\w-]+/) ?? [])[0];
+      const label = ownLabel || groupLabel || attr('placeholder') || text || (icon ? `[ไอคอน ${icon}]` : '');
+      const role = tag === 'a' ? 'link' : tag === 'button' || ['button', 'submit'].includes(el.type) ? 'button' : '';
+      const one = (css: string) => document.querySelectorAll(css).length === 1;
+      const val = attr('value') ? `[value="${attr('value')}"]` : '';
+      const idSel = el.id && !/^v-\d|^\d/.test(el.id) ? `#${CSS.escape(el.id)}` : '';
+      const nameSel = attr('name') ? `${tag}[name="${attr('name')}"]` : '';
       const sel = attr('data-testid') ? `[data-testid="${attr('data-testid')}"]`
-        : el.id && !/^v-\d|^\d/.test(el.id) ? `#${el.id}`
-        : attr('name') ? `${tag}[name="${attr('name')}"]`
+        : idSel && one(idSel) ? idSel
+        : nameSel && one(nameSel) ? nameSel
+        : (idSel || nameSel) && val && one((idSel || nameSel) + val) ? (idSel || nameSel) + val // radio/checkbox ที่ใช้ id/name ซ้ำ
         : attr('placeholder') ? `[placeholder="${attr('placeholder')}"]`
-        : label && ['button', 'a'].includes(tag) ? `${tag}:has-text("${label}")`
-        : `${tag}${el.type ? `[type="${el.type}"]` : ''} (ไม่มี attr เฉพาะ — ใช้ getByLabel/ตำแหน่ง)`;
+        : ownLabel && isField ? `getByLabel('${q(ownLabel)}')`
+        : groupLabel ? `.form-group:has(label:text-is("${groupLabel}")) ${tag}`
+        : role && text ? `getByRole('${role}', { name: '${q(text)}' })`
+        : icon ? `${tag}:has(i.${icon})`
+        : tag === 'select' && (el as unknown as HTMLSelectElement).options[0] ? `select:has(option:text-is("${clean((el as unknown as HTMLSelectElement).options[0].text)}"))`
+        : `${idSel || nameSel || tag}${el.type ? `[type="${el.type}"]` : ''} (ซ้ำ/ไม่มี attr เฉพาะ — ใช้ .nth() หรือดู .aria.yml)`;
       return { tag: el.type && tag === 'input' ? `input:${el.type}` : tag, label, sel };
-    }));
+    });
+  });
 }
 
 const browser = await chromium.launch({ headless: env.HEADLESS !== 'false' });
 const page = await browser.newPage({ baseURL: BASE[system] || undefined, locale: 'th-TH', timezoneId: 'Asia/Bangkok', viewport: { width: 1440, height: 900 } });
 await page.addInitScript('window.__name = (f) => f'); // tsx ใส่ __name ในฟังก์ชันที่ส่งเข้า browser
 fs.mkdirSync(outDir, { recursive: true });
+// ลิงก์ GET ที่อาจเปลี่ยนข้อมูล/ดาวน์โหลด — ไม่เปิด
+const UNSAFE = /delete|destroy|remove|cancel|void|approve|reject|confirm|logout|export|download|print|pdf|excel|sync|send|duplicate|copy|clone|restore|close|toggle|status|activate|deactivate|reset|import/i;
+const pattern = (u: string) => new URL(u).pathname.replace(/\/\d+(?=\/|$)/g, '/:id').replace(/\/[A-Za-z0-9]{10}(?=\/|$)/g, '/:code');
+const done = new Set<string>();
+const index: string[] = [];
+
+async function capture(url: string) {
+  await page.goto(url, { waitUntil: 'networkidle' }).catch(() => {});
+  await page.waitForTimeout(1500);
+  const pat = pattern(page.url());
+  const slug = pat.replace(/^\/|\/$/g, '').replace(/:/g, '').replace(/[^\w-]+/g, '_') || 'home';
+  const rows = await fields(page);
+  await page.screenshot({ path: path.join(outDir, `${slug}.png`), fullPage: true });
+  fs.writeFileSync(path.join(outDir, `${slug}.aria.yml`), await page.locator('body').ariaSnapshot());
+  fs.writeFileSync(path.join(outDir, `${slug}.fields.md`), [
+    `# ${page.url()}`, `เก็บเมื่อ ${new Date().toLocaleString('th-TH')} · ${rows.length} element`, '',
+    '| element | label/text | selector แนะนำ |', '|---|---|---|',
+    ...rows.map((r) => `| ${r.tag} | ${r.label.replace(/\|/g, '/')} | \`${r.sel}\` |`),
+  ].join('\n'));
+  if (done.has(pat)) return page.url();
+  done.add(pat);
+  index.push(`| \`${pat}\` | ${(await page.title()).replace(/\|/g, '/')} | ${rows.length} | [fields](${slug}.fields.md) · [aria](${slug}.aria.yml) |`);
+  console.log(`✅ ${page.url()} → ${slug}.* (${rows.length} element)`);
+  return page.url();
+}
+
 try {
   await LOGIN[system](page);
   for (const t of targets) {
     const url = /^https?:/.test(t) ? t : `${BASE[system]}${t}`;
-    await page.goto(url, { waitUntil: 'networkidle' }).catch(() => {});
-    await page.waitForTimeout(1500);
-    const slug = new URL(page.url()).pathname.replace(/^\/|\/$/g, '').replace(/[^\w-]+/g, '_') || 'home';
-    const rows = await fields(page);
-    await page.screenshot({ path: path.join(outDir, `${slug}.png`), fullPage: true });
-    fs.writeFileSync(path.join(outDir, `${slug}.aria.yml`), await page.locator('body').ariaSnapshot());
-    fs.writeFileSync(path.join(outDir, `${slug}.fields.md`), [
-      `# ${page.url()}`, `เก็บเมื่อ ${new Date().toLocaleString('th-TH')} · ${rows.length} element`, '',
-      '| element | label/text | selector แนะนำ |', '|---|---|---|',
-      ...rows.map((r) => `| ${r.tag} | ${r.label.replace(/\|/g, '/')} | \`${r.sel}\` |`),
-    ].join('\n'));
-    console.log(`✅ ${url} → ${slug}.* (${rows.length} element)`);
+    if (!done.has(pattern(url))) await capture(url);
+    else if (follow) await page.goto(url, { waitUntil: 'networkidle' }).catch(() => {}); // เก็บแล้ว แต่ยังต้องตามลิงก์จากหน้านี้
+    if (!follow) continue;
+    const { origin, pathname } = new URL(page.url());
+    const prefix = pathname.split('/').slice(0, 3).join('/'); // เช่น /companies/products
+    const hrefs: string[] = await page.locator('a[href]').evaluateAll((els) => els.map((e) => (e as HTMLAnchorElement).href));
+    const next = new Map<string, string>();
+    for (const h of hrefs) {
+      if (!h.startsWith(origin) || h.includes('#') || UNSAFE.test(h)) continue;
+      const p = pattern(h);
+      if (p.startsWith(prefix) && !done.has(p) && !next.has(p)) next.set(p, h);
+    }
+    for (const h of [...next.values()].slice(0, 12)) if (!done.has(pattern(h))) await capture(h);
   }
 } finally {
   await browser.close();
+  if (index.length) fs.writeFileSync(path.join(outDir, 'README.md'), [
+    `# Selectors — ${system} · ${path.basename(outDir)}`, '',
+    `เก็บเมื่อ ${new Date().toLocaleString('th-TH')} ด้วย \`npx tsx scripts/discovery/snapshot.ts ${process.argv.slice(2).join(' ')}\``,
+    'ภาพหน้าจอ (.png) อยู่ในโฟลเดอร์เดียวกันแต่ไม่เข้า git', '',
+    '| path | title | # element | ไฟล์ |', '|---|---|---|---|', ...index,
+  ].join('\n'));
 }

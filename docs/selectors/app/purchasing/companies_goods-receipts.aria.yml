@@ -1,0 +1,337 @@
+- banner:
+  - navigation:
+    - link:
+      - /url: https://app-stg.arincare.com
+      - img
+    - paragraph:
+      - link "Watcharin TestTest":
+        - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+      - listitem:
+        - link "ข้อมูลสินค้า":
+          - /url: https://app-stg.arincare.com/companies/products
+      - listitem:
+        - link "สมาชิกการค้า":
+          - /url: https://app-stg.arincare.com/companies/suppliers
+      - listitem:
+        - link "คลังสินค้า":
+          - /url: https://app-stg.arincare.com/companies/inventories
+      - listitem:
+        - link "การซื้อ/รับ":
+          - /url: https://app-stg.arincare.com/companies/goods-receipts/list
+        - list:
+          - listitem:
+            - link "รายการใบรับสินค้า":
+              - /url: https://app-stg.arincare.com/companies/goods-receipts
+          - listitem:
+            - link "รายการใบสั่งซื้อสินค้า":
+              - /url: https://app-stg.arincare.com/companies/purchase-orders
+          - listitem:
+            - link "รายการใบรับสินค้า (OCR)":
+              - /url: https://app-stg.arincare.com/companies/goods-receipts/ocr
+      - listitem:
+        - link "การขาย":
+          - /url: https://app-stg.arincare.com/companies/list-bills
+      - listitem:
+        - link "รายงาน":
+          - /url: https://app-stg.arincare.com/companies/reports
+      - listitem:
+        - link "MedEx":
+          - /url: https://app-stg.arincare.com/companies/marketplace
+      - listitem:
+        - link "ตั้งค่าบริษัท":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL/edit
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://pos-stg.arincare.com/
+      - listitem: Watcharin
+- article:
+  - list:
+    - listitem:
+      - link "หน้าหลัก":
+        - /url: /
+    - listitem: / รายการใบรับสินค้า
+  - heading "ค้นหาใบรับสินค้า" [level=2]
+  - searchbox "เลขที่เอกสาร, ชื่อสินค้า, ชื่อบริษัทเจ้าหนี้, เลขใบกำกับภาษี"
+  - text: วันที่สร้างใบรับสินค้าจาก
+  - textbox "วันที่สร้างใบรับสินค้าจาก":
+    - /placeholder: จาก
+  - button ""
+  - text: ถึง
+  - textbox "ถึง"
+  - button ""
+  - text: วันที่รับสินค้าตามเอกสารจาก
+  - textbox "วันที่รับสินค้าตามเอกสารจาก":
+    - /placeholder: จาก
+  - button ""
+  - text: ถึง
+  - textbox "ถึง"
+  - button ""
+  - text: วันที่รับเข้าจาก
+  - textbox "วันที่รับเข้าจาก":
+    - /placeholder: จาก
+  - button ""
+  - text: ถึง
+  - textbox "ถึง"
+  - button ""
+  - checkbox "เตรียมรายการ"
+  - text: เตรียมรายการ
+  - checkbox "ดำเนินการ"
+  - text: ดำเนินการ
+  - checkbox "เสร็จสมบูรณ์"
+  - text: เสร็จสมบูรณ์
+  - checkbox "ยกเลิก"
+  - text: ยกเลิก
+  - checkbox "ยังจ่ายไม่ครบ"
+  - text: ยังจ่ายไม่ครบ
+  - checkbox "จ่ายครบแล้ว"
+  - text: จ่ายครบแล้ว
+  - checkbox "แสดง GR สินค้าจำลอง"
+  - text: แสดง GR สินค้าจำลอง
+  - checkbox "แสดงใบรับสินค้าจริง"
+  - text: แสดงใบรับสินค้าจริง
+  - checkbox "แสดงใบรับสินค้าจากการโอนย้าย"
+  - text: แสดงใบรับสินค้าจากการโอนย้าย
+  - button "ค้นหา"
+  - button "รีเซ็ต"
+  - link "🚚 ขายส่ง ถูก‼️ จัดส่งไว💯":
+    - /url: //wiki.arincare.com/click/ads?id=6a9ff23dc569191c58c512ea&view=6b238045c569191c5870a582
+    - heading "🚚 ขายส่ง ถูก‼️ จัดส่งไว💯" [level=3]:
+      - strong: 🚚 ขายส่ง ถูก‼️ จัดส่งไว💯
+  - heading "รายการใบรับสินค้า" [level=2]
+  - button "เพิ่มใบรับสินค้า"
+  - table:
+    - rowgroup:
+      - row "No. วันที่สร้างใบรับสินค้า วันที่รับสินค้าตามเอกสาร สาขา หมายเลขอ้างอิง ผู้จัดจำหน่าย ยอดรวม สถานะ การชำระเงิน วันที่รับเข้าสต๊อก การกระทำ":
+        - columnheader "No."
+        - columnheader "วันที่สร้างใบรับสินค้า"
+        - columnheader "วันที่รับสินค้าตามเอกสาร"
+        - columnheader "สาขา"
+        - columnheader "หมายเลขอ้างอิง"
+        - columnheader "ผู้จัดจำหน่าย"
+        - columnheader "ยอดรวม"
+        - columnheader "สถานะ"
+        - columnheader "การชำระเงิน"
+        - columnheader "วันที่รับเข้าสต๊อก"
+        - columnheader "การกระทำ"
+    - rowgroup:
+      - row "1 2026-12-11 13:28:05 - GR2600168 - 0.00 เตรียมรายการ ยังไม่จ่าย -":
+        - cell "1"
+        - cell "2026-12-11 13:28:05"
+        - cell
+        - cell "-"
+        - cell "GR2600168"
+        - cell "-"
+        - cell "0.00"
+        - cell "เตรียมรายการ":
+          - button "เตรียมรายการ"
+        - cell "ยังไม่จ่าย":
+          - button "ยังไม่จ่าย"
+        - cell "-"
+        - cell:
+          - link:
+            - /url: /companies/goods-receipts/582043
+          - link:
+            - /url: /companies/goods-receipts/582043/edit
+          - button
+      - row "2 2026-12-11 13:02:57 สำนักงานใหญ่ GR2600167 Supplier Online 2 4,500.00 เตรียมรายการ ยังไม่จ่าย -":
+        - cell "2"
+        - cell "2026-12-11 13:02:57"
+        - cell
+        - cell "สำนักงานใหญ่"
+        - cell "GR2600167"
+        - cell "Supplier Online 2"
+        - cell "4,500.00"
+        - cell "เตรียมรายการ":
+          - button "เตรียมรายการ"
+        - cell "ยังไม่จ่าย":
+          - button "ยังไม่จ่าย"
+        - cell "-"
+        - cell:
+          - link:
+            - /url: /companies/goods-receipts/582042
+          - link:
+            - /url: /companies/goods-receipts/582042/edit
+          - button
+      - row "3 2026-12-11 12:07:48 สำนักงานใหญ่ GR2600166 Supplier Online 2 2,000.00 เตรียมรายการ ยังไม่จ่าย -":
+        - cell "3"
+        - cell "2026-12-11 12:07:48"
+        - cell
+        - cell "สำนักงานใหญ่"
+        - cell "GR2600166"
+        - cell "Supplier Online 2"
+        - cell "2,000.00"
+        - cell "เตรียมรายการ":
+          - button "เตรียมรายการ"
+        - cell "ยังไม่จ่าย":
+          - button "ยังไม่จ่าย"
+        - cell "-"
+        - cell:
+          - link:
+            - /url: /companies/goods-receipts/582041
+          - link:
+            - /url: /companies/goods-receipts/582041/edit
+          - button
+      - row "4 2026-12-02 11:16:58 2025-12-13 สำนักงานใหญ่ GR2600165 บริษัท วุฒิ อินเตอร์ดรักส์ 2010 จำกัด WOOTHI INTERDRUGS 2010 CO., LTD. (สำนักงานใหญ่) 41,258.00 เสร็จสมบูรณ์ ยังไม่จ่าย 2026-12-02 11:16:58":
+        - cell "4"
+        - cell "2026-12-02 11:16:58"
+        - cell "2025-12-13"
+        - cell "สำนักงานใหญ่"
+        - cell "GR2600165"
+        - cell "บริษัท วุฒิ อินเตอร์ดรักส์ 2010 จำกัด WOOTHI INTERDRUGS 2010 CO., LTD. (สำนักงานใหญ่)"
+        - cell "41,258.00"
+        - cell "เสร็จสมบูรณ์":
+          - button "เสร็จสมบูรณ์" [disabled]
+        - cell "ยังไม่จ่าย":
+          - button "ยังไม่จ่าย"
+        - cell "2026-12-02 11:16:58"
+        - cell:
+          - link:
+            - /url: /companies/goods-receipts/582040
+          - link:
+            - /url: /companies/goods-receipts/582040/edit
+      - row "5 2026-12-02 09:41:49 2025-11-28 สำนักงานใหญ่ GR2600164 บริษัท วุฒิ อินเตอร์ดรักส์ 2010 จำกัด WOOTHI INTERDRUGS 2010 CO., LTD. (สำนักงานใหญ่) 54,205.58 เสร็จสมบูรณ์ ยังไม่จ่าย 2026-12-02 09:41:49":
+        - cell "5"
+        - cell "2026-12-02 09:41:49"
+        - cell "2025-11-28"
+        - cell "สำนักงานใหญ่"
+        - cell "GR2600164"
+        - cell "บริษัท วุฒิ อินเตอร์ดรักส์ 2010 จำกัด WOOTHI INTERDRUGS 2010 CO., LTD. (สำนักงานใหญ่)"
+        - cell "54,205.58"
+        - cell "เสร็จสมบูรณ์":
+          - button "เสร็จสมบูรณ์" [disabled]
+        - cell "ยังไม่จ่าย":
+          - button "ยังไม่จ่าย"
+        - cell "2026-12-02 09:41:49"
+        - cell:
+          - link:
+            - /url: /companies/goods-receipts/582039
+          - link:
+            - /url: /companies/goods-receipts/582039/edit
+      - row "6 2026-11-26 11:45:46 2026-11-26 สำนักงานใหญ่ GR2600163 Watcharin TestTest - สำนักงานใหญ่ 12,000.00 เสร็จสมบูรณ์ ยังไม่จ่าย 2026-11-26 12:51:10":
+        - cell "6"
+        - cell "2026-11-26 11:45:46"
+        - cell "2026-11-26"
+        - cell "สำนักงานใหญ่"
+        - cell "GR2600163"
+        - cell "Watcharin TestTest - สำนักงานใหญ่"
+        - cell "12,000.00"
+        - cell "เสร็จสมบูรณ์":
+          - button "เสร็จสมบูรณ์" [disabled]
+        - cell "ยังไม่จ่าย":
+          - button "ยังไม่จ่าย"
+        - cell "2026-11-26 12:51:10"
+        - cell:
+          - link:
+            - /url: /companies/goods-receipts/582038
+          - link:
+            - /url: /companies/goods-receipts/582038/edit
+      - row "7 2026-11-24 14:36:17 2025-12-10 สำนักงานใหญ่ GR2600162 บริษัท วุฒิ อินเตอร์ดรักส์ 2010 จำกัด WOOTHI INTERDRUGS 2010 CO., LTD. (สำนักงานใหญ่) 72,991.80 เสร็จสมบูรณ์ ยังไม่จ่าย 2026-11-24 14:36:18":
+        - cell "7"
+        - cell "2026-11-24 14:36:17"
+        - cell "2025-12-10"
+        - cell "สำนักงานใหญ่"
+        - cell "GR2600162"
+        - cell "บริษัท วุฒิ อินเตอร์ดรักส์ 2010 จำกัด WOOTHI INTERDRUGS 2010 CO., LTD. (สำนักงานใหญ่)"
+        - cell "72,991.80"
+        - cell "เสร็จสมบูรณ์":
+          - button "เสร็จสมบูรณ์" [disabled]
+        - cell "ยังไม่จ่าย":
+          - button "ยังไม่จ่าย"
+        - cell "2026-11-24 14:36:18"
+        - cell:
+          - link:
+            - /url: /companies/goods-receipts/582035
+          - link:
+            - /url: /companies/goods-receipts/582035/edit
+      - row "8 2026-11-24 14:35:52 2025-10-27 สำนักงานใหญ่ GR2600161 พัฒนาเภสัช บริษัท พี ที เอ็น ฟาร์มาเซ็นเตอร์ จำกัด 4,074.73 เสร็จสมบูรณ์ ยังไม่จ่าย 2026-11-24 14:35:52":
+        - cell "8"
+        - cell "2026-11-24 14:35:52"
+        - cell "2025-10-27"
+        - cell "สำนักงานใหญ่"
+        - cell "GR2600161"
+        - cell "พัฒนาเภสัช บริษัท พี ที เอ็น ฟาร์มาเซ็นเตอร์ จำกัด"
+        - cell "4,074.73"
+        - cell "เสร็จสมบูรณ์":
+          - button "เสร็จสมบูรณ์" [disabled]
+        - cell "ยังไม่จ่าย":
+          - button "ยังไม่จ่าย"
+        - cell "2026-11-24 14:35:52"
+        - cell:
+          - link:
+            - /url: /companies/goods-receipts/582034
+          - link:
+            - /url: /companies/goods-receipts/582034/edit
+      - row "9 2026-11-24 14:35:29 2025-09-16 สำนักงานใหญ่ GR2600160 บริษัท ดีเคเอสเอช (ประเทศไทย) จำกัด 2,131.70 เสร็จสมบูรณ์ ยังไม่จ่าย 2026-11-24 14:35:29":
+        - cell "9"
+        - cell "2026-11-24 14:35:29"
+        - cell "2025-09-16"
+        - cell "สำนักงานใหญ่"
+        - cell "GR2600160"
+        - cell "บริษัท ดีเคเอสเอช (ประเทศไทย) จำกัด"
+        - cell "2,131.70"
+        - cell "เสร็จสมบูรณ์":
+          - button "เสร็จสมบูรณ์" [disabled]
+        - cell "ยังไม่จ่าย":
+          - button "ยังไม่จ่าย"
+        - cell "2026-11-24 14:35:29"
+        - cell:
+          - link:
+            - /url: /companies/goods-receipts/582033
+          - link:
+            - /url: /companies/goods-receipts/582033/edit
+      - row "10 2026-11-24 14:18:10 2025-11-24 สำนักงานใหญ่ GR2600159 บริษัท ซิลลิค ฟาร์มา จำกัด 51,609.10 เสร็จสมบูรณ์ ยังไม่จ่าย 2026-11-24 14:18:10":
+        - cell "10"
+        - cell "2026-11-24 14:18:10"
+        - cell "2025-11-24"
+        - cell "สำนักงานใหญ่"
+        - cell "GR2600159"
+        - cell "บริษัท ซิลลิค ฟาร์มา จำกัด"
+        - cell "51,609.10"
+        - cell "เสร็จสมบูรณ์":
+          - button "เสร็จสมบูรณ์" [disabled]
+        - cell "ยังไม่จ่าย":
+          - button "ยังไม่จ่าย"
+        - cell "2026-11-24 14:18:10"
+        - cell:
+          - link:
+            - /url: /companies/goods-receipts/582032
+          - link:
+            - /url: /companies/goods-receipts/582032/edit
+  - navigation "Page navigation":
+    - list:
+      - listitem:
+        - button "First"
+      - listitem:
+        - button "Previous"
+      - listitem:
+        - button "1"
+      - listitem:
+        - button "2"
+      - listitem:
+        - button "3"
+      - listitem:
+        - button "4"
+      - listitem:
+        - button "5"
+      - listitem:
+        - button "Next group"
+      - listitem:
+        - button "Next"
+      - listitem:
+        - button "Last"
+  - link "💡MedEx Shopping Tips สังเกตป้ายโปรโมชั่นและราคาพิเศษ":
+    - /url: //wiki.arincare.com/click/ads?id=6a3b7d876d4e0d152565de4f&view=6b238045c569191c5870a586
+    - heading "💡MedEx Shopping Tips" [level=3]:
+      - strong: 💡MedEx Shopping Tips
+    - text: สังเกตป้ายโปรโมชั่นและราคาพิเศษ
+- contentinfo:
+  - text:  คิดเห็นอย่างไรบ้างเกี่ยวกับบริการของเรา © Copyright 2026
+  - link "Terms & Condition":
+    - /url: https://arincare.com/terms.html
+  - text: "| Arincare. All Right Reserved. BETA 1.0.0"
+- text: "// // // // // // Messages Timeline Exceptions Views9 Route Queries15 Mails Auth Gate Session Request  109.3ms  2MB  GET companies/goods-receipts  web: WatcharinTest"

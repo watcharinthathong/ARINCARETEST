@@ -1,0 +1,270 @@
+- banner:
+  - navigation:
+    - link:
+      - /url: https://app-stg.arincare.com
+      - img
+    - paragraph:
+      - link "Watcharin TestTest":
+        - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+      - listitem:
+        - link "ข้อมูลสินค้า":
+          - /url: https://app-stg.arincare.com/companies/products
+        - list:
+          - listitem:
+            - link "ข้อมูลสินค้า":
+              - /url: https://app-stg.arincare.com/companies/products/list
+          - listitem:
+            - link "กลุ่มสินค้า":
+              - /url: https://app-stg.arincare.com/companies/product-groups
+          - listitem:
+            - link "ชุดสินค้า":
+              - /url: https://app-stg.arincare.com/companies/products-set
+          - listitem:
+            - link "พิมพ์บาร์โค้ดสินค้า":
+              - /url: https://app-stg.arincare.com/companies/product-barcodes
+          - listitem:
+            - link "จัดการฉลากยา":
+              - /url: https://app-stg.arincare.com/companies/drug-labels
+          - listitem:
+            - link "ตั้งราคาสินค้า":
+              - /url: https://app-stg.arincare.com/companies/bulk-price
+          - listitem:
+            - link "ข้อมูลชั้นวางสินค้า":
+              - /url: https://app-stg.arincare.com/companies/products/locations
+      - listitem:
+        - link "สมาชิกการค้า":
+          - /url: https://app-stg.arincare.com/companies/suppliers
+      - listitem:
+        - link "คลังสินค้า":
+          - /url: https://app-stg.arincare.com/companies/inventories
+      - listitem:
+        - link "การซื้อ/รับ":
+          - /url: https://app-stg.arincare.com/companies/goods-receipts/list
+      - listitem:
+        - link "การขาย":
+          - /url: https://app-stg.arincare.com/companies/list-bills
+      - listitem:
+        - link "รายงาน":
+          - /url: https://app-stg.arincare.com/companies/reports
+      - listitem:
+        - link "MedEx":
+          - /url: https://app-stg.arincare.com/companies/marketplace
+      - listitem:
+        - link "ตั้งค่าบริษัท":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL/edit
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://pos-stg.arincare.com/
+      - listitem: Watcharin
+- article:
+  - list:
+    - listitem:
+      - link "หน้าหลัก":
+        - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+    - listitem:
+      - text: /
+      - link "ข้อมูลสินค้า":
+        - /url: https://app-stg.arincare.com/companies/products
+    - listitem: / รายการสินค้า
+  - heading "ค้นหาสินค้า" [level=4]
+  - textbox "keyword สินค้า"
+  - radio "แสดงสินค้าที่เปิดใช้งาน"
+  - text: แสดงสินค้าที่เปิดใช้งาน
+  - radio "แสดงสินค้าที่ยังไม่เปิดใช้งาน"
+  - text: แสดงสินค้าที่ยังไม่เปิดใช้งาน
+  - radio "แสดงสินค้าทั้งหมด" [checked]
+  - text: แสดงสินค้าทั้งหมด
+  - button "ค้นหา"
+  - text: สถิติ สินค้ากลาง (PCO) 11501 สินค้าสร้างเอง (PCU) 43 รวมสินค้าทั้งหมด 11544 สินค้าที่เปิดใช้งาน 463
+  - link "🚚 ขายส่ง ถูก‼️ จัดส่งไว💯":
+    - /url: //wiki.arincare.com/click/ads?id=6a95c640c569191c58b16cb8&view=6b238008c569191c5870a1d5
+    - heading "🚚 ขายส่ง ถูก‼️ จัดส่งไว💯" [level=3]:
+      - strong: 🚚 ขายส่ง ถูก‼️ จัดส่งไว💯
+  - heading "รายการสินค้า" [level=4]
+  - link "เพิ่มสินค้าใหม่":
+    - /url: https://app-stg.arincare.com/companies/products/edit
+  - table:
+    - rowgroup:
+      - row "# รหัสสินค้า ชื่อสินค้า สถานะ เปิดใช้งาน Action":
+        - columnheader "#"
+        - columnheader "รหัสสินค้า"
+        - columnheader "ชื่อสินค้า"
+        - columnheader "สถานะ"
+        - columnheader "เปิดใช้งาน"
+        - columnheader "Action"
+    - rowgroup:
+      - row "1 PCO00001 SMOOTH E BABYFACE-FOAM 60 G  อยู่ในไลน์ผลิต เปิดใช้งานแล้ว Toggle Dropdown":
+        - cell "1"
+        - cell "PCO00001"
+        - cell "SMOOTH E BABYFACE-FOAM 60 G "
+        - cell "อยู่ในไลน์ผลิต"
+        - cell "เปิดใช้งานแล้ว"
+        - cell "Toggle Dropdown":
+          - link:
+            - /url: https://app-stg.arincare.com/companies/products/edit#PCO00001
+          - text: Toggle Dropdown
+      - row "2 PCO00002 BILAXTEN 20 MG TABLETS 10'S  อยู่ในไลน์ผลิต เปิดใช้งานแล้ว Toggle Dropdown":
+        - cell "2"
+        - cell "PCO00002"
+        - cell "BILAXTEN 20 MG TABLETS 10'S "
+        - cell "อยู่ในไลน์ผลิต"
+        - cell "เปิดใช้งานแล้ว"
+        - cell "Toggle Dropdown":
+          - link:
+            - /url: https://app-stg.arincare.com/companies/products/edit#PCO00002
+          - text: Toggle Dropdown
+      - row "3 PCO00004 ALSOFF 70% ETHYL ALCOHOL SOLUTION 450 ML  อยู่ในไลน์ผลิต เปิดใช้งานแล้ว Toggle Dropdown":
+        - cell "3"
+        - cell "PCO00004"
+        - cell "ALSOFF 70% ETHYL ALCOHOL SOLUTION 450 ML "
+        - cell "อยู่ในไลน์ผลิต"
+        - cell "เปิดใช้งานแล้ว"
+        - cell "Toggle Dropdown":
+          - link:
+            - /url: https://app-stg.arincare.com/companies/products/edit#PCO00004
+          - text: Toggle Dropdown
+      - row "4 PCO00005 *ALCOHOL-LP.60CC...  อยู่ในไลน์ผลิต เปิดใช้งานแล้ว Toggle Dropdown":
+        - cell "4"
+        - cell "PCO00005"
+        - cell "*ALCOHOL-LP.60CC... "
+        - cell "อยู่ในไลน์ผลิต"
+        - cell "เปิดใช้งานแล้ว"
+        - cell "Toggle Dropdown":
+          - link:
+            - /url: https://app-stg.arincare.com/companies/products/edit#PCO00005
+          - text: Toggle Dropdown
+      - row "5 PCO00006 *HYDROGEN-LP.30CC.  อยู่ในไลน์ผลิต เปิดใช้งานแล้ว Toggle Dropdown":
+        - cell "5"
+        - cell "PCO00006"
+        - cell "*HYDROGEN-LP.30CC. "
+        - cell "อยู่ในไลน์ผลิต"
+        - cell "เปิดใช้งานแล้ว"
+        - cell "Toggle Dropdown":
+          - link:
+            - /url: https://app-stg.arincare.com/companies/products/edit#PCO00006
+          - text: Toggle Dropdown
+      - row "6 PCO00007 BILAXTEN 20 MG TABLETS 10'S  อยู่ในไลน์ผลิต เปิดใช้งานแล้ว Toggle Dropdown":
+        - cell "6"
+        - cell "PCO00007"
+        - cell "BILAXTEN 20 MG TABLETS 10'S "
+        - cell "อยู่ในไลน์ผลิต"
+        - cell "เปิดใช้งานแล้ว"
+        - cell "Toggle Dropdown":
+          - link:
+            - /url: https://app-stg.arincare.com/companies/products/edit#PCO00007
+          - text: Toggle Dropdown
+      - row "7 PCO00008 *HYDROGEN-LP.60CC.  อยู่ในไลน์ผลิต เปิดใช้งานแล้ว Toggle Dropdown":
+        - cell "7"
+        - cell "PCO00008"
+        - cell "*HYDROGEN-LP.60CC. "
+        - cell "อยู่ในไลน์ผลิต"
+        - cell "เปิดใช้งานแล้ว"
+        - cell "Toggle Dropdown":
+          - link:
+            - /url: https://app-stg.arincare.com/companies/products/edit#PCO00008
+          - text: Toggle Dropdown
+      - row "8 PCO00009 *MAGNESUM SUSP.240CC.  อยู่ในไลน์ผลิต เปิดใช้งานแล้ว Toggle Dropdown":
+        - cell "8"
+        - cell "PCO00009"
+        - cell "*MAGNESUM SUSP.240CC. "
+        - cell "อยู่ในไลน์ผลิต"
+        - cell "เปิดใช้งานแล้ว"
+        - cell "Toggle Dropdown":
+          - link:
+            - /url: https://app-stg.arincare.com/companies/products/edit#PCO00009
+          - text: Toggle Dropdown
+      - row "9 PCO00010 KLEAN & KARE น้ำเกลือ NSS 1000 ML  อยู่ในไลน์ผลิต เปิดใช้งานแล้ว Toggle Dropdown":
+        - cell "9"
+        - cell "PCO00010"
+        - cell "KLEAN & KARE น้ำเกลือ NSS 1000 ML "
+        - cell "อยู่ในไลน์ผลิต"
+        - cell "เปิดใช้งานแล้ว"
+        - cell "Toggle Dropdown":
+          - link:
+            - /url: https://app-stg.arincare.com/companies/products/edit#PCO00010
+          - text: Toggle Dropdown
+      - row "10 PCO00011 *N.S.S.500CC.(LP)  อยู่ในไลน์ผลิต เปิดใช้งานแล้ว Toggle Dropdown":
+        - cell "10"
+        - cell "PCO00011"
+        - cell "*N.S.S.500CC.(LP) "
+        - cell "อยู่ในไลน์ผลิต"
+        - cell "เปิดใช้งานแล้ว"
+        - cell "Toggle Dropdown":
+          - link:
+            - /url: https://app-stg.arincare.com/companies/products/edit#PCO00011
+          - text: Toggle Dropdown
+      - row "11 PCO00012 ยาแก้ไอ L.P. น้ำดำตราเสือดาว 60 มล.  อยู่ในไลน์ผลิต เปิดใช้งานแล้ว Toggle Dropdown":
+        - cell "11"
+        - cell "PCO00012"
+        - cell "ยาแก้ไอ L.P. น้ำดำตราเสือดาว 60 มล. "
+        - cell "อยู่ในไลน์ผลิต"
+        - cell "เปิดใช้งานแล้ว"
+        - cell "Toggle Dropdown":
+          - link:
+            - /url: https://app-stg.arincare.com/companies/products/edit#PCO00012
+          - text: Toggle Dropdown
+      - row "12 PCO00013 ยาแก้ไอ L.P. น้ำดำตราเสือดาว 120 มล.  อยู่ในไลน์ผลิต เปิดใช้งานแล้ว Toggle Dropdown":
+        - cell "12"
+        - cell "PCO00013"
+        - cell "ยาแก้ไอ L.P. น้ำดำตราเสือดาว 120 มล. "
+        - cell "อยู่ในไลน์ผลิต"
+        - cell "เปิดใช้งานแล้ว"
+        - cell "Toggle Dropdown":
+          - link:
+            - /url: https://app-stg.arincare.com/companies/products/edit#PCO00013
+          - text: Toggle Dropdown
+  - list:
+    - listitem: Prev
+    - listitem: "1"
+    - listitem:
+      - link "2":
+        - /url: "#page-2"
+    - listitem:
+      - link "3":
+        - /url: "#page-3"
+    - listitem:
+      - link "4":
+        - /url: "#page-4"
+    - listitem:
+      - link "5":
+        - /url: "#page-5"
+    - listitem:
+      - link "6":
+        - /url: "#page-6"
+    - listitem:
+      - link "7":
+        - /url: "#page-7"
+    - listitem:
+      - link "8":
+        - /url: "#page-8"
+    - listitem:
+      - link "9":
+        - /url: "#page-9"
+    - listitem:
+      - link "10":
+        - /url: "#page-10"
+    - listitem: …
+    - listitem:
+      - link "961":
+        - /url: "#page-961"
+    - listitem:
+      - link "962":
+        - /url: "#page-962"
+    - listitem:
+      - link "Next":
+        - /url: "#page-2"
+  - link "💗 ป้ายชมพู ลดราคามาแล้วววว!!!":
+    - /url: //wiki.arincare.com/click/ads?id=6a70bab085ce3d08001607e3&view=6b238008c569191c5870a1d7
+    - heading "💗 ป้ายชมพู ลดราคามาแล้วววว!!!" [level=3]:
+      - strong: 💗 ป้ายชมพู ลดราคามาแล้วววว!!!
+- contentinfo:
+  - text:  คิดเห็นอย่างไรบ้างเกี่ยวกับบริการของเรา © Copyright 2026
+  - link "Terms & Condition":
+    - /url: https://arincare.com/terms.html
+  - text: "| Arincare. All Right Reserved. BETA 1.0.0"
+- text: "// // // // // // Messages Timeline Exceptions Views21 Route Queries15 Mails Auth Gate Session Request  49.79ms  2MB  GET companies/products/list  web: WatcharinTest"

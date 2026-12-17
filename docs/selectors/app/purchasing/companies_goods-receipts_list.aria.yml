@@ -1,0 +1,87 @@
+- banner:
+  - navigation:
+    - link:
+      - /url: https://app-stg.arincare.com
+      - img
+    - paragraph:
+      - link "Watcharin TestTest":
+        - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+      - listitem:
+        - link "ข้อมูลสินค้า":
+          - /url: https://app-stg.arincare.com/companies/products
+      - listitem:
+        - link "สมาชิกการค้า":
+          - /url: https://app-stg.arincare.com/companies/suppliers
+      - listitem:
+        - link "คลังสินค้า":
+          - /url: https://app-stg.arincare.com/companies/inventories
+      - listitem:
+        - link "การซื้อ/รับ":
+          - /url: https://app-stg.arincare.com/companies/goods-receipts/list
+        - list:
+          - listitem:
+            - link "รายการใบรับสินค้า":
+              - /url: https://app-stg.arincare.com/companies/goods-receipts
+          - listitem:
+            - link "รายการใบสั่งซื้อสินค้า":
+              - /url: https://app-stg.arincare.com/companies/purchase-orders
+          - listitem:
+            - link "รายการใบรับสินค้า (OCR)":
+              - /url: https://app-stg.arincare.com/companies/goods-receipts/ocr
+      - listitem:
+        - link "การขาย":
+          - /url: https://app-stg.arincare.com/companies/list-bills
+      - listitem:
+        - link "รายงาน":
+          - /url: https://app-stg.arincare.com/companies/reports
+      - listitem:
+        - link "MedEx":
+          - /url: https://app-stg.arincare.com/companies/marketplace
+      - listitem:
+        - link "ตั้งค่าบริษัท":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL/edit
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://pos-stg.arincare.com/
+      - listitem: Watcharin
+- article:
+  - list:
+    - listitem:
+      - link "หน้าหลัก":
+        - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+    - listitem: / การซื้อ/รับ
+  - heading "รายการใบรับสินค้า" [level=1]
+  - link:
+    - /url: /companies/goods-receipts
+    - img
+  - heading "รายการใบสั่งซื้อสินค้า" [level=1]
+  - link:
+    - /url: /companies/purchase-orders
+    - img
+  - heading "รายการโปรด" [level=1]
+  - link:
+    - /url: /companies/marketplace/favorite-product-list
+    - img
+  - heading "อัปโหลดเอกสารใบรับสินค้า (OCR)" [level=1]
+  - link:
+    - /url: /companies/goods-receipts/ocr
+    - img
+  - link "🚚 ขายส่ง ถูก‼️ จัดส่งไว💯":
+    - /url: //wiki.arincare.com/click/ads?id=6a9ff23dc569191c58c512ea&view=6b238049c569191c5870a5e2
+    - heading "🚚 ขายส่ง ถูก‼️ จัดส่งไว💯" [level=3]:
+      - strong: 🚚 ขายส่ง ถูก‼️ จัดส่งไว💯
+  - link "💗 ป้ายชมพู ลดราคามาแล้วววว!!!":
+    - /url: //wiki.arincare.com/click/ads?id=6a70bab085ce3d08001607e3&view=6b238049c569191c5870a5e3
+    - heading "💗 ป้ายชมพู ลดราคามาแล้วววว!!!" [level=3]:
+      - strong: 💗 ป้ายชมพู ลดราคามาแล้วววว!!!
+- contentinfo:
+  - text:  คิดเห็นอย่างไรบ้างเกี่ยวกับบริการของเรา © Copyright 2026
+  - link "Terms & Condition":
+    - /url: https://arincare.com/terms.html
+  - text: "| Arincare. All Right Reserved. BETA 1.0.0"
+- text: "// // // // // // Messages Timeline Exceptions Views10 Route Queries15 Mails Auth Gate Session Request  76.75ms  2MB  GET companies/goods-receipts/list  web: WatcharinTest"

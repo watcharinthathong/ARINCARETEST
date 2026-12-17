@@ -38,3 +38,6 @@ __pycache__/
 .vscode/
 data/mims/
 docs/stock-check-1533/
+
+# screenshot จาก scripts/discovery/snapshot.ts (ใหญ่ — ไม่เข้า git)
+docs/selectors/**/*.png

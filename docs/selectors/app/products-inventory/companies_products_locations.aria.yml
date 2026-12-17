@@ -1,0 +1,158 @@
+- banner:
+  - navigation:
+    - link:
+      - /url: https://app-stg.arincare.com
+      - img
+    - paragraph:
+      - link "Watcharin TestTest":
+        - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+      - listitem:
+        - link "ข้อมูลสินค้า":
+          - /url: https://app-stg.arincare.com/companies/products
+        - list:
+          - listitem:
+            - link "ข้อมูลสินค้า":
+              - /url: https://app-stg.arincare.com/companies/products/list
+          - listitem:
+            - link "กลุ่มสินค้า":
+              - /url: https://app-stg.arincare.com/companies/product-groups
+          - listitem:
+            - link "ชุดสินค้า":
+              - /url: https://app-stg.arincare.com/companies/products-set
+          - listitem:
+            - link "พิมพ์บาร์โค้ดสินค้า":
+              - /url: https://app-stg.arincare.com/companies/product-barcodes
+          - listitem:
+            - link "จัดการฉลากยา":
+              - /url: https://app-stg.arincare.com/companies/drug-labels
+          - listitem:
+            - link "ตั้งราคาสินค้า":
+              - /url: https://app-stg.arincare.com/companies/bulk-price
+          - listitem:
+            - link "ข้อมูลชั้นวางสินค้า":
+              - /url: https://app-stg.arincare.com/companies/products/locations
+      - listitem:
+        - link "สมาชิกการค้า":
+          - /url: https://app-stg.arincare.com/companies/suppliers
+      - listitem:
+        - link "คลังสินค้า":
+          - /url: https://app-stg.arincare.com/companies/inventories
+      - listitem:
+        - link "การซื้อ/รับ":
+          - /url: https://app-stg.arincare.com/companies/goods-receipts/list
+      - listitem:
+        - link "การขาย":
+          - /url: https://app-stg.arincare.com/companies/list-bills
+      - listitem:
+        - link "รายงาน":
+          - /url: https://app-stg.arincare.com/companies/reports
+      - listitem:
+        - link "MedEx":
+          - /url: https://app-stg.arincare.com/companies/marketplace
+      - listitem:
+        - link "ตั้งค่าบริษัท":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL/edit
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://pos-stg.arincare.com/
+      - listitem: Watcharin
+- article:
+  - list:
+    - listitem:
+      - link "หน้าหลัก":
+        - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+    - listitem:
+      - text: /
+      - link "ข้อมูลสินค้า":
+        - /url: https://app-stg.arincare.com/companies/products
+    - listitem: / ข้อมูลชั้นวางสินค้า
+  - text: ข้อมูลชั้นวางสินค้า
+  - combobox:
+    - 'option "สาขา : ทุกสาขา" [selected]'
+    - 'option "สาขา : Vteg company"'
+    - 'option "สาขา : สำนักงานใหญ่"'
+  - text: ▼
+  - combobox:
+    - 'option "ตำแหน่งที่ตั้ง : ทุกตำแหน่ง" [selected]'
+    - 'option "ที่ตั้ง : 🏪 หน้าร้าน"'
+    - 'option "ที่ตั้ง : 📦 คลังสินค้า"'
+  - text: ▼
+  - combobox:
+    - 'option "ชั้นวางสินค้า : ทุกชั้นวาง" [selected]'
+    - 'option "รหัสชั้นวาง: PIIT · ชื่อชั้นวาง : TFd5443"'
+    - 'option "รหัสชั้นวาง: KKK · ชื่อชั้นวาง : ge"'
+    - 'option "รหัสชั้นวาง: HO · ชื่อชั้นวาง : Mama"'
+    - 'option "รหัสชั้นวาง: H1 · ชื่อชั้นวาง : Mama"'
+    - 'option "รหัสชั้นวาง: G · ชื่อชั้นวาง : <script>alert(1)</script>"'
+    - 'option "รหัสชั้นวาง: K1 · ชื่อชั้นวาง : ตู้ยาอันตราย"'
+    - 'option "รหัสชั้นวาง: D · ชื่อชั้นวาง : ตู้วิตามิน"'
+    - 'option "รหัสชั้นวาง: B1 · ชื่อชั้นวาง : LOW"'
+    - 'option "รหัสชั้นวาง: B · ชื่อชั้นวาง : FLOW"'
+    - 'option "รหัสชั้นวาง: YO4 · ชื่อชั้นวาง : ตู้น้ำดื่ม"'
+  - text: ▼
+  - button "สร้างชั้นวางสินค้า":
+    - img
+    - text: สร้างชั้นวางสินค้า
+  - button "Export":
+    - img
+    - text: Export
+  - text: 🔍
+  - textbox "ค้นหาสินค้า ด้วยการสแกนบาร์โค้ดหรือพิมพ์ชื่อสินค้า, รหัสสินค้า เพื่อค้นหาว่าอยู่ที่ชั้นวางไหน"
+  - button "ค้นหา"
+  - text: สาขา รหัสชั้น (Code) ชื่อชั้นวางสินค้า จำนวนชั้น ตำแหน่งที่ตั้ง จำนวนรายการสินค้า สำนักงานใหญ่ PIIT TFd5443 1 ชั้น 📦 คลังสินค้า 119
+  - button "เพิ่ม/แก้ไขสินค้า"
+  - button "✏️"
+  - button "🗑️"
+  - text: สำนักงานใหญ่ KKK ge 1 ชั้น 📦 คลังสินค้า 112
+  - button "เพิ่ม/แก้ไขสินค้า"
+  - button "✏️"
+  - button "🗑️"
+  - text: สำนักงานใหญ่ HO Mama 3 ชั้น 📦 คลังสินค้า 110
+  - button "เพิ่ม/แก้ไขสินค้า"
+  - button "✏️"
+  - button "🗑️"
+  - text: สำนักงานใหญ่ H1 Mama 8 ชั้น 🏪 หน้าร้าน 113
+  - button "เพิ่ม/แก้ไขสินค้า"
+  - button "✏️"
+  - button "🗑️"
+  - text: สำนักงานใหญ่ G <script>alert(1)</script> 3 ชั้น 🏪 หน้าร้าน 16
+  - button "เพิ่ม/แก้ไขสินค้า"
+  - button "✏️"
+  - button "🗑️"
+  - text: สำนักงานใหญ่ K1 ตู้ยาอันตราย 4 ชั้น 🏪 หน้าร้าน 3
+  - button "เพิ่ม/แก้ไขสินค้า"
+  - button "✏️"
+  - button "🗑️"
+  - text: สำนักงานใหญ่ D ตู้วิตามิน 5 ชั้น 🏪 หน้าร้าน 2
+  - button "เพิ่ม/แก้ไขสินค้า"
+  - button "✏️"
+  - button "🗑️"
+  - text: สำนักงานใหญ่ B1 LOW 5 ชั้น 🏪 หน้าร้าน 7
+  - button "เพิ่ม/แก้ไขสินค้า"
+  - button "✏️"
+  - button "🗑️"
+  - text: สำนักงานใหญ่ B FLOW 1 ชั้น 🏪 หน้าร้าน 30
+  - button "เพิ่ม/แก้ไขสินค้า"
+  - button "✏️"
+  - button "🗑️"
+  - text: Vteg company YO4 ตู้น้ำดื่ม 10 ชั้น 🏪 หน้าร้าน 8
+  - button "เพิ่ม/แก้ไขสินค้า"
+  - button "✏️"
+  - button "🗑️"
+  - button "«" [disabled]
+  - button "‹" [disabled]
+  - button "1"
+  - button "›" [disabled]
+  - button "»" [disabled]
+  - text: หน้า 1/1 (10 รายการ)
+- contentinfo:
+  - text:  คิดเห็นอย่างไรบ้างเกี่ยวกับบริการของเรา © Copyright 2026
+  - link "Terms & Condition":
+    - /url: https://arincare.com/terms.html
+  - text: "| Arincare. All Right Reserved. BETA 1.0.0"
+- text: "// // // // // // Messages Timeline Exceptions Views10 Route Queries16 Mails Auth Gate Session Request  48.77ms  2MB  GET companies/products/locations  web: WatcharinTest"

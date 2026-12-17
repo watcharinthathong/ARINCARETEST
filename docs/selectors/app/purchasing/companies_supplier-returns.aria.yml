@@ -1,0 +1,117 @@
+- banner:
+  - navigation:
+    - link:
+      - /url: https://app-stg.arincare.com
+      - img
+    - paragraph:
+      - link "Watcharin TestTest":
+        - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+      - listitem:
+        - link "ข้อมูลสินค้า":
+          - /url: https://app-stg.arincare.com/companies/products
+      - listitem:
+        - link "สมาชิกการค้า":
+          - /url: https://app-stg.arincare.com/companies/suppliers
+      - listitem:
+        - link "คลังสินค้า":
+          - /url: https://app-stg.arincare.com/companies/inventories
+        - list:
+          - listitem:
+            - link "รายการสินค้าคงคลัง":
+              - /url: https://app-stg.arincare.com/companies/inventories/list
+          - listitem:
+            - link "รายการปรับสต็อคสินค้า":
+              - /url: https://app-stg.arincare.com/companies/inventory-adjustments
+          - listitem:
+            - link "ส่งสินค้าคืนบริษัท":
+              - /url: https://app-stg.arincare.com/companies/supplier-returns
+          - listitem:
+            - link "ย้าย SKU สินค้า":
+              - /url: https://app-stg.arincare.com/companies/change-sku
+          - listitem:
+            - link "บันทึกอุณหภูมิ (GPP)":
+              - /url: https://app-stg.arincare.com/companies/temperature-monitoring
+          - listitem:
+            - link "จัดการตู้ยา":
+              - /url: https://app-stg.arincare.com/companies/temperature-equipments
+      - listitem:
+        - link "การซื้อ/รับ":
+          - /url: https://app-stg.arincare.com/companies/goods-receipts/list
+      - listitem:
+        - link "การขาย":
+          - /url: https://app-stg.arincare.com/companies/list-bills
+      - listitem:
+        - link "รายงาน":
+          - /url: https://app-stg.arincare.com/companies/reports
+      - listitem:
+        - link "MedEx":
+          - /url: https://app-stg.arincare.com/companies/marketplace
+      - listitem:
+        - link "ตั้งค่าบริษัท":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL/edit
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://pos-stg.arincare.com/
+      - listitem: Watcharin
+- article:
+  - list:
+    - listitem:
+      - link "หน้าหลัก":
+        - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+    - listitem:
+      - text: /
+      - link "คลังสินค้า":
+        - /url: https://app-stg.arincare.com/companies/inventories
+    - listitem: / ส่งสินค้าคืนบริษัท
+  - heading "รายการใบส่งคืนสินค้า" [level=2]
+  - button "+ เพิ่มรายการ"
+  - text: สาขา
+  - combobox:
+    - option "ทั้งหมด" [selected]
+    - option "สำนักงานใหญ่"
+    - option "Vteg company"
+  - text: สถานะเอกสาร
+  - combobox:
+    - option "ทั้งหมด" [selected]
+    - option "กำลังเตรียมรายการ"
+    - option "ดำเนินการ"
+    - option "เสร็จสมบูรณ์"
+    - option "ยกเลิก"
+  - text: สถานะการคืน
+  - combobox:
+    - option "ทั้งหมด" [selected]
+    - option "กำลังเตรียมรายการ"
+    - option "ยังไม่ส่ง"
+    - option "ส่งคืนแล้ว"
+    - option "ยกเลิก"
+  - text: จาก
+  - textbox: 2026-11-17
+  - text: ถึง
+  - textbox: 2026-12-17
+  - button "เลือก"
+  - separator
+  - table:
+    - rowgroup:
+      - row "ที่ เลขที่เอกสาร สาขา บริษัทเจ้าหนี้ วันที่สร้าง ยอดรวม ชำระแล้ว สถานะเอกสาร สถานะการคืน Action":
+        - columnheader "ที่"
+        - columnheader "เลขที่เอกสาร"
+        - columnheader "สาขา"
+        - columnheader "บริษัทเจ้าหนี้"
+        - columnheader "วันที่สร้าง"
+        - columnheader "ยอดรวม"
+        - columnheader "ชำระแล้ว"
+        - columnheader "สถานะเอกสาร"
+        - columnheader "สถานะการคืน"
+        - columnheader "Action"
+    - rowgroup
+- contentinfo:
+  - text:  คิดเห็นอย่างไรบ้างเกี่ยวกับบริการของเรา © Copyright 2026
+  - link "Terms & Condition":
+    - /url: https://arincare.com/terms.html
+  - text: "| Arincare. All Right Reserved. BETA 1.0.0"
+- text: "// // // // // // Messages Timeline Exceptions Views11 Route Queries19 Mails Auth Gate Session Request  202.86ms  4MB  GET companies/supplier-returns  web: WatcharinTest"

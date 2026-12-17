@@ -1,0 +1,158 @@
+- banner:
+  - navigation:
+    - link:
+      - /url: https://app-stg.arincare.com
+      - img
+    - paragraph:
+      - link "Watcharin TestTest":
+        - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+      - listitem:
+        - link "ข้อมูลสินค้า":
+          - /url: https://app-stg.arincare.com/companies/products
+      - listitem:
+        - link "สมาชิกการค้า":
+          - /url: https://app-stg.arincare.com/companies/suppliers
+      - listitem:
+        - link "คลังสินค้า":
+          - /url: https://app-stg.arincare.com/companies/inventories
+      - listitem:
+        - link "การซื้อ/รับ":
+          - /url: https://app-stg.arincare.com/companies/goods-receipts/list
+        - list:
+          - listitem:
+            - link "รายการใบรับสินค้า":
+              - /url: https://app-stg.arincare.com/companies/goods-receipts
+          - listitem:
+            - link "รายการใบสั่งซื้อสินค้า":
+              - /url: https://app-stg.arincare.com/companies/purchase-orders
+          - listitem:
+            - link "รายการใบรับสินค้า (OCR)":
+              - /url: https://app-stg.arincare.com/companies/goods-receipts/ocr
+      - listitem:
+        - link "การขาย":
+          - /url: https://app-stg.arincare.com/companies/list-bills
+      - listitem:
+        - link "รายงาน":
+          - /url: https://app-stg.arincare.com/companies/reports
+      - listitem:
+        - link "MedEx":
+          - /url: https://app-stg.arincare.com/companies/marketplace
+      - listitem:
+        - link "ตั้งค่าบริษัท":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL/edit
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://pos-stg.arincare.com/
+      - listitem: Watcharin
+- article:
+  - list:
+    - listitem:
+      - link "หน้าหลัก":
+        - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+    - listitem:
+      - text: /
+      - link "การซื้อ/รับ":
+        - /url: https://app-stg.arincare.com/companies/goods-receipts/list
+    - listitem:
+      - text: /
+      - link "รายการใบสั่งซื้อสินค้า":
+        - /url: https://app-stg.arincare.com/companies/purchase-orders
+    - listitem: / สร้าง
+  - heading "สร้างใบสั่งซื้อสินค้า" [level=3]
+  - heading "NEW" [level=2]
+  - heading "ข้อมูลใบสั่งซื้อสินค้า" [level=4]
+  - text: "* ชื่อผู้จำหน่าย:"
+  - searchbox "กรุณาใส่ชื่อผู้จำหน่าย"
+  - heading "สถานะ:" [level=4]
+  - link "เตรียมรายการ":
+    - /url: "#"
+    - heading "เตรียมรายการ" [level=1]
+  - text: "* ชื่อผู้ติดต่อประสานงาน:"
+  - textbox "ชื่อผู้ติดต่อประสานงาน Supplier"
+  - text: "ที่อยู่ :"
+  - textbox "รายละเอียดที่อยู่"
+  - text: "เบอร์ติดต่อ :"
+  - textbox "เบอร์ติดต่อ"
+  - text: "อีเมล์ :"
+  - textbox "อีเมล์ติดต่อเจ้าหนี้"
+  - text: "เลขประจำตัวผู้เสียภาษีผู้จำหน่าย :"
+  - textbox "เลขประจำตัวผู้เสียภาษี"
+  - text: "ที่อยู่สำหรับจัดส่ง :"
+  - textbox "รายละเอียดที่อยู่สำหรับจัดส่งสินค้า"
+  - text: "เบอร์ติดต่อสถานที่จัดส่ง :"
+  - textbox "เบอร์ติดต่อสถานที่จัดส่ง"
+  - text: "อีเมล์ติดต่อสถานที่จัดส่ง :"
+  - textbox "อีเมล์ติดต่อสถานที่จัดส่ง"
+  - text: "เวลาการให้เครดิต :"
+  - spinbutton "เวลาการให้เครดิต"
+  - text: วัน วันที่ครบกำหนดชำระค่าสินค้า
+  - textbox "วันที่ครบกำหนดชำระค่าสินค้า": 2026-12-17
+  - text: "รูปแบบภาษีให้เลือก:"
+  - radio
+  - text: ไม่มีภาษี
+  - radio [checked]
+  - text: ราคารวมภาษีแล้ว
+  - radio
+  - text: ราคายังไม่รวมภาษี
+  - heading "รายการสินค้า" [level=4]
+  - table:
+    - rowgroup:
+      - row "รหัสสินค้า รหัสสินค้าเจ้าหนี้ สินค้า เฉพาะสินค้าที่มี จำนวนซื้อ แถม หน่วย ราคาต่อหน่วย รวมเป็นเงิน":
+        - columnheader "รหัสสินค้า"
+        - columnheader "รหัสสินค้าเจ้าหนี้"
+        - columnheader "สินค้า เฉพาะสินค้าที่มี":
+          - text: สินค้า
+          - checkbox "เฉพาะสินค้าที่มี"
+          - text: เฉพาะสินค้าที่มี
+        - columnheader
+        - columnheader "จำนวนซื้อ"
+        - columnheader "แถม"
+        - columnheader "หน่วย"
+        - columnheader "ราคาต่อหน่วย"
+        - columnheader "รวมเป็นเงิน"
+        - columnheader
+    - rowgroup:
+      - row "0 0 0.00 0.00 ลบ":
+        - cell:
+          - textbox "กรุณาเลือกสินค้า" [disabled]
+        - cell:
+          - textbox "รหัสสินค้าตามเจ้าหนี้" [disabled]
+        - cell:
+          - textbox "ชื่อสินค้า"
+        - cell:
+          - button "ดูประวัติการซื้อของสินค้า" [disabled]
+        - cell "0":
+          - spinbutton [disabled]: "0"
+        - cell "0":
+          - spinbutton [disabled]: "0"
+        - cell:
+          - combobox [disabled]
+        - cell "0.00":
+          - spinbutton [disabled]: "0.00"
+        - cell "0.00":
+          - heading "0.00" [level=3]
+        - cell "ลบ"
+  - text: เพิ่ม
+  - heading "จำนวนเงินรวมทั้งหมด" [level=4]
+  - text: "ส่วนลด (%) :"
+  - spinbutton
+  - text: "% ส่วนลด (฿) :"
+  - spinbutton
+  - text: ฿ รวมเป็นเงิน 0.00 ฿ ส่วนลด 0.00 ฿ จำนวนเงินหลังส่วนลด 0.00 ฿ ภาษีมูลค่าเพิ่ม 7% 0.00 ฿ จำนวนเงินรวมทั้งสิ้น 0.00 หมายเหตุ
+  - textbox "หมายเหตุ":
+    - /placeholder: ข้อจดบันทึกอื่นๆ
+  - separator
+  - link "ยกเลิก":
+    - /url: https://app-stg.arincare.com/companies/purchase-orders
+  - button "บันทึก"
+- contentinfo:
+  - text:  คิดเห็นอย่างไรบ้างเกี่ยวกับบริการของเรา © Copyright 2026
+  - link "Terms & Condition":
+    - /url: https://arincare.com/terms.html
+  - text: "| Arincare. All Right Reserved. BETA 1.0.0"
+- text: "// // // // // // Messages Timeline Exceptions Views12 Route Queries20 Mails Auth Gate Session Request  204.29ms  4MB  GET companies/purchase-orders/create  web: WatcharinTest"

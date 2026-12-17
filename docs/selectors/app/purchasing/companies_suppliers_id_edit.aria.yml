@@ -1,0 +1,257 @@
+- banner:
+  - navigation:
+    - link:
+      - /url: https://app-stg.arincare.com
+      - img
+    - paragraph:
+      - link "Watcharin TestTest":
+        - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+      - listitem:
+        - link "ข้อมูลสินค้า":
+          - /url: https://app-stg.arincare.com/companies/products
+      - listitem:
+        - link "สมาชิกการค้า":
+          - /url: https://app-stg.arincare.com/companies/suppliers
+        - list:
+          - listitem:
+            - link "จัดการเจ้าหนี้":
+              - /url: https://app-stg.arincare.com/companies/suppliers
+          - listitem:
+            - link "ข้อมูลลูกค้า":
+              - /url: https://app-stg.arincare.com/companies/customers
+          - listitem:
+            - link "SMS":
+              - /url: https://app-stg.arincare.com/companies/sms-bulks
+      - listitem:
+        - link "คลังสินค้า":
+          - /url: https://app-stg.arincare.com/companies/inventories
+      - listitem:
+        - link "การซื้อ/รับ":
+          - /url: https://app-stg.arincare.com/companies/goods-receipts/list
+      - listitem:
+        - link "การขาย":
+          - /url: https://app-stg.arincare.com/companies/list-bills
+      - listitem:
+        - link "รายงาน":
+          - /url: https://app-stg.arincare.com/companies/reports
+      - listitem:
+        - link "MedEx":
+          - /url: https://app-stg.arincare.com/companies/marketplace
+      - listitem:
+        - link "ตั้งค่าบริษัท":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL/edit
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://pos-stg.arincare.com/
+      - listitem: Watcharin
+- article:
+  - list:
+    - listitem:
+      - link "หน้าหลัก":
+        - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+    - listitem:
+      - text: /
+      - link "จัดการเจ้าหนี้":
+        - /url: https://app-stg.arincare.com/companies/suppliers
+    - listitem: / แก้ไข
+  - text: "แก้ไขข้อมูลเจ้าหนี้ SUP00001 * ชื่อเจ้าหนี้:"
+  - textbox "ชื่อเจ้าหนี้:":
+    - /placeholder: ขื่อเจ้าหนี้
+    - text: TR company
+  - text: "* ชื่อผู้ติดต่อ:"
+  - textbox "ชื่อผู้ติดต่อ:":
+    - /placeholder: ชื่อผู้ติดต่อ
+    - text: TR
+  - text: "อีเมล์:"
+  - textbox "อีเมล์:":
+    - /placeholder: อีเมล์
+    - text: watcharin.arincare@gmail.com
+  - text: "เบอร์ติดต่อ:"
+  - textbox "เบอร์ติดต่อ:":
+    - /placeholder: เบอร์ติดต่อ
+    - text: "0926193838"
+  - text: "เบอร์มือถือ:"
+  - textbox "เบอร์มือถือ:":
+    - /placeholder: เบอร์มือถือ
+    - text: "0926193838"
+  - text: "หมายเลข FAX:"
+  - textbox "หมายเลข FAX:":
+    - /placeholder: หมายเลข FAX
+  - heading "ที่อยู่" [level=4]
+  - text: "* ชื่อสถานที่:"
+  - textbox "ชื่อสถานที่:":
+    - /placeholder: ชื่อสถานที่
+    - text: arincare
+  - text: "* ที่อยู่ 1:"
+  - textbox "ที่อยู่ 1:":
+    - /placeholder: ที่อยู่ 1
+    - text: Established in 1992, the facility has a planetariu
+  - text: "ที่อยู่ 2:"
+  - textbox "ที่อยู่ 2:":
+    - /placeholder: ที่อยู่ 2
+  - text: "* จังหวัด:"
+  - button "กรุงเทพมหานคร"
+  - combobox "จังหวัด:":
+    - option "กรุงเทพมหานคร" [selected]
+    - option "สมุทรปราการ"
+    - option "นนทบุรี"
+    - option "ปทุมธานี"
+    - option "พระนครศรีอยุธยา"
+    - option "อ่างทอง"
+    - option "ลพบุรี"
+    - option "สิงห์บุรี"
+    - option "ชัยนาท"
+    - option "สระบุรี"
+    - option "ชลบุรี"
+    - option "ระยอง"
+    - option "จันทบุรี"
+    - option "ตราด"
+    - option "ฉะเชิงเทรา"
+    - option "ปราจีนบุรี"
+    - option "นครนายก"
+    - option "สระแก้ว"
+    - option "นครราชสีมา"
+    - option "บุรีรัมย์"
+    - option "สุรินทร์"
+    - option "ศรีสะเกษ"
+    - option "อุบลราชธานี"
+    - option "ยโสธร"
+    - option "ชัยภูมิ"
+    - option "อำนาจเจริญ"
+    - option "หนองบัวลำภู"
+    - option "ขอนแก่น"
+    - option "อุดรธานี"
+    - option "เลย"
+    - option "หนองคาย"
+    - option "มหาสารคาม"
+    - option "ร้อยเอ็ด"
+    - option "กาฬสินธุ์"
+    - option "สกลนคร"
+    - option "นครพนม"
+    - option "มุกดาหาร"
+    - option "เชียงใหม่"
+    - option "ลำพูน"
+    - option "ลำปาง"
+    - option "อุตรดิตถ์"
+    - option "แพร่"
+    - option "น่าน"
+    - option "พะเยา"
+    - option "เชียงราย"
+    - option "แม่ฮ่องสอน"
+    - option "นครสวรรค์"
+    - option "อุทัยธานี"
+    - option "กำแพงเพชร"
+    - option "ตาก"
+    - option "สุโขทัย"
+    - option "พิษณุโลก"
+    - option "พิจิตร"
+    - option "เพชรบูรณ์"
+    - option "ราชบุรี"
+    - option "กาญจนบุรี"
+    - option "สุพรรณบุรี"
+    - option "นครปฐม"
+    - option "สมุทรสาคร"
+    - option "สมุทรสงคราม"
+    - option "เพชรบุรี"
+    - option "ประจวบคีรีขันธ์"
+    - option "นครศรีธรรมราช"
+    - option "กระบี่"
+    - option "พังงา"
+    - option "ภูเก็ต"
+    - option "สุราษฎร์ธานี"
+    - option "ระนอง"
+    - option "ชุมพร"
+    - option "สงขลา"
+    - option "สตูล"
+    - option "ตรัง"
+    - option "พัทลุง"
+    - option "ปัตตานี"
+    - option "ยะลา"
+    - option "นราธิวาส"
+    - option "บึงกาฬ"
+  - text: "* อำเภอ:"
+  - button "เขตพระนคร"
+  - combobox "อำเภอ:":
+    - option "เขตพระนคร" [selected]
+    - option "เขตดุสิต"
+    - option "เขตหนองจอก"
+    - option "เขตบางรัก"
+    - option "เขตบางเขน"
+    - option "เขตบางกะปิ"
+    - option "เขตปทุมวัน"
+    - option "เขตป้อมปราบศัตรูพ่าย"
+    - option "เขตพระโขนง"
+    - option "เขตมีนบุรี"
+    - option "เขตลาดกระบัง"
+    - option "เขตยานนาวา"
+    - option "เขตสัมพันธวงศ์"
+    - option "เขตพญาไท"
+    - option "เขตธนบุรี"
+    - option "เขตบางกอกใหญ่"
+    - option "เขตห้วยขวาง"
+    - option "เขตคลองสาน"
+    - option "เขตตลิ่งชัน"
+    - option "เขตบางกอกน้อย"
+    - option "เขตบางขุนเทียน"
+    - option "เขตภาษีเจริญ"
+    - option "เขตหนองแขม"
+    - option "เขตราษฎร์บูรณะ"
+    - option "เขตบางพลัด"
+    - option "เขตดินแดง"
+    - option "เขตบึงกุ่ม"
+    - option "เขตสาทร"
+    - option "เขตบางซื่อ"
+    - option "เขตจตุจักร"
+    - option "เขตบางคอแหลม"
+    - option "เขตประเวศ"
+    - option "เขตคลองเตย"
+    - option "เขตสวนหลวง"
+    - option "เขตจอมทอง"
+    - option "เขตดอนเมือง"
+    - option "เขตราชเทวี"
+    - option "เขตลาดพร้าว"
+    - option "เขตวัฒนา"
+    - option "เขตบางแค"
+    - option "เขตหลักสี่"
+    - option "เขตสายไหม"
+    - option "เขตคันนายาว"
+    - option "เขตสะพานสูง"
+    - option "เขตวังทองหลาง"
+    - option "เขตคลองสามวา"
+    - option "เขตบางนา"
+    - option "เขตทวีวัฒนา"
+    - option "เขตทุ่งครุ"
+    - option "เขตบางบอน"
+    - option "*บ้านทะวาย"
+  - text: "* ตำบล:"
+  - button "พระบรมมหาราชวัง"
+  - combobox "ตำบล:":
+    - option "พระบรมมหาราชวัง" [selected]
+    - option "วังบูรพาภิรมย์"
+    - option "วัดราชบพิธ"
+    - option "สำราญราษฎร์"
+    - option "ศาลเจ้าพ่อเสือ"
+    - option "เสาชิงช้า"
+    - option "บวรนิเวศ"
+    - option "ตลาดยอด"
+    - option "ชนะสงคราม"
+    - option "บ้านพานถม"
+    - option "บางขุนพรหม"
+    - option "วัดสามพระยา"
+  - text: "* รหัสไปรษณี:"
+  - textbox "รหัสไปรษณี:": "10200"
+  - separator
+  - link "ยกเลิก":
+    - /url: https://app-stg.arincare.com/companies/suppliers
+  - button "บันทึก"
+- contentinfo:
+  - text:  คิดเห็นอย่างไรบ้างเกี่ยวกับบริการของเรา © Copyright 2026
+  - link "Terms & Condition":
+    - /url: https://arincare.com/terms.html
+  - text: "| Arincare. All Right Reserved. BETA 1.0.0"
+- text: "// // // // // // Messages Timeline Exceptions Views12 Route Queries18 Mails Auth Gate Session Request  81.91ms  2MB  GET companies/suppliers/{suppliers}/edit  web: WatcharinTest"

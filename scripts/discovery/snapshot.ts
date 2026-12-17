@@ -39,8 +39,8 @@ const LOGIN: Record<string, (p: Page) => Promise<void>> = {
     const l = new LoginPage(p);
     await l.goto();
     await l.login(env.TEST_USERNAME!, env.TEST_PASSWORD!);
-    await l.selectCompany(env.COMPANY_NAME ?? 'Watcharin TestTest');
-    await l.selectBranch();
+    await l.selectCompany('Watcharin TestTest'); // ร้านเทส 1469 เสมอ (COMPANY_NAME ใน .env = company 4 ห้ามแตะ)
+    await l.selectBranch('สำนักงานใหญ่');
   },
   admin: (p) => adminLogin(p, BASE.admin, env.ADMIN_EMAIL!, env.ADMIN_PASSWORD!),
   pos: async (p) => {
@@ -93,7 +93,7 @@ function fields(page: Page) {
 }
 
 const browser = await chromium.launch({ headless: env.HEADLESS !== 'false' });
-const page = await browser.newPage({ locale: 'th-TH', timezoneId: 'Asia/Bangkok', viewport: { width: 1440, height: 900 } });
+const page = await browser.newPage({ baseURL: BASE[system] || undefined, locale: 'th-TH', timezoneId: 'Asia/Bangkok', viewport: { width: 1440, height: 900 } });
 await page.addInitScript('window.__name = (f) => f'); // tsx ใส่ __name ในฟังก์ชันที่ส่งเข้า browser
 fs.mkdirSync(outDir, { recursive: true });
 try {

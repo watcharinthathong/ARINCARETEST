@@ -36,7 +36,7 @@ async function check(name: string, url: string) {
   const up = normal.status > 0 && normal.status < 400;
   const waf = up && (headless.status === 403 || headless.status === 0);
   return { name, ok: up, status: normal.status, headless: headless.status, ms: normal.ms, ip,
-    note: !up ? normal.final : waf ? '⚠️ UA HeadlessChrome โดน 403 (devices ใน config ใช้ UA ปกติ จึงไม่กระทบ)' : '' };
+    note: !up ? normal.final : waf ? '⚠️ UA HeadlessChrome โดน 403 → เทสที่เรียก api-stg รัน headless ไม่ผ่าน ใช้ HEADLESS=false' : '' };
 }
 
 const rows = await Promise.all(Object.entries(SYSTEMS).map(([n, u]) => check(n, u)));

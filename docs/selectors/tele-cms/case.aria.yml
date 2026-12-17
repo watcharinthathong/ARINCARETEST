@@ -1,0 +1,164 @@
+- banner:
+  - text: "Queue: 30 Patients Realtime"
+  - heading "Patient Queue (คิวผู้ป่วย)" [level=1]
+  - button "ไม่มีข้อความใหม่" [disabled]
+- textbox "ค้นหา ชื่อ, LINE, เบอร์โทร"
+- combobox:
+  - option "ทั้งหมด" [selected]
+  - option "Active"
+  - option "Waiting"
+  - option "Paused"
+  - option "Closed"
+  - option "Follow up"
+- text: 👨
+- heading "Kirito Maybe" [level=3]
+- text: ACTIVE รอเภสัชกร 2026-12-17 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED ภก.WatcharinQ Thathong 2026-10-02 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED ภก.WatcharinQ Thathong 2026-09-07 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED ภก.WatcharinQ Thathong 2026-08-24 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED รอเภสัชกร 2026-07-30 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED ภก.WatcharinQ Thathong 2026-07-30 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED ภก.WatcharinQ Thathong 2026-07-23 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED ภก.WatcharinQ Thathong 2026-07-23 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED ภก.WatcharinQ Thathong 2026-07-22 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED ภก.WatcharinQ Thathong 2026-07-20 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED ภก.WatcharinQ Thathong 2026-07-14 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED ภก.watcharintest arincare 2026-07-09 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED ภก.WatcharinQ Thathong 2026-07-08 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED ภก.ARINCARE Demoaa 2026-07-08 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED ภก.ARINCARE Demoaa 2026-07-03 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED ภก.WatcharinQ Thathong 2026-07-02 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED ภก.WatcharinQ Thathong 2026-07-01 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED ภก.ARINCARE Demoaa 2026-07-01 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED ภก.ARINCARE Demoaa 2026-06-29 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED ภก.WatcharinQ Thathong 2026-06-29 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED ภก.WatcharinQ Thathong 2026-06-29 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED ภก.WatcharinQ Thathong 2026-06-29 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED กำลังให้นมบุตร ภก.ARINCARE Demoaa 2026-06-29 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED กำลังให้นมบุตร ภก.WatcharinQ Thathong 2026-06-29 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED กำลังให้นมบุตร ภก.ARINCARE Demoaa 2026-06-26 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED ภก.WatcharinQ Thathong 2026-06-26 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED ภก.WatcharinQ Thathong 2026-06-25 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED ภก.WatcharinQ Thathong 2026-06-25 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED ภก.WatcharinQ Thathong 2026-06-24 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED ภก.WatcharinQ Thathong 2026-06-22
+- contentinfo:
+  - text: รวม
+  - strong: "30"
+  - text: Active 1
+  - img "Avatar WatcharinQ Thathong"
+  - text: ภก.WatcharinQ Thathong pharmacist Watcharin TestTest สำนักงานใหญ่
+  - button "สลับร้าน/สาขา"
+  - button "Logout"
+- banner:
+  - text: "Encounter #186"
+  - button "ปิดเสียงแจ้งเตือน"
+  - heading "Kirito Maybe" [level=2]
+- text: 2 ต.ค. 2569 2222 12:29 น. ยืนยันรูปแบบการรับยา
+- paragraph: กรุณาเลือกช่องทางการรับยาที่ท่านสะดวก เพื่อดำเนินการในขั้นตอนถัดไปค่ะ
+- text: รับที่ร้าน จัดส่งที่บ้าน 📍 โรงแรม ทุ่งมหาเมฆ สาทร กรุงเทพมหานคร 10120 14:19 น. ต้องการจัดส่งที่บ้านค่ะ 14:20 น. 📍 การยินยอมรับยาโดยจัดส่งที่บ้าน ผู้ป่วยยืนยันความยินยอมเรียบร้อยแล้ว · 14:20 น. เริ่ม Session การปรึกษาเภสัชกร · 14:21 น. ใบประกอบวิชาชีพเภสัชกรรม
+- img "WatcharinQ Thathong"
+- paragraph: ภก.WatcharinQ Thathong
+- paragraph: เภสัชกรรมชุมชน
+- paragraph: ใบประกอบวิชาชีพเภสัชกรรม 79246185032764915820
+- text: ร้านยา Watcharin TestTest สาขา สำนักงานใหญ่ ใบอนุญาตขายยา 123456789 ที่อยู่สาขา Teparuk Animal Hospital เขตบางนา กรุงเทพมหานคร 10140 สภาเภสัชกรรม ตรวจสอบแล้ว ✓ 14:21 น. สวัสดีครับ ผม ภก.WatcharinQ Thathong เภสัชกรผู้ให้บริการวันนี้ครับ มีอาการอย่างไรบ้างครับ? 14:21 น. 17 ธ.ค. 2569 เริ่ม Video Call · 11:02 น. สิ้นสุด Video Call · 11:02 น. · 11:02 น. สิ้นสุดการใช้งาน · 11:04 น.
+- img
+- text: Session Closed - เคสนี้ปิดการสนทนาแล้ว
+- button "Follow up"
+- button "Pause" [disabled]
+- button "Session Closed" [disabled]
+- banner:
+  - text: "Patient ID #32 บันทึกแล้ว"
+  - heading "Patient Info & Pharmacy Note" [level=2]
+- text: "เภสัชกรผู้ดูแล ภก.WatcharinQ Thathong License: 79246185032764915820"
+- button "ถอนตัวออก" [disabled]
+- heading "ข้อมูลผู้ป่วย" [level=3]
+- text: KYC (แก้ไขไม่ได้) ยืนยันตัวตนแล้ว
+- term: ชื่อ-นามสกุล
+- definition: Kirito Maybe
+- term: เพศ
+- definition: ชาย
+- term: อายุ
+- definition: 0 ปี
+- term: เบอร์โทร
+- definition: "0926190838"
+- text: ข้อมูลสุขภาพ
+- button "ปิดแล้ว" [disabled]
+- text: น้ำหนัก (กก.)
+- spinbutton [disabled]: "120"
+- text: ส่วนสูง (ซม.)
+- spinbutton [disabled]: "178"
+- text: การตั้งครรภ์ ไม่ได้ตั้งครรภ์ โรคประจำตัว
+- textbox [disabled]
+- text: ประวัติแพ้ยา
+- textbox [disabled]
+- text: ยาที่ใช้ประจำ
+- textbox [disabled]
+- button "ดูรายการสั่งซื้อก่อนหน้าของคนไข้นี้"
+- heading "บันทึกเภสัชกร" [level=3]
+- button "อาการเบื้องต้นที่พบ (Chief Complaint)*"
+- button "ยาที่ใช้รักษาอาการก่อนพบเภสัช"
+- button "ยา/อาหารเสริม/สมุนไพรที่ใช้ประจำ"
+- button "ผลการวินิจฉัย (Diagnosis)*"
+- button "คำแนะนำและแผนติดตามผล (Advice & Follow-up)*"
+- button "ข้อมูลการส่งต่อสถานพยาบาล (Referral)"
+- button "ประวัติการรับบริการ ดูเคสย้อนหลังของผู้ป่วยรายนี้ ดูประวัติทั้งหมด"
+- banner:
+  - text: "Order #186 Closed"
+  - heading "Prescription & Delivery" [level=2]
+  - text: EP Mode
+- heading "การจัดส่ง" [level=3]
+- text: ที่อยู่จัดส่ง ใหม่จาก LIFF ⚡ ที่อยู่
+- textbox "บ้านเลขที่ ถนน ซอย…" [disabled]: โรงแรม
+- text: จังหวัด
+- textbox [disabled]: กรุงเทพมหานคร
+- text: อำเภอ/เขต
+- textbox [disabled]: สาทร
+- text: ตำบล/แขวง
+- textbox [disabled]: ทุ่งมหาเมฆ
+- text: รหัสไปรษณีย์
+- textbox [disabled]: "10120"
+- text: Latitude
+- textbox "เช่น 13.7563 (เว้นว่าง = หาให้อัตโนมัติ)" [disabled]: "13.724627"
+- text: Longitude
+- textbox "เช่น 100.5018" [disabled]: "100.547519"
+- text: หมายเหตุ
+- textbox "รายละเอียดเพิ่มเติมสำหรับการจัดส่ง…" [disabled]: รอหน้าตึก
+- button "ส่งแจ้งอีกครั้ง" [disabled]
+- heading "ใบสั่งยา" [level=3]
+- button "ค้นหายาและร้านยา"
+- heading "สรุปรายการและราคา" [level=4]
+- text: รวมรายการ 0 รายการ ราคายา 0.00 ฿ ค่าปรึกษา
+- spinbutton [disabled]: "200"
+- text: ค่าจัดส่ง
+- spinbutton [disabled]: "0"
+- text: รวมทั้งสิ้น 200.00 ฿

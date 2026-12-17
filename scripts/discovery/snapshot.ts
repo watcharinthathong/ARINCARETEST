@@ -27,6 +27,7 @@ import { PosRegisterPage } from '../../pages/PosRegisterPage.js';
 import { TelepharmacyLoginPage, TELEPHARMACY_BASE } from '../../pages/TelepharmacyLoginPage.js';
 
 const env = process.env;
+const TELE_STATE = '.auth/tele-cms-snapshot.json'; // session หลัง OTP (gitignored) — รอบถัดไปไม่ต้องกรอก OTP ซ้ำ
 const args = process.argv.slice(2);
 const follow = args.includes('--follow');
 const [system, outDir, ...targets] = args.filter((a) => a !== '--follow');
@@ -75,12 +76,16 @@ const LOGIN: Record<string, (p: Page) => Promise<void>> = {
     await p.waitForURL((u) => !u.pathname.includes('login'));
   },
   'tele-cms': async (p) => {
+    await p.goto(`${BASE['tele-cms']}/`, { waitUntil: 'networkidle' });
+    await p.waitForTimeout(2000);
+    if (!p.url().includes('login')) return; // session เดิมจาก TELE_STATE ยังใช้ได้ ไม่ต้องขอ OTP ใหม่
     const t = new TelepharmacyLoginPage(p);
     await t.goto();
     await t.fillCredentials(env.TELE_CMS_EMAIL!, env.TELE_CMS_PASSWORD!);
     await t.submit();
     console.log('⏳ กรอก OTP ในหน้าต่าง browser (รอ 3 นาที)');
     await p.waitForURL((u) => !u.pathname.includes('login'), { timeout: 180_000 });
+    await p.context().storageState({ path: TELE_STATE });
   },
   none: async () => {},
 };
@@ -136,7 +141,7 @@ function fields(page: Page) {
 }
 
 const browser = await chromium.launch({ headless: env.HEADLESS !== 'false' });
-const page = await browser.newPage({ baseURL: BASE[system] || undefined, locale: 'th-TH', timezoneId: 'Asia/Bangkok', viewport: { width: 1440, height: 900 } });
+const page = await browser.newPage({ storageState: system === 'tele-cms' && fs.existsSync(TELE_STATE) ? TELE_STATE : undefined, baseURL: BASE[system] || undefined, locale: 'th-TH', timezoneId: 'Asia/Bangkok', viewport: { width: 1440, height: 900 } });
 await page.addInitScript('window.__name = (f) => f'); // tsx ใส่ __name ในฟังก์ชันที่ส่งเข้า browser
 fs.mkdirSync(outDir, { recursive: true });
 // ลิงก์ GET ที่อาจเปลี่ยนข้อมูล/ดาวน์โหลด — ไม่เปิด
@@ -254,6 +259,11 @@ try {
     for (const h of [...next.values()].slice(0, 50)) if (!done.has(pattern(h))) await capture(h);
   }
 } finally {
+  // tele-cms ออก token ใหม่ตอนเลือกร้าน/สาขา (token เก่าถูก revoke) → เก็บ session ล่าสุดไว้ใช้รอบหน้า
+  if (system === 'tele-cms') {
+    if (page.url().includes('login')) fs.rmSync(TELE_STATE, { force: true }); // token ถูก revoke — รอบหน้าขอ OTP ใหม่
+    else await page.context().storageState({ path: TELE_STATE }).catch(() => {});
+  }
   await browser.close();
   if (index.length) fs.writeFileSync(path.join(outDir, 'README.md'), [
     `# Selectors — ${system} · ${path.basename(outDir)}`, '',

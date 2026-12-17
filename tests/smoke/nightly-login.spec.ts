@@ -53,7 +53,8 @@ test('NIGHTLY-TELE-CMS telepharmacy-cms login', async ({ page }) => {
   await tele.goto();
   await tele.fillCredentials(env.TELE_CMS_EMAIL ?? PHARMA.email, env.TELE_CMS_PASSWORD ?? PHARMA.pass);
   await tele.submit();
-  await expect(page).not.toHaveURL(/\/login/);
+  // รหัสถูก → ระบบส่ง OTP ทาง SMS (กรอกอัตโนมัติไม่ได้) จึงถือว่าผ่านเมื่อถึงหน้า OTP — ผู้ใช้ยอมรับ SMS ทุกเช้า (17/12/2026)
+  await expect(page.getByText('รหัส OTP', { exact: true })).toBeVisible({ timeout: 20_000 });
 });
 
 test('NIGHTLY-MC-CMS mc-cms-demo login', async ({ page }) => {

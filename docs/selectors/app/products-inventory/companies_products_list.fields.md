@@ -1,5 +1,5 @@
 # https://app-stg.arincare.com/companies/products/list
-เก็บเมื่อ 17/12/2569 13:32:27 · 21 element
+เก็บเมื่อ 17/12/2569 14:23:34 · 21 element
 
 | element | label/text | selector แนะนำ |
 |---|---|---|
@@ -8,7 +8,7 @@
 | input:radio | แสดงสินค้าที่ยังไม่เปิดใช้งาน | `#is_not_active` |
 | input:radio | แสดงสินค้าทั้งหมด | `#is_all` |
 | input:submit | แสดงสินค้าที่เปิดใช้งาน | `.form-group:has(label:text-is("แสดงสินค้าที่เปิดใช้งาน")) input` |
-| a | 🚚 ขายส่ง ถูก ‼️ จัดส่งไว 💯 | `getByRole('link', { name: '🚚 ขายส่ง ถูก ‼️ จัดส่งไว 💯' })` |
+| a | 🚚 ขายส่ง ราคาถูก‼️ จัดส่งไว 💯 | `getByRole('link', { name: '🚚 ขายส่ง ราคาถูก‼️ จัดส่งไว 💯' })` |
 | a | เพิ่มสินค้าใหม่ | `#createNewProductLink` |
 | a | [ไอคอน fa-pencil] | `#edit_btn_1` |
 | a | 2 | `getByRole('link', { name: '2' })` |
@@ -23,4 +23,4 @@
 | a | 961 | `getByRole('link', { name: '961' })` |
 | a | 962 | `getByRole('link', { name: '962' })` |
 | a | Next | `getByRole('link', { name: 'Next' })` |
-| a | 💗 ป้ายชมพู ลดราคามาแล้วววว!!! | `getByRole('link', { name: '💗 ป้ายชมพู ลดราคามาแล้วววว!!!' })` |
+| a | 💡MedEx Shopping Tips สังเกตป้ายโปรโมชั่นและราคาพิ | `getByRole('link', { name: '💡MedEx Shopping Tips สังเกตป้ายโปรโมชั่นและราคาพิ' })` |

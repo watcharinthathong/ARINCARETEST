@@ -1,5 +1,5 @@
 # https://app-stg.arincare.com/companies/change-sku
-เก็บเมื่อ 17/12/2569 13:32:56 · 3 element
+เก็บเมื่อ 17/12/2569 14:24:13 · 3 element
 
 | element | label/text | selector แนะนำ |
 |---|---|---|

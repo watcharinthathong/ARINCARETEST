@@ -1,5 +1,5 @@
 # https://app-stg.arincare.com/companies/drug-labels
-เก็บเมื่อ 17/12/2569 13:35:25 · 17 element
+เก็บเมื่อ 17/12/2569 14:25:43 · 17 element
 
 | element | label/text | selector แนะนำ |
 |---|---|---|

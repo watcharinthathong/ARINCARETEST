@@ -1,5 +1,5 @@
 # https://app-stg.arincare.com/companies/goods-receipts/ocr
-เก็บเมื่อ 17/12/2569 13:34:37 · 65 element
+เก็บเมื่อ 17/12/2569 14:24:47 · 64 element
 
 | element | label/text | selector แนะนำ |
 |---|---|---|
@@ -23,32 +23,31 @@
 | div | ค้นหา รีเซ็ต | `[data-testid="ocr-sidebar-actions"]` |
 | button | ค้นหา | `[data-testid="btn-filter-submit"]` |
 | button | รีเซ็ต | `[data-testid="btn-filter-reset"]` |
-| div | รายการใบรับสินค้า (OCR) เครดิตคงเหลือ 246 เครดิต ( | `[data-testid="ocr-upload-credit-header"]` |
+| div | รายการใบรับสินค้า (OCR) เครดิตคงเหลือ 245 เครดิต ( | `[data-testid="ocr-upload-credit-header"]` |
 | h3 | รายการใบรับสินค้า (OCR) | `[data-testid="ocr-header-title"]` |
-| p | เครดิตคงเหลือ 246 เครดิต (ฟรีรายเดือน 5/5 · ซื้อเพ | `[data-testid="ocr-credit-box"]` |
-| strong | 246 | `[data-testid="ocr-quota-remaining"]` |
-| span | (ฟรีรายเดือน 5/5 · ซื้อเพิ่ม 241) | `[data-testid="ocr-credit-breakdown"]` |
-| strong | 5/5 | `[data-testid="ocr-free-credit-remaining"]` |
+| p | เครดิตคงเหลือ 245 เครดิต (ฟรีรายเดือน 4/5 · ซื้อเพ | `[data-testid="ocr-credit-box"]` |
+| strong | 245 | `[data-testid="ocr-quota-remaining"]` |
+| span | (ฟรีรายเดือน 4/5 · ซื้อเพิ่ม 241) | `[data-testid="ocr-credit-breakdown"]` |
+| strong | 4/5 | `[data-testid="ocr-free-credit-remaining"]` |
 | strong | 241 | `[data-testid="ocr-wallet-balance"]` |
 | span | 466 | `[data-testid="ocr-quota-total"]` |
-| span | · เอกสาร 136 รายการ | `[data-testid="ocr-total-items-count"]` |
+| span | · เอกสาร 137 รายการ | `[data-testid="ocr-total-items-count"]` |
 | button | อัปโหลดใบรับสินค้า | `[data-testid="btn-open-upload-modal"]` |
 | div | วันที่ทำรายการ ช่องทาง เลขที่เอกสาร ผู้จัดจำหน่าย  | `[data-testid="ocr-document-table-container"]` |
 | table | วันที่ทำรายการ ช่องทาง เลขที่เอกสาร ผู้จัดจำหน่าย  | `[data-testid="ocr-document-table"]` |
-| tr | 16/12/2026 15:12 เว็บ DOC-20261216-002 1 หน้า TR c | `[data-testid="ocr-document-row-205"]` |
-| div | 16/12/2026 | `[data-testid="ocr-doc-date"]` |
-| div | 15:12 | `[data-testid="ocr-doc-time"]` |
+| tr | 17/12/2026 14:21 เว็บ DOC-20261217-001 เลขที่ 5344 | `[data-testid="ocr-document-row-210"]` |
+| div | 17/12/2026 | `[data-testid="ocr-doc-date"]` |
+| div | 14:21 | `[data-testid="ocr-doc-time"]` |
 | span | เว็บ | `[data-testid="ocr-doc-channel"]` |
-| div | DOC-20261216-002 1 หน้า | `[data-testid="ocr-doc-link"]` |
-| span | DOC-20261216-002 | `[data-testid="ocr-doc-code"]` |
-| span | 1 หน้า | `[data-testid="ocr-doc-name"]` |
-| div | TR company | `[data-testid="ocr-doc-supplier"]` |
-| span | 0 (คืนเครดิตแล้ว) | `[data-testid="ocr-doc-credit-used"]` |
-| span | ไม่สำเร็จ | `[data-testid="ocr-doc-status"]` |
-| div | หมดเวลาการประมวลผล (Timeout) ระบบได้คืนเครดิตให้เร | `[data-testid="ocr-doc-error"]` |
-| button | ลบ | `[data-testid="btn-delete-doc"]` |
-| div | แสดง 1 ถึง 10 จากทั้งหมด 136 รายการ แสดงหน้าละ 10  | `[data-testid="ocr-pagination"]` |
-| div | แสดง 1 ถึง 10 จากทั้งหมด 136 รายการ | `[data-testid="ocr-pagination-info"]` |
+| div | DOC-20261217-001 เลขที่ 5344385081 · 1 หน้า | `[data-testid="ocr-doc-link"]` |
+| span | DOC-20261217-001 | `[data-testid="ocr-doc-code"]` |
+| span | เลขที่ 5344385081 · 1 หน้า | `[data-testid="ocr-doc-name"]` |
+| div | Watcharin TestTest - Vteg company | `[data-testid="ocr-doc-supplier"]` |
+| span | 1 (FREE) | `[data-testid="ocr-doc-credit-used"]` |
+| span | รอตรวจสอบ | `[data-testid="ocr-doc-status"]` |
+| button | ตรวจสอบ | `[data-testid="btn-verify-doc"]` |
+| div | แสดง 1 ถึง 10 จากทั้งหมด 137 รายการ แสดงหน้าละ 10  | `[data-testid="ocr-pagination"]` |
+| div | แสดง 1 ถึง 10 จากทั้งหมด 137 รายการ | `[data-testid="ocr-pagination-info"]` |
 | div | แสดงหน้าละ 10 รายการ 20 รายการ 50 รายการ 100 รายกา | `[data-testid="ocr-per-page-selector"]` |
 | select | แสดงหน้าละ | `[data-testid="select-pagination-per-page"]` |
 | div | 1 2 3 4 5 6 7 8 9 10 11 12 13 14 | `[data-testid="ocr-pagination-controls"]` |

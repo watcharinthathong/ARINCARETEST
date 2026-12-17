@@ -142,8 +142,8 @@
           - spinbutton: "1"
         - cell "ขวด":
           - combobox:
-            - option "ขวด" [selected]
             - option "แผง"
+            - option "ขวด" [selected]
         - cell:
           - spinbutton: "37"
         - cell "37.00"
@@ -178,4 +178,4 @@
   - link "Terms & Condition":
     - /url: https://arincare.com/terms.html
   - text: "| Arincare. All Right Reserved. BETA 1.0.0"
-- text: "// // // // // // Messages Timeline Exceptions Views10 Route Queries24 Mails Auth Gate Session Request  97.8ms  4MB  GET companies/tax-invoices/{tax_invoices}  web: WatcharinTest"
+- text: "// // // // // // Messages Timeline Exceptions Views10 Route Queries24 Mails Auth Gate Session Request  70.23ms  2MB  GET companies/tax-invoices/{tax_invoices}  web: WatcharinTest"

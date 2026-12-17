@@ -95,17 +95,19 @@
   - link:
     - /url: /companies/products/locations
     - img
-  - link "🚚 ขายส่ง ถูก‼️ จัดส่งไว💯":
-    - /url: //wiki.arincare.com/click/ads?id=6a9ff23dc569191c58c512ea&view=6b2381f5c569191c5870c116
-    - heading "🚚 ขายส่ง ถูก‼️ จัดส่งไว💯" [level=3]:
-      - strong: 🚚 ขายส่ง ถูก‼️ จัดส่งไว💯
-  - link "🚚 ขายส่ง ถูก‼️ จัดส่งไว💯":
-    - /url: //wiki.arincare.com/click/ads?id=6a95c640c569191c58b16cb8&view=6b2381f5c569191c5870c118
-    - heading "🚚 ขายส่ง ถูก‼️ จัดส่งไว💯" [level=3]:
-      - strong: 🚚 ขายส่ง ถูก‼️ จัดส่งไว💯
+  - link "💡MedEx Shopping Tips เช็กตะกร้าก่อนซื้อ ป้องกันการสั่งซ้ำ":
+    - /url: //wiki.arincare.com/click/ads?id=6a30dd769a3c8c3f136555fd&view=6b238df0c569191c58713c44
+    - heading "💡MedEx Shopping Tips" [level=3]:
+      - strong: 💡MedEx Shopping Tips
+    - text: เช็กตะกร้าก่อนซื้อ ป้องกันการสั่งซ้ำ
+  - link "📌 ร้าน ARINCARE SHOP แจ้งวันจัดส่งสินค้า 2569–2570":
+    - /url: //wiki.arincare.com/click/ads?id=6a3b80e86d4e0d152565eac9&view=6b238df0c569191c58713c43
+    - heading "📌 ร้าน ARINCARE SHOP" [level=3]:
+      - strong: 📌 ร้าน ARINCARE SHOP
+    - text: แจ้งวันจัดส่งสินค้า 2569–2570
 - contentinfo:
   - text:  คิดเห็นอย่างไรบ้างเกี่ยวกับบริการของเรา © Copyright 2026
   - link "Terms & Condition":
     - /url: https://arincare.com/terms.html
   - text: "| Arincare. All Right Reserved. BETA 1.0.0"
-- text: "// // // // // // Messages Timeline Exceptions Views10 Route Queries15 Mails Auth Gate Session Request  48.87ms  2MB  GET companies/products  web: WatcharinTest"
+- text: "// // // // // // Messages Timeline Exceptions Views10 Route Queries15 Mails Auth Gate Session Request  72.73ms  2MB  GET companies/products  web: WatcharinTest"

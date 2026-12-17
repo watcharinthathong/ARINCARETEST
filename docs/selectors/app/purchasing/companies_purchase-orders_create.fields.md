@@ -1,5 +1,5 @@
 # https://app-stg.arincare.com/companies/purchase-orders/create
-เก็บเมื่อ 17/12/2569 13:34:27 · 21 element
+เก็บเมื่อ 17/12/2569 14:24:37 · 21 element
 
 | element | label/text | selector แนะนำ |
 |---|---|---|

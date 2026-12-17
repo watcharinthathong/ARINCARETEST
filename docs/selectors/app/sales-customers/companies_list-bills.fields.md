@@ -1,5 +1,5 @@
 # https://app-stg.arincare.com/companies/list-bills
-เก็บเมื่อ 17/12/2569 13:35:13 · 10 element
+เก็บเมื่อ 17/12/2569 14:25:31 · 10 element
 
 | element | label/text | selector แนะนำ |
 |---|---|---|

@@ -86,4 +86,4 @@
   - link "Terms & Condition":
     - /url: https://arincare.com/terms.html
   - text: "| Arincare. All Right Reserved. BETA 1.0.0"
-- text: "// // // // // //     11   18       48.32ms  2MB  GET companies/product-groups/{product_groups}/edit  web: WatcharinTest"
+- text: "// // // // // //     11   18       54.28ms  2MB  GET companies/product-groups/{product_groups}/edit  web: WatcharinTest"

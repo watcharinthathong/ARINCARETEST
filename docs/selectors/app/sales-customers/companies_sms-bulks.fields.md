@@ -1,5 +1,5 @@
 # https://app-stg.arincare.com/companies/sms-bulks
-เก็บเมื่อ 17/12/2569 13:35:34 · 14 element
+เก็บเมื่อ 17/12/2569 14:25:51 · 14 element
 
 | element | label/text | selector แนะนำ |
 |---|---|---|

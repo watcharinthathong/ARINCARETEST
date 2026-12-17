@@ -98,10 +98,11 @@
   - text: แสดงใบรับสินค้าจากการโอนย้าย
   - button "ค้นหา"
   - button "รีเซ็ต"
-  - link "🚚 ขายส่ง ถูก‼️ จัดส่งไว💯":
-    - /url: //wiki.arincare.com/click/ads?id=6a9ff23dc569191c58c512ea&view=6b238274c569191c5870c99c
-    - heading "🚚 ขายส่ง ถูก‼️ จัดส่งไว💯" [level=3]:
-      - strong: 🚚 ขายส่ง ถูก‼️ จัดส่งไว💯
+  - link "🚚 MedEx ขายส่ง ถูก‼️จัดส่งไว 💯 💙 ซื้อสินค้า บี.เอ็ล.ฮั้ว ทุกบิล แถมฟรี! ปฏิทินแขวน 📅":
+    - /url: //wiki.arincare.com/click/ads?id=6a40e7d66d4e0d15257326d3&view=6b238e36c569191c58713e2c
+    - heading "🚚 MedEx ขายส่ง ถูก‼️จัดส่งไว 💯" [level=3]:
+      - strong: 🚚 MedEx ขายส่ง ถูก‼️จัดส่งไว 💯
+    - text: 💙 ซื้อสินค้า บี.เอ็ล.ฮั้ว ทุกบิล แถมฟรี! ปฏิทินแขวน 📅
   - heading "รายการใบรับสินค้า" [level=2]
   - button "เพิ่มใบรับสินค้า"
   - table:
@@ -324,13 +325,14 @@
         - button "Next"
       - listitem:
         - button "Last"
-  - link "🚚 ขายส่ง ถูก‼️ จัดส่งไว💯":
-    - /url: //wiki.arincare.com/click/ads?id=6a8d3730c569191c589f21b1&view=6b238274c569191c5870c99d
-    - heading "🚚 ขายส่ง ถูก‼️ จัดส่งไว💯" [level=3]:
-      - strong: 🚚 ขายส่ง ถูก‼️ จัดส่งไว💯
+  - link "🚚 MedEx ขายส่ง ถูก‼️จัดส่งไว 💯 💙 ซื้อสินค้า บี.เอ็ล.ฮั้ว ทุกบิล แถมฟรี! ปฏิทินแขวน 📅":
+    - /url: //wiki.arincare.com/click/ads?id=6a40e7d66d4e0d15257326d3&view=6b238e36c569191c58713e2d
+    - heading "🚚 MedEx ขายส่ง ถูก‼️จัดส่งไว 💯" [level=3]:
+      - strong: 🚚 MedEx ขายส่ง ถูก‼️จัดส่งไว 💯
+    - text: 💙 ซื้อสินค้า บี.เอ็ล.ฮั้ว ทุกบิล แถมฟรี! ปฏิทินแขวน 📅
 - contentinfo:
   - text:  คิดเห็นอย่างไรบ้างเกี่ยวกับบริการของเรา © Copyright 2026
   - link "Terms & Condition":
     - /url: https://arincare.com/terms.html
   - text: "| Arincare. All Right Reserved. BETA 1.0.0"
-- text: "// // // // // // Messages Timeline Exceptions Views9 Route Queries15 Mails Auth Gate Session Request  50.94ms  2MB  GET companies/goods-receipts  web: WatcharinTest"
+- text: "// // // // // // Messages Timeline Exceptions Views9 Route Queries15 Mails Auth Gate Session Request  50.18ms  2MB  GET companies/goods-receipts  web: WatcharinTest"

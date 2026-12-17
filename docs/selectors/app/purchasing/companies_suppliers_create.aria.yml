@@ -247,4 +247,4 @@
   - link "Terms & Condition":
     - /url: https://arincare.com/terms.html
   - text: "| Arincare. All Right Reserved. BETA 1.0.0"
-- text: "// // // // // // Messages Timeline Exceptions Views12 Route Queries15 Mails Auth Gate Session Request  47.98ms  2MB  GET companies/suppliers/create  web: WatcharinTest"
+- text: "// // // // // // Messages Timeline Exceptions Views12 Route Queries15 Mails Auth Gate Session Request  45.77ms  2MB  GET companies/suppliers/create  web: WatcharinTest"

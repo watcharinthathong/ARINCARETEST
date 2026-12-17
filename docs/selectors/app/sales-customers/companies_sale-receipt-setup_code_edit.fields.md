@@ -1,5 +1,5 @@
 # https://app-stg.arincare.com/companies/sale-receipt-setup/Rms1aiDKlL/edit
-เก็บเมื่อ 17/12/2569 13:35:30 · 22 element
+เก็บเมื่อ 17/12/2569 14:25:48 · 22 element
 
 | element | label/text | selector แนะนำ |
 |---|---|---|

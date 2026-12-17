@@ -1,6 +1,6 @@
 # Selectors — app · products-inventory
 
-เก็บเมื่อ 17/12/2569 13:33:08 ด้วย `npx tsx scripts/discovery/snapshot.ts app docs/selectors/app/products-inventory --follow /companies/products /companies/products/list /companies/products/locations /companies/products-set /companies/product-groups /companies/product-barcodes /companies/bulk-price /companies/change-sku /companies/inventories /companies/inventories/list /companies/inventory-adjustments`
+เก็บเมื่อ 17/12/2569 14:24:25 ด้วย `npx tsx scripts/discovery/snapshot.ts app docs/selectors/app/products-inventory --follow /companies/products /companies/products/list /companies/products/locations /companies/products-set /companies/product-groups /companies/product-barcodes /companies/bulk-price /companies/change-sku /companies/inventories /companies/inventories/list /companies/inventory-adjustments`
 ภาพหน้าจอ (.png) อยู่ในโฟลเดอร์เดียวกันแต่ไม่เข้า git
 
 | path | title | # element | ไฟล์ |
@@ -10,6 +10,12 @@
 | `/companies/products-set` | ARINCARE: Watcharin TestTest - รายการชุดสินค้า | 10 | [fields](companies_products-set.fields.md) · [aria](companies_products-set.aria.yml) |
 | `/companies/products/locations` | ARINCARE: Watcharin TestTest - ข้อมูลชั้นวางสินค้า | 42 | [fields](companies_products_locations.fields.md) · [aria](companies_products_locations.aria.yml) |
 | `/companies/products/edit` | ARINCARE: Watcharin TestTest - แก้ไขสินค้า | 19 | [fields](companies_products_edit.fields.md) · [aria](companies_products_edit.aria.yml) |
+| `/companies/products/edit › แท็บ "บาร์โค้ด"` | ARINCARE: Watcharin TestTest - แก้ไขสินค้า | 18 | [fields](companies_products_edit__tab1.fields.md) · [aria](companies_products_edit__tab1.aria.yml) |
+| `/companies/products/edit › แท็บ "ราคา"` | ARINCARE: Watcharin TestTest - แก้ไขสินค้า | 18 | [fields](companies_products_edit__tab2.fields.md) · [aria](companies_products_edit__tab2.aria.yml) |
+| `/companies/products/edit › แท็บ "ข้อมูลคลังสินค้า"` | ARINCARE: Watcharin TestTest - แก้ไขสินค้า | 45 | [fields](companies_products_edit__tab3.fields.md) · [aria](companies_products_edit__tab3.aria.yml) |
+| `/companies/products/edit › แท็บ "ข้อมูลทางยา"` | ARINCARE: Watcharin TestTest - แก้ไขสินค้า | 42 | [fields](companies_products_edit__tab4.fields.md) · [aria](companies_products_edit__tab4.aria.yml) |
+| `/companies/products/edit › แท็บ "ผู้แทนจำหน่าย"` | ARINCARE: Watcharin TestTest - แก้ไขสินค้า | 20 | [fields](companies_products_edit__tab5.fields.md) · [aria](companies_products_edit__tab5.aria.yml) |
+| `/companies/products/edit › แท็บ "สำหรับพิมพ์"` | ARINCARE: Watcharin TestTest - แก้ไขสินค้า | 26 | [fields](companies_products_edit__tab6.fields.md) · [aria](companies_products_edit__tab6.aria.yml) |
 | `/companies/product-groups` | ARINCARE: Watcharin TestTest - รายการกลุ่มสินค้า | 6 | [fields](companies_product-groups.fields.md) · [aria](companies_product-groups.aria.yml) |
 | `/companies/product-groups/create` | ARINCARE: Watcharin TestTest - สร้างกลุ่มสินค้า | 3 | [fields](companies_product-groups_create.fields.md) · [aria](companies_product-groups_create.aria.yml) |
 | `/companies/product-groups/:id/edit` | ARINCARE: Watcharin TestTest - แก้ไขกลุ่มสินค้า | 3 | [fields](companies_product-groups_id_edit.fields.md) · [aria](companies_product-groups_id_edit.aria.yml) |

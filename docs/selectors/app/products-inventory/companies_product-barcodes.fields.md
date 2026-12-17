@@ -1,5 +1,5 @@
 # https://app-stg.arincare.com/companies/product-barcodes
-เก็บเมื่อ 17/12/2569 13:32:50 · 7 element
+เก็บเมื่อ 17/12/2569 14:24:08 · 7 element
 
 | element | label/text | selector แนะนำ |
 |---|---|---|

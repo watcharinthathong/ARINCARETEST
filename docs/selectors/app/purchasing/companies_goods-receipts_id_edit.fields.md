@@ -1,5 +1,5 @@
 # https://app-stg.arincare.com/companies/goods-receipts/582043/edit
-เก็บเมื่อ 17/12/2569 13:34:43 · 37 element
+เก็บเมื่อ 17/12/2569 14:24:56 · 37 element
 
 | element | label/text | selector แนะนำ |
 |---|---|---|

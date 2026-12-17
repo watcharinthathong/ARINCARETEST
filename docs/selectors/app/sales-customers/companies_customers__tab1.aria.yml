@@ -1,0 +1,161 @@
+- banner:
+  - navigation:
+    - link:
+      - /url: https://app-stg.arincare.com
+      - img
+    - paragraph:
+      - link "Watcharin TestTest":
+        - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+      - listitem:
+        - link "ข้อมูลสินค้า":
+          - /url: https://app-stg.arincare.com/companies/products
+      - listitem:
+        - link "สมาชิกการค้า":
+          - /url: https://app-stg.arincare.com/companies/suppliers
+        - list:
+          - listitem:
+            - link "จัดการเจ้าหนี้":
+              - /url: https://app-stg.arincare.com/companies/suppliers
+          - listitem:
+            - link "ข้อมูลลูกค้า":
+              - /url: https://app-stg.arincare.com/companies/customers
+          - listitem:
+            - link "SMS":
+              - /url: https://app-stg.arincare.com/companies/sms-bulks
+      - listitem:
+        - link "คลังสินค้า":
+          - /url: https://app-stg.arincare.com/companies/inventories
+      - listitem:
+        - link "การซื้อ/รับ":
+          - /url: https://app-stg.arincare.com/companies/goods-receipts/list
+      - listitem:
+        - link "การขาย":
+          - /url: https://app-stg.arincare.com/companies/list-bills
+      - listitem:
+        - link "รายงาน":
+          - /url: https://app-stg.arincare.com/companies/reports
+      - listitem:
+        - link "MedEx":
+          - /url: https://app-stg.arincare.com/companies/marketplace
+      - listitem:
+        - link "ตั้งค่าบริษัท":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL/edit
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://pos-stg.arincare.com/
+      - listitem: Watcharin
+- article:
+  - list:
+    - listitem:
+      - link "หน้าหลัก":
+        - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+    - listitem: / ข้อมูลลูกค้า
+  - heading "เพิ่มรายชื่อลูกค้าใหม่" [level=3]
+  - heading "NEW -" [level=2]
+  - heading "ค้นหาลูกค้า" [level=4]
+  - textbox "ค้นหาโดย รหัสลูกค้า, ชื่อ, เบอร์ติดต่อ"
+  - button "ค้นหา"
+  - text: "ผลการค้นหา:"
+  - listbox
+  - text: "* double click ที่รายชื่อเพื่อดูข้อมูล"
+  - heading "ข้อมูลลูกค้า" [level=4]
+  - text: "เพิ่มรายชื่อลูกค้าใหม่ คำนำหน้า:"
+  - combobox "คำนำหน้า:":
+    - option "-- ไม่ระบุ --" [selected]
+    - option "นาย"
+    - option "นาง"
+    - option "นางสาว"
+  - text: "* ชื่อจริง:"
+  - textbox "ชื่อจริง:":
+    - /placeholder: ชื่อจริง
+  - text: "* นามสกุล:"
+  - textbox "นามสกุล:":
+    - /placeholder: นามสกุล
+  - text: "ชื่อบริษัท:"
+  - textbox "ชื่อบริษัท:":
+    - /placeholder: ชื่อบริษัท
+  - text: "ชื่อผู้ติดต่อสำหรับบริษัท:"
+  - textbox "ชื่อผู้ติดต่อสำหรับบริษัท:":
+    - /placeholder: ชื่อผู้ติดต่อสำหรับบริษัท
+  - text: เลขประจำตัวผู้เสียภาษี
+  - textbox "เลขประจำตัวผู้เสียภาษี"
+  - text: "อาชีพ:"
+  - textbox "อาชีพ:":
+    - /placeholder: อาชีพ
+  - text: "* มือถือ / เบอร์หลัก:"
+  - textbox "มือถือ / เบอร์หลัก:":
+    - /placeholder: เบอร์มือถือ / เบอร์หลัก
+  - text: "เบอร์โทรศัพท์:"
+  - textbox "เบอร์โทรศัพท์:":
+    - /placeholder: เบอร์โทรศัพท์
+  - text: "หมายเลข FAX:"
+  - textbox "หมายเลข FAX:":
+    - /placeholder: หมายเลข FAX
+  - text: อีเมล์
+  - textbox "อีเมล์"
+  - text: Website
+  - textbox "Website":
+    - /placeholder: เว็บไซต์ เช่น www.arincare.com
+  - text: เลขที่บัตรประจำตัวประชาชน
+  - textbox "เลขที่บัตรประจำตัวประชาชน":
+    - /placeholder: เลขที่บัตรประชาชน / Passport
+  - text: "สัญชาติ:"
+  - combobox "สัญชาติ:":
+    - option "-- ไม่ระบุ --"
+    - option "Thai" [selected]
+    - option "Other"
+  - text: "*วันเกิด:"
+  - textbox "*วันเกิด:":
+    - /placeholder: วันเกิด เช่น 1983-01-01
+  - text: "อายุ:"
+  - textbox "อายุ:" [disabled]:
+    - /placeholder: อายุ
+  - text: "* เพศ:"
+  - combobox "* เพศ:":
+    - option "--เลือกเพศ--" [selected]
+    - option "ชาย"
+    - option "หญิง"
+  - text: "หมู่เลือด:"
+  - combobox "หมู่เลือด:":
+    - option "--เลือกหมู่เลือด--" [selected]
+    - option "A"
+    - option "B"
+    - option "O"
+    - option "AB"
+  - list:
+    - listitem:
+      - link "ที่อยู่":
+        - /url: "#address"
+    - listitem:
+      - link "ราคาขาย" [expanded]:
+        - /url: "#sales_info"
+    - listitem:
+      - link "ข้อมูลทางยา":
+        - /url: "#med_records"
+    - listitem:
+      - link "ประวัติการซื้อ":
+        - /url: "#purchase_history"
+    - listitem:
+      - link "หมายเหตุ":
+        - /url: "#notes"
+  - text: "* ระดับราคาในการขายปลีก:"
+  - combobox "* ระดับราคาในการขายปลีก:":
+    - option "-- ตามการตั้งค่าบริษัท (level 1) --" [selected]
+    - option "ราคาระดับสูงสุด (level 1)"
+    - option "ราคาระดับสูง (level 2)"
+    - option "ราคาระดับกลาง (level 3)"
+    - option "ราคาระดับต่ำ (level 4)"
+    - option "ราคาระดับต่ำสุด (level 5)"
+  - separator
+  - text: ยกเลิก บันทึก
+- contentinfo:
+  - text:  คิดเห็นอย่างไรบ้างเกี่ยวกับบริการของเรา © Copyright 2026
+  - link "Terms & Condition":
+    - /url: https://arincare.com/terms.html
+  - text: "| Arincare. All Right Reserved. BETA 1.0.0"
+- text: "// // // // // // Messages Timeline Exceptions Views11 Route Queries18 Mails Auth Gate Session Request  71.5ms  2MB  GET companies/customers  web: WatcharinTest"

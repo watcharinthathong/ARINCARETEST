@@ -71,17 +71,19 @@
   - link:
     - /url: /companies/goods-receipts/ocr
     - img
-  - link "💗 ป้ายชมพู ลดราคามาแล้วววว!!!":
-    - /url: //wiki.arincare.com/click/ads?id=6a70bab085ce3d08001607e3&view=6b238277c569191c5870c9dd
-    - heading "💗 ป้ายชมพู ลดราคามาแล้วววว!!!" [level=3]:
-      - strong: 💗 ป้ายชมพู ลดราคามาแล้วววว!!!
-  - link "🚚 ขายส่ง ถูก‼️ จัดส่งไว💯":
-    - /url: //wiki.arincare.com/click/ads?id=6a95c640c569191c58b16cb8&view=6b238277c569191c5870c9dc
-    - heading "🚚 ขายส่ง ถูก‼️ จัดส่งไว💯" [level=3]:
-      - strong: 🚚 ขายส่ง ถูก‼️ จัดส่งไว💯
+  - link "📌 ร้าน ARINCARE SHOP แจ้งวันจัดส่งสินค้า 2569–2570":
+    - /url: //wiki.arincare.com/click/ads?id=6a3b80e86d4e0d152565eac9&view=6b238e39c569191c58713e3d
+    - heading "📌 ร้าน ARINCARE SHOP" [level=3]:
+      - strong: 📌 ร้าน ARINCARE SHOP
+    - text: แจ้งวันจัดส่งสินค้า 2569–2570
+  - link "📌 ร้าน ARINCARE SHOP แจ้งวันจัดส่งสินค้า 2569–2570":
+    - /url: //wiki.arincare.com/click/ads?id=6a3b80e86d4e0d152565eac9&view=6b238e39c569191c58713e3e
+    - heading "📌 ร้าน ARINCARE SHOP" [level=3]:
+      - strong: 📌 ร้าน ARINCARE SHOP
+    - text: แจ้งวันจัดส่งสินค้า 2569–2570
 - contentinfo:
   - text:  คิดเห็นอย่างไรบ้างเกี่ยวกับบริการของเรา © Copyright 2026
   - link "Terms & Condition":
     - /url: https://arincare.com/terms.html
   - text: "| Arincare. All Right Reserved. BETA 1.0.0"
-- text: "// // // // // // Messages Timeline Exceptions Views10 Route Queries15 Mails Auth Gate Session Request  47.71ms  2MB  GET companies/goods-receipts/list  web: WatcharinTest"
+- text: "// // // // // // Messages Timeline Exceptions Views10 Route Queries15 Mails Auth Gate Session Request  43.97ms  2MB  GET companies/goods-receipts/list  web: WatcharinTest"

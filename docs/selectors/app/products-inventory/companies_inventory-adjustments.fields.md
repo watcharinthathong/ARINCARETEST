@@ -1,5 +1,5 @@
 # https://app-stg.arincare.com/companies/inventory-adjustments
-เก็บเมื่อ 17/12/2569 13:33:05 · 6 element
+เก็บเมื่อ 17/12/2569 14:24:22 · 6 element
 
 | element | label/text | selector แนะนำ |
 |---|---|---|

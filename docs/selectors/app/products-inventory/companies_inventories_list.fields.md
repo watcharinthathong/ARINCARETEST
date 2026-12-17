@@ -1,5 +1,5 @@
 # https://app-stg.arincare.com/companies/inventories/list
-เก็บเมื่อ 17/12/2569 13:33:01 · 9 element
+เก็บเมื่อ 17/12/2569 14:24:18 · 9 element
 
 | element | label/text | selector แนะนำ |
 |---|---|---|

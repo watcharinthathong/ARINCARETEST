@@ -159,4 +159,4 @@
   - link "Terms & Condition":
     - /url: https://arincare.com/terms.html
   - text: "| Arincare. All Right Reserved. BETA 1.0.0"
-- text: "// // // // // //     10   21       55.73ms  2MB  GET companies/sale-receipt-setup/{sale_receipt_setup}/edit  web: WatcharinTest"
+- text: "// // // // // //     10   21       50.93ms  2MB  GET companies/sale-receipt-setup/{sale_receipt_setup}/edit  web: WatcharinTest"

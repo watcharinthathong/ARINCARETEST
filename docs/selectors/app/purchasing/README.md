@@ -1,6 +1,6 @@
 # Selectors — app · purchasing
 
-เก็บเมื่อ 17/12/2569 13:34:57 ด้วย `npx tsx scripts/discovery/snapshot.ts app docs/selectors/app/purchasing --follow /companies/purchase-orders /companies/goods-receipts /companies/goods-receipts/list /companies/goods-receipts/ocr /companies/suppliers /companies/supplier-returns`
+เก็บเมื่อ 17/12/2569 14:25:12 ด้วย `npx tsx scripts/discovery/snapshot.ts app docs/selectors/app/purchasing --follow /companies/purchase-orders /companies/goods-receipts /companies/goods-receipts/list /companies/goods-receipts/ocr /companies/suppliers /companies/supplier-returns`
 ภาพหน้าจอ (.png) อยู่ในโฟลเดอร์เดียวกันแต่ไม่เข้า git
 
 | path | title | # element | ไฟล์ |
@@ -9,9 +9,13 @@
 | `/companies/purchase-orders/create` | ARINCARE: Watcharin TestTest - สร้างใบสั่งซื้อสินค้า | 21 | [fields](companies_purchase-orders_create.fields.md) · [aria](companies_purchase-orders_create.aria.yml) |
 | `/companies/goods-receipts` | ARINCARE: Watcharin TestTest - รายการใบรับสินค้า | 32 | [fields](companies_goods-receipts.fields.md) · [aria](companies_goods-receipts.aria.yml) |
 | `/companies/goods-receipts/list` | ARINCARE: Watcharin TestTest - การซื้อ/การรับ | 6 | [fields](companies_goods-receipts_list.fields.md) · [aria](companies_goods-receipts_list.aria.yml) |
-| `/companies/goods-receipts/ocr` | ARINCARE: Watcharin TestTest - อัปโหลดเอกสารใบรับสินค้า (OCR) | 65 | [fields](companies_goods-receipts_ocr.fields.md) · [aria](companies_goods-receipts_ocr.aria.yml) |
+| `/companies/goods-receipts/ocr` | ARINCARE: Watcharin TestTest - อัปโหลดเอกสารใบรับสินค้า (OCR) | 64 | [fields](companies_goods-receipts_ocr.fields.md) · [aria](companies_goods-receipts_ocr.aria.yml) |
 | `/companies/goods-receipts/:id` | ARINCARE: Watcharin TestTest - ใบรับสินค้า | 33 | [fields](companies_goods-receipts_id.fields.md) · [aria](companies_goods-receipts_id.aria.yml) |
+| `/companies/goods-receipts/:id › แท็บ "รายการสินค้า (0)"` | ARINCARE: Watcharin TestTest - ใบรับสินค้า | 6 | [fields](companies_goods-receipts_id__tab1.fields.md) · [aria](companies_goods-receipts_id__tab1.aria.yml) |
+| `/companies/goods-receipts/:id › แท็บ "พิมพ์ใบรับสินค้า"` | ARINCARE: Watcharin TestTest - ใบรับสินค้า | 6 | [fields](companies_goods-receipts_id__tab2.fields.md) · [aria](companies_goods-receipts_id__tab2.aria.yml) |
 | `/companies/goods-receipts/:id/edit` | ARINCARE: Watcharin TestTest - แก้ไขใบรับสินค้า | 37 | [fields](companies_goods-receipts_id_edit.fields.md) · [aria](companies_goods-receipts_id_edit.aria.yml) |
+| `/companies/goods-receipts/:id/edit › แท็บ "รายการสินค้า (0)"` | ARINCARE: Watcharin TestTest - แก้ไขใบรับสินค้า | 9 | [fields](companies_goods-receipts_id_edit__tab1.fields.md) · [aria](companies_goods-receipts_id_edit__tab1.aria.yml) |
+| `/companies/goods-receipts/:id/edit › แท็บ "พิมพ์ใบรับสินค้า"` | ARINCARE: Watcharin TestTest - แก้ไขใบรับสินค้า | 8 | [fields](companies_goods-receipts_id_edit__tab2.fields.md) · [aria](companies_goods-receipts_id_edit__tab2.aria.yml) |
 | `/companies/suppliers` | ARINCARE: Watcharin TestTest - รายการเจ้าหนี้ | 6 | [fields](companies_suppliers.fields.md) · [aria](companies_suppliers.aria.yml) |
 | `/companies/suppliers/create` | ARINCARE: Watcharin TestTest - สร้างเจ้าหนี้ | 18 | [fields](companies_suppliers_create.fields.md) · [aria](companies_suppliers_create.aria.yml) |
 | `/companies/suppliers/:id/edit` | ARINCARE: Watcharin TestTest - แก้ไขเจ้าหนี้ | 18 | [fields](companies_suppliers_id_edit.fields.md) · [aria](companies_suppliers_id_edit.aria.yml) |

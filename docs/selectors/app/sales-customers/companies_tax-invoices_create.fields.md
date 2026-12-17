@@ -1,5 +1,5 @@
 # https://app-stg.arincare.com/companies/tax-invoices/create
-เก็บเมื่อ 17/12/2569 13:35:19 · 27 element
+เก็บเมื่อ 17/12/2569 14:25:37 · 27 element
 
 | element | label/text | selector แนะนำ |
 |---|---|---|
@@ -17,8 +17,8 @@
 | input:email | อีเมล: | `[placeholder="อีเมล"]` |
 | input:text | ชื่อโปรเจ็ค: | `[placeholder="ชื่อโปรเจ็ค"]` |
 | input:text | หมายเลขใบเสร็จรับเงิน: | `[placeholder="หมายเลขใบเสร็จรับเงิน"]` |
-| input:text | วันที่: | `#dp1797489316562` |
-| input:text | ครบกำหนด: | `#dp1797489316564` |
+| input:text | วันที่: | `#dp1797492335150` |
+| input:text | ครบกำหนด: | `#dp1797492335152` |
 | input:text | ผู้ทำรายการ: | `[placeholder="ผู้ทำรายการ"]` |
 | select | ภาษี: | `.form-group:has(label:text-is("ภาษี:")) select` |
 | input:text | ราคารวม: | `[placeholder="ราคารวม"]` |

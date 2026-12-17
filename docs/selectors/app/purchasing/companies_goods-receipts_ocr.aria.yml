@@ -95,12 +95,12 @@
   - heading "รายการใบรับสินค้า (OCR)" [level=3]
   - paragraph:
     - text: เครดิตคงเหลือ
-    - strong: "246"
+    - strong: "245"
     - text: เครดิต (ฟรีรายเดือน
-    - strong: 5/5
+    - strong: 4/5
     - text: · ซื้อเพิ่ม
     - strong: "241"
-    - text: ) 466 · เอกสาร 136 รายการ
+    - text: ) 466 · เอกสาร 137 รายการ
   - button " อัปโหลดใบรับสินค้า"
   - table:
     - rowgroup:
@@ -114,6 +114,16 @@
         - columnheader "เลขที่ใบรับสินค้า"
         - columnheader "การกระทำ"
     - rowgroup:
+      - row "17/12/2026 14:21 เว็บ DOC-20261217-001 เลขที่ 5344385081 · 1 หน้า Watcharin TestTest - Vteg company 1 (FREE)  รอตรวจสอบ -  ตรวจสอบ":
+        - cell "17/12/2026 14:21"
+        - cell "เว็บ"
+        - cell "DOC-20261217-001 เลขที่ 5344385081 · 1 หน้า"
+        - cell "Watcharin TestTest - Vteg company"
+        - cell "1 (FREE)"
+        - cell " รอตรวจสอบ"
+        - cell "-"
+        - cell " ตรวจสอบ":
+          - button " ตรวจสอบ"
       - row "16/12/2026 15:12 เว็บ DOC-20261216-002 1 หน้า TR company 0 (คืนเครดิตแล้ว)  ไม่สำเร็จ หมดเวลาการประมวลผล (Timeout) ระบบได้คืนเครดิตให้เรียบร้อยแล้ว - ":
         - cell "16/12/2026 15:12"
         - cell "เว็บ"
@@ -206,24 +216,12 @@
         - cell "-"
         - cell " ตรวจสอบ":
           - button " ตรวจสอบ"
-      - row "30/11/2026 09:33 เว็บ DOC-20261130-003 เลขที่ INV251201147 · 1 หน้า บริษัท วุฒิ อินเตอร์ดรักส์ 2010 จำกัด WOOTHI INTERDRUGS 2010 CO., LTD. (สำนักงานใหญ่) 1 (PAID)  เสร็จสมบูรณ์ GR2600165   ตรวจสอบแล้ว":
-        - cell "30/11/2026 09:33"
-        - cell "เว็บ"
-        - cell "DOC-20261130-003 เลขที่ INV251201147 · 1 หน้า"
-        - cell "บริษัท วุฒิ อินเตอร์ดรักส์ 2010 จำกัด WOOTHI INTERDRUGS 2010 CO., LTD. (สำนักงานใหญ่)"
-        - cell "1 (PAID)"
-        - cell " เสร็จสมบูรณ์"
-        - cell "GR2600165 ":
-          - link "GR2600165 ":
-            - /url: /companies/goods-receipts/582040
-        - cell " ตรวจสอบแล้ว":
-          - button " ตรวจสอบแล้ว"
   - text: แสดง
   - strong: "1"
   - text: ถึง
   - strong: "10"
   - text: จากทั้งหมด
-  - strong: "136"
+  - strong: "137"
   - text: รายการ แสดงหน้าละ
   - combobox "แสดงหน้าละ":
     - option "10 รายการ" [selected]
@@ -251,4 +249,4 @@
   - link "Terms & Condition":
     - /url: https://arincare.com/terms.html
   - text: "| Arincare. All Right Reserved. BETA 1.0.0"
-- text: "// // // // // //     10   16       62.47ms  2MB  GET companies/goods-receipts/ocr/{document_id?}  web: WatcharinTest"
+- text: "// // // // // //     10   16       58.36ms  2MB  GET companies/goods-receipts/ocr/{document_id?}  web: WatcharinTest"

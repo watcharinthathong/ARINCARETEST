@@ -146,4 +146,4 @@
   - link "Terms & Condition":
     - /url: https://arincare.com/terms.html
   - text: "| Arincare. All Right Reserved. BETA 1.0.0"
-- text: "// // // // // //     9   15       54.65ms  2MB  GET companies/goods-receipts/{goods_receipts}/edit  web: WatcharinTest"
+- text: "// // // // // //     9   15       58.78ms  2MB  GET companies/goods-receipts/{goods_receipts}/edit  web: WatcharinTest"

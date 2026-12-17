@@ -1,0 +1,143 @@
+- banner:
+  - navigation:
+    - link:
+      - /url: https://app-stg.arincare.com
+      - img
+    - paragraph:
+      - link "Watcharin TestTest":
+        - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+      - listitem:
+        - link "ข้อมูลสินค้า":
+          - /url: https://app-stg.arincare.com/companies/products
+        - list:
+          - listitem:
+            - link "ข้อมูลสินค้า":
+              - /url: https://app-stg.arincare.com/companies/products/list
+          - listitem:
+            - link "กลุ่มสินค้า":
+              - /url: https://app-stg.arincare.com/companies/product-groups
+          - listitem:
+            - link "ชุดสินค้า":
+              - /url: https://app-stg.arincare.com/companies/products-set
+          - listitem:
+            - link "พิมพ์บาร์โค้ดสินค้า":
+              - /url: https://app-stg.arincare.com/companies/product-barcodes
+          - listitem:
+            - link "จัดการฉลากยา":
+              - /url: https://app-stg.arincare.com/companies/drug-labels
+          - listitem:
+            - link "ตั้งราคาสินค้า":
+              - /url: https://app-stg.arincare.com/companies/bulk-price
+          - listitem:
+            - link "ข้อมูลชั้นวางสินค้า":
+              - /url: https://app-stg.arincare.com/companies/products/locations
+      - listitem:
+        - link "สมาชิกการค้า":
+          - /url: https://app-stg.arincare.com/companies/suppliers
+      - listitem:
+        - link "คลังสินค้า":
+          - /url: https://app-stg.arincare.com/companies/inventories
+      - listitem:
+        - link "การซื้อ/รับ":
+          - /url: https://app-stg.arincare.com/companies/goods-receipts/list
+      - listitem:
+        - link "การขาย":
+          - /url: https://app-stg.arincare.com/companies/list-bills
+      - listitem:
+        - link "รายงาน":
+          - /url: https://app-stg.arincare.com/companies/reports
+      - listitem:
+        - link "MedEx":
+          - /url: https://app-stg.arincare.com/companies/marketplace
+      - listitem:
+        - link "ตั้งค่าบริษัท":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL/edit
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://pos-stg.arincare.com/
+      - listitem: Watcharin
+- article:
+  - list:
+    - listitem:
+      - link "หน้าหลัก":
+        - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+    - listitem:
+      - text: /
+      - link "ข้อมูลสินค้า":
+        - /url: https://app-stg.arincare.com/companies/products
+    - listitem: / จัดการฉลากยา
+  - heading "สร้างรูปแบบการพิมพ์ฉลากยา" [level=4]
+  - term: รูปแบบการพิมพ์ฉลาก
+  - definition:
+    - combobox:
+      - option "เลือกรูปแบบ" [selected]
+      - option "TERy"
+      - option "QA-STK-100x75"
+      - option "QA-STK-80x50"
+      - option "QA-STK-210x297"
+    - button "สร้าง "
+  - table:
+    - rowgroup:
+      - row "ร้านขายยา เลือกสาขา ( )":
+        - columnheader "ร้านขายยา เลือกสาขา ( )":
+          - text: ร้านขายยา
+          - textbox "ร้านขายยา"
+          - combobox:
+            - option "เลือกสาขา" [selected]
+            - option "สำนักงานใหญ่"
+            - option "Vteg company"
+          - textbox "ที่อยู่ 1"
+          - textbox "ตำบล / อำเภอ / จังหวัด / รหัสไปรษณีย์"
+          - text: (
+          - textbox "เบอร์โทร"
+          - text: )
+      - row:
+        - columnheader:
+          - separator
+    - rowgroup:
+      - row "ชื่อผู้ใช้ยา............................................................................................................................... วันที่............................................":
+        - cell "ชื่อผู้ใช้ยา..............................................................................................................................."
+        - cell "วันที่............................................"
+      - row "ชื่อยา....................................................................................................................................... วันหมดอายุ............................":
+        - cell "ชื่อยา......................................................................................................................................."
+        - cell "วันหมดอายุ............................"
+      - row "ข้อบ่งใช้................................................................................................................................. จำนวน......................................":
+        - cell "ข้อบ่งใช้................................................................................................................................."
+        - cell "จำนวน......................................"
+      - row "รับประทานครั้งละ.................................เม็ด/ช้อนชา/cc. วันละ................................ครั้ง":
+        - cell "รับประทานครั้งละ.................................เม็ด/ช้อนชา/cc."
+        - cell "วันละ................................ครั้ง"
+      - row "วิธีใช้................................................................................... เช้า กลางวัน เย็น ก่อนนอน":
+        - cell "วิธีใช้................................................................................... เช้า กลางวัน เย็น ก่อนนอน":
+          - text: วิธีใช้...................................................................................
+          - checkbox
+          - text: เช้า
+          - checkbox
+          - text: กลางวัน
+          - checkbox
+          - text: เย็น
+          - checkbox
+          - text: ก่อนนอน
+      - row "ทุก................ชั่วโมง เฉพาะเมื่อมีอาการ...............................................................................................................":
+        - cell "ทุก................ชั่วโมง เฉพาะเมื่อมีอาการ...............................................................................................................":
+          - checkbox
+          - text: ทุก................ชั่วโมง
+          - checkbox
+          - text: เฉพาะเมื่อมีอาการ...............................................................................................................
+      - row "อื่นๆ..........................................................................................................................................................................................":
+        - cell "อื่นๆ..........................................................................................................................................................................................":
+          - checkbox
+          - text: อื่นๆ..........................................................................................................................................................................................
+      - row "เภสัชกรผู้จ่ายยา....................................................................................................................................................................":
+        - cell "เภสัชกรผู้จ่ายยา...................................................................................................................................................................."
+- contentinfo:
+  - text:  คิดเห็นอย่างไรบ้างเกี่ยวกับบริการของเรา © Copyright 2026
+  - link "Terms & Condition":
+    - /url: https://arincare.com/terms.html
+  - text: "| Arincare. All Right Reserved. BETA 1.0.0"
+- text: "// // // // // // Messages Timeline Exceptions Views12 Route Queries23 Mails Auth Gate Session Request  56.69ms  4MB  GET companies/drug-labels  web: WatcharinTest"

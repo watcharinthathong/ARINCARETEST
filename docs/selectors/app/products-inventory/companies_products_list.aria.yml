@@ -81,10 +81,10 @@
   - text: แสดงสินค้าทั้งหมด
   - button "ค้นหา"
   - text: สถิติ สินค้ากลาง (PCO) 11501 สินค้าสร้างเอง (PCU) 43 รวมสินค้าทั้งหมด 11544 สินค้าที่เปิดใช้งาน 463
-  - link "🚚 ขายส่ง ถูก‼️ จัดส่งไว💯":
-    - /url: //wiki.arincare.com/click/ads?id=6a95c640c569191c58b16cb8&view=6b238008c569191c5870a1d5
-    - heading "🚚 ขายส่ง ถูก‼️ จัดส่งไว💯" [level=3]:
-      - strong: 🚚 ขายส่ง ถูก‼️ จัดส่งไว💯
+  - link "🚚 ขายส่ง ถูก ‼️ จัดส่งไว 💯":
+    - /url: //wiki.arincare.com/click/ads?id=6a34c4dc9a3c8c3f136fbbcf&view=6b2381f8c569191c5870c14d
+    - heading "🚚 ขายส่ง ถูก ‼️ จัดส่งไว 💯" [level=3]:
+      - strong: 🚚 ขายส่ง ถูก ‼️ จัดส่งไว 💯
   - heading "รายการสินค้า" [level=4]
   - link "เพิ่มสินค้าใหม่":
     - /url: https://app-stg.arincare.com/companies/products/edit
@@ -259,7 +259,7 @@
       - link "Next":
         - /url: "#page-2"
   - link "💗 ป้ายชมพู ลดราคามาแล้วววว!!!":
-    - /url: //wiki.arincare.com/click/ads?id=6a70bab085ce3d08001607e3&view=6b238008c569191c5870a1d7
+    - /url: //wiki.arincare.com/click/ads?id=6a70bab085ce3d08001607e3&view=6b2381f8c569191c5870c149
     - heading "💗 ป้ายชมพู ลดราคามาแล้วววว!!!" [level=3]:
       - strong: 💗 ป้ายชมพู ลดราคามาแล้วววว!!!
 - contentinfo:
@@ -267,4 +267,4 @@
   - link "Terms & Condition":
     - /url: https://arincare.com/terms.html
   - text: "| Arincare. All Right Reserved. BETA 1.0.0"
-- text: "// // // // // // Messages Timeline Exceptions Views21 Route Queries15 Mails Auth Gate Session Request  49.79ms  2MB  GET companies/products/list  web: WatcharinTest"
+- text: "// // // // // // Messages Timeline Exceptions Views21 Route Queries15 Mails Auth Gate Session Request  46.52ms  2MB  GET companies/products/list  web: WatcharinTest"

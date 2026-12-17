@@ -1,5 +1,5 @@
 # https://app-stg.arincare.com/companies/goods-receipts
-เก็บเมื่อ 17/12/2569 13:25:12 · 70 element
+เก็บเมื่อ 17/12/2569 13:34:30 · 32 element
 
 | element | label/text | selector แนะนำ |
 |---|---|---|
@@ -34,42 +34,4 @@
 | a | [ไอคอน fa-file-text-o] | `a:has(i.fa-file-text-o)` |
 | a | [ไอคอน fa-pencil] | `a:has(i.fa-pencil)` |
 | button | [ไอคอน fa-trash-o] | `button:has(i.fa-trash-o)` |
-| button | เตรียมรายการ | `getByRole('button', { name: 'เตรียมรายการ' })` |
-| button | ยังไม่จ่าย | `getByRole('button', { name: 'ยังไม่จ่าย' })` |
-| a | [ไอคอน fa-file-text-o] | `a:has(i.fa-file-text-o)` |
-| a | [ไอคอน fa-pencil] | `a:has(i.fa-pencil)` |
-| button | [ไอคอน fa-trash-o] | `button:has(i.fa-trash-o)` |
-| button | เตรียมรายการ | `getByRole('button', { name: 'เตรียมรายการ' })` |
-| button | ยังไม่จ่าย | `getByRole('button', { name: 'ยังไม่จ่าย' })` |
-| a | [ไอคอน fa-file-text-o] | `a:has(i.fa-file-text-o)` |
-| a | [ไอคอน fa-pencil] | `a:has(i.fa-pencil)` |
-| button | [ไอคอน fa-trash-o] | `button:has(i.fa-trash-o)` |
-| button | เสร็จสมบูรณ์ | `getByRole('button', { name: 'เสร็จสมบูรณ์' })` |
-| button | ยังไม่จ่าย | `getByRole('button', { name: 'ยังไม่จ่าย' })` |
-| a | [ไอคอน fa-file-text-o] | `a:has(i.fa-file-text-o)` |
-| a | [ไอคอน fa-pencil] | `a:has(i.fa-pencil)` |
-| button | เสร็จสมบูรณ์ | `getByRole('button', { name: 'เสร็จสมบูรณ์' })` |
-| button | ยังไม่จ่าย | `getByRole('button', { name: 'ยังไม่จ่าย' })` |
-| a | [ไอคอน fa-file-text-o] | `a:has(i.fa-file-text-o)` |
-| a | [ไอคอน fa-pencil] | `a:has(i.fa-pencil)` |
-| button | เสร็จสมบูรณ์ | `getByRole('button', { name: 'เสร็จสมบูรณ์' })` |
-| button | ยังไม่จ่าย | `getByRole('button', { name: 'ยังไม่จ่าย' })` |
-| a | [ไอคอน fa-file-text-o] | `a:has(i.fa-file-text-o)` |
-| a | [ไอคอน fa-pencil] | `a:has(i.fa-pencil)` |
-| button | เสร็จสมบูรณ์ | `getByRole('button', { name: 'เสร็จสมบูรณ์' })` |
-| button | ยังไม่จ่าย | `getByRole('button', { name: 'ยังไม่จ่าย' })` |
-| a | [ไอคอน fa-file-text-o] | `a:has(i.fa-file-text-o)` |
-| a | [ไอคอน fa-pencil] | `a:has(i.fa-pencil)` |
-| button | เสร็จสมบูรณ์ | `getByRole('button', { name: 'เสร็จสมบูรณ์' })` |
-| button | ยังไม่จ่าย | `getByRole('button', { name: 'ยังไม่จ่าย' })` |
-| a | [ไอคอน fa-file-text-o] | `a:has(i.fa-file-text-o)` |
-| a | [ไอคอน fa-pencil] | `a:has(i.fa-pencil)` |
-| button | เสร็จสมบูรณ์ | `getByRole('button', { name: 'เสร็จสมบูรณ์' })` |
-| button | ยังไม่จ่าย | `getByRole('button', { name: 'ยังไม่จ่าย' })` |
-| a | [ไอคอน fa-file-text-o] | `a:has(i.fa-file-text-o)` |
-| a | [ไอคอน fa-pencil] | `a:has(i.fa-pencil)` |
-| button | เสร็จสมบูรณ์ | `getByRole('button', { name: 'เสร็จสมบูรณ์' })` |
-| button | ยังไม่จ่าย | `getByRole('button', { name: 'ยังไม่จ่าย' })` |
-| a | [ไอคอน fa-file-text-o] | `a:has(i.fa-file-text-o)` |
-| a | [ไอคอน fa-pencil] | `a:has(i.fa-pencil)` |
-| a | 💡MedEx Shopping Tips สังเกตป้ายโปรโมชั่นและราคาพิ | `getByRole('link', { name: '💡MedEx Shopping Tips สังเกตป้ายโปรโมชั่นและราคาพิ' })` |
+| a | 🚚 ขายส่ง ถูก‼️ จัดส่งไว💯 | `getByRole('link', { name: '🚚 ขายส่ง ถูก‼️ จัดส่งไว💯' })` |

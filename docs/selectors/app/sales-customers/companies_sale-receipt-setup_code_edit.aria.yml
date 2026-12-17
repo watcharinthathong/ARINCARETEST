@@ -1,0 +1,162 @@
+- banner:
+  - navigation:
+    - link:
+      - /url: https://app-stg.arincare.com
+      - img
+    - paragraph:
+      - link "Watcharin TestTest":
+        - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+      - listitem:
+        - link "ข้อมูลสินค้า":
+          - /url: https://app-stg.arincare.com/companies/products
+      - listitem:
+        - link "สมาชิกการค้า":
+          - /url: https://app-stg.arincare.com/companies/suppliers
+      - listitem:
+        - link "คลังสินค้า":
+          - /url: https://app-stg.arincare.com/companies/inventories
+      - listitem:
+        - link "การซื้อ/รับ":
+          - /url: https://app-stg.arincare.com/companies/goods-receipts/list
+      - listitem:
+        - link "การขาย":
+          - /url: https://app-stg.arincare.com/companies/list-bills
+      - listitem:
+        - link "รายงาน":
+          - /url: https://app-stg.arincare.com/companies/reports
+      - listitem:
+        - link "MedEx":
+          - /url: https://app-stg.arincare.com/companies/marketplace
+      - listitem:
+        - link "ตั้งค่าบริษัท":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL/edit
+        - list:
+          - listitem:
+            - link "ทั่วไป":
+              - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL/edit
+          - listitem:
+            - link "จัดการสาขา":
+              - /url: https://app-stg.arincare.com/companies/branches
+          - listitem:
+            - link "จัดการพนักงาน":
+              - /url: https://app-stg.arincare.com/companies/employees
+          - listitem:
+            - link "สมุดบัญชีธนาคาร":
+              - /url: https://app-stg.arincare.com/companies/bank-accounts
+          - listitem:
+            - link "ข้อความท้ายใบเสร็จ":
+              - /url: https://app-stg.arincare.com/companies/sale-receipt-setup
+          - listitem:
+            - link "เครื่องพิมพ์ใบเสร็จ":
+              - /url: https://app-stg.arincare.com/companies/pos-printer
+          - listitem:
+            - link "การเชื่อมต่อภายนอก":
+              - /url: https://app-stg.arincare.com/companies/integrations
+          - listitem:
+            - link "แพ็คเกจเสริม":
+              - /url: https://app-stg.arincare.com/companies/packages
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://pos-stg.arincare.com/
+      - listitem: Watcharin
+- article:
+  - list:
+    - listitem:
+      - link "หน้าหลัก":
+        - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+    - listitem:
+      - text: /
+      - link "ข้อความท้ายใบเสร็จ":
+        - /url: https://app-stg.arincare.com/companies/sale-receipt-setup
+    - listitem: / แก้ไข
+  - heading "ข้อความท้ายใบเสร็จ" [level=2]
+  - heading "ข้อความท้ายใบเสร็จ" [level=3]
+  - text: บรรทัดที่ 1
+  - textbox "บรรทัดที่ 1":
+    - /placeholder: ข้อความท้ายใบเสร็จ บรรทัดที่ 1 สูงสุด 30 ตัวอักษร
+  - text: ตัวหนา
+  - combobox "ตัวหนา":
+    - option "มาตรฐาน" [selected]
+    - option "ตัวหนา"
+  - text: ตัวใหญ่
+  - combobox "ตัวใหญ่":
+    - option "มาตรฐาน" [selected]
+    - option "ตัวใหญ่"
+  - text: ขีดเส้นใต้
+  - combobox "ขีดเส้นใต้":
+    - option "ไม่" [selected]
+    - option "ขีดเส้นใต้"
+  - text: บรรทัดที่ 2
+  - textbox "บรรทัดที่ 2":
+    - /placeholder: ข้อความท้ายใบเสร็จ บรรทัดที่ 1 สูงสุด 30 ตัวอักษร
+  - text: ตัวหนา
+  - combobox "ตัวหนา":
+    - option "มาตรฐาน" [selected]
+    - option "ตัวหนา"
+  - text: ตัวใหญ่
+  - combobox "ตัวใหญ่":
+    - option "มาตรฐาน" [selected]
+    - option "ตัวใหญ่"
+  - text: ขีดเส้นใต้
+  - combobox "ขีดเส้นใต้":
+    - option "ไม่" [selected]
+    - option "ขีดเส้นใต้"
+  - text: บรรทัดที่ 3
+  - textbox "บรรทัดที่ 3":
+    - /placeholder: ข้อความท้ายใบเสร็จ บรรทัดที่ 1 สูงสุด 30 ตัวอักษร
+  - text: ตัวหนา
+  - combobox "ตัวหนา":
+    - option "มาตรฐาน" [selected]
+    - option "ตัวหนา"
+  - text: ตัวใหญ่
+  - combobox "ตัวใหญ่":
+    - option "มาตรฐาน" [selected]
+    - option "ตัวใหญ่"
+  - text: ขีดเส้นใต้
+  - combobox "ขีดเส้นใต้":
+    - option "ไม่" [selected]
+    - option "ขีดเส้นใต้"
+  - text: บรรทัดที่ 4
+  - textbox "บรรทัดที่ 4":
+    - /placeholder: ข้อความท้ายใบเสร็จ บรรทัดที่ 1 สูงสุด 30 ตัวอักษร
+  - text: ตัวหนา
+  - combobox "ตัวหนา":
+    - option "มาตรฐาน" [selected]
+    - option "ตัวหนา"
+  - text: ตัวใหญ่
+  - combobox "ตัวใหญ่":
+    - option "มาตรฐาน" [selected]
+    - option "ตัวใหญ่"
+  - text: ขีดเส้นใต้
+  - combobox "ขีดเส้นใต้":
+    - option "ไม่" [selected]
+    - option "ขีดเส้นใต้"
+  - text: บรรทัดที่ 5
+  - textbox "บรรทัดที่ 5":
+    - /placeholder: ข้อความท้ายใบเสร็จ บรรทัดที่ 1 สูงสุด 30 ตัวอักษร
+  - text: ตัวหนา
+  - combobox "ตัวหนา":
+    - option "มาตรฐาน" [selected]
+    - option "ตัวหนา"
+  - text: ตัวใหญ่
+  - combobox "ตัวใหญ่":
+    - option "มาตรฐาน" [selected]
+    - option "ตัวใหญ่"
+  - text: ขีดเส้นใต้
+  - combobox "ขีดเส้นใต้":
+    - option "ไม่" [selected]
+    - option "ขีดเส้นใต้"
+  - button "บันทึก"
+  - link "ยกเลิก":
+    - /url: https://app-stg.arincare.com/companies/sale-receipt-setup
+- contentinfo:
+  - text:  คิดเห็นอย่างไรบ้างเกี่ยวกับบริการของเรา © Copyright 2026
+  - link "Terms & Condition":
+    - /url: https://arincare.com/terms.html
+  - text: "| Arincare. All Right Reserved. BETA 1.0.0"
+- text: "// // // // // //     10   21       55.73ms  2MB  GET companies/sale-receipt-setup/{sale_receipt_setup}/edit  web: WatcharinTest"

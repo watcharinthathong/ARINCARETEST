@@ -99,7 +99,7 @@
   - button "ค้นหา"
   - button "รีเซ็ต"
   - link "🚚 ขายส่ง ถูก‼️ จัดส่งไว💯":
-    - /url: //wiki.arincare.com/click/ads?id=6a9ff23dc569191c58c512ea&view=6b238045c569191c5870a582
+    - /url: //wiki.arincare.com/click/ads?id=6a9ff23dc569191c58c512ea&view=6b238274c569191c5870c99c
     - heading "🚚 ขายส่ง ถูก‼️ จัดส่งไว💯" [level=3]:
       - strong: 🚚 ขายส่ง ถูก‼️ จัดส่งไว💯
   - heading "รายการใบรับสินค้า" [level=2]
@@ -324,14 +324,13 @@
         - button "Next"
       - listitem:
         - button "Last"
-  - link "💡MedEx Shopping Tips สังเกตป้ายโปรโมชั่นและราคาพิเศษ":
-    - /url: //wiki.arincare.com/click/ads?id=6a3b7d876d4e0d152565de4f&view=6b238045c569191c5870a586
-    - heading "💡MedEx Shopping Tips" [level=3]:
-      - strong: 💡MedEx Shopping Tips
-    - text: สังเกตป้ายโปรโมชั่นและราคาพิเศษ
+  - link "🚚 ขายส่ง ถูก‼️ จัดส่งไว💯":
+    - /url: //wiki.arincare.com/click/ads?id=6a8d3730c569191c589f21b1&view=6b238274c569191c5870c99d
+    - heading "🚚 ขายส่ง ถูก‼️ จัดส่งไว💯" [level=3]:
+      - strong: 🚚 ขายส่ง ถูก‼️ จัดส่งไว💯
 - contentinfo:
   - text:  คิดเห็นอย่างไรบ้างเกี่ยวกับบริการของเรา © Copyright 2026
   - link "Terms & Condition":
     - /url: https://arincare.com/terms.html
   - text: "| Arincare. All Right Reserved. BETA 1.0.0"
-- text: "// // // // // // Messages Timeline Exceptions Views9 Route Queries15 Mails Auth Gate Session Request  109.3ms  2MB  GET companies/goods-receipts  web: WatcharinTest"
+- text: "// // // // // // Messages Timeline Exceptions Views9 Route Queries15 Mails Auth Gate Session Request  50.94ms  2MB  GET companies/goods-receipts  web: WatcharinTest"

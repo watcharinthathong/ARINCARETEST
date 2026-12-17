@@ -1,0 +1,207 @@
+- banner:
+  - navigation:
+    - link:
+      - /url: https://app-stg.arincare.com
+      - img
+    - paragraph:
+      - link "Watcharin TestTest":
+        - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+      - listitem:
+        - link "ข้อมูลสินค้า":
+          - /url: https://app-stg.arincare.com/companies/products
+      - listitem:
+        - link "สมาชิกการค้า":
+          - /url: https://app-stg.arincare.com/companies/suppliers
+      - listitem:
+        - link "คลังสินค้า":
+          - /url: https://app-stg.arincare.com/companies/inventories
+      - listitem:
+        - link "การซื้อ/รับ":
+          - /url: https://app-stg.arincare.com/companies/goods-receipts/list
+      - listitem:
+        - link "การขาย":
+          - /url: https://app-stg.arincare.com/companies/list-bills
+        - list:
+          - listitem:
+            - link "รายการบิลขาย":
+              - /url: https://app-stg.arincare.com/companies/list-bills
+          - listitem:
+            - link "ใบกำกับภาษี":
+              - /url: https://app-stg.arincare.com/companies/tax-invoices
+      - listitem:
+        - link "รายงาน":
+          - /url: https://app-stg.arincare.com/companies/reports
+      - listitem:
+        - link "MedEx":
+          - /url: https://app-stg.arincare.com/companies/marketplace
+      - listitem:
+        - link "ตั้งค่าบริษัท":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL/edit
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://pos-stg.arincare.com/
+      - listitem: Watcharin
+- article:
+  - list:
+    - listitem:
+      - link "หน้าหลัก":
+        - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+    - listitem: / รายการใบกำกับภาษี
+  - heading " ค้นหาใบกำกับภาษี" [level=6]
+  - textbox "ค้นหาโดยเลขที่ใบกำกับภาษี"
+  - text: "สาขา:"
+  - combobox:
+    - option "ทั้งหมด" [selected]
+    - option "สำนักงานใหญ่"
+    - option "Vteg company"
+  - text: "วันที่สร้างเอกสาร:"
+  - textbox: 2026-11-17
+  - text: "ถึงวันที่:"
+  - textbox: 2026-12-17
+  - text: "สถานะ:"
+  - group:
+    - checkbox
+    - text: เตรียมรายการ
+    - checkbox
+    - text: ดำเนินการ
+    - checkbox
+    - text: เสร็จสมบูรณ์
+    - checkbox
+    - text: ยกเลิก
+    - checkbox
+    - text: วางบิลแล้ว
+    - checkbox
+    - text: เก็บเงินแล้ว
+  - button "ค้นหา"
+  - heading " ใบกำกับภาษี" [level=6]
+  - link "+ เพิ่มรายการ":
+    - /url: /companies/tax-invoices/create
+  - table:
+    - rowgroup:
+      - 'row "วันที่สร้างเอกสาร: เลขที่เอกสาร สาขา ลูกค้า / ผู้ซื้อ ยอดรวม ครบกำหนด สถานะ ดำเนินการ"':
+        - columnheader "วันที่สร้างเอกสาร:"
+        - columnheader "เลขที่เอกสาร"
+        - columnheader "สาขา"
+        - columnheader "ลูกค้า / ผู้ซื้อ"
+        - columnheader "ยอดรวม"
+        - columnheader "ครบกำหนด"
+        - columnheader "สถานะ"
+        - columnheader "ดำเนินการ"
+    - rowgroup:
+      - row "2026-12-09 IV26120017 สำนักงานใหญ่ QA FIX-2 2026-12-09 lifecycle r2 55.00 0000-00-00 ยกเลิก เลือกดำเนินการ":
+        - cell "2026-12-09"
+        - cell "IV26120017"
+        - cell "สำนักงานใหญ่"
+        - cell "QA FIX-2 2026-12-09 lifecycle r2"
+        - cell "55.00"
+        - cell "0000-00-00"
+        - cell "ยกเลิก"
+        - cell "เลือกดำเนินการ"
+      - row "2026-12-09 IV26120016 สำนักงานใหญ่ QA FIX-2 2026-12-09 lifecycle 55.00 0000-00-00 ยกเลิก เลือกดำเนินการ":
+        - cell "2026-12-09"
+        - cell "IV26120016"
+        - cell "สำนักงานใหญ่"
+        - cell "QA FIX-2 2026-12-09 lifecycle"
+        - cell "55.00"
+        - cell "0000-00-00"
+        - cell "ยกเลิก"
+        - cell "เลือกดำเนินการ"
+      - row "2026-12-04 IV26120015 Vteg company QA R1 ISS-06 75.00 0000-00-00 วางบิลแล้ว เลือกดำเนินการ":
+        - cell "2026-12-04"
+        - cell "IV26120015"
+        - cell "Vteg company"
+        - cell "QA R1 ISS-06"
+        - cell "75.00"
+        - cell "0000-00-00"
+        - cell "วางบิลแล้ว"
+        - cell "เลือกดำเนินการ"
+      - row "2026-12-04 IV26120014 สำนักงานใหญ่ ทดสอบสมัคร01 ทดสอบ 280.00 0000-00-00 วางบิลแล้ว เลือกดำเนินการ":
+        - cell "2026-12-04"
+        - cell "IV26120014"
+        - cell "สำนักงานใหญ่"
+        - cell "ทดสอบสมัคร01 ทดสอบ"
+        - cell "280.00"
+        - cell "0000-00-00"
+        - cell "วางบิลแล้ว"
+        - cell "เลือกดำเนินการ"
+      - row "2026-12-04 IV26120013 สำนักงานใหญ่ QA R1 regression 155.00 0000-00-00 วางบิลแล้ว เลือกดำเนินการ":
+        - cell "2026-12-04"
+        - cell "IV26120013"
+        - cell "สำนักงานใหญ่"
+        - cell "QA R1 regression"
+        - cell "155.00"
+        - cell "0000-00-00"
+        - cell "วางบิลแล้ว"
+        - cell "เลือกดำเนินการ"
+      - row "2026-12-04 IV26120012 สำนักงานใหญ่ Manoju kio 470.00 0000-00-00 วางบิลแล้ว เลือกดำเนินการ":
+        - cell "2026-12-04"
+        - cell "IV26120012"
+        - cell "สำนักงานใหญ่"
+        - cell "Manoju kio"
+        - cell "470.00"
+        - cell "0000-00-00"
+        - cell "วางบิลแล้ว"
+        - cell "เลือกดำเนินการ"
+      - row "2026-12-04 IV26120011 Vteg company QA R1 ABB-05 ใบไม่มีบิล 55.00 0000-00-00 วางบิลแล้ว เลือกดำเนินการ":
+        - cell "2026-12-04"
+        - cell "IV26120011"
+        - cell "Vteg company"
+        - cell "QA R1 ABB-05 ใบไม่มีบิล"
+        - cell "55.00"
+        - cell "0000-00-00"
+        - cell "วางบิลแล้ว"
+        - cell "เลือกดำเนินการ"
+      - row "2026-12-04 IV26120004 Vteg company QA R1 regression 138.00 0000-00-00 วางบิลแล้ว เลือกดำเนินการ":
+        - cell "2026-12-04"
+        - cell "IV26120004"
+        - cell "Vteg company"
+        - cell "QA R1 regression"
+        - cell "138.00"
+        - cell "0000-00-00"
+        - cell "วางบิลแล้ว"
+        - cell "เลือกดำเนินการ"
+      - row "2026-12-04 IV26120003 สำนักงานใหญ่ QA R1 regression 10.00 0000-00-00 วางบิลแล้ว เลือกดำเนินการ":
+        - cell "2026-12-04"
+        - cell "IV26120003"
+        - cell "สำนักงานใหญ่"
+        - cell "QA R1 regression"
+        - cell "10.00"
+        - cell "0000-00-00"
+        - cell "วางบิลแล้ว"
+        - cell "เลือกดำเนินการ"
+      - row "2026-12-04 IV26120002 สำนักงานใหญ่ QA R1 regression 20.00 0000-00-00 วางบิลแล้ว เลือกดำเนินการ":
+        - cell "2026-12-04"
+        - cell "IV26120002"
+        - cell "สำนักงานใหญ่"
+        - cell "QA R1 regression"
+        - cell "20.00"
+        - cell "0000-00-00"
+        - cell "วางบิลแล้ว"
+        - cell "เลือกดำเนินการ"
+  - navigation "Page navigation":
+    - list:
+      - listitem:
+        - button "Previous"
+      - listitem:
+        - button "1"
+      - listitem:
+        - button "2"
+      - listitem:
+        - button "3"
+      - listitem:
+        - button "4"
+      - listitem:
+        - button "5"
+      - listitem:
+        - button "Next"
+- contentinfo:
+  - text:  คิดเห็นอย่างไรบ้างเกี่ยวกับบริการของเรา © Copyright 2026
+  - link "Terms & Condition":
+    - /url: https://arincare.com/terms.html
+  - text: "| Arincare. All Right Reserved. BETA 1.0.0"
+- text: "// // // // // // Messages Timeline Exceptions Views10 Route Queries21 Mails Auth Gate Session Request  80.99ms  4MB  GET companies/tax-invoices  web: WatcharinTest"

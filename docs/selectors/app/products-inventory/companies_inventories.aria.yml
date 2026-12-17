@@ -89,18 +89,17 @@
     - /url: /companies/temperature-equipments
     - img
   - link "📌 ร้าน ARINCARE SHOP แจ้งวันจัดส่งสินค้า 2569–2570":
-    - /url: //wiki.arincare.com/click/ads?id=6a3b80e86d4e0d152565eac9&view=6b238028c569191c5870a3ce
+    - /url: //wiki.arincare.com/click/ads?id=6a3b80e86d4e0d152565eac9&view=6b238218c569191c5870c376
     - heading "📌 ร้าน ARINCARE SHOP" [level=3]:
       - strong: 📌 ร้าน ARINCARE SHOP
     - text: แจ้งวันจัดส่งสินค้า 2569–2570
-  - link "📌 ร้าน ARINCARE SHOP แจ้งวันจัดส่งสินค้า 2569–2570":
-    - /url: //wiki.arincare.com/click/ads?id=6a3b80e86d4e0d152565eac9&view=6b238028c569191c5870a3cf
-    - heading "📌 ร้าน ARINCARE SHOP" [level=3]:
-      - strong: 📌 ร้าน ARINCARE SHOP
-    - text: แจ้งวันจัดส่งสินค้า 2569–2570
+  - link "🚚 ขายส่ง ถูก ‼️ จัดส่งไว 💯":
+    - /url: //wiki.arincare.com/click/ads?id=6a34c4dc9a3c8c3f136fbbcf&view=6b238218c569191c5870c377
+    - heading "🚚 ขายส่ง ถูก ‼️ จัดส่งไว 💯" [level=3]:
+      - strong: 🚚 ขายส่ง ถูก ‼️ จัดส่งไว 💯
 - contentinfo:
   - text:  คิดเห็นอย่างไรบ้างเกี่ยวกับบริการของเรา © Copyright 2026
   - link "Terms & Condition":
     - /url: https://arincare.com/terms.html
   - text: "| Arincare. All Right Reserved. BETA 1.0.0"
-- text: "// // // // // // Messages Timeline Exceptions Views10 Route Queries15 Mails Auth Gate Session Request  49.98ms  2MB  GET companies/inventories  web: WatcharinTest"
+- text: "// // // // // // Messages Timeline Exceptions Views10 Route Queries15 Mails Auth Gate Session Request  52.21ms  2MB  GET companies/inventories  web: WatcharinTest"

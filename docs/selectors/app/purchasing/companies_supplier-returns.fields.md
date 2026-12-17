@@ -1,5 +1,5 @@
 # https://app-stg.arincare.com/companies/supplier-returns
-เก็บเมื่อ 17/12/2569 13:25:40 · 7 element
+เก็บเมื่อ 17/12/2569 13:34:56 · 7 element
 
 | element | label/text | selector แนะนำ |
 |---|---|---|
@@ -7,6 +7,6 @@
 | select | สาขา | `.form-group:has(label:text-is("สาขา")) select` |
 | select |  | `#current_document_status` |
 | select |  | `#current_return_status` |
-| input:text | จาก | `#dp1797488737998` |
-| input:text | ถึง | `#dp1797488737999` |
+| input:text | จาก | `#dp1797489294575` |
+| input:text | ถึง | `#dp1797489294576` |
 | button | เลือก | `getByRole('button', { name: 'เลือก' })` |

@@ -1,5 +1,5 @@
 # https://app-stg.arincare.com/companies/purchase-orders/create
-เก็บเมื่อ 17/12/2569 13:25:07 · 29 element
+เก็บเมื่อ 17/12/2569 13:34:27 · 21 element
 
 | element | label/text | selector แนะนำ |
 |---|---|---|
@@ -19,14 +19,6 @@
 | input:radio | vat_included | `#input-tax_types[value="vat_included"]` |
 | input:radio | vat_excluded | `#input-tax_types[value="vat_excluded"]` |
 | input:checkbox | เฉพาะสินค้าที่มี | `#input-is_all` |
-| input:text | กรุณาเลือกสินค้า | `#product_reference_code_0` |
-| input:text | รหัสสินค้าตามเจ้าหนี้ | `#supplier_product_reference_code_0` |
-| input:text | ชื่อสินค้า | `#product_name_0` |
-| button | ดูประวัติการซื้อของสินค้า | `#button_view_product_purchase_history_0` |
-| input:number | จำนวนซื้อ | `#purchase_quantity_0` |
-| input:number | จำนวนแถม | `#free_quantity_0` |
-| select |  | `#units_0` |
-| input:number | ราคาต่อหน่วย | `#price_per_unit_0` |
 | input:number | ส่วนลด % | `#input-discount_percentage` |
 | input:number | ส่วนลด ฿ | `[placeholder="ส่วนลด ฿"]` |
 | textarea | หมายเหตุ | `#input-note` |

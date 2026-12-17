@@ -1,0 +1,153 @@
+- banner:
+  - navigation:
+    - link:
+      - /url: https://app-stg.arincare.com
+      - img
+    - paragraph:
+      - link "Watcharin TestTest":
+        - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+      - listitem:
+        - link "ข้อมูลสินค้า":
+          - /url: https://app-stg.arincare.com/companies/products
+      - listitem:
+        - link "สมาชิกการค้า":
+          - /url: https://app-stg.arincare.com/companies/suppliers
+      - listitem:
+        - link "คลังสินค้า":
+          - /url: https://app-stg.arincare.com/companies/inventories
+      - listitem:
+        - link "การซื้อ/รับ":
+          - /url: https://app-stg.arincare.com/companies/goods-receipts/list
+      - listitem:
+        - link "การขาย":
+          - /url: https://app-stg.arincare.com/companies/list-bills
+        - list:
+          - listitem:
+            - link "รายการบิลขาย":
+              - /url: https://app-stg.arincare.com/companies/list-bills
+          - listitem:
+            - link "ใบกำกับภาษี":
+              - /url: https://app-stg.arincare.com/companies/tax-invoices
+      - listitem:
+        - link "รายงาน":
+          - /url: https://app-stg.arincare.com/companies/reports
+      - listitem:
+        - link "MedEx":
+          - /url: https://app-stg.arincare.com/companies/marketplace
+      - listitem:
+        - link "ตั้งค่าบริษัท":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL/edit
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://pos-stg.arincare.com/
+      - listitem: Watcharin
+- article:
+  - list:
+    - listitem:
+      - link "หน้าหลัก":
+        - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+    - listitem:
+      - text: /
+      - link "รายการใบกำกับภาษี":
+        - /url: https://app-stg.arincare.com/companies/tax-invoices
+    - listitem: / สร้างใบกำกับภาษี
+  - heading "สร้างใบกำกับภาษี" [level=4]
+  - heading "TEMP - IV26120018" [level=4]
+  - heading " ข้อมูลใบกำกับภาษี" [level=6]
+  - link "+ สร้างใบกำกับภาษี":
+    - /url: /companies/tax-invoices/create
+  - text: "สาขาที่ขาย:"
+  - combobox:
+    - option "สำนักงานใหญ่" [selected]
+    - option "Vteg company"
+  - text: "สาขาผู้ออกใบกำกับภาษี:"
+  - combobox:
+    - option "สำนักงานใหญ่ (สำนักงานใหญ่)" [selected]
+    - option "Vteg company (สาขาที่ 00001)"
+  - text: "ลูกค้า / ผู้ซื้อ:"
+  - textbox "ลูกค้า / ผู้ซื้อ"
+  - button " เลือกใบเสร็จรับเงิน"
+  - button " เลือกลูกค้า"
+  - heading "เตรียมรายการ" [level=3]
+  - heading "จำนวนเงิน" [level=6]
+  - heading "รวมทั้งสิ้น" [level=6]
+  - heading "0.00" [level=5]
+  - separator
+  - text: "ที่อยู่ลูกค้า:"
+  - textbox "ที่อยู่ลูกค้า"
+  - text: "เลขประจำตัวผู้เสียภาษี:"
+  - textbox "เลขประจำตัวผู้เสียภาษี"
+  - text: "สำนักงาน / สาขา:"
+  - textbox "สำนักงาน / สาขา"
+  - text: "ผู้ติดต่อ:"
+  - textbox "ผู้ติดต่อ"
+  - text: "เบอร์โทรติดต่อ:"
+  - textbox "เบอร์โทรติดต่อ"
+  - text: "อีเมล:"
+  - textbox "อีเมล"
+  - text: "ชื่อโปรเจ็ค:"
+  - textbox "ชื่อโปรเจ็ค"
+  - text: "หมายเลขใบเสร็จรับเงิน:"
+  - textbox "หมายเลขใบเสร็จรับเงิน"
+  - text: "วันที่:"
+  - textbox "วันที่"
+  - text: "ครบกำหนด:"
+  - textbox "ครบกำหนด"
+  - text: "ผู้ทำรายการ:"
+  - textbox "ผู้ทำรายการ": WatcharinQ Thathong
+  - text: "ภาษี:"
+  - combobox:
+    - option "ไม่มีภาษี" [selected]
+    - option "ราคารวมภาษีแล้ว"
+    - option "ราคายังไม่รวมภาษี"
+  - text: "ราคารวม:"
+  - textbox "ราคารวม": "0"
+  - separator
+  - table:
+    - rowgroup:
+      - row "รหัสสินค้า สินค้า จำนวน หน่วย ราคาต่อหน่วย ราคารวม":
+        - columnheader "รหัสสินค้า"
+        - columnheader "สินค้า"
+        - columnheader "จำนวน"
+        - columnheader "หน่วย"
+        - columnheader "ราคาต่อหน่วย"
+        - columnheader "ราคารวม"
+        - columnheader
+    - rowgroup
+  - button " เพิ่มรายการ"
+  - text: รวมเป็นเงิน 0.00 ส่วนลด
+  - spinbutton [disabled]: "0"
+  - text: ราคารวมก่อนหักภาษี 0.00 ภาษีมูลค่าเพิ่ม 7% 0.00 จำนวนเงินรวมทั้งสิ้น
+  - strong: "0.00"
+  - separator
+  - checkbox "หัก ณ ที่จ่าย" [disabled]
+  - text: หัก ณ ที่จ่าย
+  - combobox [disabled]:
+    - option "1%"
+    - option "3%" [selected]
+    - option "4%"
+    - option "5%"
+    - option "6%"
+    - option "7%"
+  - text: หัก ณ ที่จ่าย 0.00 ยอดชำระ
+  - heading "0.00" [level=5]:
+    - strong: "0.00"
+  - text: หมายเหตุใบกำกับภาษี
+  - textbox
+  - text: ข้อจดบันทึก (สำหรับใช้ภายในบริษัท)
+  - textbox
+  - separator
+  - link "ย้อนกลับ":
+    - /url: /companies/tax-invoices
+  - button "บันทึก"
+- contentinfo:
+  - text:  คิดเห็นอย่างไรบ้างเกี่ยวกับบริการของเรา © Copyright 2026
+  - link "Terms & Condition":
+    - /url: https://arincare.com/terms.html
+  - text: "| Arincare. All Right Reserved. BETA 1.0.0"
+- text: "// // // // // // Messages Timeline Exceptions Views10 Route Queries21 Mails Auth Gate Session Request  63.54ms  2MB  GET companies/tax-invoices/create  web: WatcharinTest"

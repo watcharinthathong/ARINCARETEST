@@ -92,6 +92,8 @@ function fields(page: Page) {
     return els.filter((e) => {
       const el = e as HTMLInputElement;
       if (el.type === 'hidden' || el.closest(LAYOUT)) return false;
+      const tr = el.closest('tbody tr');
+      if (tr && tr !== tr.parentElement?.querySelector('tr')) return false; // ตาราง: เก็บแถวแรกเป็นตัวอย่างพอ
       // checkbox/radio แบบ custom มักซ่อน input ไว้ — นับเมื่อ label มองเห็น
       return shown(el) || (['checkbox', 'radio'].includes(el.type) && !!el.labels?.[0] && shown(el.labels[0]));
     }).map((e) => {
@@ -120,6 +122,7 @@ function fields(page: Page) {
         : role && text ? `getByRole('${role}', { name: '${q(text)}' })`
         : icon ? `${tag}:has(i.${icon})`
         : tag === 'select' && (el as unknown as HTMLSelectElement).options[0] ? `select:has(option:text-is("${clean((el as unknown as HTMLSelectElement).options[0].text)}"))`
+        : el.closest('tbody tr') ? `tbody tr:nth-child(1) ${tag}${el.type ? `[type="${el.type}"]` : ''}${icon ? `:has(i.${icon})` : ''} (แถวตาราง — เปลี่ยนเลขแถว/ใช้ tr:has-text())`
         : `${idSel || nameSel || tag}${el.type ? `[type="${el.type}"]` : ''} (ซ้ำ/ไม่มี attr เฉพาะ — ใช้ .nth() หรือดู .aria.yml)`;
       return { tag: el.type && tag === 'input' ? `input:${el.type}` : tag, label, sel };
     });
@@ -131,7 +134,7 @@ const page = await browser.newPage({ baseURL: BASE[system] || undefined, locale:
 await page.addInitScript('window.__name = (f) => f'); // tsx ใส่ __name ในฟังก์ชันที่ส่งเข้า browser
 fs.mkdirSync(outDir, { recursive: true });
 // ลิงก์ GET ที่อาจเปลี่ยนข้อมูล/ดาวน์โหลด — ไม่เปิด
-const UNSAFE = /delete|destroy|remove|cancel|void|approve|reject|confirm|logout|export|download|print|pdf|excel|sync|send|duplicate|copy|clone|restore|close|toggle|status|activate|deactivate|reset|import/i;
+const UNSAFE = /delete|destroy|remove|cancel|void|approve|reject|confirm|logout|export|download|print|pdf|excel|sync|send|duplicate|copy|clone|restore|close|toggle|status|activate|deactivate|reset|import|issue|mark|paid|refund|number/i;
 const pattern = (u: string) => new URL(u).pathname.replace(/\/\d+(?=\/|$)/g, '/:id').replace(/\/[A-Za-z0-9]{10}(?=\/|$)/g, '/:code');
 const done = new Set<string>();
 const index: string[] = [];

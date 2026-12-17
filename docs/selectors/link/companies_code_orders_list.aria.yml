@@ -1,0 +1,135 @@
+- complementary:
+  - list:
+    - listitem:
+      - link "แผงควบคุม":
+        - /url: /companies/VNgInLfgga/
+    - listitem: สินค้า
+    - listitem: ออเดอร์
+    - listitem:
+      - link "รายการออเดอร์":
+        - /url: /companies/VNgInLfgga/orders/list
+    - listitem: ลูกค้า
+    - listitem: รายงาน
+    - listitem: การตั้งค่า
+- navigation:
+  - link:
+    - /url: /
+    - img
+  - button
+  - text: ARINCARE SHOP (For Test)
+  - button "th / en"
+  - button "Arincare":
+    - img "Arincare"
+- main:
+  - navigation: รายการออเดอร์
+  - textbox "เลขที่ออเดอร์ ชื่อลูกค้า และอื่นๆ"
+  - textbox "ตั้งแต่วันที่": 2026-12-17
+  - textbox "ถึงวันที่": 2026-12-17
+  - combobox:
+    - textbox "สถานะปัจจุบัน"
+  - combobox:
+    - text: ทั้งหมด
+    - textbox "สถานะการชำระเงิน"
+  - combobox:
+    - text: ทั้งหมด
+    - textbox "สถานะ Auto GR"
+  - button
+  - table:
+    - rowgroup:
+      - 'row "รายชื่อลูกค้า: Not sorted. เลขที่ order: Not sorted. รายชื่อผู้ติดต่อ: Not sorted. ยอดรวม: Not sorted. วันที่รับ: Not sorted. สถานะปัจจุบัน: Not sorted. สถานะการชำระเงิน: Not sorted. พิมพ์แล้ว: Not sorted. Auto GR: Not sorted. วันที่แก้ไขล่าสุด: Not sorted. : Not sorted."':
+        - 'columnheader "รายชื่อลูกค้า: Not sorted."': รายชื่อลูกค้า
+        - 'columnheader "เลขที่ order: Not sorted."': เลขที่ order
+        - 'columnheader "รายชื่อผู้ติดต่อ: Not sorted."': รายชื่อผู้ติดต่อ
+        - 'columnheader "ยอดรวม: Not sorted."': ยอดรวม
+        - 'columnheader "วันที่รับ: Not sorted."': วันที่รับ
+        - 'columnheader "สถานะปัจจุบัน: Not sorted."': สถานะปัจจุบัน
+        - 'columnheader "สถานะการชำระเงิน: Not sorted."': สถานะการชำระเงิน
+        - 'columnheader "พิมพ์แล้ว: Not sorted."': พิมพ์แล้ว
+        - 'columnheader "Auto GR: Not sorted."': Auto GR
+        - 'columnheader "วันที่แก้ไขล่าสุด: Not sorted."': วันที่แก้ไขล่าสุด
+        - 'columnheader ": Not sorted."'
+      - row:
+        - columnheader
+    - rowgroup:
+      - row "Arincare Pharmacy, จันทบุรี OR-261217-0018 Watcharin Thathong, - 2,136.00 2026-12-17 รับออเดอร์แล้ว ชำระเงินแล้ว 2026-12-17 ดูข้อมูลและแก้ไข":
+        - cell "Arincare Pharmacy, จันทบุรี"
+        - cell "OR-261217-0018"
+        - cell "Watcharin Thathong, -"
+        - cell "2,136.00"
+        - cell "2026-12-17"
+        - cell "รับออเดอร์แล้ว"
+        - cell "ชำระเงินแล้ว":
+          - button "ชำระเงินแล้ว"
+        - cell
+        - cell
+        - cell "2026-12-17"
+        - cell "ดูข้อมูลและแก้ไข":
+          - button "ดูข้อมูลและแก้ไข"
+          - button "พิมพ์"
+      - row "Watcharin TestTest, กรุงเทพมหานคร MOR-261217-0006 WatcharinQ Thathong, - 2,031.00 2026-12-17 รับออเดอร์แล้ว ชำระเงินแล้ว 2026-12-17 ดูข้อมูลและแก้ไข":
+        - cell "Watcharin TestTest, กรุงเทพมหานคร"
+        - cell "MOR-261217-0006"
+        - cell "WatcharinQ Thathong, -"
+        - cell "2,031.00"
+        - cell "2026-12-17"
+        - cell "รับออเดอร์แล้ว"
+        - cell "ชำระเงินแล้ว":
+          - button "ชำระเงินแล้ว"
+        - cell
+        - cell
+        - cell "2026-12-17"
+        - cell "ดูข้อมูลและแก้ไข":
+          - button "ดูข้อมูลและแก้ไข"
+          - button "พิมพ์"
+      - row "Arincare Pharmacy, จันทบุรี OR-261217-0017 Watcharin Thathong, - 2,136.00 2026-12-17 รับออเดอร์แล้ว ชำระเงินแล้ว 2026-12-17 ดูข้อมูลและแก้ไข":
+        - cell "Arincare Pharmacy, จันทบุรี"
+        - cell "OR-261217-0017"
+        - cell "Watcharin Thathong, -"
+        - cell "2,136.00"
+        - cell "2026-12-17"
+        - cell "รับออเดอร์แล้ว"
+        - cell "ชำระเงินแล้ว":
+          - button "ชำระเงินแล้ว"
+        - cell
+        - cell
+        - cell "2026-12-17"
+        - cell "ดูข้อมูลและแก้ไข":
+          - button "ดูข้อมูลและแก้ไข"
+          - button "พิมพ์"
+      - row "Watcharin TestTest, กรุงเทพมหานคร MOR-261217-0005 WatcharinQ Thathong, - 2,031.00 2026-12-17 รับออเดอร์แล้ว ชำระเงินแล้ว 2026-12-17 ดูข้อมูลและแก้ไข":
+        - cell "Watcharin TestTest, กรุงเทพมหานคร"
+        - cell "MOR-261217-0005"
+        - cell "WatcharinQ Thathong, -"
+        - cell "2,031.00"
+        - cell "2026-12-17"
+        - cell "รับออเดอร์แล้ว"
+        - cell "ชำระเงินแล้ว":
+          - button "ชำระเงินแล้ว"
+        - cell
+        - cell
+        - cell "2026-12-17"
+        - cell "ดูข้อมูลและแก้ไข":
+          - button "ดูข้อมูลและแก้ไข"
+          - button "พิมพ์"
+      - row "Watcharin TestTest, กรุงเทพมหานคร MOR-261217-0004 WatcharinQ Thathong, - 2,543.00 2026-12-17 รับออเดอร์แล้ว ชำระเงินแล้ว 2026-12-17 ดูข้อมูลและแก้ไข":
+        - cell "Watcharin TestTest, กรุงเทพมหานคร"
+        - cell "MOR-261217-0004"
+        - cell "WatcharinQ Thathong, -"
+        - cell "2,543.00"
+        - cell "2026-12-17"
+        - cell "รับออเดอร์แล้ว"
+        - cell "ชำระเงินแล้ว":
+          - button "ชำระเงินแล้ว"
+        - cell
+        - cell
+        - cell "2026-12-17"
+        - cell "ดูข้อมูลและแก้ไข":
+          - button "ดูข้อมูลและแก้ไข"
+          - button "พิมพ์"
+  - list:
+    - listitem:
+      - button
+    - listitem:
+      - button "1"
+    - listitem:
+      - button

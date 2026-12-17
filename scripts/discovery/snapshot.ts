@@ -154,7 +154,10 @@ const index: string[] = [];
 
 /** เขียนไฟล์ของสถานะหน้าปัจจุบัน + บรรทัดใน README */
 async function writeSnap(slug: string, pat: string) {
-  const rows = await fields(page);
+  // รายการซ้ำ (การ์ด/แถวที่ไม่ใช่ table) เหลือแถวแรก + บอกจำนวน
+  const count = new Map<string, number>();
+  const rows = (await fields(page)).filter((r) => { const k = r.tag + r.label + r.sel; count.set(k, (count.get(k) ?? 0) + 1); return count.get(k) === 1; })
+    .map((r) => { const n = count.get(r.tag + r.label + r.sel)!; return n > 1 ? { ...r, sel: `${r.sel} (×${n} — ใช้ .nth()/filter)` } : r; });
   const png = path.join(outDir, `${slug}.png`); // หน้ายาวมาก fullPage ไม่จบ → ถ่ายแค่ viewport
   await page.screenshot({ path: png, fullPage: true, timeout: 20_000 }).catch(() => page.screenshot({ path: png, timeout: 20_000 }).catch(() => {}));
   fs.writeFileSync(path.join(outDir, `${slug}.aria.yml`), await page.locator('body').ariaSnapshot());

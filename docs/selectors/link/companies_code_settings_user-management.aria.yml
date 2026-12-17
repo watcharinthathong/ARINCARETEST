@@ -1,0 +1,163 @@
+- complementary:
+  - list:
+    - listitem:
+      - link "แผงควบคุม":
+        - /url: /companies/VNgInLfgga/
+    - listitem: สินค้า
+    - listitem: ออเดอร์
+    - listitem: ลูกค้า
+    - listitem: รายงาน
+    - listitem: การตั้งค่า
+    - listitem:
+      - link "โปรไฟล์บริษัท":
+        - /url: /companies/VNgInLfgga/settings/profile
+    - listitem:
+      - link "การสั่งซื้อ":
+        - /url: /companies/VNgInLfgga/settings/order
+    - listitem:
+      - link "จัดการผู้ใช้งาน":
+        - /url: /companies/VNgInLfgga/settings/user-management
+    - listitem:
+      - link "การเรียกเก็บเงิน":
+        - /url: /companies/VNgInLfgga/settings/billing
+- navigation:
+  - link:
+    - /url: /
+    - img
+  - button
+  - text: ARINCARE SHOP (For Test)
+  - button "th / en"
+  - button "Arincare":
+    - img "Arincare"
+- main:
+  - navigation: จัดการผู้ใช้งาน
+  - textbox "ค้นหา"
+  - combobox:
+    - textbox "หน้าที่"
+  - button "ค้นหา"
+  - table:
+    - rowgroup:
+      - 'row "#: Not sorted. First name: Not sorted. Last name: Not sorted. Email: Not sorted. Active: Not sorted. Role: Not sorted."':
+        - 'columnheader "#: Not sorted."': "#"
+        - 'columnheader "First name: Not sorted."': First name
+        - 'columnheader "Last name: Not sorted."': Last name
+        - 'columnheader "Email: Not sorted."': Email
+        - 'columnheader "Active: Not sorted."': Active
+        - 'columnheader "Role: Not sorted."': Role
+      - row:
+        - columnheader
+    - rowgroup:
+      - row "1 Supplier Offline supplier-offline.arincare@outlook.com":
+        - cell "1"
+        - cell "Supplier"
+        - cell "Offline"
+        - cell "supplier-offline.arincare@outlook.com"
+        - cell:
+          - checkbox [checked]
+        - cell:
+          - combobox:
+            - text: ผู้ดูแลระบบ
+            - textbox
+      - row "2 Supplier Online supplier-online.arincare@outlook.com":
+        - cell "2"
+        - cell "Supplier"
+        - cell "Online"
+        - cell "supplier-online.arincare@outlook.com"
+        - cell:
+          - checkbox [checked]
+        - cell:
+          - combobox:
+            - text: ผู้ดูแลระบบ
+            - textbox
+      - row "3 Arincare Patiwat patiwat.arincare@gmail.com":
+        - cell "3"
+        - cell "Arincare"
+        - cell "Patiwat"
+        - cell "patiwat.arincare@gmail.com"
+        - cell:
+          - checkbox [checked]
+        - cell:
+          - combobox:
+            - text: ผู้ดูแลระบบ
+            - textbox
+      - row "4 Arincare ตันธนพลาภรณ์ akkaranat.arincare@gmail.com":
+        - cell "4"
+        - cell "Arincare"
+        - cell "ตันธนพลาภรณ์"
+        - cell "akkaranat.arincare@gmail.com"
+        - cell:
+          - checkbox [checked]
+        - cell:
+          - combobox:
+            - text: ผู้จัดการ
+            - textbox
+      - row "5 sairungrawee arincare sairungrawee.arincare@gmail.com":
+        - cell "5"
+        - cell "sairungrawee"
+        - cell "arincare"
+        - cell "sairungrawee.arincare@gmail.com"
+        - cell:
+          - checkbox [checked]
+        - cell:
+          - combobox:
+            - text: ผู้ดูแลระบบ
+            - textbox
+      - row "6 Kantapong Tulsook kantapong.arincare@gmail.com":
+        - cell "6"
+        - cell "Kantapong"
+        - cell "Tulsook"
+        - cell "kantapong.arincare@gmail.com"
+        - cell:
+          - checkbox [checked]
+        - cell:
+          - combobox:
+            - text: ผู้ดูแลระบบ
+            - textbox
+      - row "7 ประภาพร สุภรัตน์ prapaporn.arincare@gmail.com":
+        - cell "7"
+        - cell "ประภาพร"
+        - cell "สุภรัตน์"
+        - cell "prapaporn.arincare@gmail.com"
+        - cell:
+          - checkbox [checked]
+        - cell:
+          - combobox:
+            - text: ผู้ดูแลระบบ
+            - textbox
+      - row "8 ARINCARE Demoaa test.arincare@gmail.com":
+        - cell "8"
+        - cell "ARINCARE"
+        - cell "Demoaa"
+        - cell "test.arincare@gmail.com"
+        - cell:
+          - checkbox [checked]
+        - cell:
+          - combobox:
+            - text: ผู้ดูแลระบบ
+            - textbox
+      - row "9 Watcharin Thathong watcharin.arincare@gmail.com":
+        - cell "9"
+        - cell "Watcharin"
+        - cell "Thathong"
+        - cell "watcharin.arincare@gmail.com"
+        - cell:
+          - checkbox [checked]
+        - cell:
+          - combobox:
+            - text: ผู้ดูแลระบบ
+            - textbox
+      - row "10 Banyawat Panchatre banyawat.ta@gmail.com":
+        - cell "10"
+        - cell "Banyawat"
+        - cell "Panchatre"
+        - cell "banyawat.ta@gmail.com"
+        - cell:
+          - checkbox [checked]
+        - cell:
+          - combobox:
+            - text: ผู้ดูแลระบบ
+            - textbox
+  - text: แสดงรายการ 1 - 10 จาก 10
+  - button "Previous page" [disabled]
+  - button "Next page" [disabled]
+  - heading "* หากต้องการเพิ่มผู้ใช้งาน กรุณาติดต่อทีมงาน Arincare" [level=4]

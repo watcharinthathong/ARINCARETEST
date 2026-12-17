@@ -1,0 +1,65 @@
+- complementary:
+  - list:
+    - listitem:
+      - link "แผงควบคุม":
+        - /url: /companies/VNgInLfgga/
+    - listitem: สินค้า
+    - listitem: ออเดอร์
+    - listitem: ลูกค้า
+    - listitem: รายงาน
+    - listitem: การตั้งค่า
+    - listitem:
+      - link "โปรไฟล์บริษัท":
+        - /url: /companies/VNgInLfgga/settings/profile
+    - listitem:
+      - link "การสั่งซื้อ":
+        - /url: /companies/VNgInLfgga/settings/order
+    - listitem:
+      - link "จัดการผู้ใช้งาน":
+        - /url: /companies/VNgInLfgga/settings/user-management
+    - listitem:
+      - link "การเรียกเก็บเงิน":
+        - /url: /companies/VNgInLfgga/settings/billing
+- navigation:
+  - link:
+    - /url: /
+    - img
+  - button
+  - text: ARINCARE SHOP (For Test)
+  - button "th / en"
+  - button "Arincare":
+    - img "Arincare"
+- main:
+  - navigation: โปรไฟล์บริษัท
+  - text: โลโก้บริษัท
+  - img "ARINCARE SHOP (For Test)"
+  - button "อัพโหลด"
+  - text: (ขนาดของรูปภาพที่แนะนำ 240x240 pixels)
+  - checkbox "ร้านนี้ทำ Auto GR" [checked]
+  - text: ข้อมูลติดต่อ
+  - textbox "ชื่อบริษัท": ARINCARE SHOP (For Test)
+  - textbox "ชื่อสถานที่"
+  - textbox "ที่อยู่ 1": "101"
+  - textbox "ที่อยู่ 2"
+  - combobox:
+    - text: กรุงเทพมหานคร
+    - textbox "จังหวัด"
+  - combobox:
+    - text: เขตพระโขนง
+    - textbox "เขต/อำเภอ"
+  - combobox:
+    - text: พระโขนง
+    - textbox "แขวง/ตำบล"
+  - textbox "รหัสไปรษณีย์": "10110"
+  - textbox "หมายเลขโทรศัพท์"
+  - textbox "หมายเลขแฟกซ์"
+  - textbox "อีเมล"
+  - text: ข้อมูลภาษี
+  - textbox "เลขประจำตัวผู้เสียภาษี"
+  - spinbutton "ภาษีมูลค่าเพิ่ม": "7"
+  - text: "%"
+  - combobox:
+    - text: ราคารวมภาษีแล้ว
+    - textbox "วิธีคิดภาษี"
+  - button "รีเซ็ต"
+  - button "บันทึก"

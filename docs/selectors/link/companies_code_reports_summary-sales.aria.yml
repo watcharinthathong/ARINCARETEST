@@ -1,0 +1,107 @@
+- complementary:
+  - list:
+    - listitem:
+      - link "แผงควบคุม":
+        - /url: /companies/VNgInLfgga/
+    - listitem: สินค้า
+    - listitem: ออเดอร์
+    - listitem: ลูกค้า
+    - listitem: รายงาน
+    - listitem: การตั้งค่า
+- navigation:
+  - link:
+    - /url: /
+    - img
+  - button
+  - text: ARINCARE SHOP (For Test)
+  - button "th / en"
+  - button "Arincare":
+    - img "Arincare"
+- main:
+  - navigation: รายงานยอดจัดจำหน่าย
+  - combobox:
+    - text: "2026"
+    - textbox "ปี"
+  - button "ค้นหา"
+  - table:
+    - rowgroup:
+      - row "# Sales ค่าบริการ Total orders":
+        - columnheader "#"
+        - columnheader "Sales"
+        - columnheader "ค่าบริการ"
+        - columnheader "Total orders"
+      - row:
+        - columnheader
+    - rowgroup:
+      - row "ธันวาคม 2026 20480.10 1077.90 11":
+        - cell "ธันวาคม 2026"
+        - cell "20480.10"
+        - cell "1077.90"
+        - cell "11"
+      - row "พฤศจิกายน 2026 31301.65 1647.45 7":
+        - cell "พฤศจิกายน 2026"
+        - cell "31301.65"
+        - cell "1647.45"
+        - cell "7"
+      - row "ตุลาคม 2026 49079.85 2583.15 3":
+        - cell "ตุลาคม 2026"
+        - cell "49079.85"
+        - cell "2583.15"
+        - cell "3"
+      - row "กันยายน 2026 529329.78 27859.46 13":
+        - cell "กันยายน 2026"
+        - cell "529329.78"
+        - cell "27859.46"
+        - cell "13"
+      - row "สิงหาคม 2026 1900.95 100.05 1":
+        - cell "สิงหาคม 2026"
+        - cell "1900.95"
+        - cell "100.05"
+        - cell "1"
+      - row "กรกฎาคม 2026 121198.15 6378.85 5":
+        - cell "กรกฎาคม 2026"
+        - cell "121198.15"
+        - cell "6378.85"
+        - cell "5"
+      - row "มิถุนายน 2026 584002.05 30736.95 3":
+        - cell "มิถุนายน 2026"
+        - cell "584002.05"
+        - cell "30736.95"
+        - cell "3"
+      - row "พฤษภาคม 2026 83889.37 4415.23 6":
+        - cell "พฤษภาคม 2026"
+        - cell "83889.37"
+        - cell "4415.23"
+        - cell "6"
+      - row "เมษายน 2026 0.00 0.00 0":
+        - cell "เมษายน 2026"
+        - cell "0.00"
+        - cell "0.00"
+        - cell "0"
+      - row "มีนาคม 2026 3647.05 191.95 2":
+        - cell "มีนาคม 2026"
+        - cell "3647.05"
+        - cell "191.95"
+        - cell "2"
+      - row "กุมภาพันธ์ 2026 758915.03 39942.90 28":
+        - cell "กุมภาพันธ์ 2026"
+        - cell "758915.03"
+        - cell "39942.90"
+        - cell "28"
+      - row "มกราคม 2026 37313.65 1963.88 13":
+        - cell "มกราคม 2026"
+        - cell "37313.65"
+        - cell "1963.88"
+        - cell "13"
+    - rowgroup:
+      - row "พิมพ์รายงาน บันทึกเป็น Excel 1":
+        - cell "พิมพ์รายงาน บันทึกเป็น Excel 1":
+          - button "พิมพ์รายงาน"
+          - button "บันทึกเป็น Excel"
+          - list:
+            - listitem:
+              - button
+            - listitem:
+              - button "1"
+            - listitem:
+              - button

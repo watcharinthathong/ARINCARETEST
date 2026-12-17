@@ -1,0 +1,103 @@
+- complementary:
+  - list:
+    - listitem:
+      - link "แผงควบคุม":
+        - /url: /companies/VNgInLfgga/
+    - listitem: สินค้า
+    - listitem: ออเดอร์
+    - listitem: ลูกค้า
+    - listitem: รายงาน
+    - listitem:
+      - link "รายงานออเดอร์":
+        - /url: /companies/VNgInLfgga/reports/order
+    - listitem:
+      - link "รายงานสรุปการขายสินค้า":
+        - /url: /companies/VNgInLfgga/reports/sales-summary-report
+    - listitem:
+      - link "รายงานความเคลื่อนไหวสินค้ารายตัว":
+        - /url: /companies/VNgInLfgga/reports/product-movement
+    - listitem:
+      - link "รายงานลูกค้า":
+        - /url: /companies/VNgInLfgga/reports/customer
+    - listitem:
+      - link "รายงานลูกหนี้คงค้าง":
+        - /url: /companies/VNgInLfgga/reports/account-receivable
+    - listitem:
+      - link "รายงานยอดจัดจำหน่าย":
+        - /url: /companies/VNgInLfgga/reports/summary-sales
+    - listitem: การตั้งค่า
+- navigation:
+  - link:
+    - /url: /
+    - img
+  - button
+  - text: ARINCARE SHOP (For Test)
+  - button "th / en"
+  - button "Arincare":
+    - img "Arincare"
+- main:
+  - navigation: รายงานลูกค้า
+  - textbox "ชื่อหรือรหัสของลูกค้า"
+  - button "ค้นหา"
+  - table:
+    - rowgroup:
+      - row "Customer ID Company name Contact Phone number Email Total completed orders Pending orders Last order":
+        - columnheader "Customer ID"
+        - columnheader "Company name"
+        - columnheader "Contact"
+        - columnheader "Phone number"
+        - columnheader "Email"
+        - columnheader "Total completed orders"
+        - columnheader "Pending orders"
+        - columnheader "Last order"
+      - row:
+        - columnheader
+    - rowgroup:
+      - row "LC2100020 Arincare Pharmacy ARINCARE 021234567 teera.arincare@gmail.com 0 0 2021-12-13":
+        - cell "LC2100020"
+        - cell "Arincare Pharmacy"
+        - cell "ARINCARE"
+        - cell "021234567"
+        - cell "teera.arincare@gmail.com"
+        - cell "0"
+        - cell "0"
+        - cell "2021-12-13"
+      - row "LC2000018 บริษัทของฉัน Thanapon - thanapon.arincare@gmail.com 3 0 2020-11-20":
+        - cell "LC2000018"
+        - cell "บริษัทของฉัน"
+        - cell "Thanapon"
+        - cell "-"
+        - cell "thanapon.arincare@gmail.com"
+        - cell "3"
+        - cell "0"
+        - cell "2020-11-20"
+      - row "LC2000017 บริษัทของนิค Customer A 027777777 markscustomer@gmail.com 6 0 2020-11-19":
+        - cell "LC2000017"
+        - cell "บริษัทของนิค"
+        - cell "Customer A"
+        - cell "027777777"
+        - cell "markscustomer@gmail.com"
+        - cell "6"
+        - cell "0"
+        - cell "2020-11-19"
+      - row "LC2100019 Ratthanan Pharmacy รัฐนันท์ - ratthanan.arincare@gmail.com 0 0 2021-01-04":
+        - cell "LC2100019"
+        - cell "Ratthanan Pharmacy"
+        - cell "รัฐนันท์"
+        - cell "-"
+        - cell "ratthanan.arincare@gmail.com"
+        - cell "0"
+        - cell "0"
+        - cell "2021-01-04"
+    - rowgroup:
+      - row "พิมพ์รายงาน บันทึกเป็น Excel 1":
+        - cell "พิมพ์รายงาน บันทึกเป็น Excel 1":
+          - button "พิมพ์รายงาน"
+          - button "บันทึกเป็น Excel"
+          - list:
+            - listitem:
+              - button
+            - listitem:
+              - button "1"
+            - listitem:
+              - button

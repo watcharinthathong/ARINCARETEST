@@ -1,0 +1,29 @@
+- complementary:
+  - list:
+    - listitem:
+      - link "แผงควบคุม":
+        - /url: /companies/VNgInLfgga/
+    - listitem: สินค้า
+    - listitem: ออเดอร์
+    - listitem: ลูกค้า
+    - listitem: รายงาน
+    - listitem: การตั้งค่า
+- navigation:
+  - link:
+    - /url: /
+    - img
+  - button
+  - text: ARINCARE SHOP (For Test)
+  - button "th / en"
+  - button "Arincare":
+    - img "Arincare"
+- main:
+  - navigation: แผงควบคุม
+  - text: จำนวนออเดอร์ที่ Accepted แล้วของเดือนปัจจุบัน 0 จำนวนออเดอร์ที่ Completed แล้วของเดือนปัจจุบัน 0
+  - combobox:
+    - text: ปีปัจจุบัน
+    - textbox
+  - navigation: ปริมาณออเดอร์
+  - separator
+  - navigation: รายได้
+  - separator

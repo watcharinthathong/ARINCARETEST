@@ -1,0 +1,102 @@
+- complementary:
+  - list:
+    - listitem:
+      - link "แผงควบคุม":
+        - /url: /companies/VNgInLfgga/
+    - listitem: สินค้า
+    - listitem:
+      - link "แคตตาล็อกสินค้า":
+        - /url: /companies/VNgInLfgga/product/catalog
+    - listitem:
+      - link "เพิ่มสินค้าใหม่":
+        - /url: /companies/VNgInLfgga/product/new
+    - listitem:
+      - link "รายการโปรโมชั่น":
+        - /url: /companies/VNgInLfgga/product/promotion/list
+    - listitem:
+      - link "สร้างโปรโมชั่น":
+        - /url: /companies/VNgInLfgga/product/promotion/create
+    - listitem:
+      - link "จัดกลุ่มข้อมูลสินค้า":
+        - /url: /companies/VNgInLfgga/catalog-group/list
+    - listitem: ออเดอร์
+    - listitem: ลูกค้า
+    - listitem: รายงาน
+    - listitem: การตั้งค่า
+- navigation:
+  - link:
+    - /url: /
+    - img
+  - button
+  - text: ARINCARE SHOP (For Test)
+  - button "th / en"
+  - button "Arincare":
+    - img "Arincare"
+- main:
+  - navigation: สร้างโปรโมชั่น
+  - text: 1 เลือกประเภทโปรโมชั่น
+  - separator
+  - text: 2 เพิ่มข้อมูลรายละเอียด
+  - navigation: เลือกประเภทโปรโมชั่น
+  - separator
+  - text: โปรโมชั่นสำหรับทั้งออเดอร์ (Order promotion)
+  - table:
+    - rowgroup:
+      - 'row ": Not sorted. Promotion name: Not sorted. Description and examples: Not sorted."':
+        - 'columnheader ": Not sorted."'
+        - 'columnheader "Promotion name: Not sorted."': Promotion name
+        - 'columnheader "Description and examples: Not sorted."': Description and examples
+      - row:
+        - columnheader
+    - rowgroup:
+      - row "Discount ส่วนลดทั้งออเดอร์ กำหนดส่วนลดเป็น % หรือจำนวนเงิน สำหรับการสั่งซื้อที่ครบตามจำนวนมูลค่าที่กำหนดไว้ เช่น \"ซื้อครบ 1,000 บาท ได้ส่วนลด 5% หรือ 50 บาท\" ทันที":
+        - cell:
+          - radiogroup:
+            - radio
+        - cell "Discount ส่วนลดทั้งออเดอร์"
+        - cell "กำหนดส่วนลดเป็น % หรือจำนวนเงิน สำหรับการสั่งซื้อที่ครบตามจำนวนมูลค่าที่กำหนดไว้ เช่น \"ซื้อครบ 1,000 บาท ได้ส่วนลด 5% หรือ 50 บาท\" ทันที"
+      - row "แถมสินค้าสำหรับการสั่งซื้อทุกออเดอร์ การแถมสินค้าให้กับทุกออเดอร์ที่ซื้อครบตามจำนวนมูลค่าที่กำหนดไว้ เช่น \"ซื้อครบ 1,000 บาท รับฟรีทันทีสินค้า A จำนวน 1 ชิ้น\"":
+        - cell:
+          - radiogroup:
+            - radio
+        - cell "แถมสินค้าสำหรับการสั่งซื้อทุกออเดอร์"
+        - cell "การแถมสินค้าให้กับทุกออเดอร์ที่ซื้อครบตามจำนวนมูลค่าที่กำหนดไว้ เช่น \"ซื้อครบ 1,000 บาท รับฟรีทันทีสินค้า A จำนวน 1 ชิ้น\""
+  - text: โปรโมชั่นสำหรับการซื้อสินค้ารายตัว (Product promotion)
+  - table:
+    - rowgroup:
+      - 'row ": Not sorted. Promotion name: Not sorted. Description and examples: Not sorted."':
+        - 'columnheader ": Not sorted."'
+        - 'columnheader "Promotion name: Not sorted."': Promotion name
+        - 'columnheader "Description and examples: Not sorted."': Description and examples
+      - row:
+        - columnheader
+    - rowgroup:
+      - row "Discount ส่วนลดสินค้ารายตัว กำหนดส่วนลดเป็น % สำหรับการสั่งซื้อสินค้าเป็นรายชิ้นตามจำนวนที่กำหนดไว้ เช่น \"ซื้อสินค้า A ครบ 12 ชิ้น ได้ส่วนลดเพิ่ม 5%\" ทันที การลดนี้เป็นการลดก่อนคำนวนภาษี":
+        - cell:
+          - radiogroup:
+            - radio
+        - cell "Discount ส่วนลดสินค้ารายตัว"
+        - cell "กำหนดส่วนลดเป็น % สำหรับการสั่งซื้อสินค้าเป็นรายชิ้นตามจำนวนที่กำหนดไว้ เช่น \"ซื้อสินค้า A ครบ 12 ชิ้น ได้ส่วนลดเพิ่ม 5%\" ทันที การลดนี้เป็นการลดก่อนคำนวนภาษี"
+      - row "แถมสินค้าสำหรับการสั่งซื้อสินค้ารายตัว การแถมสินค้าให้กับเมื่อซื้อสินค้าที่กำหนดไว้ตามจำนวนที่กำหนดไว้ เช่น \"ซื้อสินค้า A ครบ 12 ชิ้น รับฟรีทันทีสินค้า B จำนวน 1 ชิ้น\"":
+        - cell:
+          - radiogroup:
+            - radio
+        - cell "แถมสินค้าสำหรับการสั่งซื้อสินค้ารายตัว"
+        - cell "การแถมสินค้าให้กับเมื่อซื้อสินค้าที่กำหนดไว้ตามจำนวนที่กำหนดไว้ เช่น \"ซื้อสินค้า A ครบ 12 ชิ้น รับฟรีทันทีสินค้า B จำนวน 1 ชิ้น\""
+  - text: โปรโมชั่นแบบจัดกลุ่มสินค้า (Product combination promotion)
+  - table:
+    - rowgroup:
+      - 'row ": Not sorted. Promotion name: Not sorted. Description and examples: Not sorted."':
+        - 'columnheader ": Not sorted."'
+        - 'columnheader "Promotion name: Not sorted."': Promotion name
+        - 'columnheader "Description and examples: Not sorted."': Description and examples
+      - row:
+        - columnheader
+    - rowgroup:
+      - row "แถมสินค้าเมื่อซื้อคละรายการ ลูกค้าซื้อสินค้าใดก็ได้ในกลุ่มที่กำหนด คละกันให้ครบยอด และสามารถตั้งค่าให้มี \"สินค้าบังคับซื้อ (Mandatory)\" รวมอยู่ด้วยได้":
+        - cell:
+          - radiogroup:
+            - radio
+        - cell "แถมสินค้าเมื่อซื้อคละรายการ"
+        - cell "ลูกค้าซื้อสินค้าใดก็ได้ในกลุ่มที่กำหนด คละกันให้ครบยอด และสามารถตั้งค่าให้มี \"สินค้าบังคับซื้อ (Mandatory)\" รวมอยู่ด้วยได้"
+  - button "ถัดไป" [disabled]

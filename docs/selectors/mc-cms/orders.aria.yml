@@ -1,0 +1,84 @@
+- img
+- link "Home":
+  - /url: /
+- link "Encounter New":
+  - /url: /encounter/new
+- link "Encounter Consulting":
+  - /url: /encounter
+- link "Order List":
+  - /url: /orders
+- link "Medication Management":
+  - /url: /medication-management
+- text: Ratthanan
+- img
+- img
+- heading "Order List" [level=2]
+- text: ตัวกรองหารายการ ตั้งเเต่วันที่
+- textbox: 2026-12-17
+- text: ถึง
+- textbox: 2026-12-17
+- text: ผู้รับผิดชอบ
+- combobox:
+  - option "เภสัชกร" [selected]
+  - option "Ratthanan Nalintasnai"
+  - option "กันตพงษ์ ตุลสุข"
+  - option "Narinrit Jitkati"
+  - option "virinya arincare"
+  - option "virinya arincare"
+  - option "sakoontala arincare"
+- text: สถานะออเดอร์
+- combobox:
+  - option "สถานะ" [selected]
+  - option "แบบร่าง"
+  - option "รอสั่งซื้อ"
+  - option "รอชำระเงิน"
+  - option "รอตรวจสอบการชำระ"
+  - option "ชำระเงินเเล้ว / รอร้านยารับออเดอร์"
+  - option "ร้านยารับออเดอร์เเล้ว"
+  - option "ร้านยาจ่ายยาแล้ว"
+  - option "ร้านยาปฎิเสธออเดอร์"
+  - option "ร้านยาปฎิเสธออเดอร์"
+  - option "เภสัชปฎิเสธออเดอร์"
+- text: สถานะการจัดส่ง
+- combobox:
+  - option "สถานะ" [selected]
+  - option "คนขับกำลังไปรับพัสดุ"
+  - option "ยกเลิกออเดอร์"
+  - option "ยืนยันคำสั่ง"
+  - option "คนไข้ได้รับของแล้ว"
+  - option
+  - option "คนขับใกล้ถึงผู้รับ"
+  - option "คนขับใกล้ถึงร้าน"
+  - option "อยู่ระหว่างขนส่ง"
+  - option "เรียกรถไม่สำเร็จ"
+  - option "เรียกรถอีกครั้ง"
+  - option "กำลังหาคนขับ"
+  - option "เรียกรถไม่สำเร็จ"
+- text: ประเภทลูกค้า
+- combobox:
+  - option "ประเภท" [selected]
+  - option "ประกัน"
+  - option "ทั่วไป"
+  - option "มาจาก Teleconsult"
+- 'textbox "ค้นหา: เลขที่สั่งซื้อ / เบอร์โทร"'
+- button "Reset"
+- button "ค้นหา"
+- table:
+  - rowgroup:
+    - row "วันที่ เวลา เลขที่สั่งซื้อ ประเภทลูกค้า ชื่อคนไข้ ยอดชำระ สถานะออเดอร์ สถานะการจัดส่ง":
+      - columnheader "วันที่"
+      - columnheader "เวลา"
+      - columnheader "เลขที่สั่งซื้อ"
+      - columnheader "ประเภทลูกค้า"
+      - columnheader "ชื่อคนไข้"
+      - columnheader "ยอดชำระ"
+      - columnheader "สถานะออเดอร์"
+      - columnheader "สถานะการจัดส่ง"
+      - columnheader
+  - rowgroup:
+    - row "ไม่พบออเดอร์":
+      - cell "ไม่พบออเดอร์"
+- button "รับเคสช่องทาง Chat" [disabled]:
+  - text: รับเคสช่องทาง Chat
+  - img
+- button "-"

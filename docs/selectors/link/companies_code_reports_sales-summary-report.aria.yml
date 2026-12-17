@@ -1,0 +1,179 @@
+- complementary:
+  - list:
+    - listitem:
+      - link "แผงควบคุม":
+        - /url: /companies/VNgInLfgga/
+    - listitem: สินค้า
+    - listitem: ออเดอร์
+    - listitem: ลูกค้า
+    - listitem: รายงาน
+    - listitem:
+      - link "รายงานออเดอร์":
+        - /url: /companies/VNgInLfgga/reports/order
+    - listitem:
+      - link "รายงานสรุปการขายสินค้า":
+        - /url: /companies/VNgInLfgga/reports/sales-summary-report
+    - listitem:
+      - link "รายงานความเคลื่อนไหวสินค้ารายตัว":
+        - /url: /companies/VNgInLfgga/reports/product-movement
+    - listitem:
+      - link "รายงานลูกค้า":
+        - /url: /companies/VNgInLfgga/reports/customer
+    - listitem:
+      - link "รายงานลูกหนี้คงค้าง":
+        - /url: /companies/VNgInLfgga/reports/account-receivable
+    - listitem:
+      - link "รายงานยอดจัดจำหน่าย":
+        - /url: /companies/VNgInLfgga/reports/summary-sales
+    - listitem: การตั้งค่า
+- navigation:
+  - link:
+    - /url: /
+    - img
+  - button
+  - text: ARINCARE SHOP (For Test)
+  - button "th / en"
+  - button "Arincare":
+    - img "Arincare"
+- main:
+  - navigation: รายงานสรุปการขายสินค้า
+  - text: ค้นหา
+  - textbox "เลขที่ออเดอร์ ชื่อเจ้าหนี้"
+  - textbox "ตั้งแต่วันที่": 2026-12-17
+  - textbox "ถึงวันที่": 2026-12-17
+  - combobox:
+    - text: ทั้งหมด
+    - textbox "สถานะออเดอร์"
+  - combobox:
+    - text: ทั้งหมด
+    - textbox "สถานะออเดอร์"
+  - button "ค้นหา"
+  - table:
+    - rowgroup:
+      - row "Order reference PCO Number Products Name Price Quantity Unit Line discount Average Order discount Total after Product discount":
+        - columnheader "Order reference"
+        - columnheader "PCO Number"
+        - columnheader "Products Name"
+        - columnheader "Price"
+        - columnheader "Quantity"
+        - columnheader "Unit"
+        - columnheader "Line discount"
+        - columnheader "Average Order discount"
+        - columnheader "Total after Product discount"
+      - row:
+        - columnheader
+    - rowgroup:
+      - row "OR-261217-0022 PCO12293 เยลลี่นอนหลับ 39.00 3 กระปุก 0.00 0.00 117.00":
+        - cell "OR-261217-0022"
+        - cell "PCO12293"
+        - cell "เยลลี่นอนหลับ"
+        - cell "39.00"
+        - cell "3"
+        - cell "กระปุก"
+        - cell "0.00"
+        - cell "0.00"
+        - cell "117.00"
+      - row "OR-261217-0022 PCO12251 PROPRANOLOL GPO 10 MG TABLETS 10'S 242.00 4 แผง 0.00 0.00 968.00":
+        - cell "OR-261217-0022"
+        - cell "PCO12251"
+        - cell "PROPRANOLOL GPO 10 MG TABLETS 10'S"
+        - cell "242.00"
+        - cell "4"
+        - cell "แผง"
+        - cell "0.00"
+        - cell "0.00"
+        - cell "968.00"
+      - row "OR-261217-0018 PCO00014 PEPPERMINT FIELD INHALER 2 ML 512.00 3 ซอง 0.00 0.00 1,536.00":
+        - cell "OR-261217-0018"
+        - cell "PCO00014"
+        - cell "PEPPERMINT FIELD INHALER 2 ML"
+        - cell "512.00"
+        - cell "3"
+        - cell "ซอง"
+        - cell "0.00"
+        - cell "0.00"
+        - cell "1,536.00"
+      - row "OR-261217-0018 PCO00182 PONSTAN 500 MG TABLETS 10'S 1.00 600 แผง 0.00 0.00 600.00":
+        - cell "OR-261217-0018"
+        - cell "PCO00182"
+        - cell "PONSTAN 500 MG TABLETS 10'S"
+        - cell "1.00"
+        - cell "600"
+        - cell "แผง"
+        - cell "0.00"
+        - cell "0.00"
+        - cell "600.00"
+      - row "MOR-261217-0006 PCO00014 PEPPERMINT FIELD INHALER 2 ML 512.00 3 ซอง 0.00 0.00 1,536.00":
+        - cell "MOR-261217-0006"
+        - cell "PCO00014"
+        - cell "PEPPERMINT FIELD INHALER 2 ML"
+        - cell "512.00"
+        - cell "3"
+        - cell "ซอง"
+        - cell "0.00"
+        - cell "0.00"
+        - cell "1,536.00"
+      - row "MOR-261217-0006 PCO12288 Postinor (โพสตินอร์) 55.00 9 กล่อง 0.00 0.00 495.00":
+        - cell "MOR-261217-0006"
+        - cell "PCO12288"
+        - cell "Postinor (โพสตินอร์)"
+        - cell "55.00"
+        - cell "9"
+        - cell "กล่อง"
+        - cell "0.00"
+        - cell "0.00"
+        - cell "495.00"
+      - row "OR-261217-0017 PCO00014 PEPPERMINT FIELD INHALER 2 ML 512.00 3 ซอง 0.00 0.00 1,536.00":
+        - cell "OR-261217-0017"
+        - cell "PCO00014"
+        - cell "PEPPERMINT FIELD INHALER 2 ML"
+        - cell "512.00"
+        - cell "3"
+        - cell "ซอง"
+        - cell "0.00"
+        - cell "0.00"
+        - cell "1,536.00"
+      - row "OR-261217-0017 PCO00182 PONSTAN 500 MG TABLETS 10'S 1.00 600 แผง 0.00 0.00 600.00":
+        - cell "OR-261217-0017"
+        - cell "PCO00182"
+        - cell "PONSTAN 500 MG TABLETS 10'S"
+        - cell "1.00"
+        - cell "600"
+        - cell "แผง"
+        - cell "0.00"
+        - cell "0.00"
+        - cell "600.00"
+      - row "MOR-261217-0005 PCO00014 PEPPERMINT FIELD INHALER 2 ML 512.00 3 ซอง 0.00 0.00 1,536.00":
+        - cell "MOR-261217-0005"
+        - cell "PCO00014"
+        - cell "PEPPERMINT FIELD INHALER 2 ML"
+        - cell "512.00"
+        - cell "3"
+        - cell "ซอง"
+        - cell "0.00"
+        - cell "0.00"
+        - cell "1,536.00"
+      - row "MOR-261217-0005 PCO12288 Postinor (โพสตินอร์) 55.00 9 กล่อง 0.00 0.00 495.00":
+        - cell "MOR-261217-0005"
+        - cell "PCO12288"
+        - cell "Postinor (โพสตินอร์)"
+        - cell "55.00"
+        - cell "9"
+        - cell "กล่อง"
+        - cell "0.00"
+        - cell "0.00"
+        - cell "495.00"
+    - rowgroup:
+      - row "พิมพ์รายงาน บันทึกเป็น Excel 1 2":
+        - cell "พิมพ์รายงาน บันทึกเป็น Excel 1 2":
+          - button "พิมพ์รายงาน"
+          - button "บันทึกเป็น Excel"
+          - list:
+            - listitem:
+              - button
+            - listitem:
+              - button "1"
+            - listitem:
+              - button "2"
+            - listitem:
+              - button

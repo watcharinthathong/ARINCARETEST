@@ -1,0 +1,87 @@
+- complementary:
+  - list:
+    - listitem:
+      - link "แผงควบคุม":
+        - /url: /companies/VNgInLfgga/
+    - listitem: สินค้า
+    - listitem: ออเดอร์
+    - listitem: ลูกค้า
+    - listitem:
+      - link "รายชื่อลูกค้า":
+        - /url: /companies/VNgInLfgga/customers/list
+    - listitem: รายงาน
+    - listitem: การตั้งค่า
+- navigation:
+  - link:
+    - /url: /
+    - img
+  - button
+  - text: ARINCARE SHOP (For Test)
+  - button "th / en"
+  - button "Arincare":
+    - img "Arincare"
+- main:
+  - navigation: รายชื่อลูกค้า
+  - textbox "ชื่อหรือรหัสของลูกค้า"
+  - button "ค้นหา"
+  - table:
+    - rowgroup:
+      - 'row "Reference code: Not sorted. Company name: Not sorted. Contact: Not sorted. Phone number: Not sorted. Email: Not sorted. Last order: Not sorted. Total orders: Not sorted. : Not sorted."':
+        - 'columnheader "Reference code: Not sorted."': Reference code
+        - 'columnheader "Company name: Not sorted."': Company name
+        - 'columnheader "Contact: Not sorted."': Contact
+        - 'columnheader "Phone number: Not sorted."': Phone number
+        - 'columnheader "Email: Not sorted."': Email
+        - 'columnheader "Last order: Not sorted."': Last order
+        - 'columnheader "Total orders: Not sorted."': Total orders
+        - 'columnheader ": Not sorted."'
+      - row:
+        - columnheader
+    - rowgroup:
+      - row "LC2100020 Arincare Pharmacy ARINCARE 021234567 teera.arincare@gmail.com 2021-12-13 0 แก้ไข":
+        - cell "LC2100020"
+        - cell "Arincare Pharmacy"
+        - cell "ARINCARE"
+        - cell "021234567"
+        - cell "teera.arincare@gmail.com"
+        - cell "2021-12-13"
+        - cell "0"
+        - cell "แก้ไข":
+          - button "แก้ไข"
+      - row "LC2000018 บริษัทของฉัน Thanapon - thanapon.arincare@gmail.com 2020-11-20 3 แก้ไข":
+        - cell "LC2000018"
+        - cell "บริษัทของฉัน"
+        - cell "Thanapon"
+        - cell "-"
+        - cell "thanapon.arincare@gmail.com"
+        - cell "2020-11-20"
+        - cell "3"
+        - cell "แก้ไข":
+          - button "แก้ไข"
+      - row "LC2000017 บริษัทของนิค Customer A 027777777 markscustomer@gmail.com 2020-11-19 6 แก้ไข":
+        - cell "LC2000017"
+        - cell "บริษัทของนิค"
+        - cell "Customer A"
+        - cell "027777777"
+        - cell "markscustomer@gmail.com"
+        - cell "2020-11-19"
+        - cell "6"
+        - cell "แก้ไข":
+          - button "แก้ไข"
+      - row "LC2100019 Ratthanan Pharmacy รัฐนันท์ - ratthanan.arincare@gmail.com 2021-01-04 0 แก้ไข":
+        - cell "LC2100019"
+        - cell "Ratthanan Pharmacy"
+        - cell "รัฐนันท์"
+        - cell "-"
+        - cell "ratthanan.arincare@gmail.com"
+        - cell "2021-01-04"
+        - cell "0"
+        - cell "แก้ไข":
+          - button "แก้ไข"
+  - list:
+    - listitem:
+      - button
+    - listitem:
+      - button "1"
+    - listitem:
+      - button

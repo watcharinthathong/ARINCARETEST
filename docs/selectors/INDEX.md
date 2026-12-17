@@ -17,10 +17,14 @@
 | admin-stg | [ผู้ใช้/สิทธิ์/บริษัท/สินค้า/popup/package/OCR](admin/master-users-products/README.md) | 46 (รวมแท็บ) | 17/12/2026 |
 | admin-stg | [ข้อมูลหลัก/import/อื่น ๆ](admin/master-data/README.md) | 42 (รวมแท็บ) | 17/12/2026 |
 | pos-stg | [หน้าขาย + modal](pos/README.md) | 11 หน้าจอ (หน้าหลัก, บิล, สมัครสมาชิก 2 แบบ, คูปอง, บริการอื่นๆ, จัดส่ง, ประวัติ) | 17/12/2026 |
+| link-stg (ArinLink/MedEx ผู้ขาย) | [สินค้า/ออเดอร์/ลูกค้า/รายงาน/ตั้งค่า](link/README.md) | 19 (รวมหน้าแก้ไขสินค้า) | 17/12/2026 |
+| mc-cms-demo | [encounter/orders/ยา](mc-cms/README.md) | 5 | 17/12/2026 |
 
 admin-stg ตรวจ DB ระดับทั้งระบบ 161 ตาราง (arinlink, คูปอง, popup, role, ข้อมูลหลัก, integrations ฯลฯ) — การเปิดหน้าไม่ได้สร้าง/แก้ข้อมูล (แถวที่เพิ่มระหว่างรันเป็นออเดอร์ MedEx ของคนอื่นที่สร้างทั้งวัน)
 
 pos-stg เก็บแบบกดตามลำดับ (ไม่ได้กดชำระเงิน/ลบ/คืนบิล) ตรวจ DB ร้าน 1469 แล้วไม่เปลี่ยน รายละเอียดอยู่ใน [pos/README](pos/README.md)
+
+link-stg ใช้บริษัท ARINCARE SHOP (For Test) ตรวจ DB ทั้งระบบ 161 ตาราง (รวม link_catalogs/promotions/link_orders) + ร้าน 1469 ก่อน/หลังไม่เปลี่ยน
 
 ## สังเกตจากการเก็บ admin-stg
 - `/reports/sellno-active` เด้งไป `/products` เองทุกครั้ง — ไม่ได้เก็บ

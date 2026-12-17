@@ -1,0 +1,216 @@
+- complementary:
+  - list:
+    - listitem:
+      - link "แผงควบคุม":
+        - /url: /companies/VNgInLfgga/
+    - listitem: สินค้า
+    - listitem:
+      - link "แคตตาล็อกสินค้า":
+        - /url: /companies/VNgInLfgga/product/catalog
+    - listitem:
+      - link "เพิ่มสินค้าใหม่":
+        - /url: /companies/VNgInLfgga/product/new
+    - listitem:
+      - link "รายการโปรโมชั่น":
+        - /url: /companies/VNgInLfgga/product/promotion/list
+    - listitem:
+      - link "สร้างโปรโมชั่น":
+        - /url: /companies/VNgInLfgga/product/promotion/create
+    - listitem:
+      - link "จัดกลุ่มข้อมูลสินค้า":
+        - /url: /companies/VNgInLfgga/catalog-group/list
+    - listitem: ออเดอร์
+    - listitem: ลูกค้า
+    - listitem: รายงาน
+    - listitem: การตั้งค่า
+- navigation:
+  - link:
+    - /url: /
+    - img
+  - button
+  - text: ARINCARE SHOP (For Test)
+  - button "th / en"
+  - button "Arincare":
+    - img "Arincare"
+- main:
+  - navigation: รายการโปรโมชั่น
+  - combobox "สินค้า"
+  - combobox "สินค้าแถม"
+  - combobox "ประเภทโปรโมชั่น"
+  - combobox:
+    - text: ทั้งหมด
+    - textbox "สถานะ"
+  - button "ค้นหา"
+  - textbox "เริ่มต้น":
+    - /placeholder: YYYY-MM-DD
+  - textbox "สิ้นสุด":
+    - /placeholder: YYYY-MM-DD
+  - combobox:
+    - text: ทั้งหมด
+    - textbox "สถานะช่วงเวลาโปรโมชั่น"
+  - table:
+    - rowgroup:
+      - 'row "Create date: Not sorted. Name: Not sorted. Promotion code: Not sorted. Promotion type: Not sorted. From date: Not sorted. Expire date: Not sorted. Status: Not sorted. Active: Not sorted. : Not sorted."':
+        - 'columnheader "Create date: Not sorted."': Create date
+        - 'columnheader "Name: Not sorted."': Name
+        - 'columnheader "Promotion code: Not sorted."': Promotion code
+        - 'columnheader "Promotion type: Not sorted."': Promotion type
+        - 'columnheader "From date: Not sorted."': From date
+        - 'columnheader "Expire date: Not sorted."': Expire date
+        - 'columnheader "Status: Not sorted."': Status
+        - 'columnheader "Active: Not sorted."': Active
+        - 'columnheader ": Not sorted."'
+      - row:
+        - columnheader
+    - rowgroup:
+      - row "2026-11-17 QA คละ สินค้ามีโปรโมชั่นของแถม 1 + TIFFY DEY TABLETS ทุก 1,000 แถม ยาแก้ไอ L.P. 120 มล. 1 ขวด (ขั้นบ QA-SHOP-COMBO-STEP โปรโมชั่นสินค้า 2026-11-17 2026-12-30 ดำเนินการอยู่ เปิดใช้งาน แก้ไข":
+        - cell "2026-11-17"
+        - cell "QA คละ สินค้ามีโปรโมชั่นของแถม 1 + TIFFY DEY TABLETS ทุก 1,000 แถม ยาแก้ไอ L.P. 120 มล. 1 ขวด (ขั้นบ"
+        - cell "QA-SHOP-COMBO-STEP"
+        - cell "โปรโมชั่นสินค้า"
+        - cell "2026-11-17"
+        - cell "2026-12-30"
+        - cell "ดำเนินการอยู่"
+        - cell "เปิดใช้งาน"
+        - cell "แก้ไข":
+          - button "แก้ไข"
+      - row "2026-11-17 QA คละ NAT-B (บังคับ) + REGENEZ ครบ 3,000 แถม PONSTAN 2 แผง + ยาแก้ไอ L.P. 60 มล. 1 ขวด QA-SHOP-COMBO-MAND โปรโมชั่นสินค้า 2026-11-17 2026-12-30 ดำเนินการอยู่ เปิดใช้งาน แก้ไข":
+        - cell "2026-11-17"
+        - cell "QA คละ NAT-B (บังคับ) + REGENEZ ครบ 3,000 แถม PONSTAN 2 แผง + ยาแก้ไอ L.P. 60 มล. 1 ขวด"
+        - cell "QA-SHOP-COMBO-MAND"
+        - cell "โปรโมชั่นสินค้า"
+        - cell "2026-11-17"
+        - cell "2026-12-30"
+        - cell "ดำเนินการอยู่"
+        - cell "เปิดใช้งาน"
+        - cell "แก้ไข":
+          - button "แก้ไข"
+      - row "2026-11-17 QA คละ DIANE + Fish Oil 30 ครบ 2,000 แถม CEE-500 1 กล่อง (ไม่มีบังคับซื้อ) QA-SHOP-COMBO-ANY โปรโมชั่นสินค้า 2026-11-17 2026-12-30 ดำเนินการอยู่ เปิดใช้งาน แก้ไข":
+        - cell "2026-11-17"
+        - cell "QA คละ DIANE + Fish Oil 30 ครบ 2,000 แถม CEE-500 1 กล่อง (ไม่มีบังคับซื้อ)"
+        - cell "QA-SHOP-COMBO-ANY"
+        - cell "โปรโมชั่นสินค้า"
+        - cell "2026-11-17"
+        - cell "2026-12-30"
+        - cell "ดำเนินการอยู่"
+        - cell "เปิดใช้งาน"
+        - cell "แก้ไข":
+          - button "แก้ไข"
+      - row "2026-11-17 QA ซื้อ NAT-C 150'S ครบ 5 กระปุก แถม PROPOLIZ PLUS KRACHAIKAO 2 ขวด QA-SHOP-NATC-FREE โปรโมชั่นสินค้า 2026-11-17 2026-12-30 ดำเนินการอยู่ เปิดใช้งาน แก้ไข":
+        - cell "2026-11-17"
+        - cell "QA ซื้อ NAT-C 150'S ครบ 5 กระปุก แถม PROPOLIZ PLUS KRACHAIKAO 2 ขวด"
+        - cell "QA-SHOP-NATC-FREE"
+        - cell "โปรโมชั่นสินค้า"
+        - cell "2026-11-17"
+        - cell "2026-12-30"
+        - cell "ดำเนินการอยู่"
+        - cell "เปิดใช้งาน"
+        - cell "แก้ไข":
+          - button "แก้ไข"
+      - row "2026-11-17 QA ซื้อ FISH OIL (MEGA) 100's ครบ 6 ขวด แถม MEGA GOGAZ 1 กระปุก QA-SHOP-FISHOIL-FREE โปรโมชั่นสินค้า 2026-11-17 2026-12-30 ดำเนินการอยู่ เปิดใช้งาน แก้ไข":
+        - cell "2026-11-17"
+        - cell "QA ซื้อ FISH OIL (MEGA) 100's ครบ 6 ขวด แถม MEGA GOGAZ 1 กระปุก"
+        - cell "QA-SHOP-FISHOIL-FREE"
+        - cell "โปรโมชั่นสินค้า"
+        - cell "2026-11-17"
+        - cell "2026-12-30"
+        - cell "ดำเนินการอยู่"
+        - cell "เปิดใช้งาน"
+        - cell "แก้ไข":
+          - button "แก้ไข"
+      - row "2026-11-17 QA ซื้อ GOFEN ครบ 10 แผง แถม MEGA ZIRIN 1 แผง QA-SHOP-GOFEN-FREE โปรโมชั่นสินค้า 2026-11-17 2026-12-30 ดำเนินการอยู่ เปิดใช้งาน แก้ไข":
+        - cell "2026-11-17"
+        - cell "QA ซื้อ GOFEN ครบ 10 แผง แถม MEGA ZIRIN 1 แผง"
+        - cell "QA-SHOP-GOFEN-FREE"
+        - cell "โปรโมชั่นสินค้า"
+        - cell "2026-11-17"
+        - cell "2026-12-30"
+        - cell "ดำเนินการอยู่"
+        - cell "เปิดใช้งาน"
+        - cell "แก้ไข":
+          - button "แก้ไข"
+      - row "2026-11-17 QA ซื้อ MUCLEAR ครบ 4 BX แถม PROPOLIZ PLUS EXTHERB SPRAY 1 ขวด QA-SHOP-MUCLEAR-FREE โปรโมชั่นสินค้า 2026-11-17 2026-12-30 ดำเนินการอยู่ เปิดใช้งาน แก้ไข":
+        - cell "2026-11-17"
+        - cell "QA ซื้อ MUCLEAR ครบ 4 BX แถม PROPOLIZ PLUS EXTHERB SPRAY 1 ขวด"
+        - cell "QA-SHOP-MUCLEAR-FREE"
+        - cell "โปรโมชั่นสินค้า"
+        - cell "2026-11-17"
+        - cell "2026-12-30"
+        - cell "ดำเนินการอยู่"
+        - cell "เปิดใช้งาน"
+        - cell "แก้ไข":
+          - button "แก้ไข"
+      - row "2026-11-17 QA ซื้อยาฟาเวียร์ครบ 3 BX แถม PROPOLIZ KID-MOUTH SPRAY 1 ขวด QA-SHOP-FAVIR-FREE โปรโมชั่นสินค้า 2026-11-17 2026-12-30 ดำเนินการอยู่ เปิดใช้งาน แก้ไข":
+        - cell "2026-11-17"
+        - cell "QA ซื้อยาฟาเวียร์ครบ 3 BX แถม PROPOLIZ KID-MOUTH SPRAY 1 ขวด"
+        - cell "QA-SHOP-FAVIR-FREE"
+        - cell "โปรโมชั่นสินค้า"
+        - cell "2026-11-17"
+        - cell "2026-12-30"
+        - cell "ดำเนินการอยู่"
+        - cell "เปิดใช้งาน"
+        - cell "แก้ไข":
+          - button "แก้ไข"
+      - row "2026-11-17 QA ซื้อครบ 5,000 แถม PROPOLIZ CHEWY VIT C 1 กล่อง QA-SHOP-ORDER-5000-FREE โปรโมชั่นออเดอร์ 2026-11-17 2026-12-30 ดำเนินการอยู่ เปิดใช้งาน แก้ไข":
+        - cell "2026-11-17"
+        - cell "QA ซื้อครบ 5,000 แถม PROPOLIZ CHEWY VIT C 1 กล่อง"
+        - cell "QA-SHOP-ORDER-5000-FREE"
+        - cell "โปรโมชั่นออเดอร์"
+        - cell "2026-11-17"
+        - cell "2026-12-30"
+        - cell "ดำเนินการอยู่"
+        - cell "เปิดใช้งาน"
+        - cell "แก้ไข":
+          - button "แก้ไข"
+      - row "2026-11-17 QA ซื้อ Postinor ครบ 10 กล่อง แถม PROPOLIZ LOZENGE 2 กล่อง QA-SHOP-POSTINOR-FREE โปรโมชั่นสินค้า 2026-11-17 2026-12-30 ดำเนินการอยู่ เปิดใช้งาน แก้ไข":
+        - cell "2026-11-17"
+        - cell "QA ซื้อ Postinor ครบ 10 กล่อง แถม PROPOLIZ LOZENGE 2 กล่อง"
+        - cell "QA-SHOP-POSTINOR-FREE"
+        - cell "โปรโมชั่นสินค้า"
+        - cell "2026-11-17"
+        - cell "2026-12-30"
+        - cell "ดำเนินการอยู่"
+        - cell "เปิดใช้งาน"
+        - cell "แก้ไข":
+          - button "แก้ไข"
+  - list:
+    - listitem:
+      - button
+    - listitem:
+      - button "1"
+    - listitem:
+      - button "2"
+    - listitem:
+      - button "3"
+    - listitem:
+      - button "4"
+    - listitem:
+      - button "5"
+    - listitem:
+      - button "6"
+    - listitem:
+      - button "7"
+    - listitem:
+      - button "8"
+    - listitem:
+      - button "9"
+    - listitem:
+      - button "10"
+    - listitem:
+      - button "11"
+    - listitem:
+      - button "12"
+    - listitem:
+      - button "13"
+    - listitem:
+      - button "14"
+    - listitem:
+      - button "15"
+    - listitem:
+      - button "16"
+    - listitem:
+      - button "17"
+    - listitem:
+      - button "18"
+    - listitem:
+      - button

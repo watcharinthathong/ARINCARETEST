@@ -20,19 +20,21 @@
 import 'dotenv/config';
 import fs from 'node:fs';
 import path from 'node:path';
-import { chromium, Page } from '@playwright/test';
+import { chromium, devices, Page } from '@playwright/test';
 import { LoginPage } from '../../pages/LoginPage.js';
 import { adminLogin } from '../../pages/adminLogin.js';
 import { PosRegisterPage } from '../../pages/PosRegisterPage.js';
 import { TelepharmacyLoginPage, TELEPHARMACY_BASE } from '../../pages/TelepharmacyLoginPage.js';
 
 const env = process.env;
-const TELE_STATE = '.auth/tele-cms-snapshot.json'; // session หลัง OTP (gitignored) — รอบถัดไปไม่ต้องกรอก OTP ซ้ำ
+// session หลัง OTP/LINE login (gitignored) — รอบถัดไปไม่ต้อง login ซ้ำ
+const STATE: Record<string, string> = { 'tele-cms': '.auth/tele-cms-snapshot.json', liff: '.auth/liff-snapshot.json' };
+const LIFF_PROVIDER = 'rms1aidkll_btch00001';
 const args = process.argv.slice(2);
 const follow = args.includes('--follow');
 const [system, outDir, ...targets] = args.filter((a) => a !== '--follow');
 if (!system || !outDir || !targets.length) {
-  console.error('usage: npx tsx scripts/discovery/snapshot.ts <app|admin|pos|link|mc-cms|tele-cms|none> <out-dir> <url-or-path>...');
+  console.error('usage: npx tsx scripts/discovery/snapshot.ts <app|admin|pos|link|mc-cms|tele-cms|liff|none> <out-dir> <url-or-path>...');
   process.exit(1);
 }
 
@@ -43,6 +45,7 @@ const BASE: Record<string, string> = {
   link: 'https://link-stg.arincare.com',
   'mc-cms': env.MC_CMS_URL ?? 'https://mc-cms-demo.arincare.com',
   'tele-cms': TELEPHARMACY_BASE,
+  liff: 'https://telepharmacy-liff.vercel.app',
   none: '',
 };
 
@@ -85,7 +88,22 @@ const LOGIN: Record<string, (p: Page) => Promise<void>> = {
     await t.submit();
     console.log('⏳ กรอก OTP ในหน้าต่าง browser (รอ 3 นาที)');
     await p.waitForURL((u) => !u.pathname.includes('login'), { timeout: 180_000 });
-    await p.context().storageState({ path: TELE_STATE });
+    await p.context().storageState({ path: STATE['tele-cms'] });
+  },
+  // ผู้ป่วยผ่าน LINE (LINE_TEST_PHONE/PASS) — ถ้า LINE ขอยืนยันในมือถือ กดยืนยันในแอป LINE (รอ 3 นาที)
+  // 17/12/2026: LIFF SDK 2.28 เปิดนอกแอป LINE ไม่ได้ (LINE ตอบ 400 ให้อัปเป็น ≥2.31.1) — รอ Dev อัป SDK ก่อนใช้
+  liff: async (p) => {
+    await p.goto(`https://liff.line.me/2013238687-h5aHSCrg/profile?provider_code=${LIFF_PROVIDER}`, { waitUntil: 'domcontentloaded' });
+    await p.waitForTimeout(4000);
+    if (!p.url().includes('line.me')) return;
+    await p.locator('input[name="tid"], input[type="tel"], input[type="email"]').first().fill(env.LINE_TEST_PHONE!);
+    const pass = p.locator('input[name="tpasswd"], input[type="password"]').first();
+    if (!(await pass.isVisible().catch(() => false))) await p.locator('button:has-text("Continue"), button:has-text("ถัดไป")').first().click();
+    await pass.fill(env.LINE_TEST_PASS!);
+    await p.locator('button[type="submit"]:not([disabled]), button:has-text("Log in"), button:has-text("เข้าสู่ระบบ")').first().click();
+    console.log('⏳ ถ้า LINE ขอยืนยัน ให้กดยืนยันในมือถือ (รอ 3 นาที)');
+    await p.waitForURL((u) => !u.hostname.endsWith('line.me'), { timeout: 180_000 });
+    await p.waitForTimeout(3000);
   },
   none: async () => {},
 };
@@ -141,7 +159,10 @@ function fields(page: Page) {
 }
 
 const browser = await chromium.launch({ headless: env.HEADLESS !== 'false' });
-const page = await browser.newPage({ storageState: system === 'tele-cms' && fs.existsSync(TELE_STATE) ? TELE_STATE : undefined, baseURL: BASE[system] || undefined, locale: 'th-TH', timezoneId: 'Asia/Bangkok', viewport: { width: 1440, height: 900 } });
+const page = await browser.newPage({
+  storageState: STATE[system] && fs.existsSync(STATE[system]) ? STATE[system] : undefined, baseURL: BASE[system] || undefined, locale: 'th-TH', timezoneId: 'Asia/Bangkok',
+  ...(system === 'liff' ? devices['iPhone 13'] : { viewport: { width: 1440, height: 900 } }),
+});
 await page.addInitScript('window.__name = (f) => f'); // tsx ใส่ __name ในฟังก์ชันที่ส่งเข้า browser
 fs.mkdirSync(outDir, { recursive: true });
 // ลิงก์ GET ที่อาจเปลี่ยนข้อมูล/ดาวน์โหลด — ไม่เปิด
@@ -151,7 +172,7 @@ const UNSAFE_TH = /ล้าง|ลบ|ยกเลิก|อนุมัติ|
 const pattern = (u: string) => {
   const { pathname, searchParams } = new URL(u);
   // query ที่เป็น "ชื่อ" (เช่น ?report=bestseller) = คนละหน้า; ตัวเลข/วันที่/page = หน้าเดิม
-  const q = [...searchParams].filter(([, v]) => /^[A-Za-z][\w-]*$/.test(v)).sort().map(([k, v]) => `${k}=${v}`).join('&');
+  const q = [...searchParams].filter(([k, v]) => k !== 'provider_code' && /^[A-Za-z][\w-]*$/.test(v)).sort().map(([k, v]) => `${k}=${v}`).join('&');
   return pathname.replace(/\/\d+(?=\/|$)/g, '/:id').replace(/\/[A-Za-z0-9]{10}(?=\/|$)/g, '/:code') + (q ? `?${q}` : '');
 };
 const done = new Set<string>();
@@ -253,6 +274,7 @@ try {
     const next = new Map<string, string>();
     for (const h of hrefs) {
       if (!h.startsWith(origin) || h.includes('#') || UNSAFE.test(h)) continue;
+      if (system === 'liff' && /\/(chat|video-call|voice-call)\b/.test(h)) continue; // เปิดแล้วสร้าง encounter/คิวจริง
       const p = pattern(h);
       if (p.startsWith(prefix) && !done.has(p) && !next.has(p)) next.set(p, h);
     }
@@ -260,9 +282,9 @@ try {
   }
 } finally {
   // tele-cms ออก token ใหม่ตอนเลือกร้าน/สาขา (token เก่าถูก revoke) → เก็บ session ล่าสุดไว้ใช้รอบหน้า
-  if (system === 'tele-cms') {
-    if (page.url().includes('login')) fs.rmSync(TELE_STATE, { force: true }); // token ถูก revoke — รอบหน้าขอ OTP ใหม่
-    else await page.context().storageState({ path: TELE_STATE }).catch(() => {});
+  if (STATE[system]) {
+    if (/login|line\.me/.test(page.url())) fs.rmSync(STATE[system], { force: true }); // token ถูก revoke — รอบหน้า login ใหม่
+    else await page.context().storageState({ path: STATE[system] }).catch(() => {});
   }
   await browser.close();
   if (index.length) fs.writeFileSync(path.join(outDir, 'README.md'), [

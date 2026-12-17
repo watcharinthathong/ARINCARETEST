@@ -6,6 +6,12 @@
  *
  * system: app | admin | pos | link | mc-cms | tele-cms | none (ไม่ login)
  * ต่อหน้าได้: <slug>.png, <slug>.aria.yml (accessibility tree), <slug>.fields.md (ตาราง element + selector แนะนำ)
+ * ขั้นตอนแบบคลิก (SPA เช่น POS / modal) ใส่แทน path ได้ เรียงตามลำดับ:
+ *   @<ชื่อ>                 เก็บหน้าจอปัจจุบัน (ไม่เปลี่ยน URL)
+ *   click:<ชื่อ>=<selector>  คลิก แล้วเก็บเป็น <ชื่อ> — ห้ามใช้กับปุ่มที่บันทึก/ชำระ/ยืนยัน (ปฏิเสธถ้าชื่อปุ่มเข้าข่าย)
+ *   key:<Key>               กดคีย์ (เช่น Escape ปิด modal) ไม่เก็บ
+ *   wait:<ms>               รอ (เช่น modal ที่โหลดข้อมูลช้า)
+ *   close                   กดปุ่ม × ของ modal ที่เปิดอยู่ (modal ที่ Escape ปิดไม่ได้)
  * --follow: เก็บหน้าย่อยที่ลิงก์จากหน้าเป้าหมาย (path ขึ้นต้นเหมือนกัน เช่น create/edit/detail) รูปแบบ URL ละ 1 หน้า
  *   ข้ามลิงก์ที่อาจเปลี่ยนข้อมูล (delete/cancel/approve/export/print/...) — เปิดหน้าอย่างเดียว ไม่กดปุ่มใด ๆ
  * ได้ <out-dir>/README.md สรุปหน้าที่เก็บรอบนี้
@@ -171,6 +177,12 @@ const tabIndexes = () => page.locator(TABS).evaluateAll((els) => els.map((e, i) 
   return ok ? { i, name: (e as HTMLElement).innerText.trim().replace(/\s+/g, ' ') } : null;
 }).filter((x): x is { i: number; name: string } => !!x));
 
+/** เก็บสถานะปัจจุบันจากขั้นตอนคลิก — ชื่อไฟล์ = ชื่อขั้นตอน */
+async function stepSnap(name: string) {
+  const slug = name.replace(/[^\w-]+/g, '_');
+  await writeSnap(slug, `${pattern(page.url())} › ${name}`).catch((e) => console.log(`⚠️ เก็บ ${name} ไม่ได้: ${(e as Error).message.split('\n')[0]}`));
+}
+
 async function capture(url: string) {
   await page.goto(url, { waitUntil: 'networkidle' }).catch(() => {});
   await page.waitForTimeout(1500);
@@ -204,6 +216,25 @@ async function capture(url: string) {
 try {
   await LOGIN[system](page);
   for (const t of targets) {
+    if (t.startsWith('wait:')) { await page.waitForTimeout(+t.slice(5)); continue; }
+    if (t === 'close') {
+      const x = page.locator('.modal .close, .modal [aria-label="Close"], .modal .btn-close, .modal button:has-text("×")')
+        .or(page.getByRole('button', { name: /^(close|×)$/i })).filter({ visible: true }).last();
+      await x.click({ timeout: 5000 }).catch(() => page.keyboard.press('Escape'));
+      await page.waitForTimeout(800);
+      continue;
+    }
+    if (t.startsWith('key:')) { await page.keyboard.press(t.slice(4)); await page.waitForTimeout(800); continue; }
+    if (t.startsWith('@')) { await stepSnap(t.slice(1)); continue; }
+    if (t.startsWith('click:')) {
+      const [name, ...sel] = t.slice(6).split('=');
+      const el = page.locator(sel.join('=')).first();
+      const label = (await el.innerText({ timeout: 5000 }).catch(() => '')).trim();
+      if (UNSAFE.test(label) || UNSAFE_TH.test(label)) { console.log(`⛔ ไม่คลิก "${label}" (${name})`); continue; }
+      const clicked = await el.click({ timeout: 8000 }).then(() => true).catch((e) => { console.log(`⚠️ คลิก ${name} ไม่ได้: ${(e as Error).message.split('\n')[0]}`); return false; });
+      if (clicked) { await page.waitForTimeout(1500); await stepSnap(name); }
+      continue;
+    }
     const url = /^https?:/.test(t) ? t : `${BASE[system]}${t}`;
     if (!done.has(pattern(url))) await capture(url);
     else if (follow) await page.goto(url, { waitUntil: 'networkidle' }).catch(() => {}); // เก็บแล้ว แต่ยังต้องตามลิงก์จากหน้านี้

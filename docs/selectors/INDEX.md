@@ -16,8 +16,11 @@
 | admin-stg | [รายงาน](admin/reports/README.md) | 9 | 17/12/2026 |
 | admin-stg | [ผู้ใช้/สิทธิ์/บริษัท/สินค้า/popup/package/OCR](admin/master-users-products/README.md) | 46 (รวมแท็บ) | 17/12/2026 |
 | admin-stg | [ข้อมูลหลัก/import/อื่น ๆ](admin/master-data/README.md) | 42 (รวมแท็บ) | 17/12/2026 |
+| pos-stg | [หน้าขาย + modal](pos/README.md) | 11 หน้าจอ (หน้าหลัก, บิล, สมัครสมาชิก 2 แบบ, คูปอง, บริการอื่นๆ, จัดส่ง, ประวัติ) | 17/12/2026 |
 
 admin-stg ตรวจ DB ระดับทั้งระบบ 161 ตาราง (arinlink, คูปอง, popup, role, ข้อมูลหลัก, integrations ฯลฯ) — การเปิดหน้าไม่ได้สร้าง/แก้ข้อมูล (แถวที่เพิ่มระหว่างรันเป็นออเดอร์ MedEx ของคนอื่นที่สร้างทั้งวัน)
+
+pos-stg เก็บแบบกดตามลำดับ (ไม่ได้กดชำระเงิน/ลบ/คืนบิล) ตรวจ DB ร้าน 1469 แล้วไม่เปลี่ยน รายละเอียดอยู่ใน [pos/README](pos/README.md)
 
 ## สังเกตจากการเก็บ admin-stg
 - `/reports/sellno-active` เด้งไป `/products` เองทุกครั้ง — ไม่ได้เก็บ

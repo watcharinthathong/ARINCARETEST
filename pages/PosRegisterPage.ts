@@ -42,11 +42,11 @@ export class PosRegisterPage {
   } = {}) {
     const {
       username     = process.env.TEST_USERNAME      ?? 'watcharin.arincare@gmail.com',
-      password     = process.env.TEST_PASSWORD      ?? '01072024',
+      password     = process.env.TEST_PASSWORD      ?? '',
       company      = process.env.COMPANY_NAME       ?? 'Arincare Pharmacy',
       branch       = process.env.POS_BRANCH         ?? 'arincare',
       employeeId   = process.env.POS_EMPLOYEE_ID    ?? 'watcharin.arincare@gmail.com',
-      employeePass = process.env.POS_EMPLOYEE_PASS  ?? '01072024',
+      employeePass = process.env.POS_EMPLOYEE_PASS  ?? '',
     } = options;
 
     // ── Setup: auto-dismiss promotion popup "ปิด" ──────────────────────────────
@@ -149,6 +149,11 @@ export class PosRegisterPage {
       }
     }
     return false;
+  }
+
+  /** ปิด handler กดปุ่ม "ปิด" อัตโนมัติ — ใช้กับเทสที่ modal ของตัวเองมีปุ่ม "ปิด" (เช่น modal MIMS) ไม่งั้น handler จะปิด modal ทันที */
+  async stopAutoDismissPopups() {
+    if (this._dismissLocator) await this.page.removeLocatorHandler(this._dismissLocator);
   }
 
   private async _addPopupDismissHandler() {

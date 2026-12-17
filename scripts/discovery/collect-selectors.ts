@@ -1,3 +1,4 @@
+import 'dotenv/config';
 /**
  * Selector Collection Script
  * รันด้วย: npx tsx scripts/collect-selectors.ts
@@ -10,7 +11,7 @@ import { chromium } from '@playwright/test';
 
 const BASE_URL = 'https://app-stg.arincare.com';
 const USERNAME  = 'watcharin.arincare@gmail.com';
-const PASSWORD  = '01072024';
+const PASSWORD  = process.env.TEST_PASSWORD ?? '';
 const COMPANY   = 'Arincare Pharmacy';
 
 async function main() {

@@ -1,0 +1,32 @@
+import { chromium } from '@playwright/test';
+import 'dotenv/config';
+import fs from 'fs';
+// สำรวจหน้าแก้ราคาสินค้าในแคตตาล็อก link-stg (ไม่ save) — สำหรับปรับราคาสินค้า A วันที่ 2
+const OUT = 'docs/po-crossday-setup';
+(async () => {
+  const browser = await chromium.launch({ headless: false });
+  const page = await browser.newPage({ viewport: { width: 1400, height: 1000 } });
+  const gets: string[] = [];
+  page.on('request', (r) => { if (/arinlink\/catalog/.test(r.url())) gets.push(`${r.method()} ${r.url()}`); });
+  await page.goto('https://link-stg.arincare.com/login', { waitUntil: 'networkidle' });
+  await page.locator('input[data-vv-name="email"]').fill(process.env.ARINLINK_EMAIL!);
+  await page.locator('input[data-vv-name="password"]').fill(process.env.ARINLINK_PASSWORD!);
+  await page.keyboard.press('Enter');
+  await page.waitForTimeout(5000);
+  await page.goto('https://link-stg.arincare.com/companies/FcHqAvszFm/product/catalog', { waitUntil: 'networkidle' });
+  await page.waitForTimeout(3000);
+  await page.screenshot({ path: `${OUT}/catalog-list.png` });
+  console.log('INPUTS', JSON.stringify(await page.locator('input').evaluateAll((els) => els.filter((e: any) => e.offsetParent).map((e: any) => `${e.type}|${e.placeholder}|${e.closest('.v-input')?.querySelector('label')?.innerText ?? ''}`))));
+  const search = page.locator('input[placeholder*="ค้นหา"], .v-input:has(label:has-text("ค้นหา")) input').first();
+  await search.fill('PCO00102'); await page.keyboard.press('Enter');
+  await page.waitForTimeout(3000);
+  await page.screenshot({ path: `${OUT}/catalog-search.png`, fullPage: true });
+  await page.locator('button').filter({ hasText: 'แก้ไข' }).first().click();
+  await page.waitForTimeout(3500);
+  console.log('URL', page.url());
+  fs.writeFileSync(`${OUT}/catalog-edit.txt`, await page.locator('body').innerText());
+  await page.screenshot({ path: `${OUT}/catalog-edit.png`, fullPage: true });
+  console.log('EDIT INPUTS', JSON.stringify(await page.locator('input').evaluateAll((els) => els.filter((e: any) => e.offsetParent).map((e: any) => `${e.type}|${e.value}|${e.closest('.v-input')?.querySelector('label')?.innerText ?? ''}`))));
+  console.log('GETS', JSON.stringify(gets.slice(-5)));
+  await browser.close();
+})();

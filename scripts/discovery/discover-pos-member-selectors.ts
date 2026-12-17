@@ -1,3 +1,4 @@
+import 'dotenv/config';
 /**
  * discover-pos-member-selectors.ts
  *
@@ -14,11 +15,11 @@ import * as path from 'path';
 /* ─── Config ─────────────────────────────────────────────────────────────── */
 const BASE_URL     = 'https://pos-stg.arincare.com';
 const USERNAME     = 'watcharin.arincare@gmail.com';
-const PASSWORD     = '01072024';
+const PASSWORD     = process.env.TEST_PASSWORD ?? '';
 const COMPANY      = 'Arincare Pharmacy';
 const BRANCH       = 'arincare';
 const EMPLOYEE_ID  = 'watcharin.arincare@gmail.com';
-const EMPLOYEE_PASS = '01072024';
+const EMPLOYEE_PASS = process.env.POS_EMPLOYEE_PASS ?? '';
 
 const OUTPUT_DIR    = 'docs/pos-selector-discovery';
 const SCREENSHOT_DIR = path.join(OUTPUT_DIR, 'screenshots');

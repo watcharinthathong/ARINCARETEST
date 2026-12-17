@@ -13,3 +13,17 @@ export async function adminLogin(page: Page, baseUrl: string, email: string, pas
   await page.locator('#login-btn').click();
   await page.waitForLoadState('networkidle').catch(() => {});
 }
+
+/**
+ * ภาพหลักฐานรายเคส → results/ocr-gr/admin-shots/<TC-ID>.png (ไม่อยู่ใน git — มีข้อมูลบริษัทอื่นบน staging)
+ * ปิดทับ (mask) ทุกช่องที่มี URL Gemini / API key (BUG-OCR-36) ก่อนบันทึก
+ */
+export async function adminShot(page: Page, title: string) {
+  const id = title.match(/TC-[A-Z]+-\d+\w*/)?.[0];
+  if (!id || page.isClosed()) return;
+  const fs = await import('fs');
+  const dir = new URL('../results/ocr-gr/admin-shots/', import.meta.url).pathname;
+  fs.mkdirSync(dir, { recursive: true });
+  const secret = page.locator('td, pre, code, textarea, dd, li').filter({ hasText: /generativelanguage|[?&]key=/ });
+  await page.screenshot({ path: `${dir}${id}.png`, mask: [secret], maskColor: '#222' }).catch(() => {});
+}

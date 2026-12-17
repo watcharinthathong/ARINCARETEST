@@ -14,3 +14,27 @@ arincare-test-108540e51ee3.json
 arincare-test-c1b6210b0d10.json
 liff-session.json
 storage-state.json
+.auth/
+
+# OCR GR — ไฟล์ใบส่งของจริง ไม่เก็บใน git (อ่านจาก ~/Downloads/12-25 และ ~/Downloads/*.pdf ผ่าน pages/ocrTestFiles.ts)
+test-data/ocr-gr/**/*.HEIC
+test-data/ocr-gr/**/*.heic
+test-data/ocr-gr/**/*.jpg
+test-data/ocr-gr/pdf/*.pdf
+!test-data/ocr-gr/pdf/synthetic_*.pdf
+test-data/ocr-gr/snapshots/
+results/ocr-gr/
+results/poscrm-discovery/
+
+# Local-only artifacts: discovery dumps, screenshots, run outputs (contain staging data — do not push)
+docs/*-discovery/
+docs/*-setup/
+docs/*-baseline/
+results/
+perf-results/
+*.sctmp
+__pycache__/
+*.pyc
+.vscode/
+data/mims/
+docs/stock-check-1533/

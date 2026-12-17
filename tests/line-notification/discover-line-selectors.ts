@@ -18,7 +18,7 @@ dotenv.config({ path: path.join(__dirname, '../../.env') });
 
 const BASE         = process.env.BASE_URL     ?? 'https://app-stg.arincare.com';
 const EMAIL        = process.env.TEST_USERNAME ?? 'watcharin.arincare@gmail.com';
-const PASS         = process.env.TEST_PASSWORD ?? '01072024';
+const PASS         = process.env.TEST_PASSWORD ?? '';
 const COMPANY_NAME = process.env.COMPANY_NAME  ?? 'Arincare Pharmacy';
 
 (async () => {

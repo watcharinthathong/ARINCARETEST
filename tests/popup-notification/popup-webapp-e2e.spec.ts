@@ -48,7 +48,7 @@ test.describe('Popup Notification — Web-App E2E', () => {
       await login.goto();
       await login.login(
         process.env.TEST_USERNAME ?? 'watcharin.arincare@gmail.com',
-        process.env.TEST_PASSWORD ?? '01072024',
+        process.env.TEST_PASSWORD ?? '',
       );
       await login.selectCompany(process.env.COMPANY_NAME ?? 'Arincare Pharmacy');
 

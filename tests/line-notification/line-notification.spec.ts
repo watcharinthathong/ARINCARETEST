@@ -41,7 +41,7 @@ const SS_DIR     = path.join(__dirname, '../../screenshots/line-notification');
 const BASE          = process.env.BASE_URL ?? 'https://app-stg.arincare.com';
 const USER          = {
   email: process.env.TEST_USERNAME ?? 'watcharin.arincare@gmail.com',
-  pass:  process.env.TEST_PASSWORD ?? '01072024',
+  pass:  process.env.TEST_PASSWORD ?? '',
 };
 const COMPANY_NAME  = process.env.COMPANY_NAME ?? 'Arincare Pharmacy';
 const INTEGRATION_PATH = '/companies/integrations?tab=linenoti';

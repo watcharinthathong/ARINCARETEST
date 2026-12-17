@@ -42,7 +42,7 @@ const SS_DIR     = path.join(__dirname, '../../screenshots/products/shelf-bulk-a
 const BASE_URL            = process.env.BASE_URL ?? 'https://app-stg.arincare.com';
 const USER                = {
   email: process.env.TEST_USERNAME ?? 'watcharin.arincare@gmail.com',
-  pass:  process.env.TEST_PASSWORD ?? '01072024',
+  pass:  process.env.TEST_PASSWORD ?? '',
 };
 const STORE_NAME           = process.env.STORE_NAME ?? 'Watcharin TestTest';
 const PRODUCTS_PER_SHELF   = parseInt(process.env.PRODUCTS_PER_SHELF ?? '20', 10);   // default เล็กไว้ก่อนเพื่อความปลอดภัยของ CI — ตั้ง 500 เพื่อจำลอง bug จริง

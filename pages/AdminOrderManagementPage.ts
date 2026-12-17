@@ -67,6 +67,22 @@ export class AdminOrderManagementPage {
   }
 
   /**
+   * แถวล่าสุดใน Cart/Order list ที่ตรงกับ ARC ID + ยอดรวม — ใช้หา entry ที่เพิ่งเกิดจากการกด "สร้าง Order"
+   * ในหน้า PO (ดู pages/AdminQuotationPage.ts) ซึ่งไม่มีลิงก์ตรงจากหน้า PO ไปหา Ref No. ที่สร้างขึ้นเลย
+   * ⚠️ Ref No. ของ entry ที่มาจาก PO ใช้ prefix **MLC-/MOR-** (คนละชุดกับ **LC-/OR-** ของฝั่ง MedEx
+   * Marketplace ปกติ) — ยืนยันจริง 2026-09-11 ดู docs/po-order-e2e-discovery/
+   */
+  rowByArcAndTotal(arcId: string, totalText: string): Locator {
+    return this.page.locator('table tbody tr').filter({ hasText: arcId }).filter({ hasText: totalText }).first();
+  }
+
+  /** Ref No. (คอลัมน์แรก) ของแถว */
+  async rowRefNo(row: Locator): Promise<string> {
+    const text = await row.innerText().catch(() => '');
+    return text.split('\n')[0]?.split('\t')[0]?.trim() ?? '';
+  }
+
+  /**
    * กด "ดูรายละเอียด" ของแถวปัจจุบัน (ใช้ได้ทั้ง Cart list → /order-management/cart/{id} และ
    * Order list → /order-management/order/{id} เพราะ selector รูปแบบเดียวกัน: a.btn-info.btn-xs
    * ที่มีข้อความ "ดูรายละเอียด")
@@ -100,8 +116,48 @@ export class AdminOrderManagementPage {
       .locator('xpath=following-sibling::div[1]//button[contains(@class,"dropdown-toggle")]');
   }
 
+  // ---- Cart Detail (/arinlink/order-management/cart/{id}) — ช่องทางที่ 2 ในการ approve (2026-09-11) ----
+
+  get acceptEvidenceButton(): Locator {
+    return this.page.locator('button.btn-success').filter({ hasText: 'ยอมรับหลักฐาน' }).first();
+  }
+
+  /** สถานะชำระเงินบนหน้า Cart Detail — โครงสร้างเดียวกับ Order Detail (exact-text label + XPath sibling) */
+  get cartDetailPaymentStatusDropdown(): Locator {
+    return this.page
+      .getByText('สถานะชำระเงิน :', { exact: true })
+      .locator('xpath=following-sibling::div[1]//button[contains(@class,"dropdown-toggle")]');
+  }
+
+  /**
+   * ช่องทางที่ 2 ในการ approve การชำระเงิน (นอกจาก dropdown ที่หน้า list — ดู changeCartPaymentStatus())
+   * กด "ยอมรับหลักฐาน" บนหน้า Cart Detail → เปิด modal title เดียวกัน มีช่อง "หมายเหตุ" (`<textarea required>`)
+   * → กด "บันทึก" — ยืนยันจริง 2026-09-11: เปลี่ยนสถานะเป็น "ชำระเงินแล้ว" ได้เหมือน dropdown flow
+   * (toast "เปลี่ยนสถานะการชำระเงินเรียบร้อยแล้ว")
+   */
+  async acceptEvidence(remark: string) {
+    await this.acceptEvidenceButton.click();
+    await this.page.waitForTimeout(800);
+    const modal = this.page.locator('.modal:visible');
+    await modal.locator('textarea').first().fill(remark);
+    await modal.getByText('บันทึก', { exact: true }).click();
+    await this.page.waitForLoadState('networkidle').catch(() => {});
+    await this.page.waitForTimeout(1500);
+  }
+
   /** อ่านค่าใน Summary ท้ายตารางสินค้า (ราคารวม/ส่วนลดโปรโมชั่น/คูปองส่วนลด/ค่าขนส่ง/ราคาก่อนภาษี/ภาษี/ยอดสุทธิ) */
   summaryValue(label: string): Locator {
     return this.page.locator('tr').filter({ hasText: label }).locator('td').last();
+  }
+
+  /**
+   * ค่า Summary แบบตัวเลขล้วน (parse comma + เครื่องหมายลบ) — ⚠️ **แก้ไข 2026-09-11**: หน้า Order Detail นี้
+   * แสดงส่วนลดเป็น**ค่าลบ** (เช่น `-306.74`) คนละ sign convention กับหน้า PO Edit ที่แสดงเป็นค่าบวก (magnitude)
+   * ดังนั้นสูตร reconciliation ที่นี่ใช้ "บวก" ตรงๆ ได้เลย: ราคารวม+ส่วนลดโปรโมชั่น+คูปองส่วนลด+ค่าขนส่ง ≈ ยอดสุทธิ
+   */
+  async summaryValueNumber(label: string): Promise<number> {
+    const text = await this.summaryValue(label).innerText().catch(() => '');
+    const cleaned = text.replace(/,/g, '').trim();
+    return cleaned === '' ? 0 : parseFloat(cleaned);
   }
 }

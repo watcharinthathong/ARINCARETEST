@@ -17,7 +17,7 @@ export const test = base.extend<Fixtures>({
     await loginPage.goto();
     await loginPage.login(
       process.env.TEST_USERNAME ?? 'watcharin.arincare@gmail.com',
-      process.env.TEST_PASSWORD ?? '01072024',
+      process.env.TEST_PASSWORD ?? '',
     );
     await loginPage.selectCompany(process.env.COMPANY_NAME ?? 'Arincare Pharmacy');
     await loginPage.expectLoggedIn();

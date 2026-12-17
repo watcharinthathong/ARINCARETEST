@@ -91,10 +91,20 @@ AUTOMATION_RESULTS = {
     "TC-PO-ADMIN-006": ("Pass", "Automated — ยืนยัน Summary ไม่ recalculate ก่อน Save แล้ว recalculate ถูกต้องหลัง Save"),
     "TC-PO-ADMIN-007": ("Pass", "Automated — เพิ่มสินค้า 2 รอบ + Save ทุกรอบ ยอดเพิ่มขึ้นถูกต้องไม่ตกหล่น"),
     "TC-PO-ADMIN-008": ("Pass", "Automated — กด Export แล้วมี popup/response เกิดขึ้นจริง (ยังไม่ได้ตรวจเนื้อหา PDF ละเอียด)"),
-    "TC-CARTPRICE-015": ("Pass", "🔴 Automated — ยืนยัน 'สภาพปัจจุบัน' ว่าสินค้าแถมไม่ trigger เลยแม้เข้าเงื่อนไข (พบเป็นบั๊ก/ยังไม่ implement ไม่ใช่ automation ผิด) ต้องแจ้ง Dev ตรวจสอบ"),
+    "TC-CARTPRICE-015": ("Pass", "🟢 Automated — แก้ไข 2026-09-11: เงื่อนไขเช็คจาก net_amount ไม่ใช่ราคารวม — qty=10 (ยอดสุทธิ 2,486.53≥1,500) ได้ COOL BABY จริง ยืนยันฟีเจอร์ทำงานถูกต้อง (ไม่ใช่บั๊กอย่างที่เคยสรุปผิด)"),
     "TC-PO-ADMIN-009": ("Pass", "Automated — cross-check ยอดสุทธิ+ลูกค้าที่ save แล้วตรงกับหน้า PO List จริง"),
-    "TC-CARTPRICE-018": ("Pass", "🔴 Automated — ยืนยัน 'สภาพปัจจุบัน' เหมือน 015 (PROMO-B-012 แถม CARDURA ไม่ trigger เลยแม้ซื้อครบ 12 กล่อง)"),
-    "TC-CARTPRICE-019": ("Pass", "🔴 Automated — ยืนยัน 'สภาพปัจจุบัน' PROMO-B-013 (Product Combination) ครบทุกเงื่อนไข (mandatory+จำนวน+ยอด) แล้วก็ยังไม่แถม PCO00099"),
+    "TC-CARTPRICE-018": ("Pass", "🟢 Automated — แก้ไข 2026-09-11: เทสเดิมใช้รหัสสินค้าผิดร้าน (PCO00110) แก้เป็น PCO00108 (ร้าน B ถูกต้อง) แล้วได้ CARDURA จริง ยืนยันฟีเจอร์ทำงานถูกต้อง (ไม่ใช่บั๊กอย่างที่เคยสรุปผิด)"),
+    "TC-CARTPRICE-019": ("Pass", "🟢 Automated — แก้ไข 2026-09-11: เทสเดิมเช็ค substring ผิด (\"50'S.+เข็ม\" ที่จริงคือ \"50'S.+แถมเข็ม\") แก้แล้วพบว่า PCO00099 ปรากฏจริง ยืนยันฟีเจอร์ทำงานถูกต้อง"),
+    "TC-CARTPRICE-022": ("Pass", "🟢 Automated (ใหม่ 2026-09-11) — ของแถมที่ได้รับจาก net_amount เข้าเงื่อนไขแล้ว ไม่ถูกริบคืนแม้ใส่คูปองลดยอดต่อภายหลัง"),
+    # tests/arinlink/po-order-e2e.spec.ts (2026-09-11) — PO → "สร้าง Order" → Cart/Order/Order Detail (E2E)
+    "TC-PO-ADMIN-010": ("Pass", "Automated — Export PDF ก่อน \"สร้าง Order\" เปิด popup URL ลงท้าย /pdf จริง"),
+    "TC-PO-ADMIN-011": ("Pass", "Automated — negative case: กด \"สร้าง Order\" โดยยังไม่เลือกบัญชีธนาคาร/อัพโหลดหลักฐาน ต้องขึ้น alert (ไม่ใช่ modal ยืนยัน)"),
+    "TC-PO-ADMIN-012": ("Pass", "Automated — เลือกบัญชีธนาคาร+อัพโหลดหลักฐานแล้ว \"สร้าง Order\" สำเร็จ: toast ยืนยัน, PO No. เปลี่ยนจาก \"-\" เป็นเลขจริง, สถานะ=\"ทำออเดอร์แล้ว\", ราคาไม่เปลี่ยน, Export PDF หลังสร้าง Order ยังทำงานได้"),
+    "TC-PO-ADMIN-013": ("Pass", "Automated — PO List สะท้อนผล PO No.+สถานะ ตรงกับที่บันทึกไว้ล่าสุด"),
+    "TC-ORDERDETAIL-ARINLINK-001": ("Pass", "🟢 Automated — แก้ข้อสันนิษฐานเดิม: หน้านี้คือ Admin Order Detail (/arinlink/order-management/order/{id}) เข้าถึงผ่านปุ่ม \"ดูรายละเอียด\" หลัง \"สร้าง Order\" สำเร็จ — Summary 7 field ครบ + reconciliation ผ่าน"),
+    "TC-ORDERDETAIL-ARINLINK-003": ("Pass", "Automated — cross-check ยอดสุทธิ Order Detail ตรงกับ PO ต้นทางเป๊ะ (ตรงกันครบ 5 จุด: PO→PO List→Cart List→Order List→Order Detail)"),
+    "TC-CARTDETAIL-ADMIN-001": ("Pass", "Automated — ปุ่ม \"ยอมรับหลักฐาน\" บนหน้า Cart Detail (ช่องทางที่ 2 นอกจาก dropdown ที่ list) เปลี่ยนสถานะเป็น \"ชำระเงินแล้ว\" ได้จริง cross-check สะท้อนไปที่ Admin Order List ด้วย"),
+    "TC-PO-ADMIN-014": ("Pass", "Automated — คูปอง REGULAR_PRICE_10_PC บนหน้า PO (\"ใส่รหัส\") apply แล้ว Summary recalculate ถูกต้องจริง reconciliation ผ่าน 🔴 พบเพิ่ม: เงื่อนไขคูปอง \"เฉพาะ Marketplace เท่านั้น\" ไม่ได้ถูกบังคับใช้จริงบนหน้า Admin"),
 }
 
 # (tc_id, tab, priority, type, precondition, test_data, steps, expected)
@@ -353,9 +363,11 @@ CARTPRICE_CASES = [
      "ลดเป็นจำนวนเงินตายตัวถูกต้อง (ไม่ใช่ %) ยอดต่ำกว่า threshold ต้องไม่มีส่วนลดนี้"),
 
     ("TC-CARTPRICE-015", "web-app - Cart /cart", "High", "Functional",
-     "มีโปรโมชั่น PROMO-B-005/006 (Order - แถมสินค้า)", "PROMO-B-005: ครบ 1,500.- แถม COOL BABY 3ซอง (PCO01126) x1 | PROMO-B-006: ครบ 2,500.- แถม CUTINOVA HYDRO (PCO01208) x1",
-     "1. เพิ่มสินค้ารวมครบ 1,500 บาท → ตรวจสินค้าแถมถูกเพิ่มอัตโนมัติ\n2. ตรวจราคาสินค้าแถม",
-     "สินค้าแถมถูกเพิ่มเข้าตะกร้า/บิลอัตโนมัติ ราคา 0.00 ไม่นับรวมในยอดที่ต้องชำระ แต่แสดงในรายการสินค้า"),
+     "มีโปรโมชั่น PROMO-B-005/006 (Order - แถมสินค้า)", "PROMO-B-005: ครบ 1,500.- (net_amount) แถม COOL BABY 3ซอง (PCO01126) x1 | PROMO-B-006: ครบ 2,500.- แถม CUTINOVA HYDRO (PCO01208) x1",
+     "1. เพิ่มสินค้าให้ยอดสุทธิ (net_amount) ครบ 1,500 บาท → ตรวจสินค้าแถมถูกเพิ่มอัตโนมัติ\n2. ตรวจราคาสินค้าแถม",
+     "🟢 ทดสอบจริงแล้ว (2026-09-11, แก้ไขจากรอบก่อน): เงื่อนไขเช็คจาก **net_amount (ยอดสุทธิ)** ไม่ใช่ราคารวม — "
+     "qty=5 (ราคารวม 1,550 ≥1,500 แต่ยอดสุทธิ 1,243.26 <1,500) ไม่ได้ของแถม ถูกต้องแล้ว; qty=10 (ยอดสุทธิ "
+     "2,486.53 ≥1,500) **ได้ COOL BABY จริง** ✅ — สินค้าแถมถูกเพิ่มเข้าตะกร้าอัตโนมัติ ราคา 0.00 ไม่นับรวมในยอด"),
 
     ("TC-CARTPRICE-016", "web-app - Cart /cart", "High", "Functional",
      "มีโปรโมชั่น PROMO-B-007/008 (Product - Discount ตามมูลค่า)", "PROMO-B-007: ซื้อ APROVEL (PCO00300) ครบ 2,000.- ลดเพิ่ม 5% | PROMO-B-008: ซื้อ CYMBALTA (PCO01212) ครบ 3,500.- ลดเพิ่ม 60 บาท",
@@ -368,20 +380,20 @@ CARTPRICE_CASES = [
      "Threshold จำนวนชิ้นแม่นยำ (4 ไม่เข้า, 5 เข้า) และ PROMO-B-010 คำนวณ 7% จากฐานก่อนภาษีตามที่ระบุ ไม่ใช่ยอดรวม VAT"),
 
     ("TC-CARTPRICE-018", "web-app - Cart /cart", "High", "Functional",
-     "มีโปรโมชั่น PROMO-B-012 (Product - แถมสินค้าตามจำนวน)", "ซื้อ ACCUPRIL (PCO00110) ครบ 12 กล่อง แถม CARDURA 2MG.10'S. (PCO00865) x1",
-     "1. ซื้อ PCO00110 ครบ 12 กล่อง → ตรวจสินค้าแถม PCO00865 ถูกเพิ่ม",
-     "🔴 ทดสอบจริงแล้ว (2026-09-09): ซื้อครบ 12 กล่องจริง แต่ **ไม่มี CARDURA ปรากฏในตะกร้าเลย** — เหมือน "
-     "TC-CARTPRICE-015 (PROMO-B-005) ยืนยันว่าโปรโมชั่นแถมสินค้าทุกประเภทที่ทดสอบมาไม่ทำงานเลยในระบบปัจจุบัน "
-     "ต้องแจ้ง Dev ตรวจสอบ"),
+     "มีโปรโมชั่น PROMO-B-012 (Product - แถมสินค้าตามจำนวน)", "ซื้อ ACCUPRIL (PCO00108 — ร้าน \"บริษัททดสอบการซื้อสินค้า B (MKPv2)\") ครบ 12 กล่อง แถม CARDURA 2MG.10'S. (PCO00865) x1",
+     "1. ซื้อ PCO00108 ครบ 12 กล่อง → ตรวจสินค้าแถม PCO00865 ถูกเพิ่ม",
+     "🟢 ทดสอบจริงแล้ว (2026-09-11, แก้ไขจากรอบก่อน): เทสเดิมใช้รหัส **PCO00110 ผิดร้าน** (เป็นสินค้าคนละตัวจาก "
+     "\"บริษัท พระบิดาโอสถ จำกัด\" ไม่ใช่ร้านที่ตั้งโปรโมชั่นไว้ — แคตตาล็อก staging มีชื่อสินค้าซ้ำข้ามร้าน) "
+     "แก้เป็นรหัสที่ถูกต้อง PCO00108 แล้ว **ได้ CARDURA จริง** ✅ ยืนยันฟีเจอร์ทำงานถูกต้อง"),
 
     ("TC-CARTPRICE-019", "web-app - Cart /cart", "Critical", "Edge Case",
      "มีโปรโมชั่น PROMO-B-013 (Product Combination — เคสซับซ้อนที่สุด)",
-     "ซื้อคละกลุ่ม ACCU-CHEK (PCO00094/95/96/97) รวมกันครบ 10 ชิ้น + ยอดรวมขั้นต่ำ 4,000 บาท + ต้องมี PCO00094 อย่างน้อย 1 ชิ้น (Mandatory) → แถม PCO00099 x1 "
-     "(ราคาจริง: PCO00094=310, PCO00097=759 — ใช้ 1×PCO00094 + 9×PCO00097 = 10 ชิ้น, 7,141 บาท ครบทุกเงื่อนไขพอดี)",
-     "1. ซื้อ 1×PCO00094 + 9×PCO00097 (ครบ 10 ชิ้น, 7,141 บาท, มี Mandatory item) → ตรวจสินค้าแถม PCO00099",
-     "🔴 ทดสอบจริงแล้ว (2026-09-09): เข้าเงื่อนไขครบทั้ง 3 ข้อ (mandatory+จำนวน+ยอดเงิน) แต่ **ไม่มี PCO00099 "
-     "ปรากฏเลย** — สอดคล้องกับ TC-CARTPRICE-015/018 ยืนยันว่าฟีเจอร์แถมสินค้าไม่ทำงานทั้งระบบ ไม่ได้ทดสอบ "
-     "negative case ทั้ง 3 แบบ (ไม่มี mandatory/จำนวนไม่ครบ/ยอดไม่ครบ) เพราะ positive case พื้นฐานยังไม่ผ่านเลย"),
+     "ซื้อคละกลุ่ม ACCU-CHEK (PCO00094/95/96/97) รวมกันครบ 10 ชิ้น + net_amount ขั้นต่ำ 4,000 บาท + ต้องมี PCO00094 อย่างน้อย 1 ชิ้น (Mandatory) → แถม PCO00099 x1 "
+     "(ราคาจริง: PCO00094=310, PCO00097=759 — ใช้ 1×PCO00094 + 9×PCO00097 = 10 ชิ้น, ราคารวม 7,141 บาท, net_amount จริง 5,585.73 บาท)",
+     "1. ซื้อ 1×PCO00094 + 9×PCO00097 (ครบ 10 ชิ้น, net_amount 5,585.73 เกิน 4,000 อยู่มาก, มี Mandatory item) → ตรวจสินค้าแถม PCO00099",
+     "🟢 ทดสอบจริงแล้ว (2026-09-11, แก้ไขจากรอบก่อน): เทสเดิมเช็ค substring ผิด (ค้นหา \"50'S.+เข็ม\" แต่ชื่อจริง "
+     "คือ **\"50'S.+แถมเข็ม\"** มีคำว่า \"แถม\" แทรกอยู่) แก้ให้เช็คจาก PCO00099 โดยตรงแล้ว **ของแถมปรากฏจริง** ✅ "
+     "ยืนยันฟีเจอร์ทำงานถูกต้อง ไม่ได้ทดสอบ negative case ทั้ง 3 แบบ (ไม่มี mandatory/จำนวนไม่ครบ/ยอดไม่ครบ)"),
 
     ("TC-CARTPRICE-020", "web-app - Cart /cart", "High", "Functional",
      "มีคูปอง REGULAR_PRICE_10_PC", "code: REGULAR_PRICE_10_PC — ลด 10% สินค้าราคาปกติ",
@@ -392,6 +404,13 @@ CARTPRICE_CASES = [
      "เข้าเงื่อนไข Order-level promotion (เช่น PROMO-B-001) พร้อมมีคูปอง REGULAR_PRICE_10_PC ในตะกร้าเดียวกัน", "-",
      "1. เพิ่มสินค้าครบ 1,000 บาท (เข้า PROMO-B-001)\n2. ใส่ code คูปอง REGULAR_PRICE_10_PC เพิ่ม\n3. ตรวจลำดับการหักและ Summary",
      "Coupon หักจากยอดหลัง Promotion เสมอ ไม่ใช่คิดจากยอดรวมดิบ (ตาม logic หัวข้อ 12.1: รายตัว→Promotion→Coupon→VAT) Summary แยกบรรทัด \"ส่วนลดโปรโมชั่น\"/\"คูปองส่วนลด\" ถูกต้อง"),
+
+    ("TC-CARTPRICE-022", "web-app - Cart /cart", "High", "Edge Case",
+     "ได้รับของแถมจาก PROMO-B-005 แล้ว (net_amount เข้าเงื่อนไข ≥1,500 ก่อนใส่คูปอง)", "มีคูปอง REGULAR_PRICE_10_PC",
+     "1. เพิ่มสินค้าให้ net_amount ≥1,500 → ตรวจว่าได้ COOL BABY แล้ว\n2. ใส่คูปอง REGULAR_PRICE_10_PC (ลดยอดสุทธิลงไปอีก)\n3. ตรวจว่าของแถมยังอยู่หรือไม่",
+     "🟢 ทดสอบจริงแล้ว (2026-09-11): ของแถม (COOL BABY) **ยังอยู่เหมือนเดิม** แม้ใส่คูปองลดยอดสุทธิลงไปอีกภายหลัง "
+     "(2,486.53 → 2,192.03) ตรงตาม business rule ที่ผู้ใช้ยืนยัน: เงื่อนไขเช็คจาก net_amount ก่อนหักคูปองเท่านั้น "
+     "ของแถมที่ได้รับแล้วจะไม่ถูกริบคืนย้อนหลัง"),
 
     # 12.7.1 web-app: Cart UI เพิ่มเติม (นอกเหนือจากตัวเลข)
     ("TC-CARTUI-001", "web-app - Cart /cart", "Medium", "UI",
@@ -452,21 +471,27 @@ CARTPRICE_CASES = [
      "1. เปิด Modal สรุปยอดบนมือถือ\n2. เปรียบเทียบทุกยอดกับ Desktop ของคำสั่งซื้อเดียวกัน",
      "ตัวเลขทุกบรรทัดตรงกับ Desktop เป๊ะ (คนละ component กันเสี่ยงไม่ sync)"),
 
-    # 12.7.5 arinlink: รายละเอียดคำสั่งซื้อ /company/:companySlug/orders/:orderRef/detail
+    # 12.7.5 arinlink: รายละเอียดคำสั่งซื้อ — 🟢 แก้ไข 2026-09-11: คือ Admin Order Detail
+    # (/arinlink/order-management/order/{id}) เข้าถึงผ่านปุ่ม "ดูรายละเอียด" หลัง "สร้าง Order" จาก PO สำเร็จ
+    # ไม่ใช่หน้าคนละส่วนที่ /company/:companySlug/orders/:orderRef/detail ตามที่เคยสันนิษฐานผิดไว้ก่อนหน้า
     ("TC-ORDERDETAIL-ARINLINK-001", "arinlink - Order Detail (TH)", "Critical", "Functional",
-     "มีคำสั่งซื้อในระบบ arinlink — ⚠️ repo ใหม่ ยังไม่เคยสำรวจ selector/login flow ในเซสชันนี้", "-",
-     "1. เปิดหน้า /company/:companySlug/orders/:orderRef/detail (ภาษาไทย default)\n2. ตรวจ Summary ท้ายตาราง",
-     "แสดงครบทุกยอดตาม logic ใหม่ (ราคารวม/ส่วนลด/ค่าส่ง/ภาษี/ยอดสุทธิ)"),
+     "สร้าง PO → เลือกบัญชีธนาคาร+อัพโหลดหลักฐาน → กด \"สร้าง Order\" สำเร็จ → Admin Cart อนุมัติ (\"ชำระเงินแล้ว\") "
+     "→ Order ปรากฏใน Admin Order List (prefix MOR-)", "-",
+     "1. กด \"ดูรายละเอียด\" ของ Order ที่สร้างจาก PO → เข้า /arinlink/order-management/order/{id}\n"
+     "2. ตรวจ Summary ท้ายตาราง (ราคารวม/ส่วนลดโปรโมชั่น/คูปองส่วนลด/ค่าขนส่ง/ราคาก่อนภาษี/ภาษี/ยอดสุทธิ)",
+     "✅ ทดสอบจริงแล้ว: แสดงครบทุกยอด — reconciliation ผ่าน (ราคารวม+ส่วนลดโปรโมชั่น+คูปองส่วนลด+ค่าขนส่ง ≈ ยอดสุทธิ, "
+     "ราคาก่อนภาษี+ภาษี ≈ ยอดสุทธิ) ⚠️ ส่วนลดโปรโมชั่นแสดงเป็น**ค่าลบ**ที่หน้านี้ (ต่างจากหน้า PO Edit ที่เป็นค่าบวก)"),
 
     ("TC-ORDERDETAIL-ARINLINK-002", "arinlink - Order Detail (EN)", "Critical", "Functional",
-     "อยู่หน้ารายละเอียดคำสั่งซื้อ arinlink", "-",
+     "อยู่หน้า Admin Order Detail", "-",
      "1. สลับภาษาเป็นอังกฤษ (EN)\n2. ตรวจ label ทุกบรรทัดของ Summary",
-     "แปลถูกต้องทุก label ตัวเลข/รูปแบบทศนิยม (comma separator, ทศนิยม 2 ตำแหน่ง) ไม่เปลี่ยนตามภาษา"),
+     "แปลถูกต้องทุก label ตัวเลข/รูปแบบทศนิยม (comma separator, ทศนิยม 2 ตำแหน่ง) ไม่เปลี่ยนตามภาษา — ⚠️ ยังไม่ automate "
+     "(ไม่มั่นใจว่ามีสลับภาษาจริงไหมในหน้านี้ ต้องยืนยันเพิ่ม)"),
 
     ("TC-ORDERDETAIL-ARINLINK-003", "arinlink - Order Detail", "Medium", "Integration",
-     "คำสั่งซื้อเดียวกันดูได้ทั้งฝั่ง arinlink และ web-app", "-",
-     "1. เปรียบเทียบตัวเลขใน Summary ระหว่างหน้า arinlink กับหน้า web-app order detail ของคำสั่งซื้อเดียวกัน",
-     "ตัวเลขตรงกันเป๊ะทุกบรรทัด (cross-check ข้ามระบบ)"),
+     "PO เดียวกันดูได้ทั้งหน้า PO Edit, PO List, Admin Cart List, Admin Order List และ Order Detail", "-",
+     "1. เปรียบเทียบยอดสุทธิระหว่างหน้า PO Edit (ตอน save), PO List, Admin Cart List, Admin Order List, และ Order Detail ของ PO/Order เดียวกัน",
+     "✅ ทดสอบจริงแล้ว: ยอดสุทธิตรงกันเป๊ะทุกจุด (cross-check ข้ามระบบ ครบ 5 หน้าจอ ไม่มีความคลาดเคลื่อนระหว่างสร้าง Order/อนุมัติ)"),
 
     # 12.7.6 web-admin: PO List (Edit PO) /sales-manage-order/po/{uuid}
     # ✅ Selector สำรวจจริงแล้ว 2026-09-09 — login: ADMIN_BASE_URL/ADMIN_EMAIL/ADMIN_PASSWORD ใน .env
@@ -516,9 +541,11 @@ CARTPRICE_CASES = [
 
     ("TC-PO-ADMIN-008", "web-admin - PO Edit", "High", "Functional",
      "อยู่หน้า Edit PO ที่มีสินค้า+ส่วนลดครบ และกด \"บันทึกใบเสนอราคา\" ล่าสุดแล้ว", "-",
-     "1. กดปุ่ม \"Export ใบเสนอราคา\" (PDF)\n2. เปิดไฟล์ PDF ตรวจ: เลขที่ใบเสนอราคา, วันที่, ชื่อลูกค้า, รายการสินค้า, "
-     "จำนวน, ราคาต่อหน่วย, ส่วนลด, ยอดรวม, ยอดสุทธิ, ข้อมูลบริษัท/ร้านค้า",
-     "ทุกค่าใน PDF ตรงกับที่แสดงบนหน้าจอ ณ ขณะกด Export เป๊ะ ไม่มีค่าเก่าค้าง/ไม่มีค่าขาดหาย"),
+     "1. กดปุ่ม \"Export ใบเสนอราคา\" (PDF)\n2. ดึงเนื้อหา PDF จริงมา parse (pdf-parse) ตรวจ: ARC ID, รหัสสินค้า, "
+     "ชื่อสินค้า, Summary 7 ค่า (ราคารวม/ส่วนลดโปรโมชั่น/คูปอง/ค่าส่ง/ก่อนภาษี/ภาษี/ยอดสุทธิ)",
+     "✅ ทดสอบจริงแล้ว 2026-09-11: ทุกค่าใน PDF ตรงกับที่แสดงบนหน้าจอเป๊ะ (ใช้ position-based extraction เพราะ "
+     "Thai PDF text สูญเสีย diacritics บางตัว) ⚠️ PDF แสดงส่วนลดเป็นค่าลบเหมือนหน้า Order Detail (คนละ sign "
+     "convention กับ input field บนหน้านี้เอง)"),
 
     ("TC-PO-ADMIN-009", "web-admin - PO Edit", "Medium", "Integration",
      "เพิ่งบันทึก/แก้ไขใบเสนอราคาเสร็จ", "-",
@@ -527,6 +554,44 @@ CARTPRICE_CASES = [
      "✅ ทดสอบจริงแล้ว: ARC ID และยอดสุทธิ (Total Amount ในลิสต์ ซึ่งแสดงแบบมี comma คั่นหลักพัน เช่น "
      "\"1,243.26\") ตรงกับที่บันทึกไว้ล่าสุดเป๊ะ — ยังไม่ได้ cross-check กับฝั่ง User (จะทำเมื่อมี Order "
      "จริงที่เชื่อมโยงมาจาก PO นี้)"),
+
+    # เพิ่มเติม 2026-09-11: "สร้าง Order" จาก PO → Cart/Order/Order Detail (E2E) — ดู tests/arinlink/po-order-e2e.spec.ts
+    ("TC-PO-ADMIN-010", "web-admin - PO Edit", "High", "Functional",
+     "อยู่หน้า Edit PO ที่ save แล้ว (ก่อนกด \"สร้าง Order\")", "-",
+     "1. กดปุ่ม \"Export ใบเสนอราคา\"",
+     "✅ ทดสอบจริงแล้ว: เปิด popup ใหม่ URL ลงท้าย /pdf ทำงานได้ปกติ"),
+
+    ("TC-PO-ADMIN-011", "web-admin - PO Edit", "High", "Negative",
+     "อยู่หน้า Edit PO ที่ save แล้ว แต่ยังไม่เลือกบัญชีธนาคารที่รับโอน/ยังไม่อัพโหลดหลักฐานการโอน", "-",
+     "1. กดปุ่ม \"สร้าง Order\" โดยยังไม่กรอก 2 ช่องข้างต้น",
+     "🔴 พบจริงจากการทดสอบ: ขึ้น alert \"กรุณาอัพโหลดหลักฐานการโอน กรุณาเลือกบัญชีธนาคารที่รับโอนเงิน\" แทน modal ยืนยัน ไม่สร้าง Order ให้"),
+
+    ("TC-PO-ADMIN-012", "web-admin - PO Edit", "Critical", "Functional",
+     "อยู่หน้า Edit PO ที่ save แล้ว", "บัญชีธนาคาร TRAN_SCB (ธ.ไทยพานิชย์), ไฟล์หลักฐาน fixtures/test-image.jpg",
+     "1. เลือกบัญชีธนาคารที่รับโอน (select#form_bank_account)\n2. อัพโหลดหลักฐานการโอน (ปุ่ม \"Upload\" ยืนยันไฟล์)\n"
+     "3. กดปุ่ม \"สร้าง Order\" → modal ยืนยัน (\"ปิด\"/\"ยืนยัน\") → กด \"ยืนยัน\"",
+     "✅ ทดสอบจริงแล้ว: toast \"สร้าง Order สำเร็จ\", \"PO No :\" เปลี่ยนจาก \"-\" เป็นเลขจริง (เช่น PO2600020), "
+     "\"สถานะ :\" เปลี่ยนเป็น \"ทำออเดอร์แล้ว\", ยอดสุทธิไม่เปลี่ยน, ปุ่ม Export PDF ยังใช้งานได้เหมือนเดิม"),
+
+    ("TC-PO-ADMIN-013", "web-admin - PO Edit", "Medium", "Integration",
+     "เพิ่งกด \"สร้าง Order\" สำเร็จ", "-",
+     "1. เข้าหน้า PO List (/arinlink/sales-manage-order/po)\n2. หาแถวที่ลิงก์ Detail ชี้ไปที่ uuid เดียวกับ PO ที่เพิ่งสร้าง Order",
+     "✅ ทดสอบจริงแล้ว: คอลัมน์ PO No. เปลี่ยนจาก \"-\" เป็นเลขจริง, คอลัมน์สถานะ = \"ทำออเดอร์แล้ว\", Total Amount ตรงกับยอดสุทธิที่บันทึกไว้เป๊ะ"),
+
+    ("TC-PO-ADMIN-014", "web-admin - PO Edit", "High", "Functional",
+     "อยู่หน้า Edit PO ที่มีสินค้าและโปรโมชั่น apply อยู่แล้ว (เช่น ACCU-CHEK ACTIVE ครบ 5 กล่อง)", "คูปอง REGULAR_PRICE_10_PC (ลด 10%)",
+     "1. กด \"ใส่รหัส\" ข้างแถว \"โค้ดคูปองส่วนลด\" → เปิด modal \"คูปองส่วนลด\" แสดงลิสต์คูปองเป็นการ์ด\n"
+     "2. กด \"ใช้โค้ด\" บนการ์ดคูปองที่ต้องการ\n3. ตรวจ Summary 7 ค่าหลัง apply",
+     "✅ ทดสอบจริงแล้ว 2026-09-11: Summary **recalculate ทันที** — ราคารวม/ส่วนลดโปรโมชั่นเดิมไม่เปลี่ยน, "
+     "คูปองส่วนลดแสดงค่าใหม่, ราคาก่อนภาษี/ภาษี/ยอดสุทธิ ลดลงถูกต้องตาม reconciliation 🔴 พบเพิ่ม: เงื่อนไขคูปอง "
+     "\"เฉพาะออเดอร์ที่สั่งผ่าน Marketplace เท่านั้น\" ที่การ์ดระบุไว้เอง ไม่ได้ถูกบังคับใช้จริงบนหน้า Admin นี้"),
+
+    ("TC-CARTDETAIL-ADMIN-001", "web-admin - Order Management", "Medium", "Functional",
+     "มี Cart สถานะ \"รอตรวจสอบ\" ที่เกิดจาก \"สร้าง Order\" (prefix MLC-)", "-",
+     "1. เข้าหน้า Cart Detail (/arinlink/order-management/cart/{id}) ผ่านปุ่ม \"ดูรายละเอียด\" (ไม่ใช่ dropdown ที่ list)\n"
+     "2. กดปุ่ม \"ยอมรับหลักฐาน\" (btn-success) → กรอกหมายเหตุ (required) → กด \"บันทึก\"",
+     "✅ ทดสอบจริงแล้ว: สถานะชำระเงินเปลี่ยนเป็น \"ชำระเงินแล้ว\" ได้จริงเหมือน dropdown flow ที่หน้า list — "
+     "cross-check แล้วว่าสะท้อนไปที่ Admin Order List ด้วย ไม่ใช่แค่เปลี่ยนค่าบนหน้า Cart Detail เฉยๆ"),
 
     # 12.7.7 web-admin: Order List (View Order Details) /order-management/order/{id}
     ("TC-ORDER-ADMIN-001", "web-admin - Order Management", "High", "Integration",
@@ -1052,13 +1117,25 @@ STATUS_STYLE = {
 
 ALL_CASES = CASES + CARTPRICE_CASES + E2E_CASES
 
+# tests/arinlink/po-order-e2e.spec.ts — automate จริง 2026-09-11 (ต้องแยกจาก fallback 09-09 ด้านล่าง)
+PASS_DATE_0911 = {
+    "TC-PO-ADMIN-010", "TC-PO-ADMIN-011", "TC-PO-ADMIN-012", "TC-PO-ADMIN-013", "TC-PO-ADMIN-014",
+    "TC-ORDERDETAIL-ARINLINK-001", "TC-ORDERDETAIL-ARINLINK-003", "TC-CARTDETAIL-ADMIN-001",
+    "TC-CARTPRICE-022",
+}
+
 for i, (tc_id, tab, pri, typ, pre, data, steps, expected) in enumerate(ALL_CASES, start=2):
     result = AUTOMATION_RESULTS.get(tc_id)
     status = result[0] if result else "Not Run"
     note = result[1] if result else "Manual — ยังไม่ automate"
-    # TC-BADGE-* automate ไว้ตั้งแต่ 2026-09-07 (หัวข้อ 11) — ที่เหลือทั้งหมด (CARTPRICE/E2E/PO-ADMIN)
-    # automate ในรอบหลัง 2026-09-09 ทั้งหมด ห้าม fallback เป็น 09-07 เหมือนที่เคยเขียนผิดไว้
-    pass_date = "2026-09-07" if tc_id.startswith("TC-BADGE-") else "2026-09-09"
+    # TC-BADGE-* automate ไว้ตั้งแต่ 2026-09-07 (หัวข้อ 11) — po-order-e2e.spec.ts automate 2026-09-11 —
+    # ที่เหลือทั้งหมด (CARTPRICE/E2E/PO-ADMIN เดิม) automate ในรอบ 2026-09-09 — ห้าม fallback ผิดวันเหมือนที่เคยเขียนพลาดไว้
+    if tc_id.startswith("TC-BADGE-"):
+        pass_date = "2026-09-07"
+    elif tc_id in PASS_DATE_0911:
+        pass_date = "2026-09-11"
+    else:
+        pass_date = "2026-09-09"
     actual = f"ผ่านจริงบน staging {pass_date}" if status.startswith("Pass") else "-"
     row = [tc_id, tab, pri, typ, pre, data, steps, expected, actual, status, note]
     for col, val in enumerate(row, start=1):

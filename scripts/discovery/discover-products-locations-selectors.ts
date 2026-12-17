@@ -16,7 +16,7 @@ dotenv.config();
 
 const BASE_URL = process.env.BASE_URL ?? 'https://app-stg.arincare.com';
 const USERNAME = process.env.TEST_USERNAME ?? 'watcharin.arincare@gmail.com';
-const PASSWORD = process.env.TEST_PASSWORD ?? '01072024';
+const PASSWORD = process.env.TEST_PASSWORD ?? '';
 const STORE_NAME = process.env.STORE_NAME ?? 'Watcharin TestTest';
 
 const SS_DIR = path.join(process.cwd(), 'screenshots', 'products-locations-discovery');

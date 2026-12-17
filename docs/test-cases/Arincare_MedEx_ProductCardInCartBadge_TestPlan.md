@@ -456,7 +456,7 @@ QA     : Watcharin | PM: ___
 
 ### 12.8 ✅ AUTOMATION STATUS (2026-09-09, อัปเดตล่าสุด) — Promotion/Coupon + Quotation
 
-**Promotion/Coupon** — `tests/medex/cart-promotion-price-calculation.spec.ts` — รัน Pass จริง **7/7**:
+**Promotion/Coupon** — `tests/medex/cart-promotion-price-calculation.spec.ts` — รัน Pass จริง **8/8**:
 
 | Test | TC-ID | วิธีทดสอบ |
 |---|---|---|
@@ -464,15 +464,22 @@ QA     : Watcharin | PM: ___
 | Order-level promotion reconciliation | TC-CARTPRICE-013/014 | **ไม่เดาสูตร** — เช็คว่า ราคารวม+ส่วนลดโปรโมชั่น+คูปอง+ค่าส่ง ≈ ยอดสุทธิ และ ราคาก่อนภาษี+ภาษี ≈ ยอดสุทธิ |
 | Coupon | TC-CARTPRICE-020 | ใช้โค้ด `REGULAR_PRICE_10_PC` จริง ยืนยันยอดลดลง |
 | Promotion + Coupon stacking | TC-CARTPRICE-021 | ใช้คูปองบนตะกร้าที่มี Order-level promo อยู่แล้ว ยืนยันทั้งคู่ apply พร้อมกัน + reconciliation ผ่าน |
-| 🔴 แถมสินค้าไม่ trigger (Order-level) | TC-CARTPRICE-015 | ยืนยัน "สภาพปัจจุบัน" — เข้าเงื่อนไข PROMO-B-005 (≥1,500) แล้วแต่ไม่มี COOL BABY ปรากฏเลย |
-| 🔴 แถมสินค้าไม่ trigger (ตามจำนวน) | TC-CARTPRICE-018 | เหมือน 015 — ซื้อ ACCUPRIL ครบ 12 กล่อง (PROMO-B-012) แล้วไม่มี CARDURA ปรากฏ |
-| 🔴 Product Combination ไม่ trigger | TC-CARTPRICE-019 | 1×PCO00094+9×PCO00097 (ครบ mandatory+จำนวน 10+ยอด 4,000 พอดี) แล้วไม่มี PCO00099 ปรากฏ |
+| ✅ แถมสินค้า Order-level ทำงานถูกต้อง | TC-CARTPRICE-015 | 🟢 เช็คจาก **net_amount** ("ยอดสุทธิ") ไม่ใช่ราคารวม — qty=10 (ยอดสุทธิ 2,486.53 ≥1,500) ได้ COOL BABY จริง |
+| ✅ ของแถมไม่ถูกริบคืนแม้ใส่คูปองทีหลัง | TC-CARTPRICE-022 (ใหม่) | net_amount เข้าเงื่อนไข → ได้ของแถมแล้ว → ใส่คูปองลดยอดต่อ → ของแถมยังอยู่เหมือนเดิม (ตรงตาม business rule ที่ผู้ใช้ยืนยัน) |
+| ✅ แถมสินค้าตามจำนวนทำงานถูกต้อง | TC-CARTPRICE-018 | ใช้รหัสสินค้าที่ถูกต้อง `PCO00108` (ร้าน "บริษัททดสอบการซื้อสินค้า B (MKPv2)") ซื้อ ACCUPRIL ครบ 12 กล่อง → ได้ CARDURA จริง |
+| ✅ Product Combination ทำงานถูกต้อง | TC-CARTPRICE-019 | 1×PCO00094+9×PCO00097 (net_amount 5,585.73 ≥4,000) → ได้ PCO00099 จริง |
 
-**🔴 ค้นพบสำคัญ**: โปรโมชั่นระดับ Order (PROMO-B-001–004) **apply พร้อมกันหลายตัวในคราวเดียว** ไม่ได้เลือกแค่ threshold สูงสุดที่เข้าเงื่อนไข (พบว่า PROMO-B-002 ซึ่งควรต้องยอด ≥3,000 ก็ยัง apply ตอนยอดแค่ ~1,550) — ยังไม่ยืนยัน root cause กับ Dev ว่าเป็นพฤติกรรมออกแบบจริงหรือ config ผิด
+**🔴 ค้นพบสำคัญ**: โปรโมชั่นระดับ Order (PROMO-B-001–004) **apply พร้อมกันหลายตัวในคราวเดียว** ไม่ได้เลือกแค่ threshold สูงสุดที่เข้าเงื่อนไข (พบว่า PROMO-B-002 ซึ่งควรต้องยอด ≥3,000 ก็ยัง apply ตอนยอดแค่ ~1,550) — ยังไม่ยืนยัน root cause กับ Dev ว่าเป็นพฤติกรรมออกแบบจริงหรือ config ผิด (ดู `docs/test-cases/Arincare_MedEx_BugReport_2026-09.md` BUG-001)
 
-**🔴 บั๊ก/gap ที่พบและยืนยันด้วย automation แล้ว (ครบทั้ง 3 ประเภทที่ทดสอบได้)**: โปรโมชั่นแถมสินค้า **ทุกประเภท** (Order-level B-005, ตามจำนวน B-012, Product Combination B-013) **ไม่ทำงานเลย** แม้เข้าเงื่อนไขครบถ้วนแล้วจริง (รวมถึง Combination ที่ครบทั้ง mandatory item + จำนวน + ยอดเงินพอดีเป๊ะ) — เป็น pattern ชัดเจนพอที่จะสรุปได้ว่าฟีเจอร์แถมสินค้าทั้งหมดยังไม่ทำงาน ควรแจ้ง Dev ตรวจสอบด่วน
+**🟢 ถอนข้อสรุปเดิม (2026-09-11) — โปรโมชั่นแถมสินค้าทั้ง 3 ประเภททำงานถูกต้องทั้งหมด ไม่มีบั๊กจริง**: ที่เคยรายงานว่า
+"แถมสินค้าไม่ทำงาน" (TC-CARTPRICE-015/018/019) ล้วนเป็น**ข้อผิดพลาดของ automated test เอง** 3 อย่างแยกกัน:
+1. **PROMO-B-005**: เช็คเงื่อนไขจาก "ราคารวม" (gross) แต่ระบบเช็คจาก **net_amount** จริง (ยืนยันจากผู้ใช้ + พิสูจน์ empirical)
+2. **PROMO-B-012**: ใช้รหัสสินค้าผิด (`PCO00110` เป็นสินค้าคนละตัวจากคนละร้าน "บริษัท พระบิดาโอสถ จำกัด") — รหัสที่ถูกต้องของร้าน B คือ `PCO00108`
+3. **PROMO-B-013**: พิมพ์ substring ผิดตอนเช็ค (`"50'S.+เข็ม"` แต่ชื่อจริงคือ `"50'S.+แถมเข็ม"`) ของแถมมีอยู่จริงตลอดมา
 
-**ยังไม่ automate**: negative case ทั้ง 3 แบบของ TC-CARTPRICE-019 (ไม่มี mandatory/จำนวนไม่ครบ/ยอดไม่ครบ) — ข้ามเพราะ positive case พื้นฐานยังไม่ผ่านเลย ไม่มีประโยชน์ที่จะแยกทดสอบเงื่อนไขย่อยตอนนี้
+ยืนยันเพิ่มด้วยว่า **ของแถมที่ได้รับแล้วจากเงื่อนไข net_amount จะไม่ถูกริบคืนแม้ใส่คูปองลดยอดต่ำกว่า threshold ภายหลัง** (`TC-CARTPRICE-022`) — รายละเอียดเต็มดู Bug Report ที่ retract แล้ว
+
+**ยังไม่ automate**: negative case ทั้ง 3 แบบของ TC-CARTPRICE-019 (ไม่มี mandatory/จำนวนไม่ครบ/ยอดไม่ครบ)
 
 **Quotation/PO** — `tests/arinlink/po-quotation.spec.ts` — รัน Pass จริง **9/9**:
 
@@ -495,7 +502,72 @@ QA     : Watcharin | PM: ___
 
 **ยังไม่ automate ในหัวข้อนี้**: ไม่มีแล้ว — ครบทั้ง 9 เคสที่วางแผนไว้
 
-**หัวข้อ arinlink "รายละเอียดคำสั่งซื้อ" (TC-ORDERDETAIL-ARINLINK-*)**: 🔴 **หาไม่พบหน้านี้จริงในระบบ** — ลองแล้ว: หน้า `/companies` (รายการบริษัท), tab "การขาย" ในหน้าแก้ไขบริษัท (กลายเป็นหน้าตั้งค่า POS ไม่ใช่รายการคำสั่งซื้อ) — URL `/company/:companySlug/orders/:orderRef/detail` ที่บันทึกไว้เดิมอาจไม่ถูกต้อง หรือฟีเจอร์นี้ยังไม่มีอยู่จริง ผู้ใช้เองก็ไม่แน่ใจในรายละเอียด (รวมถึงไม่มั่นใจว่ามีสลับภาษา TH/EN จริงไหม) — **ข้ามไปก่อนจนกว่าจะมีข้อมูลตำแหน่งหน้าที่แน่ชัดกว่านี้**
+### 12.9 ✅ AUTOMATION STATUS (2026-09-11) — PO → สร้าง Order → Cart/Order/Order Detail (E2E)
+
+`tests/arinlink/po-order-e2e.spec.ts` — รัน Pass จริง **1/1** (1 เทสเดียวครอบคลุมทั้ง flow ต่อเนื่อง เพราะแต่ละขั้นตอนใช้ PO/Cart/Order ใบเดียวกัน — แยก `test()` ไม่ได้เหมือนเหตุผลในหัวข้อ 13.8):
+
+| ขั้นตอน | TC-ID ที่ครอบคลุม | ผล |
+|---|---|---|
+| Save PO → Export PDF ก่อนสร้าง Order | TC-PO-ADMIN-010 | ✅ Pass — popup เปิด URL ลงท้าย `/pdf` จริง |
+| กด "สร้าง Order" โดยยังไม่เลือกบัญชี/อัพโหลดหลักฐาน (Negative) | TC-PO-ADMIN-011 | ✅ Pass — ขึ้น alert "กรุณาอัพโหลดหลักฐานการโอน..." ตามจริง |
+| เลือกบัญชีธนาคาร + อัพโหลดหลักฐาน → "สร้าง Order" สำเร็จ | TC-PO-ADMIN-012 | ✅ Pass — toast "สร้าง Order สำเร็จ", PO No. เปลี่ยนจาก "-" เป็นเลขจริง, สถานะ = "ทำออเดอร์แล้ว", ราคาไม่เปลี่ยน, Export PDF หลังสร้าง Order ยังทำงานได้ |
+| PO List สะท้อนผล (PO No. + สถานะ) | TC-PO-ADMIN-013 | ✅ Pass |
+| Admin Cart list มี entry ใหม่ (prefix `MLC-`) + ปรับสถานะเป็น "ชำระเงินแล้ว" | — | ✅ Pass |
+| Admin Order list มี order ใหม่ (prefix `MOR-`) หลัง approve | — | ✅ Pass |
+| Order Detail: Summary 7 field ครบ + reconciliation + cross-check กับ PO | TC-ORDERDETAIL-ARINLINK-001/003 | ✅ Pass |
+
+**🟢 ข้อค้นพบสำคัญที่ปลดล็อกให้ทำสำเร็จได้**:
+1. **ก่อนกด "สร้าง Order" ต้องเลือกบัญชีธนาคารที่รับโอน (`select#form_bank_account`) + อัพโหลดหลักฐานการโอนก่อนเสมอ** — ไม่งั้นเจอ alert แทน modal ยืนยัน (ไม่มีใน requirement ที่เคยบันทึกไว้ก่อนหน้า)
+2. Ref No. ที่เกิดจาก "สร้าง Order" ใช้ prefix **`MLC-`** (Cart) / **`MOR-`** (Order) — คนละชุดกับ `LC-`/`OR-` ของฝั่ง MedEx Marketplace ปกติ (หัวข้อ 13) เพราะไม่มีลิงก์ตรงจากหน้า PO ไปหา ref เหล่านี้ ต้อง**หาแถวด้วย ARC ID + ยอดรวมที่ตรงกัน**แทน (`AdminOrderManagementPage.rowByArcAndTotal()`)
+3. **Order Detail แสดง "ส่วนลดโปรโมชั่น" เป็นค่าลบ** (เช่น `-306.74`) — คนละ sign convention กับหน้า PO Edit ที่แสดงเป็นค่าบวก (magnitude) ต้องบวกตรงๆ ในสูตร reconciliation ไม่ต้องลบเหมือนฝั่ง PO
+4. **ยืนยัน reconciliation ผ่านครบ 100%**: ราคารวม+ส่วนลดโปรโมชั่น+คูปองส่วนลด+ค่าขนส่ง ≈ ยอดสุทธิ, ราคาก่อนภาษี+ภาษี ≈ ยอดสุทธิ, และยอดสุทธิของ Order Detail **ตรงกับ PO ต้นทางเป๊ะ** (เช่น 1,243.26 ตรงกันทั้ง PO → PO List → Cart List → Order List → Order Detail ครบ 5 จุด) — ตอบคำถามผู้ใช้ว่าข้อมูลตรงกันจริง ไม่มีความคลาดเคลื่อนระหว่างระบบ
+
+**Page Object ใหม่ที่เพิ่ม** (`pages/AdminQuotationPage.ts`): `selectBankAccount()`, `uploadTransferEvidence()`, `createOrderButton`/`createOrder()`, `createOrderSuccessMessage`, `missingBankEvidenceAlert`, `headerValue()` (อ่าน "PO No :"/"สถานะ :" จาก plain text ไม่มี id)
+**Page Object ใหม่ที่เพิ่ม** (`pages/AdminOrderManagementPage.ts`): `rowByArcAndTotal()`, `rowRefNo()`, `summaryValueNumber()`
+
+> Discovery script เก็บไว้ที่ `docs/po-order-e2e-discovery/discover-po-to-order.ts` (พร้อม JSON dump ของ Summary/แถวที่เจอจริง) สำหรับอ้างอิง
+
+#### 12.9.1 ✅ ส่วนขยาย (2026-09-11) — PDF content, ปุ่ม "ยอมรับหลักฐาน", คูปองบนหน้า PO
+
+**TC-PO-ADMIN-008 อัพเกรดเป็นตรวจเนื้อหาไฟล์จริง** (ไม่ใช่แค่เช็ค popup เปิด) — ติดตั้ง `pdf-parse` แล้วดึง PDF
+จริงผ่าน `page.context().request.get(pdfUrl)` (share cookie เดียวกับ browser session) มา parse เป็น text ยืนยันว่า:
+- ข้อมูลลูกค้า (ARC ID), รหัสสินค้า, ชื่อสินค้า ตรงกับที่กรอกในฟอร์มเป๊ะ
+- Summary 7 ค่าใน PDF ตรงกับหน้าจอ (ใช้ position-based extraction `pdfSummaryNumbers()` เพราะ Thai PDF text
+  extraction สูญเสีย diacritics บางตัว ทำให้ match ด้วย label ไม่เสถียร — ตัวเลขท้ายสุด 7 ตัวคือ block Summary เสมอ)
+- ⚠️ **PDF แสดงส่วนลดเป็นค่าลบ** เหมือนหน้า Order Detail (คนละ sign convention กับ input field บนหน้า PO Edit)
+- ทดสอบทั้งก่อนและหลังกด "สร้าง Order" ใน `po-order-e2e.spec.ts` ด้วย — ยืนยันว่า PO No. ที่อัพเดทใหม่ปรากฏใน
+  PDF ที่ export หลังสร้าง Order ถูกต้อง (ก่อนสร้าง Order ช่อง "PO No.:" ในไฟล์ว่างเปล่า)
+
+**TC-CARTDETAIL-ADMIN-001 — ปุ่ม "ยอมรับหลักฐาน" (ช่องทางที่ 2 ในการ approve)**: `tests/arinlink/po-order-e2e.spec.ts`
+รัน Pass จริง — เข้าหน้า Admin Cart Detail (ไม่ใช่ dropdown ที่ list) → กด "ยอมรับหลักฐาน" (`button.btn-success`)
+→ เปิด modal เดียวกัน (title "ยอมรับหลักฐาน", ช่อง "หมายเหตุ" required) → กด "บันทึก" → สถานะเปลี่ยนเป็น
+"ชำระเงินแล้ว" ได้จริงเหมือน dropdown flow เดิม ✅ cross-check แล้วว่าสะท้อนไปที่ Admin Order List ด้วย ไม่ใช่
+แค่เปลี่ยนค่าบนหน้า Cart Detail เฉยๆ
+
+**TC-PO-ADMIN-014 — คูปองส่วนลดบนหน้า PO ("ใส่รหัส")**: `tests/arinlink/po-quotation.spec.ts` รัน Pass จริง —
+กด "ใส่รหัส" → เปิด modal "คูปองส่วนลด" แสดงลิสต์คูปองที่มีสิทธิ์ใช้เป็นการ์ด (ไม่ต้องพิมพ์โค้ดเอง) → กด "ใช้โค้ด"
+บนการ์ด `REGULAR_PRICE_10_PC` → **หน้าจอ recalculate ทันที** (ตอบคำถามผู้ใช้ตรงๆ: ✅ ใช่ — recalculate จริง):
+ราคารวม/ส่วนลดโปรโมชั่นเดิมไม่เปลี่ยน, คูปองส่วนลดแสดงค่าใหม่ (เช่น 147.25 = 10% ของราคาหลังลด-ระดับสินค้าก่อน
+โปรโมชั่น order-level), ราคาก่อนภาษี/ภาษี/ยอดสุทธิ ลดลงถูกต้องตามสูตร reconciliation เดิม (ราคารวม-ส่วนลด
+โปรโมชั่น-คูปองส่วนลด+ค่าส่ง ≈ ยอดสุทธิ)
+
+🔴 **พบเพิ่มเติมระหว่างทดสอบคูปอง**: การ์ดคูปองในหน้านี้ระบุเงื่อนไขชัดเจนว่า **"เฉพาะออเดอร์ที่สั่งผ่าน
+Marketplace ในระบบ Arincare เท่านั้น"** แต่ทดสอบจริงแล้วกด "ใช้โค้ด" สำเร็จบนหน้า PO ของ Admin (ไม่ใช่ Marketplace
+checkout) ได้ปกติ ไม่มี error ใดๆ — ขัดกับเงื่อนไขที่ตัวคูปองระบุไว้เอง ควรแจ้ง Dev ตรวจสอบว่าเป็น business rule
+จริง (Admin ข้าม validation ได้โดยตั้งใจ) หรือเป็นบั๊กที่ validation ฝั่งนี้หลุดไป
+
+**Page Object ที่เพิ่ม/แก้ไข**: `AdminQuotationPage.exportPdfText()`, `productCode()`, `enterCouponCodeLink`/
+`couponModal`/`applyCoupon()`, `pdfSummaryNumbers()` (standalone function) — และ**แก้ `summaryValue()` ให้เสถียร
+ขึ้น**: เปลี่ยนจาก `getByText(exact:true)` เป็น XPath `label[normalize-space(text())="..."]` (เช็คเฉพาะ direct
+text node ของ label เอง ไม่รวม text ของ element ลูก) แก้ปัญหา 2 อย่างพร้อมกัน — (1) label "โค้ดคูปองส่วนลด" มี
+เนื้อหาลูกเพิ่มหลัง apply คูปอง (โค้ด/ไอคอนลบ/เงื่อนไข) ทำให้ exact text ทั้ง element ไม่ตรงอีกต่อไป (2) ป้องกัน
+"ภาษี" (substring ของ "ราคาก่อนภาษี") จับผิดแถวได้ในตัว
+`AdminOrderManagementPage.acceptEvidenceButton`/`cartDetailPaymentStatusDropdown`/`acceptEvidence()`
+
+> Discovery scripts เพิ่มเติม: `docs/po-order-e2e-discovery/discover-po-pdf-content.ts`,
+> `discover-cart-detail-accept-evidence.ts`, `discover-po-coupon.ts`
+
+**หัวข้อ arinlink "รายละเอียดคำสั่งซื้อ" (TC-ORDERDETAIL-ARINLINK-*)**: 🟢 **แก้ไขแล้ว (2026-09-11)** — ผู้ใช้ยืนยันว่าไม่ใช่หน้าคนละส่วนที่หาไม่เจอ แต่คือ **Admin Order Detail** (`/arinlink/order-management/order/{id}`) ที่เข้าถึงผ่านปุ่ม "ดูรายละเอียด" ในหน้ารายการออเดอร์ **หลังจากกด "สร้าง Order" จากใบเสนอราคาสำเร็จ** — เขียน automation ครบทั้ง flow แล้ว (PO → สร้าง Order → PO List → Admin Cart ปรับสถานะ → Admin Order → Order Detail reconciliation) ดูหัวข้อ 12.9 ด้านล่าง — TC-ORDERDETAIL-ARINLINK-002 (สลับ TH/EN) ยังข้ามอยู่ตามเดิม (ผู้ใช้เองไม่มั่นใจว่ามีจริงไหม)
 
 ---
 

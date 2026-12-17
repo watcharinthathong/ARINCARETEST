@@ -1,0 +1,8 @@
+{
+  "_note": "อ่านจากภาพใน PDF (พิมพ์จาก Google Drive, 1 หน้า/ไฟล์) วันที่ 2026-11-09 — SMS ตรงกับ golden.json เดิม; ค่าอื่นควรให้ QA ยืนยันอีกครั้ง",
+  "DKSH": { "file": "DKSH_IMG_5055.pdf", "supplierTaxId": "0105523002118", "docNo": "5344365809", "docDate": "2025-09-12", "items": 3, "discount": 795.92, "beforeVat": 19102.00, "vat": 1337.14, "net": 20439.14, "vatType": "EXCLUDE" },
+  "PTN":  { "file": "PTN_IMG_5138.pdf",  "supplierTaxId": "0605556001337", "docNo": "OCT251006011", "docDate": "2025-10-06", "items": 10, "discount": 75.36, "beforeVat": 6972.56, "vat": 488.08, "net": 7460.64, "vatType": "INCLUDE" },
+  "ZUE":  { "file": "ZUE_IMG_5196.pdf",  "supplierTaxId": "0105539106911", "docNo": "1318656880", "docDate": "2025-11-05", "items": 2, "discount": 0, "beforeVat": 57500.00, "vat": 4025.00, "net": 61525.00, "vatType": "EXCLUDE" },
+  "WTH":  { "file": "WTH_IMG_5187.pdf",  "supplierTaxId": "0105553062682", "docNo": "INV251101893", "docDate": "2025-11-21", "items": 15, "discount": 0, "beforeVat": 47605.61, "vat": 3332.39, "net": 50938.00, "vatType": "INCLUDE", "partial": "หน้า 1/2 — มีแค่ 15 จาก 19 รายการ ยอดรวมหน้านี้ 41,668.00" },
+  "SMS":  { "file": "SMS_IMG_5159.pdf",  "supplierTaxId": "0505561018804", "docNo": "IZ2511290007", "docDate": "2025-11-29", "items": 18, "discount": 0, "beforeVat": 14043.17, "vat": 983.02, "net": 15026.19, "vatType": "INCLUDE" }
+}

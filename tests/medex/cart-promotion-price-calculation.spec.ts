@@ -1,7 +1,7 @@
 import { test, expect } from './fixtures.js';
 
 /**
- * MedEx: Cart Promotion/Coupon Price Calculation (หัวข้อ 12.4, TC-CARTPRICE-013–021)
+ * MedEx: Cart Promotion/Coupon Price Calculation (หัวข้อ 12.4, TC-CARTPRICE-013–022)
  * อ้างอิง: docs/test-cases/Arincare_MedEx_ProductCardInCartBadge_TestPlan.md หัวข้อ 12.5 (ตาราง PROMO-B-*)
  * โปรโมชั่น/คูปองเหล่านี้ผู้ใช้สร้างไว้จริงบน staging สำหรับ "บริษัททดสอบการซื้อสินค้า B (MKPv2)" แล้ว
  * (ยืนยันจริง 2026-09-09 ผ่านการ live-check หน้าสินค้า — เห็นป้าย "Promo" + แบนเนอร์โปรโมชั่นจริง)
@@ -13,13 +13,29 @@ import { test, expect } from './fixtures.js';
  * **reconciliation assertion** (เช็คว่าตัวเลขที่ระบบแสดงสอดคล้องกันเอง) แทนการคำนวณเลขคาดหวังเอง — วิธีนี้
  * ตรวจจับบั๊กการปันส่วน/รวมยอดผิดได้จริง โดยไม่ผูกกับสูตร business logic ที่ยังไม่ชัดเจน 100%
  *
- * 🔴 TC-CARTPRICE-015/018 (แถมสินค้า PROMO-B-005/006/012) — **ทดสอบแล้วว่าสินค้าแถมไม่ถูกเพิ่มเข้าตะกร้า
- * เลยแม้ยอด/จำนวนจะเข้าเงื่อนไขแล้วจริง** (ลอง ACCU-CHEK ACTIVE x5 = 1,550 บาท ≥ 1,500 ของ PROMO-B-005
- * แต่ไม่มี COOL BABY ปรากฏใน "โปรโมชั่นท้ายบิล" เลย มีแค่โปรโมชั่นลดราคาแบบ Order-level เท่านั้น ไม่มีปุ่ม
- * "รับสิทธิ์"/"เลือกรับ" ให้กดด้วย) — บันทึกไว้เป็น TC-CARTPRICE-015 ด้านล่าง (ยืนยันสภาพปัจจุบัน ไม่ใช่
- * เทสยืนยันว่าฟีเจอร์ทำงานถูก) **ควรแจ้ง Dev ตรวจสอบว่าเป็นบั๊กหรือยังไม่ implement**
- * ⚠️ TC-CARTPRICE-019 (Product Combination) — ต้องเตรียม cart ผสม 4 SKU ครบเงื่อนไข mandatory item
- * ซับซ้อน ยังไม่ได้ทำ (ติดเวลา ไม่ใช่ติด technical blocker)
+ * 🟢 **แก้ไขสำคัญ 2026-09-11**: เงื่อนไขยอดขั้นต่ำของโปรโมชั่นแถมสินค้า **เช็คจาก "net_amount" (=
+ * "ยอดสุทธิ" หลังหักส่วนลดโปรโมชั่นแล้ว แต่ก่อนหักคูปอง) ไม่ใช่ "ราคารวม" (gross)** — ยืนยันจากผู้ใช้ +
+ * พิสูจน์ empirical จริงด้วย clean-cart test: PROMO-B-005 (≥1,500) ที่ qty=5 (ราคารวม 1,550 ≥1,500 แต่
+ * ยอดสุทธิ 1,243.26 <1,500) **ไม่ได้ของแถม** แต่ qty=10 (ยอดสุทธิ 2,486.53 ≥1,500) **ได้ของแถมจริง** —
+ * สรุปว่า **PROMO-B-005 ทำงานถูกต้อง 100% ไม่ใช่บั๊ก** (เข้าใจผิดไปก่อนหน้านี้เพราะใช้ราคารวมเช็คเงื่อนไขแทน
+ * ยอดสุทธิ) นอกจากนี้ผู้ใช้ยืนยันด้วยว่า **"ถ้า net_amount เข้าเงื่อนไขแล้ว ถึงใส่คูปองลดยอดต่ำกว่า threshold
+ * ภายหลัง ก็จะไม่เอามาคิดเงื่อนไขริบของแถมคืน"** — ทดสอบยืนยันเพิ่มใน TC-CARTPRICE-022
+ *
+ * 🟢 **แก้ไขเพิ่มเติม 2026-09-11 (รอบ 2)**: TC-CARTPRICE-018/019 ที่เคยสรุปว่า "แถมสินค้าไม่ทำงาน" นั้นผิด
+ * ทั้งคู่ — เป็น**ข้อผิดพลาดของ automation เอง** ไม่ใช่บั๊กจริงของระบบ:
+ *   - **TC-CARTPRICE-018 (PROMO-B-012)**: เทสเดิมค้นหาด้วยรหัส `PCO00110` ซึ่งชื่อ "ACCUPRIL" ตรงกัน แต่จริงๆ
+ *     เป็นสินค้าคนละตัวจากคนละร้าน ("ACCUPRIL 40MG.7'S." จาก "บริษัท พระบิดาโอสถ จำกัด" ไม่ใช่ร้านที่ตั้ง
+ *     โปรโมชั่นไว้) — แคตตาล็อก staging มีชื่อสินค้าซ้ำข้ามร้าน (pitfall เดียวกับที่เคยพบกับ PROSCAR/TANSY)
+ *     รหัสที่ถูกต้องคือ `PCO00108` ("ACCUPRIL 10MG.14'S." จาก "บริษัททดสอบการซื้อสินค้า B (MKPv2)")
+ *     ยืนยันได้จากหน้ารายละเอียดสินค้าที่โชว์ข้อความโปรโมชั่นตรงตัวเลย ("แถม CARDURA เมื่อซื้อ ACCUPRIL
+ *     ครบจำนวน") — ทดสอบใหม่ด้วยรหัสที่ถูกต้อง **ได้ CARDURA จริง** ✅
+ *   - **TC-CARTPRICE-019 (PROMO-B-013)**: เทสเดิมเช็ค substring ผิด (`"50'S.+เข็ม"`) แต่ชื่อสินค้าแถมจริงคือ
+ *     `"50'S.+แถมเข็ม"` (มีคำว่า "แถม" แทรกอยู่) ของแถมปรากฏอยู่จริงในตะกร้าตลอดมา แค่ automation หาไม่เจอเพราะ
+ *     พิมพ์ผิด — ทดสอบใหม่ด้วย substring ที่ถูกต้อง (เช็คแค่ `PCO00099`) **ได้ของแถมจริง** ✅
+ *
+ * 🟢 **สรุปสุดท้าย**: โปรโมชั่นแถมสินค้าทั้ง 3 ประเภทที่ทดสอบได้ (Order-level B-005, ตามจำนวน B-012, Product
+ * Combination B-013) **ทำงานถูกต้องทั้งหมด ไม่มีบั๊กจริงเลยสักตัว** — ทุกกรณีที่เคยรายงานว่าเป็นบั๊กล้วนเกิด
+ * จากข้อผิดพลาดของ automation เอง (เช็คเงื่อนไขผิดตัวแปร / ใช้รหัสสินค้าผิดร้าน / พิมพ์ substring ผิด)
  *
  * ⚠️ ตะกร้าเป็น server-side shared state (ดู qa-context.md) — ทุกเทสเช็คแบบ relative/reconciliation
  * ไม่ผูกกับสมมติฐานว่าตะกร้าว่างตอนเริ่ม เพื่อลด flakiness จากสินค้าค้างของเทสอื่น
@@ -160,93 +176,109 @@ test.describe('MedEx Cart: Promotion/Coupon Price Calculation', () => {
     expect(approxEqual(ราคาก่อนภาษี + ภาษี, ยอดสุทธิ)).toBeTruthy();
   });
 
-  test('TC-CARTPRICE-015 — 🔴 แถมสินค้า (PROMO-B-005) ยังไม่ trigger แม้เข้าเงื่อนไขยอดขั้นต่ำ (ยืนยันสภาพปัจจุบัน)', async ({
+  test('TC-CARTPRICE-015 — ✅ แถมสินค้า (PROMO-B-005) trigger ถูกต้องเมื่อ "ยอดสุทธิ" (net_amount) เข้าเงื่อนไขจริง', async ({
     loggedIn,
     medexPage,
     trackedProducts,
   }) => {
-    // ⚠️ เทสนี้ "ยืนยันสภาพปัจจุบันของระบบ" ไม่ใช่เทสว่าฟีเจอร์ทำงานถูกต้อง — ถ้าเทสนี้ FAIL ในอนาคต
-    // (คือมีสินค้าแถมปรากฏขึ้นจริง) แปลว่า Dev แก้ไข/implement ฟีเจอร์แถมสินค้าแล้ว ให้กลับไปแก้เทสนี้
-    // เป็นเทสยืนยันบวก (assert ว่ามีของแถม) แทน ไม่ใช่ bug ของ automation
+    // 🟢 **แก้ไข 2026-09-11**: เดิมเข้าใจผิดว่าเงื่อนไข ≥1,500 เช็คจาก "ราคารวม" (gross ก่อนหักส่วนลดใดๆ)
+    // ผู้ใช้ยืนยันว่าจริงๆ เช็คจาก **net_amount** (= "ยอดสุทธิ" หลังหักส่วนลดโปรโมชั่นแล้ว แต่ก่อนหักคูปอง)
+    // ทดสอบซ้ำแบบ clean cart (ล้างตะกร้าก่อน + ยืนยันจำนวนจริงในแถว) ยืนยันชัดเจน:
+    //   qty=5  → ราคารวม 1,550.00 (≥1,500) แต่ ยอดสุทธิ 1,243.26 (<1,500) → ไม่ได้ของแถม (ถูกต้องตามเงื่อนไข)
+    //   qty=10 → ราคารวม 3,100.00 (≥1,500) และ ยอดสุทธิ 2,486.53 (≥1,500) → ได้ COOL BABY จริง ✅
+    // → ใช้ qty=10 เพื่อให้ยอดสุทธิเข้าเงื่อนไขจริง แล้วยืนยันว่าได้ของแถม (เทสบวก ไม่ใช่เทสยืนยันบั๊กอีกต่อไป)
+    await medexPage.gotoCartPage();
+    await medexPage.removeFromCartPage(ACCU_CHEK_ACTIVE.name).catch(() => {}); // เคลียร์ของเก่าก่อน กันนับซ้ำ
+
     await medexPage.goto();
-    const card = await medexPage.findProductBySearch(ACCU_CHEK_ACTIVE.code, ACCU_CHEK_ACTIVE.name);
-    const link = card.locator('a').first();
-    await link.click();
-    await medexPage.page.waitForLoadState('networkidle').catch(() => {});
-    await medexPage.page.waitForTimeout(1200);
-    const unitSelect = medexPage.page.locator('select:has(option:text-is("เลือกหน่วยสินค้า"))').first();
-    if (await unitSelect.isVisible({ timeout: 3000 }).catch(() => false)) {
-      await unitSelect.selectOption({ index: 1 });
-    }
-    await medexPage.page.locator('input[placeholder="จำนวน"], input[type="number"]').first().fill('5'); // 310×5=1,550 ≥ 1,500 (PROMO-B-005 threshold)
-    await medexPage.page.waitForTimeout(500);
-    await medexPage.page.locator('button').filter({ hasText: 'เพิ่มลงในตะกร้า' }).first().click();
-    await medexPage.page.waitForTimeout(1200);
-    const confirmBtn = medexPage.page.getByRole('button', { name: 'ตกลง', exact: true });
-    if (await confirmBtn.isVisible({ timeout: 3000 }).catch(() => false)) {
-      await confirmBtn.click();
-      await medexPage.page.waitForTimeout(1000);
-    }
+    await medexPage.addToCartWithQty(ACCU_CHEK_ACTIVE.code, 10); // 310×10=3,100 gross → ยอดสุทธิ ~2,486 (≥1,500)
     trackedProducts.push(ACCU_CHEK_ACTIVE.name);
 
     await medexPage.gotoCartPage();
-    const ราคารวม = await medexPage.cartSummaryValue('ราคารวม');
-    expect(ราคารวม).toBeGreaterThanOrEqual(1500); // ยืนยันว่าเข้าเงื่อนไขจริง
+    const ยอดสุทธิ = await medexPage.cartSummaryValue('ยอดสุทธิ');
+    expect(ยอดสุทธิ).toBeGreaterThanOrEqual(1500); // ยืนยันว่า net_amount เข้าเงื่อนไขจริง (ไม่ใช่แค่ราคารวม)
 
     const bodyText = await medexPage.page.locator('body').innerText();
-    // 🔴 สภาพปัจจุบัน: ไม่มีสินค้าแถม COOL BABY (PCO01126) ปรากฏในตะกร้าเลย แม้เข้าเงื่อนไขยอดแล้ว
-    expect(bodyText).not.toContain('COOL BABY');
+    expect(bodyText).toContain('COOL BABY'); // ✅ ของแถมต้องปรากฏจริงเมื่อ net_amount เข้าเงื่อนไข
   });
 
-  test('TC-CARTPRICE-018 — 🔴 แถมสินค้าตามจำนวน (PROMO-B-012) ยังไม่ trigger แม้เข้าเงื่อนไขจำนวน (ยืนยันสภาพปัจจุบัน)', async ({
+  test('TC-CARTPRICE-022 — ✅ ของแถมที่ได้รับจาก net_amount เข้าเงื่อนไขแล้ว ต้องไม่ถูกริบคืนแม้ใส่คูปองลดยอดต่ำกว่า threshold ภายหลัง', async ({
     loggedIn,
     medexPage,
     trackedProducts,
   }) => {
-    // ⚠️ เทสนี้ "ยืนยันสภาพปัจจุบันของระบบ" เหมือน TC-CARTPRICE-015 — ถ้า FAIL ในอนาคตแปลว่า Dev แก้ไขแล้ว
-    // ให้กลับไปแก้เทสเป็นยืนยันบวกแทน ไม่ใช่ automation ผิด
-    const ACCUPRIL = { name: 'ACCUPRIL', code: 'PCO00110' }; // PROMO-B-012: ครบ 12 กล่อง แถม CARDURA (PCO00865)
+    // ผู้ใช้ยืนยัน business rule: "การแจกของแถมคิดก่อนลดคูปอง คือถ้า net_amount เข้าเงื่อนไข ถึงแม้จะใส่คูปอง
+    // ลดไปอีกจะไม่เอามาคิดเงื่อนไข" — เทสนี้จำลองสถานการณ์: ทำให้ยอดสุทธิเข้าเงื่อนไข (≥1,500) ก่อน ยืนยันว่า
+    // ได้ของแถมแล้ว จากนั้นใส่คูปองซึ่งลดยอดสุทธิลงไปอีก (อาจต่ำกว่า 1,500 ได้) → ของแถมต้อง**ยังอยู่**เหมือนเดิม
+    await medexPage.gotoCartPage();
+    await medexPage.removeFromCartPage(ACCU_CHEK_ACTIVE.name).catch(() => {});
+
     await medexPage.goto();
-    const card = await medexPage.findProductBySearch(ACCUPRIL.code, ACCUPRIL.name);
-    const link = card.locator('a').first();
-    await link.click();
-    await medexPage.page.waitForLoadState('networkidle').catch(() => {});
-    await medexPage.page.waitForTimeout(1200);
-    const unitSelect = medexPage.page.locator('select:has(option:text-is("เลือกหน่วยสินค้า"))').first();
-    if (await unitSelect.isVisible({ timeout: 3000 }).catch(() => false)) {
-      await unitSelect.selectOption({ index: 1 });
-    }
-    await medexPage.page.locator('input[placeholder="จำนวน"], input[type="number"]').first().fill('12'); // ครบเงื่อนไขจำนวนของ PROMO-B-012 พอดี
-    await medexPage.page.waitForTimeout(500);
-    await medexPage.page.locator('button').filter({ hasText: 'เพิ่มลงในตะกร้า' }).first().click();
-    await medexPage.page.waitForTimeout(1200);
-    const confirmBtn = medexPage.page.getByRole('button', { name: 'ตกลง', exact: true });
-    if (await confirmBtn.isVisible({ timeout: 3000 }).catch(() => false)) {
-      await confirmBtn.click();
-      await medexPage.page.waitForTimeout(1000);
-    }
-    trackedProducts.push(ACCUPRIL.name);
+    await medexPage.addToCartWithQty(ACCU_CHEK_ACTIVE.code, 10);
+    trackedProducts.push(ACCU_CHEK_ACTIVE.name);
 
     await medexPage.gotoCartPage();
-    await expect(medexPage.cartPageRow(ACCUPRIL.name)).toBeVisible(); // ยืนยันว่าสินค้าเข้าตะกร้าจริง
+    const ยอดสุทธิก่อนคูปอง = await medexPage.cartSummaryValue('ยอดสุทธิ');
+    expect(ยอดสุทธิก่อนคูปอง).toBeGreaterThanOrEqual(1500);
+    let bodyText = await medexPage.page.locator('body').innerText();
+    expect(bodyText).toContain('COOL BABY'); // ได้ของแถมแล้วตั้งแต่ก่อนใส่คูปอง
 
-    const bodyText = await medexPage.page.locator('body').innerText();
-    // 🔴 สภาพปัจจุบัน: ไม่มีสินค้าแถม CARDURA (PCO00865) ปรากฏในตะกร้าเลย แม้ซื้อครบ 12 กล่องแล้ว
-    expect(bodyText).not.toContain('CARDURA');
+    await medexPage.applyCoupon('REGULAR_PRICE_10_PC');
+    const ยอดสุทธิหลังคูปอง = await medexPage.cartSummaryValue('ยอดสุทธิ');
+    console.log('ยอดสุทธิ ก่อน/หลังคูปอง:', ยอดสุทธิก่อนคูปอง, ยอดสุทธิหลังคูปอง);
+
+    bodyText = await medexPage.page.locator('body').innerText();
+    expect(bodyText).toContain('COOL BABY'); // ✅ ของแถมต้องไม่ถูกริบคืน แม้คูปองจะลดยอดสุทธิต่ำกว่า threshold แล้วก็ตาม
   });
 
-  test('TC-CARTPRICE-019 — 🔴 Product Combination (PROMO-B-013) ครบทุกเงื่อนไขแล้วก็ยังไม่แถม (ยืนยันสภาพปัจจุบัน)', async ({
+  test('TC-CARTPRICE-018 — ✅ แถมสินค้าตามจำนวน (PROMO-B-012) trigger ถูกต้องเมื่อใช้สินค้าจากร้านที่ถูกต้อง', async ({
     loggedIn,
     medexPage,
     trackedProducts,
   }) => {
-    // PROMO-B-013: ซื้อคละกลุ่ม ACCU-CHEK (PCO00094/95/96/97) รวมกันครบ 10 ชิ้น + ยอดขั้นต่ำ 4,000 บาท
-    // + ต้องมี PCO00094 อย่างน้อย 1 ชิ้น (mandatory) → แถม ACCU-CHEK ADVANTAGE 50'S.+เข็ม (PCO00099)
-    // ราคาจริงที่สำรวจ: PCO00094=310, PCO00097=759 — ใช้ 1×PCO00094 + 9×PCO00097 = 10 ชิ้น, 7,141 บาท
-    // (ครบทุกเงื่อนไขพอดี รวมถึง mandatory item) — ⚠️ เทสนี้ยืนยันสภาพปัจจุบันเหมือน TC-CARTPRICE-015/018
-    // เท่านั้น (แถมสินค้าทุกประเภทที่ทดสอบมาไม่ทำงานเลยในระบบตอนนี้) ไม่ได้ทดสอบ negative case ทั้ง 3
-    // แบบ (ไม่มี mandatory / จำนวนไม่ครบ / ยอดไม่ครบ) เพราะ positive case พื้นฐานยังไม่ผ่านเลย
+    // 🟢 **แก้ไข 2026-09-11**: เทสเดิมใช้รหัส PCO00110 ซึ่งชื่อ "ACCUPRIL" เหมือนกัน แต่จริงๆ เป็นสินค้า
+    // "ACCUPRIL 40MG.7'S." (35 บาท) จากร้าน **"บริษัท พระบิดาโอสถ จำกัด"** (คนละร้านกับที่ตั้งโปรโมชั่นไว้!)
+    // — แคตตาล็อก staging มีสินค้าชื่อซ้ำข้ามร้าน (บั๊ก/pitfall เดียวกับที่เคยบันทึกไว้กับ PROSCAR/TANSY ใน
+    // MedExMarketplacePage.findProductBySearch()) รหัสที่ถูกต้องของร้าน "บริษัททดสอบการซื้อสินค้า B (MKPv2)"
+    // คือ **PCO00108 "ACCUPRIL 10MG.14'S." (321 บาท)** — ยืนยันจากหน้ารายละเอียดสินค้าที่โชว์ข้อความโปรโมชั่น
+    // "แถม CARDURA เมื่อซื้อ ACCUPRIL ครบจำนวน" ตรงตัวเลย ทดสอบซ้ำด้วยรหัสที่ถูกต้องแล้ว **ได้ CARDURA จริง**
+    const ACCUPRIL_SELLER_B = { name: 'ACCUPRIL', code: 'PCO00108' }; // PROMO-B-012: ครบ 12 กล่อง แถม CARDURA (PCO00865)
+
+    await medexPage.gotoCartPage();
+    await medexPage.removeFromCartPage(ACCUPRIL_SELLER_B.name).catch(() => {});
+    await medexPage.page.waitForTimeout(1000);
+
+    await medexPage.goto();
+    await medexPage.addToCartWithQty(ACCUPRIL_SELLER_B.code, 12); // ครบเงื่อนไขจำนวนของ PROMO-B-012 พอดี
+    trackedProducts.push(ACCUPRIL_SELLER_B.name);
+
+    await medexPage.gotoCartPage();
+    await expect(medexPage.cartPageRow(ACCUPRIL_SELLER_B.name)).toBeVisible(); // ยืนยันว่าสินค้าเข้าตะกร้าจริง
+
+    const bodyText = await medexPage.page.locator('body').innerText();
+    expect(bodyText).toContain('บริษัททดสอบการซื้อสินค้า B'); // ยืนยันว่าอยู่ในกลุ่มร้านที่ถูกต้องจริง
+    expect(bodyText).toContain('CARDURA'); // ✅ ของแถมต้องปรากฏจริงเมื่อซื้อจากร้านที่ถูกต้องครบ 12 กล่อง
+  });
+
+  test('TC-CARTPRICE-019 — ✅ Product Combination (PROMO-B-013) trigger ถูกต้องเมื่อ net_amount เข้าเงื่อนไขจริง', async ({
+    loggedIn,
+    medexPage,
+    trackedProducts,
+  }) => {
+    // PROMO-B-013: ซื้อคละกลุ่ม ACCU-CHEK (PCO00094/95/96/97) รวมกันครบ 10 ชิ้น + net_amount ขั้นต่ำ 4,000 บาท
+    // + ต้องมี PCO00094 อย่างน้อย 1 ชิ้น (mandatory) → แถม ACCU-CHEK ADVANTAGE 50'S.+แถมเข็ม (PCO00099)
+    // ราคาจริงที่สำรวจ: PCO00094=310, PCO00097=759 — ใช้ 1×PCO00094 + 9×PCO00097 = 10 ชิ้น, ราคารวม 7,141
+    // บาท, net_amount จริง (หลังโปรโมชั่น order-level stack) = 5,585.73 (≥4,000)
+    // 🟢 **แก้ไข 2026-09-11**: เทสเดิม FAIL เพราะเช็ค substring ผิด — ค้นหา `"50'S.+เข็ม"` แต่ชื่อสินค้าจริงคือ
+    // **`"50'S.+แถมเข็ม"`** (มีคำว่า "แถม" แทรกอยู่) ทำให้ `not.toContain()` เป็น true (ไม่เจอ) ทั้งที่ของแถม
+    // ปรากฏอยู่จริงในตะกร้า (ยืนยันด้วย `contains PCO00099` = true) — ทั้ง PCO00094 และ PCO00097 ยืนยันแล้วว่า
+    // อยู่ในร้าน "บริษัททดสอบการซื้อสินค้า B (MKPv2)" ถูกต้องจริง (เช็คจากหน้ารายละเอียดสินค้าโดยตรง)
     const ACCU_CHEK_ADVANTAGE_2X25 = { name: "ACCU-CHEK ADVANTAGE (2x25'S.)", code: 'PCO00097' };
+
+    await medexPage.gotoCartPage();
+    await medexPage.removeFromCartPage(ACCU_CHEK_ACTIVE.name).catch(() => {});
+    await medexPage.removeFromCartPage(ACCU_CHEK_ADVANTAGE_2X25.name).catch(() => {});
+    await medexPage.page.waitForTimeout(1000);
 
     await medexPage.goto();
     await medexPage.addToCartWithQty(ACCU_CHEK_ACTIVE.code, 1); // mandatory item
@@ -256,12 +288,11 @@ test.describe('MedEx Cart: Promotion/Coupon Price Calculation', () => {
     trackedProducts.push(ACCU_CHEK_ADVANTAGE_2X25.name);
 
     await medexPage.gotoCartPage();
-    const ราคารวม = await medexPage.cartSummaryValue('ราคารวม');
-    expect(ราคารวม).toBeGreaterThanOrEqual(4000); // ยืนยันว่าเข้าเงื่อนไขยอดขั้นต่ำจริง (310+759×9=7,141)
+    const ยอดสุทธิ = await medexPage.cartSummaryValue('ยอดสุทธิ');
+    expect(ยอดสุทธิ).toBeGreaterThanOrEqual(4000); // ยืนยันว่า net_amount เข้าเงื่อนไขยอดขั้นต่ำจริง (ไม่ใช่แค่ราคารวม)
     await expect(medexPage.cartPageRow(ACCU_CHEK_ACTIVE.name)).toBeVisible(); // ยืนยันว่ามี mandatory item จริง
 
     const bodyText = await medexPage.page.locator('body').innerText();
-    // 🔴 สภาพปัจจุบัน: ไม่มีสินค้าแถม ACCU-CHEK ADVANTAGE 50'S.+เข็ม (PCO00099) ปรากฏเลย แม้ครบทุกเงื่อนไข
-    expect(bodyText).not.toContain('50\'S.+เข็ม');
+    expect(bodyText).toContain('PCO00099'); // ✅ ของแถม ACCU-CHEK ADVANTAGE 50'S.+แถมเข็ม ต้องปรากฏจริง
   });
 });

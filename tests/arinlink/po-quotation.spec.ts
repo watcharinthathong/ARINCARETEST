@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { AdminQuotationPage } from '../../pages/AdminQuotationPage.js';
+import { AdminQuotationPage, pdfSummaryNumbers } from '../../pages/AdminQuotationPage.js';
 
 /**
  * Admin: ใบเสนอราคา (Quotation/PO) — admin-stg.arincare.com/arinlink/sales-manage-order/po/{uuid}
@@ -159,7 +159,7 @@ test.describe('Admin: ใบเสนอราคา (Quotation/PO) — business
     expect(Math.abs(ราคาก่อนภาษี + ภาษี - ยอดสุทธิ)).toBeLessThanOrEqual(2);
   });
 
-  test('TC-PO-ADMIN-008 — Export ใบเสนอราคาเป็น PDF ได้จริง', async ({ page }) => {
+  test('TC-PO-ADMIN-008 — Export ใบเสนอราคาเป็น PDF ได้จริง + เนื้อหาไฟล์ตรงกับหน้าจอ', async ({ page }) => {
     const po = new AdminQuotationPage(page);
     await po.login(ADMIN_BASE_URL, ADMIN_EMAIL, ADMIN_PASSWORD);
     await setupNewPO(po);
@@ -167,17 +167,23 @@ test.describe('Admin: ใบเสนอราคา (Quotation/PO) — business
     await po.save();
     await expect(po.saveSuccessMessage).toBeVisible();
 
-    const [popup] = await Promise.all([
-      page.waitForEvent('popup', { timeout: 10000 }).catch(() => null),
-      po.exportQuotationButton.click(),
-    ]);
-    await page.waitForTimeout(2000);
-    // Export อาจเปิดแท็บใหม่ (พรีวิว PDF) หรือ trigger download ตรงๆ — เช็คว่ามีอย่างใดอย่างหนึ่งเกิดขึ้นจริง
-    // ไม่ error/ค้าง (แค่ยืนยันว่าปุ่มทำงาน ยังไม่เปิดไฟล์ตรวจเนื้อหาละเอียดในรอบนี้)
-    if (popup) {
-      expect(popup.url()).toBeTruthy();
-      await popup.close().catch(() => {});
-    }
+    const arcId = await po.customerArcIdField.inputValue();
+    const productCode = await po.productCode(0);
+    const ราคารวมOnScreen = await po.summaryValue('ราคารวม');
+    const ส่วนลดโปรโมชั่นOnScreen = await po.summaryValue('ส่วนลดโปรโมชั่น');
+    const ยอดสุทธิOnScreen = await po.summaryValue('ยอดสุทธิ');
+
+    // ✅ ดึง PDF จริงมา parse เป็น text (ไม่ใช่แค่เช็คว่า popup เปิด) — ยืนยันจริงบน staging 2026-09-11
+    const pdfText = await po.exportPdfText();
+    expect(pdfText).toContain(arcId); // "ARC1258"
+    expect(pdfText).toContain(productCode); // เช่น "PCO00094"
+    expect(pdfText).toContain(PRODUCT_EXACT_NAME.split(' ')[0]); // ชื่อสินค้าบางส่วน (กันตัดบรรทัดกลางชื่อยาว)
+
+    // Summary 7 ค่าใน PDF (position-based — ดู pdfSummaryNumbers()) ต้องตรงกับหน้าจอ (PDF แสดงส่วนลดเป็นค่าลบ)
+    const [ราคารวมPdf, ส่วนลดโปรโมชั่นPdf, , , , , ยอดสุทธิPdf] = pdfSummaryNumbers(pdfText);
+    expect(ราคารวมPdf).toBeCloseTo(ราคารวมOnScreen, 1);
+    expect(Math.abs(ส่วนลดโปรโมชั่นPdf)).toBeCloseTo(ส่วนลดโปรโมชั่นOnScreen, 1);
+    expect(ยอดสุทธิPdf).toBeCloseTo(ยอดสุทธิOnScreen, 1);
   });
 
   test('TC-PO-ADMIN-009 — ข้อมูลที่ save แล้วตรงกับที่แสดงในหน้า PO List', async ({ page }) => {
@@ -203,5 +209,41 @@ test.describe('Admin: ใบเสนอราคา (Quotation/PO) — business
     // (เช่น "1,243.26") ต่างจาก summaryValue() ที่ parse เป็น number ล้วน ต้องดึงตัวเลขจริงมาเทียบแทน
     const totalInList = parseFloat(rowText.match(/[\d,]+\.\d{2}/)?.[0]?.replace(/,/g, '') ?? 'NaN');
     expect(Math.abs(totalInList - netTotal)).toBeLessThanOrEqual(0.01);
+  });
+
+  test('TC-PO-ADMIN-014 — ใส่คูปองส่วนลด (ใส่รหัส) แล้ว Summary recalculate ถูกต้อง', async ({ page }) => {
+    const po = new AdminQuotationPage(page);
+    await po.login(ADMIN_BASE_URL, ADMIN_EMAIL, ADMIN_PASSWORD);
+    await setupNewPO(po);
+    await po.addProduct(PRODUCT_QUERY, PRODUCT_EXACT_NAME, 5); // ครบ 5 กล่อง → เข้าเงื่อนไข PROMO-B-009 อยู่แล้ว
+    await po.save();
+    await expect(po.saveSuccessMessage).toBeVisible();
+
+    const ราคารวมBefore = await po.summaryValue('ราคารวม');
+    const ส่วนลดโปรโมชั่นBefore = await po.summaryValue('ส่วนลดโปรโมชั่น');
+    const ยอดสุทธิBefore = await po.summaryValue('ยอดสุทธิ');
+    expect(ส่วนลดโปรโมชั่นBefore).toBeGreaterThan(0); // มีโปรโมชั่น apply อยู่แล้วก่อนใส่คูปอง
+
+    await po.applyCoupon('REGULAR_PRICE_10_PC');
+
+    // ราคารวม/ส่วนลดโปรโมชั่น (ที่มีอยู่แล้ว) ต้องไม่เปลี่ยน — เปลี่ยนแค่คูปอง+ยอดที่คำนวณต่อจากมัน
+    const ราคารวมAfter = await po.summaryValue('ราคารวม');
+    const ส่วนลดโปรโมชั่นAfter = await po.summaryValue('ส่วนลดโปรโมชั่น');
+    expect(ราคารวมAfter).toBeCloseTo(ราคารวมBefore, 1);
+    expect(ส่วนลดโปรโมชั่นAfter).toBeCloseTo(ส่วนลดโปรโมชั่นBefore, 1);
+
+    const คูปองส่วนลด = await po.summaryValue('โค้ดคูปองส่วนลด');
+    const ค่าส่ง = await po.summaryValue('ค่าส่ง');
+    const ราคาก่อนภาษี = await po.summaryValue('ราคาก่อนภาษี');
+    const ภาษี = await po.summaryValue('ภาษี');
+    const ยอดสุทธิAfter = await po.summaryValue('ยอดสุทธิ');
+
+    expect(คูปองส่วนลด).toBeGreaterThan(0); // คูปองต้อง apply จริง มีส่วนลดเกิดขึ้น
+    expect(ยอดสุทธิAfter).toBeLessThan(ยอดสุทธิBefore); // หน้าจอต้อง recalculate ยอดใหม่ให้ต่ำลง
+
+    // reconciliation — ฝั่ง Admin แสดงส่วนลดเป็นค่าบวก (magnitude) ต้องลบทั้งคู่
+    const computed = ราคารวมAfter - ส่วนลดโปรโมชั่นAfter - คูปองส่วนลด + ค่าส่ง;
+    expect(Math.abs(computed - ยอดสุทธิAfter)).toBeLessThanOrEqual(2);
+    expect(Math.abs(ราคาก่อนภาษี + ภาษี - ยอดสุทธิAfter)).toBeLessThanOrEqual(2);
   });
 });

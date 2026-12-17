@@ -17,7 +17,7 @@ QA     : Watcharin
            2. Requirement/arin_pharma_poscrm_srs_v01.docx   (SRS: req-fc-001..028, 041..044, req-nfc-001..012)
            3. Design/arin_pharma_poscrm_sds_v01.docx        (SDS: Ds-fc-001..021, Ds-be-001..048)
          + ภาพหน้าจอจริง 04/12 (LIFF บัตรสมาชิก, crm-cms สมาชิก, crm-admin ตั้งค่าสะสมแต้ม)
-Excel  : Arincare_POSCRM_TestCases.xlsx (373 TC v0.2, รูปแบบเดียวกับ OCR GR — สร้างจาก scripts/excel/create-poscrm-excel.py + ข้อมูลเคส scripts/excel/poscrm_testcases.py)
+Excel  : Arincare_POSCRM_TestCases.xlsx (373 TC v0.2, รูปแบบเดียวกับ OCR GR — เคสอยู่ใน docs/test-cases/src/poscrm.toml สร้างด้วย npm run cases -- docs/test-cases/src/poscrm.toml)
 หลักการ: UI / label / selector ยึดตาม **ระบบจริง** เป็นหลัก (UI ใน SDS ยังไม่ตรง) — กติกาธุรกิจยึด SRS/SDS
          จุดที่ต่างกันบันทึกเป็น Open Issue; label ที่ยังไม่เห็นจริงจะปรับหลังสำรวจ selector บนระบบจริง
 ```

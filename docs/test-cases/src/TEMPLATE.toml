@@ -1,0 +1,62 @@
+# Template เทสเคสฟีเจอร์ใหม่ — คัดลอกเป็น docs/test-cases/src/<feature>.toml แล้วรัน
+#   npm run cases -- docs/test-cases/src/<feature>.toml
+#   npm run cases -- docs/test-cases/src/<feature>.toml --results r.json   # ลงผลจาก Playwright
+#     (r.json มาจาก: HEADLESS=true npx playwright test <path> --reporter=json > r.json)
+# ได้ Excel layout OCR GR v0.2 (README / Test Cases / Traceability / Summary / Open Issues)
+# regenerate ทับไฟล์เดิมได้ — ผลที่กรอกไว้ (ช่องเหลือง, สถานะ Open Issue) คงอยู่ตาม TC-ID
+# ชื่อเทส Playwright ต้องมี TC-ID เช่น test('TC-XXX-001 ...') ถึงจะลงผลอัตโนมัติ
+
+[vars]                       # ข้อความใช้ซ้ำ อ้างด้วย {{NAME}} ใน tc ได้ (var อ้าง var อื่นได้)
+NAV_HOME = "Login app-stg (ร้าน Watcharin TestTest 1469) → เมนู ..."
+NAV_PAGE = "{{NAV_HOME}} → หน้า ..."
+
+[meta]
+out = "docs/test-cases/Arincare_Feature_TestCases.xlsx"
+title = "Test Cases — Arincare <ฟีเจอร์>"
+modules = ["1. กลุ่มแรก", "2. กลุ่มที่สอง"]   # ลำดับในชีต Summary (ไม่ใส่ = เรียงตามที่เจอใน tc)
+readme = [                   # [หัวข้อ] = บรรทัดหัวข้อ, [key, value] = ข้อมูล, [] = เว้นบรรทัด, {n} = จำนวน TC
+  ["อ้างอิง", "ClickUp <task id> + SRS v.. + ระบบจริง dd/mm/yyyy"],
+  ["จัดทำ", "QA — Draft v0.1 — {n} TC"],
+  ["หลักการ", "UI/label ยึดระบบจริง, กติกาธุรกิจยึดเอกสาร, จุดที่ต่างอยู่ใน Open Issues"],
+  [],
+  ["วิธีกรอกผล"],
+  ["Status", "Pass / Fail / Blocked / Skip / Not Run (dropdown)"],
+  ["ช่องสีเหลือง", "Actual Result, Status, Bug ID, Tester, Test Date"],
+]
+# tag_sheet = "Perspective"  # ชื่อชีตของ [[tag]] (ถ้ามี)
+
+[[req]]                      # ไม่บังคับ — ถ้ามี จะได้ชีต Traceability และตรวจว่า tc.req มีจริง
+id = "REQ-01"
+desc = "คำอธิบายสั้น"
+priority = "P0"
+
+[[issue]]                    # Open Issues: ระบบจริงต่างจากเอกสาร / คำถามถึง Dev-PO
+id = "OI-1"
+title = "ประเด็น"
+req = "REQ-01"
+impact = "ผลต่อการทดสอบ"
+tcs = "TC-FEA-002"
+action = "ถาม PO"
+
+[[tc]]
+id = "TC-FEA-001"
+module = "1. กลุ่มแรก"
+req = "REQ-01"               # หลายตัวคั่นด้วย , หรือใช้ list
+priority = "High"            # High / Medium / Low
+type = "Positive"
+pre = "เงื่อนไขก่อนทดสอบ"
+data = "ข้อมูลทดสอบ"
+steps = ["{{NAV_PAGE}}", "กด \"บันทึก\""]       # list → ใส่เลข 1. 2. ให้เอง
+expected = ["แจ้งบันทึกสำเร็จ", "ข้อมูลคงอยู่หลัง refresh"]   # list → bullet •
+notes = ""                   # อ้าง OI-x ได้ (ตรวจว่ามีใน [[issue]])
+
+[[tc]]
+id = "TC-FEA-002"
+module = "2. กลุ่มที่สอง"
+req = "REQ-01"
+priority = "Medium"
+type = "Negative"
+steps = '''
+ข้อความหลายบรรทัดใช้ได้ (string ใส่ตามนี้เลย ไม่เติมเลขให้)'''
+expected = "แจ้ง error"
+notes = "Blocked จน OI-1 ได้คำตอบ"

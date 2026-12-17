@@ -1,0 +1,7003 @@
+# POS-CRM test cases — แก้ไฟล์นี้แล้วรัน: python3 scripts/excel/build-testcases.py docs/test-cases/src/poscrm.toml
+
+[vars]
+NAV_ADMIN = "Login crm-admin (Arincare Admin) → ผู้ใช้งาน ▸ บริษัท → ค้นหา \"Watcharin TestTest\" → แก้ไข → เมนูซ้าย \"ตั้งค่าสะสมแต้ม\""
+NAV_CMS = "Login crm-cms (ร้าน A, เจ้าของร้าน) → ตั้งค่าบริษัท ▸ ตั้งค่าสะสมแต้ม"
+NAV_EARN = "{{NAV_CMS}} → \"ตั้งค่า\" → แท็บ \"การสะสมแต้ม\""
+NAV_TIER = "{{NAV_CMS}} → \"ตั้งค่า\" → แท็บ \"ระดับสมาชิก\""
+NAV_BRAND = "{{NAV_CMS}} → \"ตั้งค่า\" → แท็บ \"ข้อมูลแบรนด์\""
+NAV_MEMBERINFO = "{{NAV_CMS}} → \"ตั้งค่า\" → แท็บ \"ข้อมูลสมาชิก\""
+NAV_CATEGORY = "{{NAV_CMS}} → \"ตั้งค่า\" → แท็บ \"หมวดหมู่สิทธิพิเศษ\""
+NAV_LINEOA = "{{NAV_CMS}} → \"ตั้งค่า\" → แท็บ \"LINE Official Account\""
+NAV_COUPON = "{{NAV_COUPONS}} → \"สร้างคูปอง\""
+NAV_COUPONS = "{{NAV_CMS}} → \"คูปอง\""
+NAV_CAMPAIGN = "{{NAV_CMS}} → \"แลกพอยท์\" → \"สร้างแคมเปญ\""
+NAV_MEMBERS = "{{NAV_CMS}} → \"สมาชิก\""
+NAV_MEMBER = "{{NAV_MEMBERS}} → ค้นหา → คลิกเลขที่สมาชิก"
+NAV_REPORT = "{{NAV_CMS}} → \"รายงาน\""
+OPEN_LIFF = "เปิด LINE (บัญชีทดสอบ) → ห้องแชท OA ร้าน A → กด Rich menu \"บัตรสมาชิก\" (หรือลิงก์บัตรสมาชิก)"
+POS_LOGIN = "Login POS staging ร้าน Watcharin TestTest สาขาสำนักงานใหญ่ ด้วยพนักงานขาย → เปิดกะ (ถ้ายังไม่เปิด) → หน้าขาย"
+POS_PAY = "กด \"ชำระเงิน\" → เงินสด → รับเงินพอดี → ยืนยัน"
+CHK_MODAL = "ตรวจ modal \"บันทึกการขายเรียบร้อย\": พอยท์ที่ได้ + พอยท์คงเหลือ"
+CHK_LIFF = "เปิด LIFF → ตรวจ \"พอยท์ทั้งหมด\" และ \"ประวัติการใช้บริการ\""
+CHK_CMS = "{{NAV_MEMBER}} → แท็บ \"การสั่งซื้อ & เปลี่ยนแปลงพอยท์\""
+CHK_DB = "query DB: ledger (pos_crm_*) + customers.current_points ของสมาชิก"
+M13 = "13. LINE แจ้งเตือน / Token / Webhook"
+M15 = "15. Security & Tenant Isolation"
+M16 = "16. Performance & Compatibility"
+M18 = "18. Segments / Broadcast / RFM (Exploratory)"
+M20 = "20. Journey ข้ามระบบ (E2E ตามบทบาท)"
+
+[meta]
+out = "docs/test-cases/Arincare_POSCRM_TestCases.xlsx"
+title = "Test Cases — Arincare POS-CRM ระบบใหม่ฝั่ง POS (สมาชิก / สะสมพอยท์ / คูปอง / LINE LIFF)"
+modules = [
+  "1. Tenant Setup (crm-admin)",
+  "2. สมัคร/ผูกบัญชี (LIFF)",
+  "3. สมาชิกที่ POS",
+  "4. บัตรสมาชิก (LIFF)",
+  "5. ตั้งค่าสะสมแต้ม (crm-cms)",
+  "6. สมาชิก (crm-cms)",
+  "7. ให้พอยท์จากการขาย",
+  "8. หมดอายุ & FIFO",
+  "9. ต้นแบบคูปอง (crm-cms)",
+  "10. แลกพอยท์",
+  "11. ใช้คูปอง (POS / LIFF)",
+  "12. คืนสินค้า / Void",
+  "13. LINE แจ้งเตือน / Token / Webhook",
+  "14. รายงาน & Audit",
+  "15. Security & Tenant Isolation",
+  "16. Performance & Compatibility",
+  "17. ระดับสมาชิก / Tier",
+  "18. Segments / Broadcast / RFM (Exploratory)",
+  "19. UX / อุปกรณ์ / เครือข่าย",
+  "20. Journey ข้ามระบบ (E2E ตามบทบาท)",
+  "21. PDPA & ความเป็นส่วนตัว",
+]
+readme = [
+  ["อ้างอิง", "Baseline ISO/IEC 29110: PPD v01, SRS v01, SDS v01 (docs/poscrm-baseline/) + ระบบจริง 04/12/2026"],
+  ["จัดทำ", "QA — Draft v0.2 (11 ธ.ค. 2026) — {n} TC, ละเอียดทุกมุมมองการใช้งาน (ดูชีต Perspective)"],
+  ["หลักการ", "UI/label/selector ยึดตามระบบจริง (เอกสาร SDS ยังไม่ตรง) — กติกาธุรกิจยึด SRS/SDS; จุดที่ต่างกันอยู่ในชีต Open Issues"],
+  ["ขอบเขต", "Phase 1: Tenant setup (crm-admin), สมัคร/ผูก LINE (LIFF), POS สมาชิก/ให้พอยท์/ใช้คูปอง/void, ตั้งค่า+คูปอง+รายงาน (crm-cms), หมดอายุ+FIFO, LINE, Security/NFR"],
+  ["นอก Baseline แต่มีในระบบจริง", "Tier (โมดูล 17), แคมเปญแลกพอยท์, ปรับแต้มเอง, ใช้คูปองใน LIFF → มีเคสเต็ม (req live-01..08); Segment/Broadcast/RFM → Exploratory (โมดูล 18)"],
+  ["ระบบ", '''
+crm-admin: https://crm-admin-production-de149867.up.railway.app
+crm-liff: https://crm-liff-production.up.railway.app (เปิดผ่าน https://liff.line.me/{LIFF ID}?provider_code={รหัสร้าน})
+crm-cms: https://crm-cms-production.up.railway.app/companies/loyalty-settings
+POS: pos-stg (DB ของ crm-* ต่อ staging — ใช้ account staging เดิม)'''],
+  [],
+  ["ชีตในไฟล์"],
+  ["Test Cases", "เทสเคสทั้งหมด — กรอกผลในคอลัมน์สีเหลือง"],
+  ["Traceability", "Requirement → จำนวน TC / ผล Pass-Fail (สูตรจากชีต Test Cases)"],
+  ["Summary", "สรุปจำนวน TC ตาม Module × Priority, Type และความคืบหน้า"],
+  ["Perspective", "มุมมองการใช้งาน 15 มุม (ลูกค้า/พนักงาน/เจ้าของร้าน/Admin/บัญชี/เวลา/พร้อมกัน/ความปลอดภัย/อุปกรณ์/PDPA …) → TC ที่ครอบคลุม"],
+  ["Open Issues", "ระบบจริง vs Baseline + ข้อขัดแย้งในเอกสาร + คำถามที่ต้องให้ Dev/PO ตอบ"],
+  [],
+  ["วิธีกรอกผล"],
+  ["Status", "Pass / Fail / Blocked / Skip / Not Run (dropdown) — Blocked ต้องระบุ OI ใน Notes"],
+  ["Priority", "High = P0, Medium = P1, Low = P2 ตาม SRS"],
+  ["Type", "Positive, Negative, Boundary, E2E, Performance, Load, Reliability, Security, Usability, Compatibility, Review, Exploratory"],
+  ["ช่องสีเหลือง", "Actual Result, Status, Bug ID, Tester, Test Date"],
+  [],
+  ["Test data ที่ต้องเตรียม"],
+  ["Day 0", '''
+1) LINE Developers: สร้าง Provider + LINE Login channel → Channel ID
+2) แท็บ LIFF → Add, Endpoint = crm-liff, Size Full → LIFF ID
+3) crm-admin ▸ ตั้งค่าสะสมแต้ม: เปิดใช้งาน + ใส่ Channel ID, LIFF ID → บันทึก → คัดลอกลิงก์บัตรสมาชิก
+4) ใส่ลิงก์ใน Rich menu OA ทดสอบ
+5) crm-cms ▸ ตั้งค่าสะสมแต้ม ▸ ตั้งค่า: การสะสมแต้ม 25 บาท = 1 แต้ม ปัดลง ยอดสุทธิ ขั้นต่ำ 0 อายุ 12 เดือน; LINE Official Account ใส่ token OA ทดสอบ
+6) สร้างคูปอง 3 ประเภท (บาท / % / ของแถม) + แคมเปญแลกพอยท์ผูกคูปอง + ระดับสมาชิกตามค่าปัจจุบัน'''],
+  ["ร้านทดสอบ", "ร้าน A = Watcharin TestTest (company 1469, รหัสร้าน Rms1aiDKlL) มี 2 สาขา; ร้าน B = ร้าน QA ที่ 2 (tenant isolation, รอกำหนด) — ห้ามแก้ company 4 / Arincare Pharmacy"],
+  ["สมาชิก", '''
+M1 ใหม่ · M2 ลูกค้าเดิมใน POS มีแต้ม ยังไม่ผูก LINE · M3 ผูก LINE (L1) ระดับ Silver · M4 Gold · M5 แต้มติดลบ · M6 ไม่มี LINE ใช้หน้าร้าน · M7 สมาชิกทั้งร้าน A และ B
+LINE: L1 (ของ M3), L2, L3 (ยังไม่เป็นสมาชิก)
+ผู้ใช้: crm-cms เจ้าของร้าน + พนักงานสิทธิ์จำกัด; POS พนักงานขายสาขา 1 และ 2'''],
+  ["Environment", "สิทธิ์อ่าน DB staging + วิธี backdate earned_at/expires_at; ตั้งชื่อข้อมูลเทส prefix QA-CRM-* แล้ว cleanup"],
+]
+
+[[req]]
+id = "req-fc-001"
+desc = "สมัครสมาชิกผ่าน POS (เบอร์ + ชื่อ)"
+priority = "P0"
+
+[[req]]
+id = "req-fc-002"
+desc = "สมัครผ่าน LIFF + OTP"
+priority = "P0"
+
+[[req]]
+id = "req-fc-003"
+desc = "เบอร์ซ้ำห้ามสร้างใหม่ ผูก LINE กับสมาชิกเดิม"
+priority = "P0"
+
+[[req]]
+id = "req-fc-004"
+desc = "Account linking ภายหลังผ่าน LIFF"
+priority = "P0"
+
+[[req]]
+id = "req-fc-005"
+desc = "คำนวณพอยท์จากยอดสุทธิตามกติการ้าน"
+priority = "P0"
+
+[[req]]
+id = "req-fc-006"
+desc = "ให้พอยท์หลัง checkout complete เท่านั้น"
+priority = "P0"
+
+[[req]]
+id = "req-fc-007"
+desc = "ให้พอยท์แบบ async"
+priority = "P0"
+
+[[req]]
+id = "req-fc-008"
+desc = "Snapshot กติกา ณ เวลานั้น"
+priority = "P1"
+
+[[req]]
+id = "req-fc-009"
+desc = "แจ้งเตือน LINE หลังได้พอยท์"
+priority = "P0"
+
+[[req]]
+id = "req-fc-010"
+desc = "LINE ส่งไม่สำเร็จ พอยท์ไม่ rollback"
+priority = "P0"
+
+[[req]]
+id = "req-fc-011"
+desc = "หมดอายุแบบ dynamic ตอน query"
+priority = "P0"
+
+[[req]]
+id = "req-fc-012"
+desc = "ร้านตั้งวันหมดอายุพอยท์เอง"
+priority = "P0"
+
+[[req]]
+id = "req-fc-013"
+desc = "FIFO หักก้อนใกล้หมดอายุก่อน"
+priority = "P1"
+
+[[req]]
+id = "req-fc-014"
+desc = "สร้าง/แก้/ปิดคูปอง 3 ประเภท"
+priority = "P0"
+
+[[req]]
+id = "req-fc-015"
+desc = "แลกคูปองเมื่อพอยท์พอ"
+priority = "P0"
+
+[[req]]
+id = "req-fc-016"
+desc = "คูปองแสดง QR/Barcode ฝั่ง client"
+priority = "P0"
+
+[[req]]
+id = "req-fc-017"
+desc = "สแกนคูปองที่ POS ใช้ได้ครั้งเดียว"
+priority = "P0"
+
+[[req]]
+id = "req-fc-018"
+desc = "คูปองสินค้าแถมระบุสินค้า+จำนวน"
+priority = "P0"
+
+[[req]]
+id = "req-fc-019"
+desc = "คืนสินค้า หักพอยท์ด้วยรายการ VOID"
+priority = "P0"
+
+[[req]]
+id = "req-fc-020"
+desc = "Credentials LINE แยกต่อร้าน"
+priority = "P0"
+
+[[req]]
+id = "req-fc-021"
+desc = "เฉพาะ Arincare Admin จัดการ credentials"
+priority = "P0"
+
+[[req]]
+id = "req-fc-022"
+desc = "Webhook resolve tenant + verify HMAC"
+priority = "P0"
+
+[[req]]
+id = "req-fc-023"
+desc = "Rich Menu เข้า LIFF"
+priority = "P0"
+
+[[req]]
+id = "req-fc-024"
+desc = "ร้านตั้งกติกาพอยท์/หมดอายุใน ERP"
+priority = "P0"
+
+[[req]]
+id = "req-fc-025"
+desc = "Admin เปิด/ปิด subscription"
+priority = "P0"
+
+[[req]]
+id = "req-fc-026"
+desc = "รายงานสมาชิก พอยท์ คูปอง"
+priority = "P1"
+
+[[req]]
+id = "req-fc-027"
+desc = "ทุก action ลง audit log"
+priority = "P0"
+
+[[req]]
+id = "req-fc-028"
+desc = "Audit log immutable"
+priority = "P0"
+
+[[req]]
+id = "req-fc-041"
+desc = "ไม่เพิ่มคอลัมน์ใน sales_receipts ใช้ bridge"
+priority = "P0"
+
+[[req]]
+id = "req-fc-042"
+desc = "ใช้ตาราง coupons เดิม"
+priority = "P0"
+
+[[req]]
+id = "req-fc-043"
+desc = "PDPA ข้อมูลส่วนบุคคล"
+priority = "P0"
+
+[[req]]
+id = "req-fc-044"
+desc = "Audit log data minimization"
+priority = "P1"
+
+[[req]]
+id = "req-nfc-001"
+desc = "POS ไม่รอการให้พอยท์"
+priority = "P0"
+
+[[req]]
+id = "req-nfc-002"
+desc = "Rate limit 60 req/min"
+priority = "P1"
+
+[[req]]
+id = "req-nfc-003"
+desc = "เข้ากันกับระบบเดิม"
+priority = "P0"
+
+[[req]]
+id = "req-nfc-004"
+desc = "เข้าถึงผ่าน Rich Menu 1–2 แตะ"
+priority = "P1"
+
+[[req]]
+id = "req-nfc-005"
+desc = "LINE ล้มไม่กระทบพอยท์ + retry 3"
+priority = "P0"
+
+[[req]]
+id = "req-nfc-006"
+desc = "ตารางใหม่ prefix pos_crm_"
+priority = "P0"
+
+[[req]]
+id = "req-nfc-007"
+desc = "Deploy ร่วม web-api-v2"
+priority = "P0"
+
+[[req]]
+id = "req-nfc-008"
+desc = "Scale 50 → 500+ ร้าน"
+priority = "P2"
+
+[[req]]
+id = "req-nfc-009"
+desc = "Credentials เข้ารหัส at rest"
+priority = "P0"
+
+[[req]]
+id = "req-nfc-010"
+desc = "Tenant isolation ด้วย company_id"
+priority = "P0"
+
+[[req]]
+id = "req-nfc-011"
+desc = "JWT เดียวกับ web-api-v2"
+priority = "P0"
+
+[[req]]
+id = "req-nfc-012"
+desc = "รหัสคูปอง unique"
+priority = "P0"
+
+[[req]]
+id = "live-01"
+desc = "[F1] กติกาแต้ม: เศษแต้ม ปัดลง/ใกล้เคียง/ขึ้น, คิดจากยอดสุทธิ/ก่อนส่วนลด, ยอดขั้นต่ำต่อบิล"
+priority = "TBD"
+
+[[req]]
+id = "live-02"
+desc = "[F2] อายุแต้ม: ไม่หมดอายุ / หมดอายุตามจำนวนเดือน"
+priority = "TBD"
+
+[[req]]
+id = "live-03"
+desc = "[F3] ระดับสมาชิก (≤10) ขึ้นตามแต้มสะสมรอบปี + คูปอง/แคมเปญตามระดับ"
+priority = "TBD"
+
+[[req]]
+id = "live-04"
+desc = "[F4] ร้านตั้ง LINE OA token เองที่ crm-cms"
+priority = "TBD"
+
+[[req]]
+id = "live-05"
+desc = "[F5] ร้านปรับแต้มสมาชิกเอง (+/-, เหตุผล)"
+priority = "TBD"
+
+[[req]]
+id = "live-06"
+desc = "[F6] แคมเปญแลกพอยท์: ประเภท, จำกัดสิทธิ์ต่อคน/แคมเปญ, ช่วงเวลา"
+priority = "TBD"
+
+[[req]]
+id = "live-07"
+desc = "[F7] ลูกค้ายืนยันใช้คูปองเองใน LIFF"
+priority = "TBD"
+
+[[req]]
+id = "live-08"
+desc = "[F8] Segments / บรอดแคสต์ / RFM"
+priority = "TBD"
+
+[[tag]]
+id = "P1"
+name = "ลูกค้าใหม่ (ครั้งแรกกับร้าน)"
+focus = "เจอร้าน → add OA → สมัคร → ใช้ครั้งแรก"
+
+[[tag]]
+id = "P2"
+name = "ลูกค้าเดิมของร้าน (มีใน POS แล้ว)"
+focus = "ข้อมูล/พอยท์เดิมต้องตามมา ไม่สร้างซ้ำ"
+
+[[tag]]
+id = "P3"
+name = "ลูกค้าไม่มี LINE / ใช้หน้าร้านอย่างเดียว"
+focus = "ทุกอย่างต้องทำได้ที่ POS"
+
+[[tag]]
+id = "P4"
+name = "ลูกค้าหลายร้าน / หลายบัญชี LINE / เปลี่ยนเครื่อง"
+focus = "ข้อมูลไม่ปน ไม่หาย"
+
+[[tag]]
+id = "P5"
+name = "พนักงานขายหน้าร้าน (POS)"
+focus = "เร็ว ถูกต้อง ไม่สะดุดการขาย"
+
+[[tag]]
+id = "P6"
+name = "เจ้าของร้าน / ผู้จัดการ (crm-cms)"
+focus = "ตั้งค่า คูปอง แคมเปญ ดูแลสมาชิก"
+
+[[tag]]
+id = "P7"
+name = "Arincare Admin (crm-admin)"
+focus = "เปิดระบบ ผูก LINE ต่อร้าน"
+
+[[tag]]
+id = "P8"
+name = "บัญชี / ผู้บริหาร (รายงาน, reconcile)"
+focus = "ตัวเลขตรงกันทุกที่"
+
+[[tag]]
+id = "P9"
+name = "เวลา & รอบอายุ"
+focus = "หมดอายุ, ข้ามวัน/เดือน/ปี, timezone"
+
+[[tag]]
+id = "P10"
+name = "พร้อมกัน & ความน่าเชื่อถือ"
+focus = "race, กดซ้ำ, retry, ระบบล่ม"
+
+[[tag]]
+id = "P11"
+name = "ความปลอดภัย & ข้ามร้าน"
+focus = "สิทธิ์, IDOR, tenant, token"
+
+[[tag]]
+id = "P12"
+name = "อุปกรณ์ / เครือข่าย / UX"
+focus = "iOS/Android, เน็ตช้า, จอเล็ก, ข้อความ"
+
+[[tag]]
+id = "P13"
+name = "ระบบเดิม (POS regression)"
+focus = "ฟีเจอร์ POS เดิมไม่พัง"
+
+[[tag]]
+id = "P14"
+name = "ตั้งค่าเปลี่ยนระหว่างใช้งาน"
+focus = "แก้กติกา/ปิดระบบ/แก้คูปอง ตอนมีคนใช้อยู่"
+
+[[tag]]
+id = "P15"
+name = "ความเป็นส่วนตัว (PDPA)"
+focus = "ยินยอม, เปิดเผยข้อมูล, ลบ/ถอน"
+
+[[issue]]
+id = "OI-1"
+title = "ระบบจริงมี Tier เต็มระบบ (F3) แต่ PPD ระบุ Loyalty Tiers = Out of scope"
+req = "live-03"
+impact = "เขียนเคสจากหน้าจอจริงแล้ว แต่ไม่มี spec ขึ้น/ลง/รอบปี"
+tcs = "TC-TIR-001 – TC-TIR-016"
+action = "ถาม PO ว่า Tier อยู่ในรอบนี้ไหม + priority"
+
+[[issue]]
+id = "OI-2"
+title = "crm-cms มี Segments / บรอดแคสต์ / RFM ใช้งานได้ (F8) ไม่อยู่ใน Phase 1"
+req = "live-08"
+impact = "ขอบเขตไม่ชัด ทำได้แค่ exploratory"
+tcs = "TC-EXT-001 – TC-EXT-004"
+action = "ยืนยันขอบเขต"
+
+[[issue]]
+id = "OI-3"
+title = "Messaging API token อยู่ที่ crm-cms ▸ ตั้งค่า ▸ LINE Official Account (F4) — ยังไม่รู้ว่าแจ้งเตือนพอยท์/OTP ใช้ token นี้ไหม; ไม่มี webhook URL และ subscription ของ POS-CRM"
+req = "req-fc-009, 010, 020, 022, 025"
+impact = "แจ้งเตือน/OTP เทสได้เมื่อยืนยันช่องทาง; webhook/subscription ยัง Blocked"
+tcs = "TC-ADM-009, TC-LIN-001, TC-LIN-002, TC-LIN-003, TC-LIN-005, TC-LIN-006, TC-SEC-003"
+action = "ถาม Dev ว่าส่ง OTP/แจ้งเตือนช่องทางไหน + webhook URL"
+
+[[issue]]
+id = "OI-4"
+title = "ปิดระบบสะสมแต้ม/SUSPENDED แล้ว LIFF, POS, คูปองที่ออกแล้วทำงานอย่างไร"
+req = "req-fc-024, 025"
+impact = "Expected ไม่ชัด"
+tcs = "TC-ADM-006, TC-SET-006"
+action = "ขอ behavior"
+
+[[issue]]
+id = "OI-5"
+title = "บัตรสมาชิกแสดงเบอร์เต็ม แต่ SDS ให้ mask"
+req = "req-fc-043"
+impact = "อาจผิด PDPA"
+tcs = "TC-REG-018"
+action = "ยืนยันกับ BA"
+
+[[issue]]
+id = "OI-6"
+title = "QR/Barcode บัตรสมาชิก + ปุ่ม \"โหลดใหม่\": เลขเปลี่ยนไหม POS สแกนได้ไหม"
+req = "req-fc-016"
+impact = "ไม่อยู่ใน SDS"
+tcs = "TC-LIF-004, TC-POS-004"
+action = "ถาม Dev"
+
+[[issue]]
+id = "OI-7"
+title = "คืนบางส่วน / void บิลที่ใช้คูปองหรือแลกพอยท์ลงบิล → พอยท์/คูปองคืนไหม"
+req = "req-fc-019"
+impact = "SRS ไม่ระบุ"
+tcs = "TC-VOD-006, TC-RDM-012, TC-USE-012"
+action = "ขอ policy"
+
+[[issue]]
+id = "OI-8"
+title = "ปิด/ลบคูปอง ใบที่ลูกค้าถืออยู่ใช้ได้ไหม"
+req = "req-fc-014"
+impact = "Expected ไม่ชัด"
+tcs = "TC-CPT-008"
+action = "ขอ policy"
+
+[[issue]]
+id = "OI-9"
+title = "ลดจำนวนเดือน / เปลี่ยนจากไม่หมดอายุเป็นมีอายุ มีผลย้อนหลังกับแต้มเก่าหรือไม่"
+req = "req-fc-011, 012, live-02"
+impact = "Expected ไม่ชัด"
+tcs = "TC-SET-005, TC-EXP-009"
+action = "ขอ policy"
+
+[[issue]]
+id = "OI-10"
+title = "อายุแต้มเป็นเดือน: หมดสิ้นวัน/สิ้นเดือน/เวลาเดิม, 31/01 + 1 เดือน = ?, timezone; ต้องมีวิธี backdate บน staging"
+req = "req-fc-011, live-02"
+impact = "EXP ทั้งหมดต้องใช้"
+tcs = "TC-EXP-001, TC-EXP-002, TC-EXP-007, TC-EXP-010"
+action = "ขอ Dev"
+
+[[issue]]
+id = "OI-11"
+title = "จำนวน OTP ผิดก่อนล็อก, rate limit นับต่ออะไร"
+req = "req-fc-002, req-nfc-002"
+impact = "BVA ไม่ได้"
+tcs = "TC-REG-011, TC-SEC-005"
+action = "ขอค่า"
+
+[[issue]]
+id = "OI-12"
+title = "Chrome flag crm-admin (*.up.railway.app) เป็น Dangerous"
+req = "—"
+impact = "ผู้ใช้จริงอาจเข้าไม่ได้"
+tcs = "TC-SEC-010"
+action = "แจ้ง DevOps"
+
+[[issue]]
+id = "OI-D1"
+title = "SDS ตัวอย่าง 350 บาท → 35 พอยท์ ขัดกับสูตร; ได้รับ > 1 แต้มคิด floor(net×pts/spend) หรือ floor(net/spend)×pts"
+req = "req-fc-005"
+impact = "Expected สูตร"
+tcs = "TC-ERN-020"
+action = "ยืนยันสูตรกับ Dev"
+
+[[issue]]
+id = "OI-D2"
+title = "รหัสคูปองตัวอย่าง CPN-101-9012-7781 ไม่ใช่สุ่ม 16 หลัก"
+req = "req-nfc-012"
+impact = "เดารหัสได้"
+tcs = "TC-RDM-006"
+action = "ยืนยันรูปแบบรหัส"
+
+[[issue]]
+id = "OI-D3"
+title = "ฟอร์มคูปองจริงมีอายุคูปอง แต่ไม่มี min_spend และไม่เห็นช่องเลือกสินค้าของแถม; จำกัดสิทธิ์อยู่ที่แคมเปญแลกพอยท์"
+req = "req-fc-014, 018"
+impact = "คูปองของแถมเทสไม่ครบ"
+tcs = "TC-CPT-003, TC-CPT-005"
+action = "ถาม Dev ว่าของแถมระบุสินค้าที่ไหน"
+
+[[issue]]
+id = "OI-13"
+title = "req-fc-021 ให้เฉพาะ Arincare Admin จัดการ credentials แต่ระบบจริงให้ร้านใส่ LINE OA token เองที่ crm-cms (F4)"
+req = "req-fc-021, live-04"
+impact = "Expected เรื่องสิทธิ์ขัดกัน"
+tcs = "TC-LIN-011"
+action = "ให้ BA อัปเดต SRS หรือ Dev ย้ายสิทธิ์"
+
+[[issue]]
+id = "OI-14"
+title = "Tier: แต้มสะสมรอบปีนับแบบไหน (ปีปฏิทิน/วันสมัคร), ลด/รีเซ็ตระดับเมื่อไหร่, VOID/ปรับแต้ม/แก้เกณฑ์/ลบระดับมีผลอย่างไร"
+req = "live-03"
+impact = "Expected ไม่ชัด"
+tcs = "TC-TIR-006, TC-TIR-007, TC-TIR-008, TC-TIR-010, TC-TIR-013, TC-TIR-014"
+action = "ขอ policy"
+
+[[issue]]
+id = "OI-15"
+title = "ปัดใกล้เคียงที่ .5 ปัดขึ้นหรือลง; ยอดขั้นต่ำต่อบิลเทียบยอดสุทธิหรือก่อนส่วนลด; ส่วนลดจากคูปอง POS-CRM นับเป็นส่วนลดไหม"
+req = "live-01"
+impact = "Expected boundary ไม่ชัด"
+tcs = "TC-ERN-016, TC-ERN-018, TC-ERN-019, TC-USE-013"
+action = "ขอ Dev"
+
+[[issue]]
+id = "OI-16"
+title = "ปรับแต้มเอง: หักจนติดลบได้ไหม, แต้มที่ปรับเพิ่มมีวันหมดอายุไหม, role ไหนปรับได้"
+req = "live-05"
+impact = "Expected ไม่ชัด"
+tcs = "TC-MEM-008, TC-MEM-009, TC-MEM-010"
+action = "ขอ policy"
+
+[[issue]]
+id = "OI-17"
+title = "แคมเปญ \"แลกพอยท์เป็นเงินสดหรือส่วนลดสินค้า\" ลูกค้าได้อะไรและใช้ที่ POS อย่างไร"
+req = "live-06"
+impact = "เขียน Steps ใช้สิทธิ์ไม่ได้"
+tcs = "TC-RDM-015"
+action = "ขอ Dev"
+
+[[issue]]
+id = "BUG-B1"
+title = "[High] Laravel Debugbar เปิดอยู่ทุกหน้าของ crm-cms และ crm-admin (Queries, Session, Request, Route)"
+req = "req-nfc-011"
+impact = "ข้อมูลภายในรั่ว"
+tcs = "TC-SEC-011"
+action = "แจ้ง Dev ปิด APP_DEBUG/Debugbar ด่วน"
+
+[[issue]]
+id = "BUG-B4"
+title = "[Low] LIFF ช่องเบอร์: วาง 081-234-5678 ได้ 08123456 (maxLength ตัดก่อนลบขีด)"
+req = "req-fc-002"
+impact = "ลูกค้าต้องพิมพ์ใหม่"
+tcs = "TC-REG-005"
+action = "เปิด bug"
+
+[[issue]]
+id = "BUG-B2"
+title = "[Medium] หน้าสร้างแคมเปญขึ้น \"ยังไม่ได้ตั้งค่า LIFF ของร้าน\" ทั้งที่ crm-admin ตั้ง LIFF ID แล้ว"
+req = "live-06"
+impact = "ลิงก์/QR แคมเปญใช้ไม่ได้"
+tcs = "TC-RDM-022"
+action = "เปิด bug"
+
+[[issue]]
+id = "OI-19"
+title = "PDPA: ช่องทางถอนความยินยอม/ลบบัญชี/ขอสำเนาข้อมูล และแยกความยินยอมการตลาดออกจากบริการ"
+req = "req-fc-043"
+impact = "ไม่มี spec"
+tcs = "TC-PDP-002, TC-PDP-004, TC-PDP-005"
+action = "ถาม BA/Legal"
+
+[[issue]]
+id = "OI-20"
+title = "ใช้คูปอง POS-CRM หลายใบในบิลเดียว / ร่วมกับคูปอง HATO-MaxMe-โปรร้าน ได้ไหม"
+req = "req-fc-017"
+impact = "Expected ไม่ชัด"
+tcs = "TC-USE-019, TC-USE-020"
+action = "ขอ policy"
+
+[[issue]]
+id = "OI-18"
+title = "สำรวจ POS 1469 แล้ว (11/12): ยังไม่มี UI POS-CRM เพราะ CRM ปิด — modal Coupon Redeem มีแค่ MedCare/Max me, แต้มที่แสดงน่าจะเป็น loyalty เดิม; ต้องให้ Dev ยืนยันว่า POS-CRM ใช้ปุ่มเดิมหรือเพิ่มใหม่ และลำดับหน้าสมัครหลัง OTP ยังไม่ได้สำรวจ"
+req = "req-fc-001, 002, 015, 017"
+impact = "label ใน Steps อาจไม่ตรง"
+tcs = "TC-REG-002, TC-POS-010, TC-ERN-005, TC-RDM-010"
+action = "สำรวจ POS + สมัครจริงที่ร้าน 1469"
+
+[[issue]]
+id = "OI-22"
+title = "Matrix สิทธิ์ผู้ใช้ crm-cms / POS (เจ้าของ/ผู้จัดการ/พนักงาน) ต่อเมนู POS-CRM"
+req = "req-fc-021, 024"
+impact = "เทสสิทธิ์ไม่ได้"
+tcs = "TC-SET-022, TC-MEM-010, TC-POS-016, TC-PDP-003"
+action = "ขอ matrix จาก Dev"
+
+[[issue]]
+id = "OI-23"
+title = "นโยบายผูก/ย้าย LINE: เบอร์เดียว 2 LINE, เปลี่ยนเบอร์, เปลี่ยนบัญชี LINE, ข้อมูล POS เบอร์ซ้ำ"
+req = "req-fc-003"
+impact = "Expected ไม่ชัด"
+tcs = "TC-REG-014, TC-REG-021, TC-POS-012, TC-JRN-010"
+action = "ขอ policy"
+
+[[issue]]
+id = "BUG-B5"
+title = "[Low] crm-admin ร้าน 1469 แท็บตั้งค่าสะสมแต้มขึ้น \"โหลดข้อมูลไม่สำเร็จ (Company)\""
+req = "req-fc-020"
+impact = "—"
+tcs = "TC-ADM-018"
+action = "เปิด bug"
+
+[[tc]]
+id = "TC-ADM-001"
+module = "1. Tenant Setup (crm-admin)"
+req = "req-fc-020, req-fc-021"
+priority = "High"
+type = "Positive"
+tags = ["P7"]
+pre = "มี LINE Login channel + LIFF ID ของร้าน A (README Day 0)"
+data = "Channel ID, LIFF ID ของร้าน A"
+steps = [
+  "{{NAV_ADMIN}}",
+  "ติ๊ก \"เปิดใช้งานระบบสะสมแต้ม\"",
+  "ตรวจ \"ชื่อแบรนด์ที่ลูกค้าเห็น\" = ชื่อร้าน (แก้ได้)",
+  "กรอก \"LINE Login Channel ID\" และ \"LIFF ID\"",
+  "กด \"บันทึก\"",
+  "Refresh หน้า",
+]
+expected = [
+  "แจ้งบันทึกสำเร็จ",
+  "กล่อง \"ลิงก์บัตรสมาชิก\" = https://liff.line.me/{LIFF ID}?provider_code=Rms1aiDKlL",
+  "ค่าทุกช่องคงอยู่หลัง refresh",
+  "ไม่มีแจ้งเตือนสีแดงบนหน้า",
+]
+
+[[tc]]
+id = "TC-ADM-002"
+module = "1. Tenant Setup (crm-admin)"
+req = "req-fc-023"
+priority = "Medium"
+type = "Positive"
+tags = ["P7"]
+pre = "TC-ADM-001 ผ่าน"
+data = ""
+steps = [
+  "{{NAV_ADMIN}}",
+  "กด \"คัดลอก\" ข้างลิงก์บัตรสมาชิก",
+  "วางในแชท LINE ของบัญชีทดสอบแล้วกดเปิด",
+]
+expected = [
+  "ข้อความที่คัดลอก = ข้อความในกล่อง",
+  "เปิดแล้วเข้า LIFF ของร้าน A (ชื่อแบรนด์ร้าน A)",
+]
+
+[[tc]]
+id = "TC-ADM-003"
+module = "1. Tenant Setup (crm-admin)"
+req = "req-fc-020"
+priority = "High"
+type = "Positive"
+tags = ["P7"]
+pre = "มี ≥ 2 บริษัทที่เปิดระบบ"
+data = ""
+steps = [
+  "{{NAV_ADMIN}}",
+  "พยายามแก้ \"รหัสร้าน\" (คลิก/พิมพ์/แก้ผ่าน DevTools แล้วบันทึก)",
+  "เปิดบริษัทอื่นเทียบรหัสร้าน",
+]
+expected = [
+  "รหัสร้านเป็น read-only ทั้ง UI และ API",
+  "รหัสร้านไม่ซ้ำกันระหว่างบริษัท",
+]
+
+[[tc]]
+id = "TC-ADM-004"
+module = "1. Tenant Setup (crm-admin)"
+req = "req-fc-020"
+priority = "Medium"
+type = "Negative"
+tags = ["P7"]
+pre = ""
+data = "Channel ID = ว่าง (ตอนติ๊กเปิดใช้งาน) / abc / 12 34 / 123456789012345678901"
+steps = [
+  "{{NAV_ADMIN}}",
+  "กรอก \"LINE Login Channel ID\" ทีละค่าตาม Test Data",
+  "กด \"บันทึก\" ทุกครั้ง",
+]
+expected = [
+  "แจ้ง validation ใต้ช่อง ไม่บันทึก",
+  "ค่าเดิมใน DB ไม่เปลี่ยน",
+]
+
+[[tc]]
+id = "TC-ADM-005"
+module = "1. Tenant Setup (crm-admin)"
+req = "req-fc-020"
+priority = "Medium"
+type = "Negative"
+tags = ["P7"]
+pre = ""
+data = "LIFF ID = ว่าง / 1234 / 1234567890_abcdefgh / prefix ไม่ตรง Channel ID"
+steps = [
+  "{{NAV_ADMIN}}",
+  "กรอก \"LIFF ID\" ทีละค่าตาม Test Data",
+  "กด \"บันทึก\"",
+]
+expected = [
+  "รูปแบบผิดไม่บันทึก แจ้งรูปแบบ 1234567890-abcdefgh",
+  "prefix ไม่ตรง Channel ID ต้องเตือน",
+]
+
+[[tc]]
+id = "TC-ADM-006"
+module = "1. Tenant Setup (crm-admin)"
+req = "req-fc-025"
+priority = "High"
+type = "Positive"
+tags = ["P7", "P14"]
+pre = "ร้าน A มีสมาชิก M3 (มีพอยท์ + คูปองพร้อมใช้)"
+data = ""
+steps = [
+  "{{NAV_ADMIN}}",
+  "เอาติ๊ก \"เปิดใช้งานระบบสะสมแต้ม\" ออก → \"บันทึก\"",
+  "M3 เปิด LIFF",
+  "POS ขายผูก M3 200 บาท",
+  "POS สแกนคูปองของ M3",
+  "ติ๊กกลับ → \"บันทึก\"",
+  "{{CHK_LIFF}}",
+]
+expected = [
+  "ช่วงปิด: LIFF แจ้งปิดบริการ ไม่แสดง error ดิบ",
+  "ช่วงปิด: POS ขายได้ปกติแต่ไม่ให้พอยท์/ไม่ให้ใช้คูปอง CRM",
+  "เปิดกลับ: พอยท์ + คูปองเดิมครบ",
+]
+notes = "OI-4"
+
+[[tc]]
+id = "TC-ADM-007"
+module = "1. Tenant Setup (crm-admin)"
+req = "req-fc-020"
+priority = "Low"
+type = "Positive"
+tags = ["P7"]
+pre = ""
+data = ""
+steps = [
+  "{{NAV_ADMIN}}",
+  "แก้ชื่อแบรนด์และ LIFF ID",
+  "กด \"ยกเลิก\"",
+  "Refresh",
+]
+expected = "ค่ากลับเป็นค่าเดิม ไม่ถูกบันทึก"
+
+[[tc]]
+id = "TC-ADM-008"
+module = "1. Tenant Setup (crm-admin)"
+req = "req-fc-021"
+priority = "High"
+type = "Security"
+tags = ["P7", "P11"]
+pre = "บัญชีร้านยา (ไม่ใช่ Arincare Admin)"
+data = ""
+steps = [
+  "Login crm-admin ด้วยบัญชีร้านยา",
+  "เปิด URL /companies/1469/edit?tab=loyalty-settings ตรง ๆ",
+  "ยิง request บันทึกด้วย session นี้",
+]
+expected = [
+  "Login ไม่ได้ หรือ redirect/403",
+  "API บันทึกตอบ 401/403 ค่าไม่เปลี่ยน",
+]
+
+[[tc]]
+id = "TC-ADM-009"
+module = "1. Tenant Setup (crm-admin)"
+req = "req-fc-025"
+priority = "High"
+type = "Positive"
+tags = ["P7"]
+pre = ""
+data = "ACTIVE → SUSPENDED → EXPIRED"
+steps = [
+  "{{NAV_ADMIN}}",
+  "เปลี่ยนสถานะ subscription ตาม Test Data",
+  "ทดสอบ LIFF/POS ทุกสถานะ",
+]
+expected = "ผลต่อ LIFF/POS ตามที่ตกลง และมี audit ทุกครั้ง"
+notes = "Blocked: แท็บ \"ข้อมูล Subscription\" เป็นของ Arincare ไม่ใช่ POS-CRM (OI-3)"
+
+[[tc]]
+id = "TC-ADM-012"
+module = "1. Tenant Setup (crm-admin)"
+req = "req-fc-020"
+priority = "Medium"
+type = "Positive"
+tags = ["P7", "P14"]
+pre = "ร้าน A มีสมาชิก M3 แล้ว"
+data = "LIFF ID ใหม่ (channel เดิม)"
+steps = [
+  "{{NAV_ADMIN}}",
+  "เปลี่ยน \"LIFF ID\" → \"บันทึก\"",
+  "ใส่ลิงก์ใหม่ใน Rich menu",
+  "M3 เปิดลิงก์ใหม่",
+  "M3 เปิดลิงก์เก่า",
+]
+expected = [
+  "M3 เห็นข้อมูล/พอยท์เดิม ไม่ต้องสมัครใหม่",
+  "ลิงก์เก่าแจ้งชัดเจน (หรือยังใช้ได้) ไม่ error ดิบ",
+]
+
+[[tc]]
+id = "TC-ADM-013"
+module = "1. Tenant Setup (crm-admin)"
+req = "req-fc-020, req-nfc-010"
+priority = "High"
+type = "Negative"
+tags = ["P7", "P11"]
+pre = "company 4 ใช้ LIFF ID 2012903457-m9mg4Mat"
+data = "LIFF ID / Channel ID ของ company 4"
+steps = [
+  "{{NAV_ADMIN}}",
+  "กรอก LIFF ID + Channel ID ของ company 4 ให้ร้าน A",
+  "\"บันทึก\"",
+]
+expected = [
+  "ปฏิเสธหรือเตือนว่า LIFF ID ถูกใช้แล้ว",
+  "ถ้าบันทึกได้: เปิดลิงก์ร้าน A ต้องไม่เห็นข้อมูลสมาชิกของ company 4",
+]
+notes = "ห้ามแก้ company 4 — แก้เฉพาะร้าน A"
+
+[[tc]]
+id = "TC-ADM-014"
+module = "1. Tenant Setup (crm-admin)"
+req = "req-fc-020"
+priority = "Medium"
+type = "Negative"
+tags = ["P7"]
+pre = ""
+data = "Channel ID ของ channel X + LIFF ID ของ channel Y"
+steps = [
+  "{{NAV_ADMIN}}",
+  "บันทึกค่าตาม Test Data",
+  "เปิดลิงก์บัตรสมาชิกใน LINE",
+]
+expected = [
+  "crm-admin เตือนความไม่สอดคล้อง หรือ",
+  "LIFF แสดงข้อความ login ไม่สำเร็จที่เข้าใจได้ ไม่ค้างหน้าขาว",
+]
+
+[[tc]]
+id = "TC-ADM-015"
+module = "1. Tenant Setup (crm-admin)"
+req = "req-fc-020"
+priority = "Low"
+type = "Boundary"
+tags = ["P7"]
+pre = ""
+data = "\" 2012903457 \" / \" 2012903457-m9mg4Mat \" (มีช่องว่างหน้า-หลัง)"
+steps = [
+  "{{NAV_ADMIN}}",
+  "กรอกค่าตาม Test Data → บันทึก",
+  "ดูลิงก์บัตรสมาชิก",
+]
+expected = "ค่าถูก trim; ลิงก์ไม่มี %20 และเปิดได้"
+
+[[tc]]
+id = "TC-ADM-016"
+module = "1. Tenant Setup (crm-admin)"
+req = "req-fc-020"
+priority = "Low"
+type = "Boundary"
+tags = ["P7"]
+pre = ""
+data = "ชื่อแบรนด์ ว่าง / 1 ตัว / 100 ตัวอักษรไทย / emoji / <b>x</b>"
+steps = [
+  "{{NAV_ADMIN}}",
+  "กรอก \"ชื่อแบรนด์ที่ลูกค้าเห็น\" ตาม Test Data → บันทึก",
+  "เปิด LIFF ดูชื่อร้าน",
+]
+expected = [
+  "ว่างไม่ผ่าน (หรือ fallback เป็นชื่อบริษัท)",
+  "ยาวแสดงไม่ล้น; HTML ไม่ถูก render",
+]
+
+[[tc]]
+id = "TC-ADM-017"
+module = "1. Tenant Setup (crm-admin)"
+req = "req-fc-023"
+priority = "Low"
+type = "Usability"
+tags = ["P7"]
+pre = "ร้านที่ยังไม่ตั้งค่า (ช่องว่าง)"
+data = ""
+steps = [
+  "{{NAV_ADMIN}}",
+  "ดูกล่อง \"ลิงก์บัตรสมาชิก\" และ \"ขั้นตอนสร้าง LIFF\"",
+]
+expected = [
+  "แสดง \"กรอกรหัสร้านและ LIFF ID แล้วกดบันทึก ลิงก์…จะขึ้นตรงนี้\"",
+  "ขั้นตอน 1–4 ถูกต้องตาม LINE Developers ปัจจุบัน",
+]
+
+[[tc]]
+id = "TC-ADM-018"
+module = "1. Tenant Setup (crm-admin)"
+req = "req-fc-020"
+priority = "Medium"
+type = "Negative"
+tags = ["P7"]
+pre = ""
+data = ""
+steps = [
+  "{{NAV_ADMIN}}",
+  "รอหน้าโหลดครบ",
+  "ดู toast/แจ้งเตือนมุมบน",
+]
+expected = "ไม่มีแจ้งเตือน \"โหลดข้อมูลไม่สำเร็จ (Company)\""
+notes = "Fail 04/12 ที่ร้าน 1469 (BUG-B5)"
+
+[[tc]]
+id = "TC-ADM-019"
+module = "1. Tenant Setup (crm-admin)"
+req = "req-nfc-003"
+priority = "High"
+type = "Compatibility"
+tags = ["P7", "P13"]
+pre = "จดค่าแท็บ ข้อมูลทั่วไป / การขาย / สาขา ของร้าน A"
+data = ""
+steps = [
+  "{{NAV_ADMIN}}",
+  "แก้และบันทึกแท็บตั้งค่าสะสมแต้ม",
+  "เปิดแท็บอื่นของบริษัท เทียบค่า",
+]
+expected = "ค่าแท็บอื่นไม่เปลี่ยน"
+
+[[tc]]
+id = "TC-ADM-020"
+module = "1. Tenant Setup (crm-admin)"
+req = "req-fc-020"
+priority = "Low"
+type = "Reliability"
+tags = ["P7", "P10"]
+pre = "Admin 2 คนเปิดหน้าเดียวกัน"
+data = ""
+steps = [
+  "Admin 1 แก้ชื่อแบรนด์ → บันทึก",
+  "Admin 2 (หน้าเก่า) แก้ LIFF ID → บันทึก",
+  "Refresh",
+]
+expected = "ไม่มีค่าหาย/ปนแบบไม่รู้ตัว (เตือน conflict หรือ field-level save)"
+
+[[tc]]
+id = "TC-ADM-021"
+module = "1. Tenant Setup (crm-admin)"
+req = "req-fc-027"
+priority = "Medium"
+type = "Positive"
+tags = ["P7"]
+pre = ""
+data = ""
+steps = [
+  "{{NAV_ADMIN}}",
+  "เปิด/ปิดระบบ และแก้ LIFF ID",
+  "ดู audit log (DB/หน้าจอ)",
+]
+expected = "มี log ทุก action พร้อมผู้แก้ เวลา before/after"
+
+[[tc]]
+id = "TC-ADM-022"
+module = "1. Tenant Setup (crm-admin)"
+req = "req-fc-020"
+priority = "Low"
+type = "Positive"
+tags = ["P7"]
+pre = "req-fc-020"
+data = "keyword \"Watcharin\", ประเภท, สถานะเอกสาร"
+steps = [
+  "Login crm-admin → ผู้ใช้งาน ▸ บริษัท",
+  "ค้นหาด้วยตัวกรองตาม Test Data",
+  "กดแก้ไขบริษัทที่พบ",
+]
+expected = "พบร้าน A และเข้าแท็บตั้งค่าสะสมแต้มได้"
+
+[[tc]]
+id = "TC-REG-001"
+module = "2. สมัคร/ผูกบัญชี (LIFF)"
+req = "req-fc-002, req-fc-023"
+priority = "High"
+type = "Positive"
+tags = ["P1", "P12"]
+pre = "LINE L1 ยังไม่เป็นสมาชิกร้าน A, ไม่เคยอนุญาต channel"
+data = ""
+steps = [
+  "{{OPEN_LIFF}}",
+  "login LINE (ถ้าถาม) → หน้า consent กด \"อนุญาต\"",
+]
+expected = [
+  "เข้าหน้า \"บัตรสมาชิก\" แบบกรอกเบอร์ พร้อมข้อความ \"สวัสดี {ชื่อ LINE} — กรอกเบอร์โทรของคุณ ถ้าเป็นสมาชิก{ร้าน}อยู่แล้วจะดึงแต้มเดิมมาให้…\"",
+  "ช่อง \"08xxxxxxxx\" + ปุ่ม \"ถัดไป\" (disabled)",
+]
+notes = "หน้าจริงกรอกเบอร์ก่อน ต่างจาก SDS"
+
+[[tc]]
+id = "TC-REG-002"
+module = "2. สมัคร/ผูกบัญชี (LIFF)"
+req = "req-fc-002, req-fc-043"
+priority = "High"
+type = "E2E"
+tags = ["P1", "P12"]
+pre = "LINE L1 ยังไม่เป็นสมาชิก, เบอร์ใหม่ที่รับ OTP ได้"
+data = "ชื่อ QA, นามสกุล CRM, เบอร์ใหม่"
+steps = [
+  "{{OPEN_LIFF}}",
+  "กรอกเบอร์ในช่อง \"08xxxxxxxx\" → \"ถัดไป\"",
+  "รับ OTP → กรอก OTP",
+  "กรอกข้อมูลที่ระบบขอ (ชื่อ นามสกุล ฯลฯ) + ติ๊กยอมรับเงื่อนไข/นโยบายความเป็นส่วนตัว",
+  "กดสมัคร/ยืนยัน",
+  "{{CHK_LIFF}}",
+  "{{NAV_MEMBERS}} ค้นหาเบอร์",
+  "{{CHK_DB}}",
+]
+expected = [
+  "สมัครสำเร็จ → หน้า \"บัตรสมาชิก\" ชื่อ/เลขสมาชิก/QR, \"พอยท์ทั้งหมด\" 0",
+  "ได้ระดับต่ำสุด",
+  "crm-cms เห็นสมาชิกใหม่ ระดับถูก",
+  "DB: customers ผูก company 1469 + line_user_id, บันทึกการยินยอม",
+]
+notes = "ลำดับหลัง OTP ยืนยันตอนสมัครจริง (OI-18)"
+
+[[tc]]
+id = "TC-REG-003"
+module = "2. สมัคร/ผูกบัญชี (LIFF)"
+req = "req-fc-043"
+priority = "High"
+type = "Negative"
+tags = ["P1", "P12", "P15"]
+pre = ""
+data = ""
+steps = [
+  "{{OPEN_LIFF}}",
+  "ทำตามขั้นจนถึงหน้ากรอกข้อมูล",
+  "กรอกครบแต่ไม่ติ๊กยอมรับเงื่อนไข",
+  "กดสมัคร",
+]
+expected = "ปุ่ม disable หรือแจ้งให้ยอมรับก่อน; ไม่สร้างสมาชิก"
+
+[[tc]]
+id = "TC-REG-004"
+module = "2. สมัคร/ผูกบัญชี (LIFF)"
+req = "req-fc-012, req-fc-024"
+priority = "Medium"
+type = "Positive"
+tags = ["P1", "P12", "P14"]
+pre = "ร้าน A ตั้ง ซื้อครบ 50 ได้รับ 1, หมดอายุ 6 เดือน"
+data = ""
+steps = [
+  "{{NAV_EARN}} → ตั้งตาม Prerequisites",
+  "{{OPEN_LIFF}} (บัญชีที่ยังไม่สมัคร)",
+  "เปิดเงื่อนไข/ข้อกำหนด",
+]
+expected = "ข้อความอัตรา/อายุพอยท์ = ค่าที่ร้านตั้ง ไม่ใช่ค่าคงที่"
+notes = "คืนค่าตั้งค่าเดิมหลังเทส"
+
+[[tc]]
+id = "TC-REG-005"
+module = "2. สมัคร/ผูกบัญชี (LIFF)"
+req = "req-fc-002"
+priority = "Medium"
+type = "Negative"
+tags = ["P1", "P12"]
+pre = ""
+data = "081234567 (9 หลัก) / 08123456789 (11) / abcdefghij / 1812345678 / วาง 081-234-5678"
+steps = [
+  "{{OPEN_LIFF}}",
+  "กรอกช่อง \"08xxxxxxxx\" ทีละค่าตาม Test Data",
+  "ถ้าปุ่มเปิด กด \"ถัดไป\"",
+]
+expected = [
+  "9 หลัก/ตัวอักษร: ปุ่มถัดไป disabled",
+  "11 หลักถูกตัดเหลือ 10",
+  "ไม่ขึ้นต้น 0 ต้องถูกปฏิเสธ (client หรือ server)",
+  "วางแบบมีขีดได้ครบ 10 หลัก",
+]
+notes = "ผลสำรวจ: client ไม่เช็คเลข 0; วางมีขีดเหลือ 8 หลัก (BUG-B4)"
+
+[[tc]]
+id = "TC-REG-006"
+module = "2. สมัคร/ผูกบัญชี (LIFF)"
+req = "req-fc-002"
+priority = "Low"
+type = "Negative"
+tags = ["P1", "P12"]
+pre = ""
+data = "ชื่อว่าง / 256 ตัวอักษร / emoji / <script>alert(1)</script> / ช่องว่างล้วน"
+steps = [
+  "{{OPEN_LIFF}}",
+  "ผ่านขั้นเบอร์ + OTP",
+  "กรอกชื่อ/นามสกุลตาม Test Data → สมัคร",
+]
+expected = [
+  "validation ตามกติกา ไม่เกิด 500",
+  "ถ้าบันทึกได้: script ไม่ทำงานใน LIFF/crm-cms/POS",
+]
+
+[[tc]]
+id = "TC-REG-007"
+module = "2. สมัคร/ผูกบัญชี (LIFF)"
+req = "req-fc-002"
+priority = "High"
+type = "Negative"
+tags = ["P1", "P12"]
+pre = "อยู่หน้ากรอก OTP"
+data = "OTP ผิด 1 หลัก"
+steps = [
+  "กรอก OTP ผิด",
+  "กดยืนยัน",
+  "กรอก OTP ถูก",
+]
+expected = [
+  "ครั้งแรกแจ้ง OTP ไม่ถูกต้อง ไม่ผูก",
+  "ครั้งที่สองผ่านได้ (ยังไม่เกินจำนวนครั้ง)",
+]
+
+[[tc]]
+id = "TC-REG-008"
+module = "2. สมัคร/ผูกบัญชี (LIFF)"
+req = "req-fc-002"
+priority = "High"
+type = "Boundary"
+tags = ["P1", "P9", "P12"]
+pre = "อยู่หน้ากรอก OTP"
+data = "กรอกที่ 4:59 และ 5:01 นาที (OTP คนละชุด)"
+steps = [
+  "ขอ OTP → รอ 4:59 → กรอก",
+  "ขอใหม่ → รอ 5:01 → กรอก",
+]
+expected = [
+  "4:59 ผ่าน",
+  "5:01 แจ้งหมดอายุ ต้องขอใหม่",
+]
+
+[[tc]]
+id = "TC-REG-009"
+module = "2. สมัคร/ผูกบัญชี (LIFF)"
+req = "req-fc-002"
+priority = "Medium"
+type = "Boundary"
+tags = ["P1", "P9", "P12"]
+pre = "อยู่หน้ากรอก OTP"
+data = "กดที่ 59 วิ และ 60 วิ"
+steps = [
+  "กด \"ส่ง OTP ใหม่\" ก่อนครบ 60 วิ",
+  "กดอีกครั้งเมื่อครบ 60 วิ",
+]
+expected = [
+  "ก่อน 60 วิกดไม่ได้ มีนับถอยหลัง",
+  "ครบแล้วส่งได้ OTP เดิมใช้ไม่ได้",
+]
+
+[[tc]]
+id = "TC-REG-010"
+module = "2. สมัคร/ผูกบัญชี (LIFF)"
+req = "req-fc-002"
+priority = "High"
+type = "Security"
+tags = ["P1", "P11", "P12"]
+pre = ""
+data = ""
+steps = [
+  "ขอ OTP ครั้งที่ 1 (เก็บรหัส)",
+  "ขอ OTP ใหม่",
+  "กรอกรหัสครั้งที่ 1",
+  "สมัครด้วยรหัสใหม่ แล้วยิงรหัสเดิมซ้ำผ่าน API",
+]
+expected = "รหัสเก่าและรหัสที่ใช้แล้วถูกปฏิเสธ"
+
+[[tc]]
+id = "TC-REG-011"
+module = "2. สมัคร/ผูกบัญชี (LIFF)"
+req = "req-fc-002, req-nfc-002"
+priority = "High"
+type = "Security"
+tags = ["P1", "P11", "P12"]
+pre = ""
+data = "OTP ผิดติดกัน 10 ครั้ง"
+steps = [
+  "กรอก OTP ผิดซ้ำ",
+  "กรอก OTP ถูกหลังถูกล็อก",
+]
+expected = "ถูกจำกัด/ล็อกตามจำนวนที่กำหนด แจ้งเวลารอ"
+notes = "ขอจำนวนครั้งจาก Dev (OI-11)"
+
+[[tc]]
+id = "TC-REG-012"
+module = "2. สมัคร/ผูกบัญชี (LIFF)"
+req = "req-fc-002"
+priority = "Low"
+type = "Usability"
+tags = ["P1", "P12"]
+pre = "อยู่หน้ากรอก OTP"
+data = ""
+steps = [
+  "กดย้อนกลับ/แก้ไขเบอร์",
+  "แก้เบอร์ → ถัดไป",
+]
+expected = [
+  "กลับไปหน้าเบอร์ ค่าเดิมยังอยู่",
+  "OTP ใหม่ส่งไปเบอร์ใหม่ OTP เก่าใช้ไม่ได้",
+]
+
+[[tc]]
+id = "TC-REG-013"
+module = "2. สมัคร/ผูกบัญชี (LIFF)"
+req = "req-fc-003, req-fc-004"
+priority = "High"
+type = "E2E"
+tags = ["P1", "P2", "P12"]
+pre = "M2 สมัครที่ POS มี 120 พอยท์ ยังไม่ผูก LINE; L2 ยังไม่เป็นสมาชิก"
+data = "เบอร์ M2"
+steps = [
+  "{{OPEN_LIFF}} ด้วย L2",
+  "กรอกเบอร์ M2 → \"ถัดไป\" → OTP",
+  "{{CHK_LIFF}}",
+  "{{NAV_MEMBERS}} ค้นหาเบอร์ M2",
+]
+expected = [
+  "ไม่สร้างสมาชิกใหม่ (crm-cms มีแถวเดียว)",
+  "ผูก L2 กับ M2; พอยท์ทั้งหมด = 120 ทันที",
+  "ประวัติจากหน้าร้านแสดงครบ",
+]
+
+[[tc]]
+id = "TC-REG-014"
+module = "2. สมัคร/ผูกบัญชี (LIFF)"
+req = "req-fc-003"
+priority = "High"
+type = "Negative"
+tags = ["P1", "P4", "P12"]
+pre = "เบอร์ M3 ผูก L1 แล้ว"
+data = "LINE L2, เบอร์ M3"
+steps = [
+  "{{OPEN_LIFF}} ด้วย L2",
+  "กรอกเบอร์ M3 → OTP",
+]
+expected = "ปฏิเสธ หรือทำตาม policy 1 คน 1 บัญชี (แจ้ง/ย้ายพร้อมยืนยัน) — ต้องไม่มี 2 LINE ถือพอยท์ก้อนเดียวกันโดยไม่ตั้งใจ"
+notes = "OI-23"
+
+[[tc]]
+id = "TC-REG-015"
+module = "2. สมัคร/ผูกบัญชี (LIFF)"
+req = "req-fc-003"
+priority = "Medium"
+type = "Security"
+tags = ["P1", "P11", "P12"]
+pre = "L1 ผูก M3 แล้ว"
+data = "เบอร์อื่น"
+steps = [
+  "เปิด DevTools/Proxy (Burp) จับ request จริงจาก UI เป็นต้นแบบ",
+  "login LIFF ด้วย L1 → จับ request ผูกเบอร์ตอนสมัครเป็นต้นแบบ",
+  "ยิงซ้ำด้วย token ของ L1 แต่เปลี่ยนเบอร์เป็นเบอร์อื่น (ใส่ OTP ของเบอร์นั้นถ้าระบบขอ)",
+  "{{OPEN_LIFF}} ด้วย L1",
+  "{{NAV_MEMBER}} (M3)",
+]
+expected = "ปฏิเสธ ไม่เปลี่ยนการผูกเดิม"
+
+[[tc]]
+id = "TC-REG-016"
+module = "2. สมัคร/ผูกบัญชี (LIFF)"
+req = "req-fc-020, req-nfc-010"
+priority = "High"
+type = "Positive"
+tags = ["P1", "P4", "P11", "P12"]
+pre = "ร้าน A และ B เปิดระบบ"
+data = "เบอร์เดียวกัน (M7)"
+steps = [
+  "สมัครที่ LIFF ร้าน A",
+  "สมัครที่ LIFF ร้าน B",
+  "ขายร้าน A ผูก M7",
+  "เปิด LIFF ทั้งสองร้าน",
+]
+expected = "เป็นสมาชิกแยก 2 ร้าน; พอยท์ร้าน A ไม่โผล่ที่ร้าน B"
+
+[[tc]]
+id = "TC-REG-017"
+module = "2. สมัคร/ผูกบัญชี (LIFF)"
+req = "req-fc-004"
+priority = "Medium"
+type = "E2E"
+tags = ["P1", "P12"]
+pre = "M3 ผูก LINE แล้ว"
+data = "ชื่อใหม่"
+steps = [
+  "{{OPEN_LIFF}}",
+  "กดไอคอนตั้งค่า (มุมขวาบน)",
+  "แก้ชื่อ-นามสกุล → ยืนยัน (OTP ถ้ามี) → บันทึก",
+  "ดู POS / crm-cms",
+]
+expected = [
+  "ชื่อใหม่แสดงที่ LIFF / crm-cms / POS",
+  "ประวัติการแก้ไขข้อมูลสมาชิกมี before/after",
+]
+notes = "ยืนยัน flow หลังกดไอคอนตั้งค่า"
+
+[[tc]]
+id = "TC-REG-018"
+module = "2. สมัคร/ผูกบัญชี (LIFF)"
+req = "req-fc-043"
+priority = "Medium"
+type = "Positive"
+tags = ["P1", "P12", "P15"]
+pre = ""
+data = "เบอร์ 0812345678"
+steps = [
+  "{{OPEN_LIFF}}",
+  "ดูเบอร์ที่บัตรสมาชิก/โปรไฟล์",
+]
+expected = "ตาม SDS ต้อง mask (081-XXX-5678)"
+notes = "หน้าจริงแสดงเบอร์เต็ม (OI-5)"
+
+[[tc]]
+id = "TC-REG-019"
+module = "2. สมัคร/ผูกบัญชี (LIFF)"
+req = "req-fc-003"
+priority = "Medium"
+type = "Positive"
+tags = ["P1", "P12"]
+pre = "M3 ผูก LINE แล้ว"
+data = ""
+steps = [
+  "Block OA",
+  "Unblock / Follow กลับ",
+  "{{OPEN_LIFF}}",
+]
+expected = "สมาชิกและพอยท์เดิมยังอยู่ ไม่ต้องสมัครใหม่"
+
+[[tc]]
+id = "TC-REG-020"
+module = "2. สมัคร/ผูกบัญชี (LIFF)"
+req = "req-fc-003"
+priority = "Medium"
+type = "Positive"
+tags = ["P1", "P2", "P12"]
+pre = "M2 ใน POS ชื่อ \"สมชาย ใจดี\" ต่างจากชื่อ LINE"
+data = ""
+steps = [
+  "{{OPEN_LIFF}} ด้วย L2 → ผูกเบอร์ M2",
+  "ดูชื่อบน LIFF / crm-cms / POS",
+]
+expected = "ใช้ชื่อตาม policy (ชื่อเดิมใน POS) สม่ำเสมอทุกที่ ไม่ถูกทับด้วยชื่อ LINE เงียบ ๆ"
+
+[[tc]]
+id = "TC-REG-021"
+module = "2. สมัคร/ผูกบัญชี (LIFF)"
+req = "req-fc-003"
+priority = "High"
+type = "Negative"
+tags = ["P1", "P2", "P12"]
+pre = "POS มีลูกค้า 2 record เบอร์เดียวกัน (ข้อมูลเก่า)"
+data = "เบอร์ซ้ำนั้น"
+steps = [
+  "{{OPEN_LIFF}} ด้วย L3",
+  "กรอกเบอร์ซ้ำ → OTP",
+]
+expected = "ระบบเลือก record ตามกติกาที่ชัดเจน หรือแจ้งให้ติดต่อร้าน; ไม่ merge พอยท์เงียบ ๆ"
+notes = "OI-23"
+
+[[tc]]
+id = "TC-REG-022"
+module = "2. สมัคร/ผูกบัญชี (LIFF)"
+req = "req-fc-003, req-nfc-010"
+priority = "High"
+type = "Security"
+tags = ["P1", "P11", "P12"]
+pre = "M2 มีพอยท์; ผู้ทดสอบไม่มีเครื่องรับ OTP ของ M2"
+data = "เบอร์ M2 กับ LINE L3"
+steps = [
+  "{{OPEN_LIFF}} ด้วย L3",
+  "กรอกเบอร์ M2 → \"ถัดไป\"",
+  "ไม่กรอก OTP / กรอกมั่ว",
+  "ดู network response ทุกขั้น",
+]
+expected = [
+  "ไม่เห็นชื่อ/พอยท์/ข้อมูลของ M2 ก่อนยืนยัน OTP สำเร็จ",
+  "ไม่ผูก L3 กับ M2",
+]
+notes = "กันการยึดบัญชีจากการรู้เบอร์"
+
+[[tc]]
+id = "TC-REG-023"
+module = "2. สมัคร/ผูกบัญชี (LIFF)"
+req = "req-nfc-010"
+priority = "Medium"
+type = "Security"
+tags = ["P1", "P11", "P12", "P15"]
+pre = ""
+data = "เบอร์ที่เป็นสมาชิก vs เบอร์ใหม่"
+steps = [
+  "กรอกเบอร์สมาชิก → \"ถัดไป\" (จด response)",
+  "กรอกเบอร์ใหม่ → \"ถัดไป\"",
+]
+expected = "ข้อความ/response ก่อน OTP ไม่บอกว่าเบอร์เป็นสมาชิกหรือไม่ (กัน enumeration) — หรือ PO ยอมรับความเสี่ยง"
+
+[[tc]]
+id = "TC-REG-024"
+module = "2. สมัคร/ผูกบัญชี (LIFF)"
+req = "req-fc-002"
+priority = "Medium"
+type = "Reliability"
+tags = ["P1", "P10", "P12"]
+pre = "อยู่หน้ากรอก OTP"
+data = ""
+steps = [
+  "ปิด LIFF",
+  "เปิดใหม่จาก Rich menu",
+]
+expected = "เริ่มใหม่หรือกลับขั้น OTP อย่างสมเหตุสมผล; ไม่มีสมาชิกครึ่ง ๆ กลาง ๆ ใน DB"
+
+[[tc]]
+id = "TC-REG-025"
+module = "2. สมัคร/ผูกบัญชี (LIFF)"
+req = "req-fc-002"
+priority = "High"
+type = "Reliability"
+tags = ["P1", "P10", "P12"]
+pre = ""
+data = ""
+steps = [
+  "กด \"ถัดไป\" รัว ๆ",
+  "กดสมัคร/ยืนยัน รัว ๆ",
+]
+expected = [
+  "OTP ส่งครั้งเดียว",
+  "สร้างสมาชิก 1 record",
+]
+
+[[tc]]
+id = "TC-REG-026"
+module = "2. สมัคร/ผูกบัญชี (LIFF)"
+req = "req-fc-002"
+priority = "Medium"
+type = "Reliability"
+tags = ["P1", "P10", "P12"]
+pre = ""
+data = "ปิดเน็ตก่อนกดสมัคร"
+steps = [
+  "ทำถึงขั้นสุดท้าย",
+  "ปิดเน็ต → กดสมัคร",
+  "เปิดเน็ต → กดซ้ำ",
+]
+expected = [
+  "แจ้งเชื่อมต่อไม่ได้ (ภาษาไทย)",
+  "กดซ้ำสำเร็จ ไม่ซ้ำซ้อน",
+]
+
+[[tc]]
+id = "TC-REG-027"
+module = "2. สมัคร/ผูกบัญชี (LIFF)"
+req = "req-fc-002"
+priority = "Medium"
+type = "Boundary"
+tags = ["P1", "P9", "P12"]
+pre = "ฟอร์มมีวันเกิด"
+data = "วันพรุ่งนี้ / 29 ก.พ. 2567 / พ.ศ. 2530 vs ค.ศ. 1987 / อายุ 120 ปี"
+steps = [
+  "ผ่านขั้นเบอร์ + OTP",
+  "กรอกวันเกิดตาม Test Data → สมัคร",
+  "ดูวันเกิดที่ LIFF / crm-cms / POS",
+]
+expected = [
+  "อนาคตไม่ผ่าน",
+  "วันที่แสดงตรงกันทุกที่ (ปีไม่เพี้ยน 543)",
+]
+
+[[tc]]
+id = "TC-REG-028"
+module = "2. สมัคร/ผูกบัญชี (LIFF)"
+req = "req-fc-002"
+priority = "Low"
+type = "Usability"
+tags = ["P1", "P12"]
+pre = ""
+data = "LINE ไม่มีรูปโปรไฟล์ / ชื่อ LINE emoji ยาว 20 ตัว"
+steps = [
+  "เปลี่ยนรูปโปรไฟล์/ชื่อ LINE ของบัญชีทดสอบตาม Test Data",
+  "{{OPEN_LIFF}}",
+  "ดูหน้าทักทาย (ก่อนสมัคร) และบัตรสมาชิก (หลังสมัคร)",
+]
+expected = "หน้าทักทาย/บัตรแสดงได้ ไม่ล้น ใช้รูป default"
+
+[[tc]]
+id = "TC-REG-029"
+module = "2. สมัคร/ผูกบัญชี (LIFF)"
+req = "req-fc-002"
+priority = "Medium"
+type = "Negative"
+tags = ["P1", "P12", "P15"]
+pre = "L1 ยังไม่เคยอนุญาต channel"
+data = ""
+steps = [
+  "{{OPEN_LIFF}}",
+  "หน้า consent กด \"ยกเลิก\"",
+  "เปิด LIFF อีกครั้ง",
+]
+expected = "แจ้งว่าต้องอนุญาตจึงใช้งานได้ / พาไปขอสิทธิ์ใหม่ ไม่ค้างหน้าขาว"
+
+[[tc]]
+id = "TC-REG-030"
+module = "2. สมัคร/ผูกบัญชี (LIFF)"
+req = "req-fc-002"
+priority = "Medium"
+type = "Positive"
+tags = ["P1", "P12"]
+pre = "ตั้งหน้าต้อนรับใน ตั้งค่า ▸ ข้อมูลสมาชิก แล้ว"
+data = ""
+steps = [
+  "สมัครสมาชิกใหม่ (TC-REG-002)",
+  "ดูหน้าหลังสมัครสำเร็จ",
+]
+expected = "แสดงหน้าต้อนรับ/สิทธิประโยชน์ตามที่ร้านตั้ง"
+
+[[tc]]
+id = "TC-REG-031"
+module = "2. สมัคร/ผูกบัญชี (LIFF)"
+req = "req-fc-001, req-fc-002"
+priority = "High"
+type = "Positive"
+tags = ["P1", "P5", "P12"]
+pre = "เพิ่งสมัครผ่าน LIFF"
+data = ""
+steps = [
+  "{{POS_LOGIN}}",
+  "ค้นหาเบอร์ที่เพิ่งสมัคร",
+]
+expected = "POS พบทันที ชื่อ/เบอร์/พอยท์ตรง LIFF"
+
+[[tc]]
+id = "TC-REG-032"
+module = "2. สมัคร/ผูกบัญชี (LIFF)"
+req = "req-fc-002"
+priority = "Medium"
+type = "Usability"
+tags = ["P1", "P12"]
+pre = ""
+data = ""
+steps = [
+  "ขอ OTP",
+  "อ่านข้อความ OTP (SMS/LINE)",
+]
+expected = "ข้อความไทย มีชื่อร้าน อายุ OTP ไม่มีข้อมูลส่วนตัวอื่น; iOS/Android autofill OTP ได้"
+notes = "ช่องทาง OTP (OI-3)"
+
+[[tc]]
+id = "TC-REG-033"
+module = "2. สมัคร/ผูกบัญชี (LIFF)"
+req = "req-fc-002"
+priority = "Low"
+type = "Negative"
+tags = ["P1", "P12"]
+pre = ""
+data = "021234567 (บ้าน 9 หลัก) / +66812345678 / ๐๘๑๒๓๔๕๖๗๘ (เลขไทย)"
+steps = [
+  "{{OPEN_LIFF}}",
+  "กรอกตาม Test Data",
+]
+expected = "เบอร์บ้านปฏิเสธ; +66 / เลขไทย ปฏิเสธหรือแปลงถูก"
+
+[[tc]]
+id = "TC-POS-001"
+module = "3. สมาชิกที่ POS"
+req = "req-fc-001"
+priority = "High"
+type = "Positive"
+tags = ["P3", "P5"]
+pre = ""
+data = "เบอร์ใหม่, ชื่อ QA POS"
+steps = [
+  "{{POS_LOGIN}}",
+  "ค้นหาลูกค้าด้วยเบอร์ใหม่ (ไม่พบ)",
+  "\"สมัครสมาชิกใหม่\" → แท็บ \"ข้อมูลทั่วไป\" กรอกชื่อ นามสกุล เบอร์",
+  "\"บันทึก\" → ผูกเข้าตะกร้า",
+  "{{NAV_MEMBERS}} ค้นหา",
+]
+expected = [
+  "สร้างลูกค้า + สมาชิก POS-CRM พอยท์ 0 ระดับต่ำสุด",
+  "ผูกในบิลทันที",
+  "crm-cms เห็นภายใน 1 นาที",
+]
+
+[[tc]]
+id = "TC-POS-002"
+module = "3. สมาชิกที่ POS"
+req = "req-fc-001, req-fc-003"
+priority = "High"
+type = "Negative"
+tags = ["P2", "P5"]
+pre = "เบอร์ M2 มีอยู่แล้ว"
+data = "เบอร์ M2"
+steps = [
+  "{{POS_LOGIN}}",
+  "\"สมัครสมาชิกใหม่\" ด้วยเบอร์ M2 → \"บันทึก\"",
+]
+expected = "แจ้งเบอร์ซ้ำ เสนอเลือกลูกค้าเดิม ไม่สร้างใหม่"
+
+[[tc]]
+id = "TC-POS-003"
+module = "3. สมาชิกที่ POS"
+req = "req-fc-001"
+priority = "High"
+type = "Positive"
+tags = ["P5"]
+pre = "มี M3"
+data = "เบอร์ 10 หลัก / ชื่อบางส่วน / 4 ตัวท้าย"
+steps = [
+  "{{POS_LOGIN}}",
+  "ค้นหาทีละแบบตาม Test Data",
+]
+expected = "พบ M3 แสดงชื่อ เบอร์ พอยท์คงเหลือ ระดับ ตรงกับ LIFF"
+
+[[tc]]
+id = "TC-POS-004"
+module = "3. สมาชิกที่ POS"
+req = "req-fc-001"
+priority = "Medium"
+type = "Positive"
+tags = ["P5"]
+pre = "มี M3"
+data = "QR/Barcode จาก \"บัตรสมาชิก\""
+steps = [
+  "{{POS_LOGIN}}",
+  "สแกน QR/Barcode เลขสมาชิกจากมือถือ M3",
+]
+expected = "ดึง M3 เข้าบิลถูกคน"
+notes = "OI-6"
+
+[[tc]]
+id = "TC-POS-005"
+module = "3. สมาชิกที่ POS"
+req = "req-nfc-010"
+priority = "High"
+type = "Security"
+tags = ["P5", "P11"]
+pre = "เบอร์ X เป็นสมาชิกร้าน B เท่านั้น"
+data = "เบอร์ X"
+steps = [
+  "{{POS_LOGIN}}",
+  "ค้นหาเบอร์ X",
+]
+expected = "ไม่พบ/ไม่แสดงพอยท์ของร้าน B"
+
+[[tc]]
+id = "TC-POS-006"
+module = "3. สมาชิกที่ POS"
+req = "req-fc-001"
+priority = "Medium"
+type = "Positive"
+tags = ["P5"]
+pre = "มีสมาชิก 2 คนชื่อขึ้นต้นเหมือนกัน"
+data = "ชื่อ \"สม\""
+steps = [
+  "{{POS_LOGIN}}",
+  "ค้นหาตาม Test Data",
+  "เลือกคนที่ 2",
+]
+expected = "แสดงรายการให้เลือก พร้อมเบอร์ (mask ตาม policy) เลือกได้ถูกคน"
+
+[[tc]]
+id = "TC-POS-007"
+module = "3. สมาชิกที่ POS"
+req = "req-fc-001"
+priority = "Medium"
+type = "Usability"
+tags = ["P5"]
+pre = ""
+data = "เบอร์ที่ไม่มีในระบบ"
+steps = [
+  "{{POS_LOGIN}}",
+  "ค้นหาตาม Test Data",
+]
+expected = "แจ้งไม่พบ + ปุ่ม \"สมัครสมาชิกใหม่\" กรอกเบอร์ให้อัตโนมัติ"
+
+[[tc]]
+id = "TC-POS-008"
+module = "3. สมาชิกที่ POS"
+req = "req-fc-006"
+priority = "High"
+type = "Positive"
+tags = ["P5", "P10"]
+pre = "M3 มีคูปองพร้อมใช้, M4 มีสมาชิก"
+data = ""
+steps = [
+  "{{POS_LOGIN}}",
+  "ช่อง \"ค้นหาลูกค้าสมาชิก (ctrl + M)\" พิมพ์เบอร์ของ M3 → Enter → ใน modal กด \"เลือก\" → ตรวจ panel: รหัสสมาชิก / ชื่อสมาชิก / จำนวนคูปองที่มี / แต้มสะสมที่มี",
+  "สแกน/ค้นหาสินค้า 2 รายการ ใส่ตะกร้า + ใช้คูปองของ M3",
+  "เปลี่ยนลูกค้าในบิลเป็น M4",
+  "{{POS_PAY}}",
+  "{{CHK_LIFF}} ของ M3 และ M4",
+]
+expected = [
+  "คูปองของ M3 ถูกถอดออกจากบิล (หรือเตือน) และกลับเป็นพร้อมใช้",
+  "พอยท์เข้า M4 เท่านั้น",
+]
+
+[[tc]]
+id = "TC-POS-009"
+module = "3. สมาชิกที่ POS"
+req = "req-fc-006"
+priority = "High"
+type = "Positive"
+tags = ["P5"]
+pre = ""
+data = ""
+steps = [
+  "{{POS_LOGIN}}",
+  "ช่อง \"ค้นหาลูกค้าสมาชิก (ctrl + M)\" พิมพ์เบอร์ของ M3 → Enter → ใน modal กด \"เลือก\" → ตรวจ panel: รหัสสมาชิก / ชื่อสมาชิก / จำนวนคูปองที่มี / แต้มสะสมที่มี",
+  "สแกน/ค้นหาสินค้า 1 รายการ ใส่ตะกร้า",
+  "เอาลูกค้าออกจากบิล",
+  "{{POS_PAY}}",
+]
+expected = "ไม่มี ledger ของ M3; ใบเสร็จไม่มีพอยท์"
+
+[[tc]]
+id = "TC-POS-010"
+module = "3. สมาชิกที่ POS"
+req = "req-fc-005"
+priority = "Medium"
+type = "Usability"
+tags = ["P5"]
+pre = "M3 Silver มี 120 พอยท์"
+data = ""
+steps = [
+  "{{POS_LOGIN}}",
+  "ช่อง \"ค้นหาลูกค้าสมาชิก (ctrl + M)\" พิมพ์เบอร์ของ M3 → Enter → ใน modal กด \"เลือก\" → ตรวจ panel: รหัสสมาชิก / ชื่อสมาชิก / จำนวนคูปองที่มี / แต้มสะสมที่มี",
+  "สแกน/ค้นหาสินค้า ยอด 350 ใส่ตะกร้า",
+]
+expected = "แสดงพอยท์คงเหลือ ระดับ และพอยท์ที่จะได้จากบิลนี้ (14)"
+notes = "ยืนยัน label POS (OI-18)"
+
+[[tc]]
+id = "TC-POS-011"
+module = "3. สมาชิกที่ POS"
+req = "req-fc-001, req-nfc-003"
+priority = "Medium"
+type = "Compatibility"
+tags = ["P5", "P13"]
+pre = ""
+data = "กรอกแท็บ ข้อมูลทั่วไป + ข้อมูลใบกำกับภาษี + หมายเหตุและการแจ้งเตือน"
+steps = [
+  "{{POS_LOGIN}}",
+  "\"สมัครสมาชิกใหม่\" กรอกทุกแท็บตาม Test Data → \"บันทึก\"",
+  "เปิดลูกค้าดูใน POS/หลังบ้าน",
+]
+expected = "ฟิลด์เดิมของ POS บันทึกครบ; สมาชิก POS-CRM ถูกสร้างด้วย"
+
+[[tc]]
+id = "TC-POS-012"
+module = "3. สมาชิกที่ POS"
+req = "req-fc-003"
+priority = "High"
+type = "Positive"
+tags = ["P2", "P5"]
+pre = "M3 ผูก LINE แล้ว"
+data = "เปลี่ยนเบอร์ M3 ที่ POS"
+steps = [
+  "แก้ข้อมูลลูกค้า M3 ใน POS: เปลี่ยนชื่อ → บันทึก",
+  "เปลี่ยนเบอร์ → บันทึก",
+  "{{OPEN_LIFF}} (L1)",
+  "{{NAV_MEMBERS}}",
+]
+expected = [
+  "ชื่อใหม่ sync ไป LIFF/crm-cms",
+  "เปลี่ยนเบอร์ทำตาม policy (ต้องยืนยัน/ห้าม) การผูก LINE ไม่หลุด",
+]
+notes = "OI-23"
+
+[[tc]]
+id = "TC-POS-013"
+module = "3. สมาชิกที่ POS"
+req = "req-fc-005"
+priority = "High"
+type = "Positive"
+tags = ["P5"]
+pre = "ร้าน A มี 2 สาขา"
+data = ""
+steps = [
+  "Login POS สาขา 2",
+  "ค้นหา M3",
+]
+expected = "เห็นสมาชิกและพอยท์เดียวกับสาขา 1"
+
+[[tc]]
+id = "TC-POS-014"
+module = "3. สมาชิกที่ POS"
+req = "req-fc-025, req-nfc-003"
+priority = "High"
+type = "Compatibility"
+tags = ["P5", "P13", "P14"]
+pre = "ปิดระบบสะสมแต้มร้าน A"
+data = ""
+steps = [
+  "{{POS_LOGIN}}",
+  "ค้นหาลูกค้า → ขาย",
+  "ดูส่วน POS-CRM / คูปอง",
+]
+expected = "ขายและค้นหาลูกค้าได้ปกติ; ไม่แสดงพอยท์/คูปอง POS-CRM; ไม่มี error"
+notes = "คืนค่าตั้งค่าเดิมหลังเทส"
+
+[[tc]]
+id = "TC-POS-015"
+module = "3. สมาชิกที่ POS"
+req = "req-fc-007, req-nfc-005"
+priority = "High"
+type = "Reliability"
+tags = ["P5", "P10", "P12"]
+pre = "POS รองรับขายออฟไลน์"
+data = ""
+steps = [
+  "{{POS_LOGIN}}",
+  "ตัดเน็ต",
+  "ช่อง \"ค้นหาลูกค้าสมาชิก (ctrl + M)\" พิมพ์เบอร์ของ M3 → Enter → ใน modal กด \"เลือก\" → ตรวจ panel: รหัสสมาชิก / ชื่อสมาชิก / จำนวนคูปองที่มี / แต้มสะสมที่มี (ถ้าค้นหาได้)",
+  "สแกน/ค้นหาสินค้า ยอด 100 ใส่ตะกร้า → ชำระ",
+  "ต่อเน็ต รอ sync",
+  "{{CHK_LIFF}}",
+]
+expected = [
+  "การขายไม่สะดุด",
+  "หลัง sync M3 ได้ 4 พอยท์ครั้งเดียว",
+]
+
+[[tc]]
+id = "TC-POS-016"
+module = "3. สมาชิกที่ POS"
+req = "req-nfc-010"
+priority = "Medium"
+type = "Security"
+tags = ["P5", "P11"]
+pre = "พนักงานสิทธิ์ต่ำ"
+data = ""
+steps = [
+  "Login POS ด้วยพนักงานสิทธิ์ต่ำ",
+  "ช่อง \"ค้นหาลูกค้าสมาชิก (ctrl + M)\" พิมพ์เบอร์ของ M3 → Enter → ใน modal กด \"เลือก\" → ตรวจ panel: รหัสสมาชิก / ชื่อสมาชิก / จำนวนคูปองที่มี / แต้มสะสมที่มี",
+  "หาเมนูแลกพอยท์/คูปอง POS-CRM",
+]
+expected = "เห็น/ทำได้ตามสิทธิ์ที่กำหนด"
+notes = "OI-22"
+
+[[tc]]
+id = "TC-LIF-001"
+module = "4. บัตรสมาชิก (LIFF)"
+req = "req-fc-004, req-fc-011"
+priority = "High"
+type = "Positive"
+tags = ["P1", "P12"]
+pre = "M3 มีพอยท์"
+data = ""
+steps = [
+  "{{OPEN_LIFF}}",
+  "แท็บ \"บัตรสมาชิก\"",
+  "{{CHK_CMS}}",
+  "{{CHK_DB}}",
+]
+expected = [
+  "แสดงรูปโปรไฟล์ ชื่อ วันเกิด เบอร์ การ์ดสมาชิก ระดับ",
+  "\"พอยท์ทั้งหมด\" = current_points = crm-cms",
+]
+
+[[tc]]
+id = "TC-LIF-002"
+module = "4. บัตรสมาชิก (LIFF)"
+req = "req-nfc-004"
+priority = "Medium"
+type = "Usability"
+tags = ["P1", "P12"]
+pre = ""
+data = ""
+steps = [
+  "ห้องแชท OA → Rich menu",
+  "นับจำนวนแตะจนเห็นพอยท์ และคูปอง",
+]
+expected = "ไม่เกิน 1–2 แตะ"
+
+[[tc]]
+id = "TC-LIF-003"
+module = "4. บัตรสมาชิก (LIFF)"
+req = "req-fc-016"
+priority = "High"
+type = "Positive"
+tags = ["P1", "P12"]
+pre = ""
+data = ""
+steps = [
+  "{{OPEN_LIFF}}",
+  "\"QR Code\" สแกนด้วยมือถืออีกเครื่อง",
+  "\"Barcode\" สแกนด้วยเครื่องสแกนหน้าร้าน",
+]
+expected = "ค่าที่อ่านได้ = เลข 16 หลักใต้ภาพ = เลขที่สมาชิกใน crm-cms"
+
+[[tc]]
+id = "TC-LIF-004"
+module = "4. บัตรสมาชิก (LIFF)"
+req = "req-fc-016"
+priority = "Medium"
+type = "Exploratory"
+tags = ["P1", "P12"]
+pre = ""
+data = ""
+steps = [
+  "จดเลขสมาชิก",
+  "กด \"โหลดใหม่\"",
+  "เทียบเลข และลองเลขเก่าที่ POS",
+]
+expected = "บันทึกพฤติกรรม: เลขเปลี่ยนไหม เลขเก่าใช้ได้ไหม"
+notes = "OI-6"
+
+[[tc]]
+id = "TC-LIF-005"
+module = "4. บัตรสมาชิก (LIFF)"
+req = "req-fc-011"
+priority = "High"
+type = "Positive"
+tags = ["P1", "P9", "P12"]
+pre = "มี EARN หลายบิลต่างเดือน"
+data = ""
+steps = [
+  "{{OPEN_LIFF}}",
+  "\"ดูวันหมดอายุ\"",
+  "{{CHK_DB}}",
+]
+expected = "ยอดหมดอายุต่อเดือน = Σ EARN ที่หมดในเดือนนั้น (ล่วงหน้า 6 เดือน) ตรง DB"
+
+[[tc]]
+id = "TC-LIF-006"
+module = "4. บัตรสมาชิก (LIFF)"
+req = "req-fc-011"
+priority = "Medium"
+type = "Positive"
+tags = ["P1", "P9", "P12"]
+pre = "กรณี A: มีพอยท์หมดใน 30 วัน / B: ไม่มี"
+data = ""
+steps = [
+  "{{OPEN_LIFF}} ด้วยสมาชิกกรณี A",
+  "ทำซ้ำกับกรณี B",
+]
+expected = "A มีแจ้งเตือนใกล้หมดอายุพร้อมจำนวน; B ไม่แสดง"
+
+[[tc]]
+id = "TC-LIF-007"
+module = "4. บัตรสมาชิก (LIFF)"
+req = "req-fc-008, req-fc-019"
+priority = "High"
+type = "Positive"
+tags = ["P1", "P12"]
+pre = "มี EARN, REDEEM, EXPIRE, VOID, ADJUST"
+data = ""
+steps = [
+  "{{OPEN_LIFF}}",
+  "\"ประวัติการใช้บริการ\"",
+]
+expected = [
+  "ครบทุกประเภท เรียงเวลาใหม่→เก่า",
+  "+ เขียว / - แดง พร้อมเลขบิล/คูปอง/เหตุผล",
+  "ผลรวมสอดคล้อง \"พอยท์ทั้งหมด\"",
+]
+
+[[tc]]
+id = "TC-LIF-008"
+module = "4. บัตรสมาชิก (LIFF)"
+req = "req-fc-011"
+priority = "Low"
+type = "Positive"
+tags = ["P1", "P12"]
+pre = "ประวัติ > 25 รายการ"
+data = ""
+steps = [
+  "\"ประวัติการใช้บริการ\"",
+  "เลื่อน/โหลดเพิ่มจนครบ",
+]
+expected = "โหลดเพิ่มได้ ไม่ซ้ำ ไม่ขาด มีข้อความเมื่อครบ"
+
+[[tc]]
+id = "TC-LIF-009"
+module = "4. บัตรสมาชิก (LIFF)"
+req = "req-nfc-010"
+priority = "High"
+type = "Security"
+tags = ["P1", "P11", "P12"]
+pre = ""
+data = ""
+steps = [
+  "คัดลอก URL https://crm-liff-production.up.railway.app/?provider_code=Rms1aiDKlL",
+  "เปิดใน Chrome โหมดไม่ระบุตัวตน (ไม่มี session LINE)",
+  "เปิด URL หน้าย่อย (คูปอง/ประวัติ) ตรง ๆ",
+  "ดู network response ว่ามีข้อมูลสมาชิกหรือไม่",
+]
+expected = "บังคับ LINE Login ไม่แสดงข้อมูลสมาชิกใด ๆ"
+
+[[tc]]
+id = "TC-LIF-010"
+module = "4. บัตรสมาชิก (LIFF)"
+req = "req-fc-020"
+priority = "Medium"
+type = "Negative"
+tags = ["P1", "P11", "P12"]
+pre = ""
+data = "provider_code ผิด / ว่าง / ของร้านที่ปิดระบบ"
+steps = [
+  "คัดลอกลิงก์บัตรสมาชิกจาก crm-admin",
+  "แก้ provider_code เป็นค่าผิด → เปิดใน LINE",
+  "ลบ provider_code ออก → เปิด",
+  "ใส่ provider_code ของร้านที่ปิดระบบ → เปิด",
+]
+expected = "แจ้ง error ชัดเจน ไม่ crash ไม่แสดงข้อมูลร้านอื่น"
+
+[[tc]]
+id = "TC-LIF-011"
+module = "4. บัตรสมาชิก (LIFF)"
+req = "req-nfc-004"
+priority = "Low"
+type = "Usability"
+tags = ["P1", "P12"]
+pre = "ตั้งสิทธิประโยชน์ใน ข้อมูลสมาชิก แล้ว"
+data = ""
+steps = [
+  "{{OPEN_LIFF}}",
+  "\"ดูสิทธิสมาชิก\"",
+  "ปุ่มติดต่อร้าน (ถ้ามี)",
+]
+expected = "เนื้อหาตรงที่ร้านตั้ง ปุ่มทำงาน"
+
+[[tc]]
+id = "TC-LIF-012"
+module = "4. บัตรสมาชิก (LIFF)"
+req = "req-nfc-004"
+priority = "Low"
+type = "Compatibility"
+tags = ["P1", "P12"]
+pre = ""
+data = "iOS, Android, จอ 360px"
+steps = [
+  "{{OPEN_LIFF}} บนอุปกรณ์ตาม Test Data",
+  "กดทุกแท็บล่าง",
+]
+expected = "layout ไม่ล้น ไม่ทับ แท็บล่างกดได้"
+
+[[tc]]
+id = "TC-LIF-013"
+module = "4. บัตรสมาชิก (LIFF)"
+req = "req-fc-011"
+priority = "Medium"
+type = "Usability"
+tags = ["P1", "P12"]
+pre = "สมาชิกพอยท์ 0 / 1,234 / -30"
+data = ""
+steps = [
+  "เตรียมสมาชิก 3 คน: 0 / 1,234 (ปรับแต้ม) / -30 (void)",
+  "{{OPEN_LIFF}} ด้วยสมาชิกคนที่ 1",
+  "ดูตัวเลขพอยท์ทั้งหมด + ประวัติ",
+  "ทำซ้ำกับคนที่ 2 และ 3",
+]
+expected = "0 แสดง 0; 1,234 มีคอมมา; -30 แสดงติดลบชัดเจน + คำอธิบาย"
+
+[[tc]]
+id = "TC-LIF-014"
+module = "4. บัตรสมาชิก (LIFF)"
+req = "live-03"
+priority = "High"
+type = "Positive"
+tags = ["P1", "P6", "P12"]
+pre = "M3 Bronze สะสมรอบปี 400 (Silver 1,000)"
+data = ""
+steps = [
+  "ตั้งแต้มสะสมรอบปีของ M3 = 400 (ขาย/ปรับแต้ม)",
+  "{{OPEN_LIFF}} ด้วย L1",
+  "อ่านข้อความระดับบนบัตร",
+  "ขายเพิ่ม 100 แต้ม → เปิดใหม่ → อ่านอีกครั้ง",
+]
+expected = "\"สมาชิกระดับ Bronze — อีก 600 พอยท์ เลื่อนเป็น Silver\" ตัวเลขถูก"
+
+[[tc]]
+id = "TC-LIF-015"
+module = "4. บัตรสมาชิก (LIFF)"
+req = "req-fc-024"
+priority = "Medium"
+type = "Positive"
+tags = ["P1", "P6", "P12"]
+pre = "ตั้งโลโก้/หน้าปก/ภาพบัตรใน ข้อมูลแบรนด์"
+data = ""
+steps = [
+  "{{NAV_BRAND}} → อัปโหลดโลโก้/หน้าปก/ภาพบัตร → บันทึก",
+  "{{OPEN_LIFF}}",
+  "ดูโลโก้ หน้าปก ภาพบัตร บน iOS และ Android",
+]
+expected = "ภาพทั้งหมดตามที่ตั้ง ไม่แตก ไม่ยืด"
+
+[[tc]]
+id = "TC-LIF-016"
+module = "4. บัตรสมาชิก (LIFF)"
+req = "req-fc-005"
+priority = "High"
+type = "Positive"
+tags = ["P1", "P10", "P12"]
+pre = "M3 เปิด LIFF ค้างไว้"
+data = ""
+steps = [
+  "{{OPEN_LIFF}} ค้างไว้",
+  "POS ขายให้ M3 200 บาท",
+  "ใน LIFF: ดึงลง/สลับแท็บ/เปิดใหม่",
+]
+expected = "แสดงพอยท์ใหม่ (+8) โดยไม่ต้องล้าง cache"
+
+[[tc]]
+id = "TC-LIF-017"
+module = "4. บัตรสมาชิก (LIFF)"
+req = "req-nfc-004"
+priority = "Low"
+type = "Usability"
+tags = ["P1", "P12"]
+pre = ""
+data = ""
+steps = [
+  "{{OPEN_LIFF}}",
+  "สลับแท็บ แลกพอยท์ → คูปอง → บัตรสมาชิก",
+  "Android: กดปุ่ม back",
+  "ปิด LIFF",
+]
+expected = "back ย้อนหน้าในแอปก่อนปิด ไม่หลุด state แปลก"
+
+[[tc]]
+id = "TC-LIF-018"
+module = "4. บัตรสมาชิก (LIFF)"
+req = "req-nfc-010"
+priority = "High"
+type = "Security"
+tags = ["P1", "P4", "P11", "P12"]
+pre = "มือถือเครื่องเดียว สลับ LINE L1 (M3) → L2 (M2)"
+data = ""
+steps = [
+  "{{OPEN_LIFF}} ด้วย L1",
+  "logout LINE → login L2",
+  "{{OPEN_LIFF}}",
+]
+expected = "เห็นข้อมูล M2 เท่านั้น ไม่มีข้อมูล M3 ค้างจาก cache"
+
+[[tc]]
+id = "TC-LIF-019"
+module = "4. บัตรสมาชิก (LIFF)"
+req = "req-nfc-011"
+priority = "Medium"
+type = "Reliability"
+tags = ["P1", "P9", "P12"]
+pre = ""
+data = "เปิด LIFF ค้าง > 24 ชม."
+steps = [
+  "{{OPEN_LIFF}} ทิ้งไว้",
+  "กลับมากดแท็บ/แลกพอยท์",
+]
+expected = "ต่อ session ใหม่อัตโนมัติ หรือขอ login ใหม่ ไม่ error ดิบ"
+
+[[tc]]
+id = "TC-LIF-020"
+module = "4. บัตรสมาชิก (LIFF)"
+req = "req-nfc-010"
+priority = "High"
+type = "Security"
+tags = ["P1", "P4", "P11", "P12"]
+pre = "M3 เป็นสมาชิกร้าน A แต่ไม่ใช่ร้าน B"
+data = ""
+steps = [
+  "เปิดลิงก์บัตรสมาชิกร้าน B ใน LINE ของ L1",
+  "กด อนุญาต (ถ้าถาม)",
+  "ดูหน้าที่แสดงและ network response",
+]
+expected = "เห็นหน้ากรอกเบอร์ของร้าน B ไม่มีข้อมูลร้าน A"
+
+[[tc]]
+id = "TC-LIF-021"
+module = "4. บัตรสมาชิก (LIFF)"
+req = "req-nfc-004"
+priority = "Low"
+type = "Exploratory"
+tags = ["P1", "P12"]
+pre = "LINE ตั้งภาษาอังกฤษ"
+data = ""
+steps = [
+  "ตั้งภาษา LINE เป็น English",
+  "{{OPEN_LIFF}}",
+  "เปิดทุกแท็บ/ทุกหน้า + จดข้อความที่เห็น",
+  "ตั้งกลับเป็นไทย",
+]
+expected = "บันทึกภาษาที่แสดง (ไทยล้วนยอมรับได้) ไม่มี key ดิบ เช่น liff.title"
+
+[[tc]]
+id = "TC-LIF-022"
+module = "4. บัตรสมาชิก (LIFF)"
+req = "req-fc-008"
+priority = "Medium"
+type = "Positive"
+tags = ["P1", "P12"]
+pre = "มีประวัติหลายประเภท"
+data = ""
+steps = [
+  "{{OPEN_LIFF}}",
+  "กด \"ประวัติการใช้บริการ\"",
+  "แตะรายการ EARN → ดูรายละเอียด → กลับ",
+  "แตะรายการ REDEEM และ ADJUST",
+  "เทียบกับ crm-cms แท็บ การสั่งซื้อ & เปลี่ยนแปลงพอยท์",
+]
+expected = "แสดงรายละเอียด: เลขบิล สาขา วันเวลา ยอด / แคมเปญ คูปอง / เหตุผลปรับแต้ม"
+
+[[tc]]
+id = "TC-LIF-023"
+module = "4. บัตรสมาชิก (LIFF)"
+req = "req-nfc-004"
+priority = "Medium"
+type = "Usability"
+tags = ["P1", "P12"]
+pre = "สมาชิกใหม่ ไม่มีประวัติ ไม่มีคูปอง; ร้านไม่มีแคมเปญ"
+data = ""
+steps = [
+  "{{OPEN_LIFF}}",
+  "เปิดทุกแท็บ/ทุกหน้า",
+]
+expected = "มี empty state ภาษาไทยที่เข้าใจได้ ไม่ใช่หน้าว่าง/โหลดไม่จบ"
+
+[[tc]]
+id = "TC-LIF-024"
+module = "4. บัตรสมาชิก (LIFF)"
+req = "req-fc-016"
+priority = "Medium"
+type = "Usability"
+tags = ["P1", "P5", "P12"]
+pre = ""
+data = "ความสว่างจอ 30% / ห้องแสงน้อย"
+steps = [
+  "{{OPEN_LIFF}}",
+  "เปิด Barcode",
+  "สแกนที่ POS",
+]
+expected = "สแกนได้ใน 3 วินาที (หรือแอปเพิ่มความสว่างให้)"
+
+[[tc]]
+id = "TC-SET-001"
+module = "5. ตั้งค่าสะสมแต้ม (crm-cms)"
+req = "req-fc-005, req-fc-012, req-fc-024, live-01"
+priority = "High"
+type = "Positive"
+tags = ["P6"]
+pre = "จดค่าปัจจุบันทุกช่องไว้คืนค่า"
+data = "ซื้อครบ (บาท) 25, ได้รับ (แต้ม) 1, เศษแต้ม ปัดลง, คิดจาก ยอดสุทธิหลังส่วนลด, ยอดขั้นต่ำต่อบิล (บาท) 0, รูปแบบ หมดอายุตามจำนวนเดือน, จำนวนเดือน 12"
+steps = [
+  "{{NAV_EARN}}",
+  "กรอกตาม Test Data",
+  "ตรวจข้อความตัวอย่างก่อนบันทึก",
+  "กด \"บันทึก\"",
+  "Refresh → เปิดแท็บเดิม",
+]
+expected = [
+  "บันทึกสำเร็จ ค่าคงอยู่ทุกช่อง",
+  "ตัวอย่างคำนวณตรงกติกา (ซื้อ 175 บาท ได้ 7 แต้ม)",
+]
+
+[[tc]]
+id = "TC-SET-002"
+module = "5. ตั้งค่าสะสมแต้ม (crm-cms)"
+req = "req-fc-012, live-02"
+priority = "High"
+type = "Boundary"
+tags = ["P6", "P9"]
+pre = ""
+data = "จำนวนเดือน 0 / -1 / 1.5 / ว่าง / 1 / 120 / 121"
+steps = [
+  "{{NAV_EARN}}",
+  "รูปแบบ = \"หมดอายุตามจำนวนเดือน\"",
+  "กรอกจำนวนเดือนทีละค่า → บันทึก",
+]
+expected = [
+  "0, -1, 1.5, ว่าง ไม่ผ่าน",
+  "1 ผ่าน",
+  "ค่าสูงสุดตามที่ Dev กำหนด (บันทึกค่าที่พบ)",
+]
+notes = "ระบบจริงเป็นเดือน (F2)"
+
+[[tc]]
+id = "TC-SET-003"
+module = "5. ตั้งค่าสะสมแต้ม (crm-cms)"
+req = "req-fc-005"
+priority = "High"
+type = "Negative"
+tags = ["P6"]
+pre = ""
+data = "ซื้อครบ (บาท) 0 / -25 / ว่าง / 0.5; ได้รับ (แต้ม) 0 / -1 / ว่าง / 1.5"
+steps = [
+  "{{NAV_EARN}}",
+  "กรอกทีละค่า → บันทึก",
+]
+expected = [
+  "ไม่ผ่าน (กันหารด้วย 0 / แต้มติดลบ)",
+  "ทศนิยมตามที่ Dev กำหนด",
+  "ค่าเดิมไม่ถูกทับ",
+]
+
+[[tc]]
+id = "TC-SET-004"
+module = "5. ตั้งค่าสะสมแต้ม (crm-cms)"
+req = "req-fc-008"
+priority = "Medium"
+type = "Positive"
+tags = ["P6", "P14"]
+pre = "M3 มีบิลเก่าภายใต้ 25:1"
+data = "ซื้อครบ 50 ได้รับ 1"
+steps = [
+  "{{NAV_EARN}} → เปลี่ยนตาม Test Data → บันทึก",
+  "{{POS_LOGIN}}",
+  "ช่อง \"ค้นหาลูกค้าสมาชิก (ctrl + M)\" พิมพ์เบอร์ของ M3 → Enter → ใน modal กด \"เลือก\" → ตรวจ panel: รหัสสมาชิก / ชื่อสมาชิก / จำนวนคูปองที่มี / แต้มสะสมที่มี",
+  "สแกน/ค้นหาสินค้า ยอด 350 ใส่ตะกร้า → ชำระ",
+  "{{CHK_CMS}}",
+]
+expected = [
+  "บิลใหม่ได้ 7 แต้ม",
+  "บิลเก่ายังเป็นค่าเดิม",
+  "ledger เก็บ snapshot rule",
+]
+notes = "คืนค่าตั้งค่าเดิมหลังเทส"
+
+[[tc]]
+id = "TC-SET-005"
+module = "5. ตั้งค่าสะสมแต้ม (crm-cms)"
+req = "req-fc-011, req-fc-012, live-02"
+priority = "High"
+type = "Positive"
+tags = ["P6", "P14"]
+pre = "มีแต้มที่ได้เมื่อ 3 เดือนก่อน (backdate)"
+data = "จำนวนเดือน 12 → 1"
+steps = [
+  "{{NAV_EARN}} → เปลี่ยนตาม Test Data → บันทึก",
+  "{{CHK_LIFF}} + ดูวันหมดอายุ",
+]
+expected = "แต้มที่เก่ากว่า 1 เดือนหมดทันที (dynamic) หรือคงวันเดิม — ตาม policy"
+notes = "OI-9"
+
+[[tc]]
+id = "TC-SET-006"
+module = "5. ตั้งค่าสะสมแต้ม (crm-cms)"
+req = "req-fc-024"
+priority = "High"
+type = "Positive"
+tags = ["P6", "P14"]
+pre = ""
+data = ""
+steps = [
+  "{{NAV_EARN}} → เอาติ๊ก \"เปิดใช้งานระบบสะสมแต้ม\" ออก → บันทึก",
+  "{{POS_LOGIN}} ขายผูก M3",
+  "ติ๊กกลับ → บันทึก",
+  "ขายอีกบิล",
+  "{{CHK_LIFF}}",
+]
+expected = [
+  "ช่วงปิดไม่ได้แต้ม แต้มเดิมยังอยู่",
+  "เปิดแล้วได้ปกติ",
+  "สถานะเปิด/ปิดตรงกับ crm-admin",
+]
+notes = "OI-4"
+
+[[tc]]
+id = "TC-SET-007"
+module = "5. ตั้งค่าสะสมแต้ม (crm-cms)"
+req = "req-fc-024"
+priority = "Low"
+type = "Positive"
+tags = ["P6"]
+pre = ""
+data = ""
+steps = [
+  "{{NAV_EARN}} → แก้ค่า",
+  "กด \"ยกเลิก\"",
+  "Refresh",
+]
+expected = "ค่ากลับเป็นเดิม ไม่บันทึก"
+
+[[tc]]
+id = "TC-SET-008"
+module = "5. ตั้งค่าสะสมแต้ม (crm-cms)"
+req = "req-fc-027"
+priority = "High"
+type = "Positive"
+tags = ["P6"]
+pre = ""
+data = ""
+steps = [
+  "{{NAV_EARN}} → แก้ 2 ช่อง → บันทึก",
+  "ดู audit (รายงาน/DB)",
+]
+expected = "มี log SETTINGS พร้อม before/after ผู้แก้ เวลา"
+
+[[tc]]
+id = "TC-SET-009"
+module = "5. ตั้งค่าสะสมแต้ม (crm-cms)"
+req = "live-01"
+priority = "High"
+type = "Positive"
+tags = ["P6"]
+pre = ""
+data = "เศษแต้ม = ปัดลง / ปัดใกล้เคียง / ปัดขึ้น"
+steps = [
+  "{{NAV_EARN}}",
+  "เปลี่ยนเศษแต้มทีละค่า → บันทึก → Refresh",
+]
+expected = "บันทึกได้ทุกค่า ค่าคงอยู่ ข้อความตัวอย่างเปลี่ยนตามโหมด"
+notes = "ผลคำนวณดู TC-ERN-016/017"
+
+[[tc]]
+id = "TC-SET-010"
+module = "5. ตั้งค่าสะสมแต้ม (crm-cms)"
+req = "live-01"
+priority = "High"
+type = "Positive"
+tags = ["P6"]
+pre = ""
+data = "คิดจาก = ยอดสุทธิหลังส่วนลด / ยอดก่อนส่วนลด"
+steps = [
+  "{{NAV_EARN}}",
+  "เปลี่ยน \"คิดจาก\" → บันทึก → Refresh",
+]
+expected = "ค่าคงอยู่"
+notes = "ผลคำนวณดู TC-ERN-018"
+
+[[tc]]
+id = "TC-SET-011"
+module = "5. ตั้งค่าสะสมแต้ม (crm-cms)"
+req = "live-01"
+priority = "Medium"
+type = "Negative"
+tags = ["P6"]
+pre = ""
+data = "ยอดขั้นต่ำต่อบิล (บาท) -1 / abc / ว่าง / 0 / 100 / 0.01"
+steps = [
+  "{{NAV_EARN}}",
+  "กรอกทีละค่า → บันทึก",
+]
+expected = "-1, abc ไม่ผ่าน; ว่างถือเป็น 0 หรือแจ้ง; 0, 100, 0.01 ผ่าน"
+
+[[tc]]
+id = "TC-SET-012"
+module = "5. ตั้งค่าสะสมแต้ม (crm-cms)"
+req = "live-02"
+priority = "High"
+type = "Positive"
+tags = ["P6"]
+pre = ""
+data = "รูปแบบ = ไม่หมดอายุ"
+steps = [
+  "{{NAV_EARN}}",
+  "รูปแบบ = \"ไม่หมดอายุ\" → บันทึก",
+  "LIFF \"ดูวันหมดอายุ\"",
+]
+expected = [
+  "ช่องจำนวนเดือนซ่อน/ไม่บังคับ",
+  "LIFF ไม่แสดงแต้มใกล้หมดอายุ",
+]
+notes = "ผลกับแต้มดู TC-EXP-008/009"
+
+[[tc]]
+id = "TC-SET-013"
+module = "5. ตั้งค่าสะสมแต้ม (crm-cms)"
+req = "req-fc-024"
+priority = "Medium"
+type = "Positive"
+tags = ["P6"]
+pre = ""
+data = "โลโก้ PNG 200KB, หน้าปก JPG 2MB, ภาพบัตร 1080×680"
+steps = [
+  "{{NAV_BRAND}}",
+  "แก้ชื่อแบรนด์ + อัปโหลดภาพตาม Test Data → บันทึก",
+  "{{OPEN_LIFF}}",
+]
+expected = "ภาพและชื่อใหม่แสดงใน LIFF ภายใน 1 นาที"
+
+[[tc]]
+id = "TC-SET-014"
+module = "5. ตั้งค่าสะสมแต้ม (crm-cms)"
+req = "req-fc-024"
+priority = "Medium"
+type = "Negative"
+tags = ["P6", "P11"]
+pre = ""
+data = "ไฟล์ 15MB / GIF / PDF / SVG / ไฟล์ .php เปลี่ยนนามสกุลเป็น .png"
+steps = [
+  "{{NAV_BRAND}}",
+  "อัปโหลดทีละไฟล์",
+]
+expected = "ปฏิเสธพร้อมข้อความขนาด/ชนิดที่รองรับ; ไฟล์อันตรายไม่ถูกเก็บ/เสิร์ฟ"
+
+[[tc]]
+id = "TC-SET-015"
+module = "5. ตั้งค่าสะสมแต้ม (crm-cms)"
+req = "req-fc-024"
+priority = "Medium"
+type = "Positive"
+tags = ["P6"]
+pre = ""
+data = "หน้าต้อนรับ / สิทธิประโยชน์ / เงื่อนไข ยาว 2,000 ตัวอักษร มีขึ้นบรรทัด + ลิงก์"
+steps = [
+  "{{NAV_MEMBERINFO}}",
+  "กรอกตาม Test Data → บันทึก",
+  "{{OPEN_LIFF}} → \"ดูสิทธิสมาชิก\" / เงื่อนไข",
+]
+expected = "แสดงครบ ขึ้นบรรทัดถูก ลิงก์กดได้ ไม่มี HTML ดิบ"
+
+[[tc]]
+id = "TC-SET-016"
+module = "5. ตั้งค่าสะสมแต้ม (crm-cms)"
+req = "req-fc-024"
+priority = "Medium"
+type = "Boundary"
+tags = ["P6"]
+pre = "มี 0 หมวด"
+data = "ชื่อหมวดหมู่ (TH/EN) 10 หมวด + หมวดที่ 11; TH ว่าง; ชื่อซ้ำ"
+steps = [
+  "{{NAV_CATEGORY}}",
+  "\"สร้างหมวดหมู่ใหม่\" ตาม Test Data",
+  "แก้ชื่อ 1 หมวด",
+  "ลบ 1 หมวด",
+]
+expected = [
+  "สร้างได้ถึง 10; ที่ 11 ปฏิเสธ",
+  "TH ว่าง/ชื่อซ้ำ ไม่ผ่าน",
+  "แก้/ลบได้",
+]
+notes = "ลบหมวด QA หลังเทส"
+
+[[tc]]
+id = "TC-SET-017"
+module = "5. ตั้งค่าสะสมแต้ม (crm-cms)"
+req = "req-fc-024"
+priority = "Medium"
+type = "Negative"
+tags = ["P6", "P14"]
+pre = "หมวด X ถูกใช้กับคูปองที่ใช้งานอยู่"
+data = "req-fc-024"
+steps = [
+  "{{NAV_CATEGORY}} → ลบหมวด X",
+  "{{OPEN_LIFF}} → \"แลกพอยท์\"",
+]
+expected = "ปฏิเสธหรือเตือน; ถ้าลบได้ คูปอง/LIFF ไม่พัง"
+notes = "req-fc-024"
+
+[[tc]]
+id = "TC-SET-018"
+module = "5. ตั้งค่าสะสมแต้ม (crm-cms)"
+req = "req-fc-005, req-fc-008"
+priority = "High"
+type = "Positive"
+tags = ["P6", "P14"]
+pre = "กติกา 25:1"
+data = "เปลี่ยนเป็น 50:1 ระหว่างตะกร้าเปิดอยู่"
+steps = [
+  "{{POS_LOGIN}}",
+  "ช่อง \"ค้นหาลูกค้าสมาชิก (ctrl + M)\" พิมพ์เบอร์ของ M3 → Enter → ใน modal กด \"เลือก\" → ตรวจ panel: รหัสสมาชิก / ชื่อสมาชิก / จำนวนคูปองที่มี / แต้มสะสมที่มี",
+  "สแกน/ค้นหาสินค้า ยอด 500 ใส่ตะกร้า (ยังไม่จ่าย)",
+  "{{NAV_EARN}} → เปลี่ยนเป็น 50:1 → บันทึก",
+  "กลับ POS → ชำระ",
+  "{{CHK_CMS}}",
+]
+expected = "ได้แต้มตามกติกา ณ เวลาชำระ (10) หรือ ณ เปิดตะกร้า (20) — ตามที่ Dev ยืนยัน และ ledger snapshot ตรงกับที่ได้"
+notes = "คืนค่าตั้งค่าเดิมหลังเทส"
+
+[[tc]]
+id = "TC-SET-019"
+module = "5. ตั้งค่าสะสมแต้ม (crm-cms)"
+req = "req-fc-024"
+priority = "Low"
+type = "Reliability"
+tags = ["P6", "P10"]
+pre = "เปิดหน้าตั้งค่า 2 แท็บ"
+data = ""
+steps = [
+  "แท็บ 1: แก้ซื้อครบ → บันทึก",
+  "แท็บ 2 (ข้อมูลเก่า): แก้จำนวนเดือน → บันทึก",
+  "Refresh",
+]
+expected = "ไม่มีค่าที่แท็บ 1 บันทึกหายโดยไม่เตือน"
+notes = "คืนค่าตั้งค่าเดิมหลังเทส"
+
+[[tc]]
+id = "TC-SET-020"
+module = "5. ตั้งค่าสะสมแต้ม (crm-cms)"
+req = "req-nfc-010"
+priority = "High"
+type = "Security"
+tags = ["P6", "P11"]
+pre = "ร้าน A, B"
+data = ""
+steps = [
+  "{{NAV_EARN}} ร้าน A → เปลี่ยนกติกา",
+  "ขายที่ร้าน B",
+]
+expected = "ร้าน B ยังใช้กติกาตัวเอง"
+notes = "คืนค่าตั้งค่าเดิมหลังเทส"
+
+[[tc]]
+id = "TC-SET-021"
+module = "5. ตั้งค่าสะสมแต้ม (crm-cms)"
+req = "req-fc-024"
+priority = "Low"
+type = "Usability"
+tags = ["P6", "P12"]
+pre = ""
+data = ""
+steps = [
+  "{{NAV_EARN}} → แก้ค่าแต่ไม่บันทึก",
+  "คลิกแท็บ \"ระดับสมาชิก\" / เมนูอื่น",
+]
+expected = "เตือนข้อมูลยังไม่บันทึก หรืออย่างน้อยไม่บันทึกครึ่ง ๆ"
+
+[[tc]]
+id = "TC-SET-022"
+module = "5. ตั้งค่าสะสมแต้ม (crm-cms)"
+req = "req-fc-024"
+priority = "High"
+type = "Security"
+tags = ["P6", "P11"]
+pre = "user ร้าน A สิทธิ์พนักงาน"
+data = ""
+steps = [
+  "Login crm-cms ด้วย user สิทธิ์พนักงาน",
+  "เปิด ตั้งค่าสะสมแต้ม ▸ ตั้งค่า",
+  "ลองแก้ + ยิง API บันทึก",
+]
+expected = "ดู/แก้ตาม matrix สิทธิ์ที่กำหนด"
+notes = "OI-22"
+
+[[tc]]
+id = "TC-MEM-001"
+module = "6. สมาชิก (crm-cms)"
+req = "req-fc-026"
+priority = "Medium"
+type = "Positive"
+tags = ["P6"]
+pre = "มีสมาชิก ≥ 3 คน"
+data = ""
+steps = [
+  "{{NAV_MEMBERS}}",
+  "ดูหัวตารางและข้อมูลแต่ละแถว",
+  "เทียบจำนวนกับ query DB สมาชิกของ company 1469",
+]
+expected = "ตาราง เลขที่สมาชิก / ระดับสมาชิก / ชื่อลูกค้า / เบอร์โทร เฉพาะร้าน A"
+
+[[tc]]
+id = "TC-MEM-002"
+module = "6. สมาชิก (crm-cms)"
+req = "req-fc-026"
+priority = "Medium"
+type = "Positive"
+tags = ["P6"]
+pre = ""
+data = "เลขสมาชิกเต็ม / ชื่อบางส่วน / เบอร์ / 4 ตัวท้าย / มีช่องว่างหน้า-หลัง"
+steps = [
+  "{{NAV_MEMBERS}}",
+  "พิมพ์ใน \"ค้นหาจาก เลขที่สมาชิก, ชื่อลูกค้า, เบอร์โทร\" → ค้นหา",
+  "กด ✕",
+]
+expected = "ผลค้นหาถูก; ✕ ล้างกลับเป็นทั้งหมด"
+
+[[tc]]
+id = "TC-MEM-003"
+module = "6. สมาชิก (crm-cms)"
+req = "req-fc-026"
+priority = "Medium"
+type = "Positive"
+tags = ["P6"]
+pre = ""
+data = ""
+steps = [
+  "{{NAV_MEMBER}} (M3)",
+  "เปิดทั้ง 5 แท็บ",
+]
+expected = "รายละเอียด/พอยท์/ประวัติ ตรงกับ LIFF"
+
+[[tc]]
+id = "TC-MEM-004"
+module = "6. สมาชิก (crm-cms)"
+req = "req-nfc-010"
+priority = "High"
+type = "Security"
+tags = ["P6", "P11"]
+pre = "เบอร์ X เป็นสมาชิกร้าน B"
+data = "เบอร์ X"
+steps = [
+  "{{NAV_MEMBERS}} ร้าน A ค้นหาเบอร์ X",
+  "เปิด URL #members/{id ของร้าน B}",
+]
+expected = "ไม่พบ / 403"
+
+[[tc]]
+id = "TC-MEM-005"
+module = "6. สมาชิก (crm-cms)"
+req = "live-05, req-fc-027"
+priority = "High"
+type = "Positive"
+tags = ["P6"]
+pre = "M3 มี 100 แต้ม"
+data = "+/- แต้ม = 50, เหตุผล = \"QA ชดเชย\""
+steps = [
+  "{{NAV_MEMBER}} (M3)",
+  "กรอก \"+/- แต้ม\" และ \"เหตุผล\"",
+  "\"บันทึกการปรับแต้ม\"",
+  "แท็บ \"การสั่งซื้อ & เปลี่ยนแปลงพอยท์\"",
+  "{{CHK_LIFF}}",
+  "{{POS_LOGIN}} ค้นหา M3",
+]
+expected = [
+  "แต้มเป็น 150 ทั้ง crm-cms/LIFF/POS",
+  "มีแถวปรับแต้มพร้อมเหตุผล ผู้ทำ เวลา",
+  "มี audit",
+]
+notes = "F5"
+
+[[tc]]
+id = "TC-MEM-006"
+module = "6. สมาชิก (crm-cms)"
+req = "live-05"
+priority = "High"
+type = "Positive"
+tags = ["P6"]
+pre = "M3 มี 150 แต้ม"
+data = "-30, เหตุผล \"QA หักคืน\""
+steps = [
+  "{{NAV_MEMBER}} (M3)",
+  "ปรับแต้มตาม Test Data → บันทึก",
+  "{{CHK_LIFF}}",
+]
+expected = "แต้มเป็น 120; ประวัติ -30 พร้อมเหตุผล"
+
+[[tc]]
+id = "TC-MEM-007"
+module = "6. สมาชิก (crm-cms)"
+req = "live-05"
+priority = "High"
+type = "Negative"
+tags = ["P6"]
+pre = ""
+data = "แต้ม ว่าง / 0 / 1.5 / abc / +-5 / 1e3; เหตุผล ว่าง / ช่องว่างล้วน"
+steps = [
+  "{{NAV_MEMBER}}",
+  "ปรับแต้มทีละค่า → บันทึก",
+]
+expected = "validation ไม่บันทึก แต้มไม่เปลี่ยน"
+
+[[tc]]
+id = "TC-MEM-008"
+module = "6. สมาชิก (crm-cms)"
+req = "live-05, req-fc-019"
+priority = "High"
+type = "Boundary"
+tags = ["P6"]
+pre = "M3 มี 20 แต้ม"
+data = "-20 / -21 / -9999"
+steps = [
+  "{{NAV_MEMBER}} (M3)",
+  "ปรับแต้มทีละค่า",
+]
+expected = "-20 → 0; หักเกินยอด (ติดลบ) ได้หรือไม่ ตาม policy"
+notes = "OI-16"
+
+[[tc]]
+id = "TC-MEM-009"
+module = "6. สมาชิก (crm-cms)"
+req = "live-05, req-fc-013"
+priority = "Medium"
+type = "Positive"
+tags = ["P6", "P9"]
+pre = "M3 ไม่มีแต้ม"
+data = "+100 แล้วแลกคูปอง 60"
+steps = [
+  "ปรับแต้ม +100",
+  "LIFF \"ดูวันหมดอายุ\"",
+  "แลกคูปอง 60",
+]
+expected = "แต้มที่ปรับเพิ่มมีวันหมดอายุตามกติกา (หรือไม่) ตาม policy; FIFO ถูกก้อน"
+notes = "OI-16"
+
+[[tc]]
+id = "TC-MEM-010"
+module = "6. สมาชิก (crm-cms)"
+req = "live-05"
+priority = "High"
+type = "Security"
+tags = ["P6", "P11"]
+pre = "user ร้าน A สิทธิ์พนักงาน"
+data = ""
+steps = [
+  "Login crm-cms ด้วย user สิทธิ์พนักงาน",
+  "{{NAV_MEMBER}} → ปรับแต้ม",
+  "ยิง API ปรับแต้มตรง",
+]
+expected = "ทำได้เฉพาะสิทธิ์ที่กำหนด"
+notes = "OI-16, OI-22"
+
+[[tc]]
+id = "TC-MEM-011"
+module = "6. สมาชิก (crm-cms)"
+req = "live-05, req-nfc-010"
+priority = "High"
+type = "Security"
+tags = ["P6", "P11"]
+pre = "member_id ของร้าน B"
+data = ""
+steps = [
+  "เปิด DevTools/Proxy (Burp) จับ request จริงจาก UI เป็นต้นแบบ",
+  "{{NAV_MEMBER}} ร้าน A → ปรับแต้ม +1 เพื่อจับ request ต้นแบบ",
+  "ยิงซ้ำโดยเปลี่ยน member_id เป็นของร้าน B",
+  "ตรวจแต้มสมาชิกร้าน B ใน DB",
+]
+expected = "ปฏิเสธ แต้มร้าน B ไม่เปลี่ยน"
+
+[[tc]]
+id = "TC-MEM-012"
+module = "6. สมาชิก (crm-cms)"
+req = "live-05, live-03"
+priority = "Medium"
+type = "Positive"
+tags = ["P6"]
+pre = "M3 เคยแก้โปรไฟล์ ปรับแต้ม เลื่อนระดับ"
+data = ""
+steps = [
+  "{{NAV_MEMBER}} (M3)",
+  "แท็บ \"ข้อมูลหลัก\" → ตรวจข้อมูล",
+  "แท็บ \"ประวัติการแก้ไขข้อมูลสมาชิก\"",
+  "แท็บ \"ประวัติการเปลี่ยนระดับสมาชิก\"",
+  "แท็บ \"การเปลี่ยนแปลงกิจกรรม\"",
+  "เทียบกับ action ที่จดไว้",
+]
+expected = "ทุกแท็บโหลดได้ ข้อมูลตรงกับ action ที่ทำ"
+
+[[tc]]
+id = "TC-MEM-013"
+module = "6. สมาชิก (crm-cms)"
+req = "req-fc-026, req-nfc-008"
+priority = "Medium"
+type = "Performance"
+tags = ["P6"]
+pre = "ร้านมีสมาชิก ≥ 1,000 (หรือใช้ร้านใหญ่บน staging อ่านอย่างเดียว)"
+data = ""
+steps = [
+  "{{NAV_MEMBERS}}",
+  "เปลี่ยนหน้า / เรียงคอลัมน์ / ค้นหาชื่อไทยบางส่วน",
+]
+expected = "โหลด < 3 วิ แบ่งหน้าถูก ไม่ซ้ำ"
+
+[[tc]]
+id = "TC-MEM-014"
+module = "6. สมาชิก (crm-cms)"
+req = "req-fc-027"
+priority = "Medium"
+type = "Positive"
+tags = ["P6"]
+pre = ""
+data = "แก้ชื่อ/วันเกิด (ถ้าแก้ได้)"
+steps = [
+  "{{NAV_MEMBER}} → \"ข้อมูลหลัก\" → แก้ → บันทึก",
+  "\"ประวัติการแก้ไขข้อมูลสมาชิก\"",
+  "{{OPEN_LIFF}}",
+]
+expected = "ประวัติมี before/after ผู้แก้; LIFF/POS อัปเดต"
+
+[[tc]]
+id = "TC-MEM-015"
+module = "6. สมาชิก (crm-cms)"
+req = "req-fc-026"
+priority = "Medium"
+type = "Positive"
+tags = ["P6", "P8"]
+pre = "M3 มี 3 บิล 2 สาขา"
+data = ""
+steps = [
+  "ขาย 3 บิลให้ M3 (สาขา 1 สองบิล, สาขา 2 หนึ่งบิล)",
+  "{{CHK_CMS}}",
+  "รวมคอลัมน์พอยท์ได้เทียบพอยท์ทั้งหมด",
+]
+expected = "แต่ละบิลแสดงเลขบิล สาขา วันที่ ยอด พอยท์ได้; ผลรวม = พอยท์ทั้งหมด"
+
+[[tc]]
+id = "TC-MEM-016"
+module = "6. สมาชิก (crm-cms)"
+req = "live-05"
+priority = "High"
+type = "Reliability"
+tags = ["P6", "P10"]
+pre = "M3 มี 100"
+data = "ปรับ +50 พร้อมขาย 250 บาท (+10)"
+steps = [
+  "กดบันทึกการปรับแต้ม และ POS ชำระเงินในเวลาเดียวกัน",
+  "{{CHK_DB}}",
+]
+expected = "ยอด 160 ไม่มีรายการหาย"
+
+[[tc]]
+id = "TC-MEM-017"
+module = "6. สมาชิก (crm-cms)"
+req = "live-05"
+priority = "Medium"
+type = "Boundary"
+tags = ["P6", "P11"]
+pre = ""
+data = "+999999; เหตุผล 500 ตัวอักษร; เหตุผล <img src=x onerror=alert(1)>"
+steps = [
+  "{{NAV_MEMBER}}",
+  "ปรับแต้มตาม Test Data",
+  "ดูประวัติใน crm-cms และ LIFF",
+]
+expected = "ค่ามากถูกจำกัดหรือบันทึกถูก ไม่ overflow; script ไม่ทำงาน"
+
+[[tc]]
+id = "TC-MEM-018"
+module = "6. สมาชิก (crm-cms)"
+req = "req-fc-022"
+priority = "Low"
+type = "Exploratory"
+tags = ["P6"]
+pre = "M3 block OA"
+data = ""
+steps = [
+  "M3 block OA ใน LINE",
+  "{{NAV_MEMBER}} (M3)",
+  "ดูทุกแท็บว่ามีสถานะ LINE/follow ไหม",
+  "M3 unblock → ดูอีกครั้ง",
+]
+expected = "บันทึกว่า crm-cms แสดงสถานะผูก LINE/follow หรือไม่"
+
+[[tc]]
+id = "TC-ERN-001"
+module = "7. ให้พอยท์จากการขาย"
+req = "req-fc-005, req-fc-006"
+priority = "High"
+type = "E2E"
+tags = ["P5", "P8"]
+pre = "กติกา 25:1 ปัดลง ยอดสุทธิ; M3 มี 0"
+data = "ยอดสุทธิ 350"
+steps = [
+  "{{POS_LOGIN}}",
+  "ช่อง \"ค้นหาลูกค้าสมาชิก (ctrl + M)\" พิมพ์เบอร์ของ M3 → Enter → ใน modal กด \"เลือก\" → ตรวจ panel: รหัสสมาชิก / ชื่อสมาชิก / จำนวนคูปองที่มี / แต้มสะสมที่มี",
+  "สแกน/ค้นหาสินค้า รวม 350 บาท ใส่ตะกร้า",
+  "{{POS_PAY}}",
+  "{{CHK_MODAL}}",
+  "{{CHK_LIFF}}",
+  "{{CHK_CMS}}",
+  "{{CHK_DB}}",
+]
+expected = [
+  "modal: +14 พอยท์ คงเหลือ 14",
+  "LIFF/crm-cms/DB = 14 แถว EARN ผูกเลขบิล",
+  "ใบเสร็จแสดงพอยท์",
+]
+
+[[tc]]
+id = "TC-ERN-002"
+module = "7. ให้พอยท์จากการขาย"
+req = "req-fc-005"
+priority = "High"
+type = "Boundary"
+tags = ["P5", "P8"]
+pre = "กติกา 25:1 ปัดลง"
+data = "24.99 / 25.00 / 49.99 / 50.00"
+steps = [
+  "{{POS_LOGIN}}",
+  "ขายทีละบิลตาม Test Data ผูก M3",
+  "{{CHK_CMS}}",
+]
+expected = "0 / 1 / 1 / 2 (บิล 24.99 ไม่มีแถว หรือแถว 0)"
+
+[[tc]]
+id = "TC-ERN-003"
+module = "7. ให้พอยท์จากการขาย"
+req = "req-fc-005, live-01"
+priority = "High"
+type = "Positive"
+tags = ["P5", "P8"]
+pre = "กติกา 25:1 ปัดลง ยอดสุทธิ"
+data = "ราคา 500 ลด 150"
+steps = [
+  "{{POS_LOGIN}}",
+  "ช่อง \"ค้นหาลูกค้าสมาชิก (ctrl + M)\" พิมพ์เบอร์ของ M3 → Enter → ใน modal กด \"เลือก\" → ตรวจ panel: รหัสสมาชิก / ชื่อสมาชิก / จำนวนคูปองที่มี / แต้มสะสมที่มี",
+  "สแกน/ค้นหาสินค้า ราคา 500 ใส่ตะกร้า → ใส่ส่วนลดท้ายบิล 150",
+  "{{POS_PAY}}",
+  "{{CHK_MODAL}}",
+]
+expected = "คิดจาก 350 = 14"
+
+[[tc]]
+id = "TC-ERN-004"
+module = "7. ให้พอยท์จากการขาย"
+req = "req-fc-006"
+priority = "High"
+type = "Negative"
+tags = ["P5", "P8"]
+pre = ""
+data = ""
+steps = [
+  "{{POS_LOGIN}}",
+  "สแกน/ค้นหาสินค้า ยอด 200 ใส่ตะกร้า ไม่ผูกลูกค้า",
+  "{{POS_PAY}}",
+]
+expected = "ไม่มี ledger ไม่มีข้อความพอยท์ในใบเสร็จ"
+
+[[tc]]
+id = "TC-ERN-005"
+module = "7. ให้พอยท์จากการขาย"
+req = "req-fc-005"
+priority = "Medium"
+type = "Positive"
+tags = ["P5", "P8"]
+pre = ""
+data = ""
+steps = [
+  "{{POS_LOGIN}}",
+  "ช่อง \"ค้นหาลูกค้าสมาชิก (ctrl + M)\" พิมพ์เบอร์ของ M3 → Enter → ใน modal กด \"เลือก\" → ตรวจ panel: รหัสสมาชิก / ชื่อสมาชิก / จำนวนคูปองที่มี / แต้มสะสมที่มี",
+  "เพิ่ม/ลบ/แก้จำนวนสินค้า (ยังไม่จ่าย)",
+]
+expected = "พอยท์ที่จะได้อัปเดต real-time ตรงสูตร"
+notes = "ยืนยัน label POS (OI-18)"
+
+[[tc]]
+id = "TC-ERN-006"
+module = "7. ให้พอยท์จากการขาย"
+req = "req-fc-005"
+priority = "High"
+type = "Positive"
+tags = ["P5", "P8"]
+pre = ""
+data = ""
+steps = [
+  "{{POS_LOGIN}}",
+  "ช่อง \"ค้นหาลูกค้าสมาชิก (ctrl + M)\" พิมพ์เบอร์ของ M3 → Enter → ใน modal กด \"เลือก\" → ตรวจ panel: รหัสสมาชิก / ชื่อสมาชิก / จำนวนคูปองที่มี / แต้มสะสมที่มี",
+  "สแกน/ค้นหาสินค้า ยอด 100 ใส่ตะกร้า",
+  "{{POS_PAY}}",
+  "{{CHK_MODAL}}",
+]
+expected = "modal แสดง +4 และยอดใหม่ถูกต้อง"
+
+[[tc]]
+id = "TC-ERN-007"
+module = "7. ให้พอยท์จากการขาย"
+req = "req-fc-005"
+priority = "Medium"
+type = "Positive"
+tags = ["P5", "P8", "P15"]
+pre = ""
+data = ""
+steps = [
+  "{{POS_LOGIN}}",
+  "ช่อง \"ค้นหาลูกค้าสมาชิก (ctrl + M)\" พิมพ์เบอร์ของ M3 → Enter → ใน modal กด \"เลือก\" → ตรวจ panel: รหัสสมาชิก / ชื่อสมาชิก / จำนวนคูปองที่มี / แต้มสะสมที่มี",
+  "สแกน/ค้นหาสินค้า ยอด 100 ใส่ตะกร้า",
+  "{{POS_PAY}}",
+  "พิมพ์ใบเสร็จ",
+]
+expected = "ท้ายสลิปแสดง พอยท์ที่ได้ / คงเหลือ ถูกต้อง ไม่มีเบอร์เต็ม"
+
+[[tc]]
+id = "TC-ERN-008"
+module = "7. ให้พอยท์จากการขาย"
+req = "req-fc-006"
+priority = "High"
+type = "Negative"
+tags = ["P5", "P8"]
+pre = ""
+data = ""
+steps = [
+  "{{POS_LOGIN}}",
+  "ช่อง \"ค้นหาลูกค้าสมาชิก (ctrl + M)\" พิมพ์เบอร์ของ M3 → Enter → ใน modal กด \"เลือก\" → ตรวจ panel: รหัสสมาชิก / ชื่อสมาชิก / จำนวนคูปองที่มี / แต้มสะสมที่มี",
+  "สแกน/ค้นหาสินค้า ยอด 200 ใส่ตะกร้า",
+  "พักบิล → เรียกคืน → ยกเลิกบิล",
+]
+expected = "ไม่ได้พอยท์ทั้งตอนพักและยกเลิก"
+
+[[tc]]
+id = "TC-ERN-009"
+module = "7. ให้พอยท์จากการขาย"
+req = "req-fc-007, req-nfc-001"
+priority = "High"
+type = "Performance"
+tags = ["P5", "P8", "P13"]
+pre = ""
+data = "10 บิลมีสมาชิก vs 10 บิลไม่มี"
+steps = [
+  "{{POS_LOGIN}}",
+  "ทำ 10 บิลไม่ผูกสมาชิก จับเวลาจากกดยืนยันชำระถึงขึ้น modal",
+  "ทำ 10 บิลผูก M3 จับเวลาเหมือนกัน",
+  "คำนวณค่าเฉลี่ย/สูงสุดของแต่ละแบบ",
+]
+expected = "ค่าเฉลี่ยต่างไม่เกินเกณฑ์ที่ตกลง (ไม่รอคิวให้พอยท์)"
+
+[[tc]]
+id = "TC-ERN-010"
+module = "7. ให้พอยท์จากการขาย"
+req = "req-fc-005, req-fc-027"
+priority = "High"
+type = "Reliability"
+tags = ["P5", "P8", "P10"]
+pre = ""
+data = "sales_receipt_id เดิม"
+steps = [
+  "ขอ Dev retry job earn ของบิลเดิม / ยิง event ซ้ำ",
+  "{{CHK_DB}}",
+]
+expected = "ได้พอยท์ครั้งเดียว (idempotent)"
+
+[[tc]]
+id = "TC-ERN-011"
+module = "7. ให้พอยท์จากการขาย"
+req = "req-fc-007, req-nfc-005"
+priority = "High"
+type = "Reliability"
+tags = ["P5", "P8", "P10"]
+pre = "ขอ Dev หยุด queue worker"
+data = ""
+steps = [
+  "หยุด worker",
+  "ขาย 3 บิลผูก M3",
+  "ตรวจ LIFF (ยังไม่เข้า)",
+  "เปิด worker",
+  "{{CHK_DB}}",
+]
+expected = "พอยท์เข้าครบ 3 บิลภายหลัง ไม่หาย ไม่ซ้ำ"
+
+[[tc]]
+id = "TC-ERN-012"
+module = "7. ให้พอยท์จากการขาย"
+req = "req-nfc-005"
+priority = "Medium"
+type = "Reliability"
+tags = ["P5", "P8", "P10"]
+pre = "ขอ Dev ทำ job ให้ fail"
+data = ""
+steps = [
+  "ทำให้ job fail 3 ครั้ง",
+  "ดู failed_jobs / log",
+  "ให้ Dev reprocess",
+]
+expected = "เข้า failed_jobs มี log พอ reprocess แล้วพอยท์เข้าครั้งเดียว"
+
+[[tc]]
+id = "TC-ERN-013"
+module = "7. ให้พอยท์จากการขาย"
+req = "req-fc-019"
+priority = "High"
+type = "Positive"
+tags = ["P5", "P8"]
+pre = "M5 พอยท์ -30"
+data = "ยอด 1,250 (+50)"
+steps = [
+  "{{POS_LOGIN}}",
+  "ช่อง \"ค้นหาลูกค้าสมาชิก (ctrl + M)\" พิมพ์เบอร์ของ M5 → Enter → ใน modal กด \"เลือก\" → ตรวจ panel: รหัสสมาชิก / ชื่อสมาชิก / จำนวนคูปองที่มี / แต้มสะสมที่มี",
+  "สแกน/ค้นหาสินค้า ยอด 1,250 ใส่ตะกร้า",
+  "{{POS_PAY}}",
+  "{{CHK_MODAL}}",
+  "{{CHK_LIFF}}",
+  "{{CHK_CMS}}",
+]
+expected = "พอยท์เป็น 20"
+
+[[tc]]
+id = "TC-ERN-014"
+module = "7. ให้พอยท์จากการขาย"
+req = "req-fc-005"
+priority = "Medium"
+type = "Positive"
+tags = ["P5", "P8"]
+pre = "ร้าน A มี 2 สาขา"
+data = ""
+steps = [
+  "ขายสาขา 1 ผูก M3 100 บาท",
+  "ขายสาขา 2 ผูก M3 100 บาท",
+  "{{CHK_CMS}}",
+]
+expected = "พอยท์รวมก้อนเดียว (+8) แต่ละแถวระบุสาขา"
+
+[[tc]]
+id = "TC-ERN-015"
+module = "7. ให้พอยท์จากการขาย"
+req = "req-fc-041, req-nfc-003, req-nfc-006"
+priority = "Low"
+type = "Review"
+tags = ["P5", "P8", "P13"]
+pre = "สิทธิ์อ่าน DB"
+data = ""
+steps = [
+  "เชื่อม DB staging (read-only)",
+  "SHOW CREATE TABLE sales_receipts เทียบกับ schema ก่อน deploy",
+  "ตรวจตาราง pos_crm_transaction_points ผูก receipt",
+  "SHOW TABLES LIKE ตารางใหม่ทั้งหมด",
+]
+expected = "ไม่มีคอลัมน์ใหม่ใน sales_receipts; ใช้ bridge table; ตารางใหม่ขึ้นต้น pos_crm_"
+
+[[tc]]
+id = "TC-ERN-016"
+module = "7. ให้พอยท์จากการขาย"
+req = "live-01"
+priority = "High"
+type = "Boundary"
+tags = ["P5", "P8"]
+pre = "กติกา 25:1 ยอดสุทธิ"
+data = "บิล 30.00 (1.2) / 40.00 (1.6) / 37.50 (1.5) × ปัดลง / ปัดใกล้เคียง / ปัดขึ้น"
+steps = [
+  "{{NAV_EARN}} → ตั้งเศษแต้มทีละโหมด",
+  "ขายบิลตาม Test Data ทุกโหมด",
+  "{{CHK_CMS}}",
+]
+expected = "ปัดลง 1/1/1; ปัดใกล้เคียง 1/2/(.5 ตาม policy); ปัดขึ้น 2/2/2"
+notes = "OI-15; คืนค่าตั้งค่าเดิมหลังเทส"
+
+[[tc]]
+id = "TC-ERN-017"
+module = "7. ให้พอยท์จากการขาย"
+req = "live-01"
+priority = "High"
+type = "Boundary"
+tags = ["P5", "P8"]
+pre = "กติกา 25:1 ปัดขึ้น"
+data = "25.00 / 25.01 / 0.01 / 50.00"
+steps = [
+  "ขายทีละบิลตาม Test Data",
+  "{{CHK_CMS}}",
+]
+expected = "1 / 2 / 1 / 2 (ยอดลงตัวต้องไม่ถูกปัดเพิ่ม)"
+notes = "ระวัง floating point; คืนค่าตั้งค่าเดิมหลังเทส"
+
+[[tc]]
+id = "TC-ERN-018"
+module = "7. ให้พอยท์จากการขาย"
+req = "live-01"
+priority = "High"
+type = "Positive"
+tags = ["P5", "P8"]
+pre = "กติกา 25:1 ปัดลง"
+data = "ราคา 500 ลด 150 × คิดจาก ยอดสุทธิ / ยอดก่อนส่วนลด"
+steps = [
+  "{{NAV_EARN}} → ตั้ง \"คิดจาก\" ทีละค่า",
+  "ขายบิลตาม Test Data",
+  "{{CHK_CMS}}",
+]
+expected = "ยอดสุทธิ = 14; ยอดก่อนส่วนลด = 20"
+notes = "OI-15; คืนค่าตั้งค่าเดิมหลังเทส"
+
+[[tc]]
+id = "TC-ERN-019"
+module = "7. ให้พอยท์จากการขาย"
+req = "live-01"
+priority = "High"
+type = "Boundary"
+tags = ["P5", "P8"]
+pre = "กติกา 25:1 ปัดลง, ยอดขั้นต่ำต่อบิล 100"
+data = "99.99 / 100.00 / 120 ลด 30 (สุทธิ 90)"
+steps = [
+  "{{NAV_EARN}} → ยอดขั้นต่ำต่อบิล 100 → บันทึก",
+  "ขายบิลตาม Test Data",
+]
+expected = "0 / 4 / ตามฐานที่ใช้เทียบขั้นต่ำ (สุทธิ → 0)"
+notes = "OI-15; คืนค่าตั้งค่าเดิมหลังเทส"
+
+[[tc]]
+id = "TC-ERN-020"
+module = "7. ให้พอยท์จากการขาย"
+req = "live-01"
+priority = "Medium"
+type = "Positive"
+tags = ["P5", "P8"]
+pre = "กติกา 30:2 ปัดลง"
+data = "บิล 45 / 100"
+steps = [
+  "{{NAV_EARN}} → ซื้อครบ 30 ได้รับ 2",
+  "ขายบิลตาม Test Data",
+]
+expected = "45 → 3 ถ้า floor(45×2/30) หรือ 2 ถ้า floor(45/30)×2 — ต้องตรงข้อความตัวอย่าง; 100 → 6"
+notes = "OI-D1; คืนค่าตั้งค่าเดิมหลังเทส"
+
+[[tc]]
+id = "TC-ERN-021"
+module = "7. ให้พอยท์จากการขาย"
+req = "req-fc-005"
+priority = "Medium"
+type = "Boundary"
+tags = ["P5", "P8"]
+pre = ""
+data = "บิล 0 บาท (ลด 100% / ของแจก)"
+steps = [
+  "{{POS_LOGIN}}",
+  "ช่อง \"ค้นหาลูกค้าสมาชิก (ctrl + M)\" พิมพ์เบอร์ของ M3 → Enter → ใน modal กด \"เลือก\" → ตรวจ panel: รหัสสมาชิก / ชื่อสมาชิก / จำนวนคูปองที่มี / แต้มสะสมที่มี",
+  "สแกน/ค้นหาสินค้า ตาม Test Data ใส่ตะกร้า",
+  "{{POS_PAY}}",
+  "{{CHK_CMS}}",
+]
+expected = "ได้ 0 ไม่ error; ไม่มีแถวหรือแถว 0 ตามที่ตกลง"
+
+[[tc]]
+id = "TC-ERN-022"
+module = "7. ให้พอยท์จากการขาย"
+req = "req-fc-005"
+priority = "High"
+type = "Positive"
+tags = ["P5", "P8"]
+pre = ""
+data = "บิล 500: เงินสด 200 + โอน 200 + บัตร 100"
+steps = [
+  "{{POS_LOGIN}}",
+  "ช่อง \"ค้นหาลูกค้าสมาชิก (ctrl + M)\" พิมพ์เบอร์ของ M3 → Enter → ใน modal กด \"เลือก\" → ตรวจ panel: รหัสสมาชิก / ชื่อสมาชิก / จำนวนคูปองที่มี / แต้มสะสมที่มี",
+  "สแกน/ค้นหาสินค้า ยอด 500 ใส่ตะกร้า",
+  "\"ชำระเงิน\" แบ่ง 3 ช่องทางตาม Test Data",
+  "{{CHK_MODAL}}",
+]
+expected = "ได้ 20 (คิดจากยอดบิลรวม) ไม่คิดแยกช่องทาง"
+
+[[tc]]
+id = "TC-ERN-023"
+module = "7. ให้พอยท์จากการขาย"
+req = "req-fc-005, req-nfc-003"
+priority = "High"
+type = "Positive"
+tags = ["P5", "P8", "P13"]
+pre = "มีคูปอง HATO/MaxMe/โปรร้าน"
+data = "บิล 500 ใช้คูปอง HATO ลด 100"
+steps = [
+  "{{POS_LOGIN}}",
+  "ช่อง \"ค้นหาลูกค้าสมาชิก (ctrl + M)\" พิมพ์เบอร์ของ M3 → Enter → ใน modal กด \"เลือก\" → ตรวจ panel: รหัสสมาชิก / ชื่อสมาชิก / จำนวนคูปองที่มี / แต้มสะสมที่มี",
+  "สแกน/ค้นหาสินค้า ยอด 500 ใส่ตะกร้า → ใช้คูปองตาม Test Data",
+  "{{POS_PAY}}",
+  "{{CHK_MODAL}}",
+]
+expected = "นับเป็นส่วนลดตาม policy (สุทธิ 400 → 16) และคูปองเดิมทำงานปกติ"
+notes = "OI-15"
+
+[[tc]]
+id = "TC-ERN-024"
+module = "7. ให้พอยท์จากการขาย"
+req = "req-fc-005"
+priority = "Medium"
+type = "Positive"
+tags = ["P5", "P8"]
+pre = "สินค้า VAT 7% ราคารวม VAT / สินค้ายกเว้น VAT"
+data = "บิล 107 (100+7)"
+steps = [
+  "{{POS_LOGIN}}",
+  "ช่อง \"ค้นหาลูกค้าสมาชิก (ctrl + M)\" พิมพ์เบอร์ของ M3 → Enter → ใน modal กด \"เลือก\" → ตรวจ panel: รหัสสมาชิก / ชื่อสมาชิก / จำนวนคูปองที่มี / แต้มสะสมที่มี",
+  "สแกน/ค้นหาสินค้า ตาม Test Data ใส่ตะกร้า",
+  "{{POS_PAY}}",
+  "{{CHK_MODAL}}",
+]
+expected = "ฐานคำนวณรวม/ไม่รวม VAT ตามที่ Dev ยืนยัน (4 แต้มทั้งสองกรณีที่ 25:1) — บันทึกไว้"
+notes = "OI-15"
+
+[[tc]]
+id = "TC-ERN-025"
+module = "7. ให้พอยท์จากการขาย"
+req = "req-fc-005"
+priority = "Low"
+type = "Boundary"
+tags = ["P5", "P8"]
+pre = "POS ปัดเศษสตางค์"
+data = "บิล 49.99 ปัดเป็น 50.00"
+steps = [
+  "{{POS_LOGIN}}",
+  "ช่อง \"ค้นหาลูกค้าสมาชิก (ctrl + M)\" พิมพ์เบอร์ของ M3 → Enter → ใน modal กด \"เลือก\" → ตรวจ panel: รหัสสมาชิก / ชื่อสมาชิก / จำนวนคูปองที่มี / แต้มสะสมที่มี",
+  "สแกน/ค้นหาสินค้า ตาม Test Data ใส่ตะกร้า",
+  "{{POS_PAY}}",
+  "{{CHK_MODAL}}",
+]
+expected = "ฐานคือยอดหลังปัดหรือก่อนปัด (1 vs 2) ตามที่ยืนยัน สม่ำเสมอ"
+notes = "OI-15"
+
+[[tc]]
+id = "TC-ERN-026"
+module = "7. ให้พอยท์จากการขาย"
+req = "req-fc-006"
+priority = "High"
+type = "Positive"
+tags = ["P5", "P8", "P9"]
+pre = "POS รองรับขายเชื่อ/ค้างชำระ"
+data = "บิล 300 ค้างชำระ แล้วรับชำระวันถัดไป"
+steps = [
+  "{{POS_LOGIN}}",
+  "ช่อง \"ค้นหาลูกค้าสมาชิก (ctrl + M)\" พิมพ์เบอร์ของ M3 → Enter → ใน modal กด \"เลือก\" → ตรวจ panel: รหัสสมาชิก / ชื่อสมาชิก / จำนวนคูปองที่มี / แต้มสะสมที่มี",
+  "สแกน/ค้นหาสินค้า ยอด 300 ใส่ตะกร้า → ขายเชื่อ",
+  "{{CHK_LIFF}}",
+  "รับชำระบิล",
+  "{{CHK_LIFF}}",
+]
+expected = "ได้แต้มครั้งเดียวตอน checkout complete ตามนิยาม (ยืนยันว่าตอนขายหรือตอนรับชำระ)"
+notes = "OI-15"
+
+[[tc]]
+id = "TC-ERN-027"
+module = "7. ให้พอยท์จากการขาย"
+req = "req-fc-005, req-nfc-001"
+priority = "Medium"
+type = "Boundary"
+tags = ["P5", "P8"]
+pre = ""
+data = "บิล 999,999.99 / 100 รายการ"
+steps = [
+  "{{POS_LOGIN}}",
+  "ช่อง \"ค้นหาลูกค้าสมาชิก (ctrl + M)\" พิมพ์เบอร์ของ M3 → Enter → ใน modal กด \"เลือก\" → ตรวจ panel: รหัสสมาชิก / ชื่อสมาชิก / จำนวนคูปองที่มี / แต้มสะสมที่มี",
+  "สแกน/ค้นหาสินค้า ตาม Test Data ใส่ตะกร้า",
+  "{{POS_PAY}}",
+  "{{CHK_MODAL}}",
+]
+expected = "39,999 แต้ม ไม่ overflow; checkout ไม่ช้าผิดปกติ"
+
+[[tc]]
+id = "TC-ERN-028"
+module = "7. ให้พอยท์จากการขาย"
+req = "req-fc-024"
+priority = "High"
+type = "Positive"
+tags = ["P5", "P8", "P14"]
+pre = "ระบบเปิดอยู่"
+data = ""
+steps = [
+  "{{POS_LOGIN}}",
+  "ช่อง \"ค้นหาลูกค้าสมาชิก (ctrl + M)\" พิมพ์เบอร์ของ M3 → Enter → ใน modal กด \"เลือก\" → ตรวจ panel: รหัสสมาชิก / ชื่อสมาชิก / จำนวนคูปองที่มี / แต้มสะสมที่มี",
+  "สแกน/ค้นหาสินค้า ยอด 200 ใส่ตะกร้า",
+  "{{NAV_EARN}} → ปิดระบบ → บันทึก",
+  "กลับ POS ชำระ",
+  "เปิดระบบกลับ",
+]
+expected = "ได้/ไม่ได้แต้มตามสถานะ ณ เวลาชำระ (ตามที่ยืนยัน) ไม่ error"
+notes = "คืนค่าตั้งค่าเดิมหลังเทส"
+
+[[tc]]
+id = "TC-ERN-029"
+module = "7. ให้พอยท์จากการขาย"
+req = "live-03"
+priority = "Medium"
+type = "Positive"
+tags = ["P5", "P6", "P8"]
+pre = "M5 -30; สะสมรอบปี 900"
+data = "ยอด 2,500 (+100)"
+steps = [
+  "{{POS_LOGIN}}",
+  "ช่อง \"ค้นหาลูกค้าสมาชิก (ctrl + M)\" พิมพ์เบอร์ของ M5 → Enter → ใน modal กด \"เลือก\" → ตรวจ panel: รหัสสมาชิก / ชื่อสมาชิก / จำนวนคูปองที่มี / แต้มสะสมที่มี",
+  "สแกน/ค้นหาสินค้า ยอด 2,500 ใส่ตะกร้า",
+  "{{POS_PAY}}",
+  "{{CHK_MODAL}}",
+  "{{CHK_LIFF}}",
+  "{{CHK_CMS}}",
+]
+expected = "แต้มคงเหลือ 70; แต้มสะสมเพื่อขึ้นระดับ +100 (นับ EARN เต็ม) ตาม policy"
+notes = "OI-14"
+
+[[tc]]
+id = "TC-ERN-030"
+module = "7. ให้พอยท์จากการขาย"
+req = "req-fc-005"
+priority = "Medium"
+type = "Positive"
+tags = ["P5", "P8"]
+pre = "บิลมีสมาชิกขายแล้ว"
+data = ""
+steps = [
+  "พิมพ์ใบเสร็จซ้ำ",
+  "{{CHK_DB}}",
+]
+expected = "ใบเสร็จซ้ำแสดงพอยท์เดิม; ไม่มี EARN เพิ่ม"
+
+[[tc]]
+id = "TC-ERN-031"
+module = "7. ให้พอยท์จากการขาย"
+req = "req-fc-005, req-fc-019"
+priority = "High"
+type = "Positive"
+tags = ["P5", "P8"]
+pre = "POS แก้ไขบิลหลังชำระได้"
+data = "บิล 500 แก้เป็น 300"
+steps = [
+  "แก้บิลตาม Test Data",
+  "{{CHK_CMS}}",
+]
+expected = "ปรับแต้มส่วนต่าง (-8) ผ่าน ledger ไม่ลบแถวเดิม"
+notes = "ถ้า POS แก้บิลไม่ได้ → Skip"
+
+[[tc]]
+id = "TC-ERN-032"
+module = "7. ให้พอยท์จากการขาย"
+req = "req-fc-005"
+priority = "Medium"
+type = "Positive"
+tags = ["P5", "P8"]
+pre = ""
+data = ""
+steps = [
+  "{{POS_LOGIN}}",
+  "สแกนบัตรสมาชิก M3 จาก LIFF แทนการค้นหา",
+  "สแกน/ค้นหาสินค้า ยอด 100 ใส่ตะกร้า",
+  "{{POS_PAY}}",
+  "{{CHK_MODAL}}",
+]
+expected = "ได้แต้มเหมือนค้นหาด้วยเบอร์"
+notes = "OI-6"
+
+[[tc]]
+id = "TC-EXP-001"
+module = "8. หมดอายุ & FIFO"
+req = "req-fc-011"
+priority = "High"
+type = "Positive"
+tags = ["P9"]
+pre = "Dev backdate earned_at ได้; อายุ 12 เดือน"
+data = "EARN 50 เก่ากว่า 12 เดือน + EARN 30 ใหม่"
+steps = [
+  "backdate ตาม Test Data",
+  "{{CHK_LIFF}}",
+  "{{POS_LOGIN}} ค้นหาสมาชิก",
+  "{{CHK_CMS}}",
+]
+expected = "พอยท์ทั้งหมด 30 ทุกที่; ประวัติมี EXPIRE -50"
+
+[[tc]]
+id = "TC-EXP-002"
+module = "8. หมดอายุ & FIFO"
+req = "req-fc-011, live-02"
+priority = "High"
+type = "Boundary"
+tags = ["P9"]
+pre = "Dev backdate ได้, อายุ 12 เดือน"
+data = "ได้แต้มเมื่อ 12 เดือนก่อน -1 วัน / พอดี / +1 วินาที"
+steps = [
+  "backdate ตาม Test Data",
+  "ดูพอยท์ทั้งหมด + ดูวันหมดอายุ",
+]
+expected = "ตรงนิยามวันหมดอายุที่ Dev ยืนยัน (สิ้นวัน / สิ้นเดือน / เวลาเดิม)"
+notes = "OI-10"
+
+[[tc]]
+id = "TC-EXP-003"
+module = "8. หมดอายุ & FIFO"
+req = "req-fc-013"
+priority = "High"
+type = "Positive"
+tags = ["P9"]
+pre = "ก้อน A20 (เก่าสุด), B30, C50"
+data = "แลกคูปอง 40"
+steps = [
+  "{{OPEN_LIFF}} → แลกคูปอง 40",
+  "query pos_crm_point_allocations",
+  "LIFF \"ดูวันหมดอายุ\"",
+]
+expected = "หัก A20 + B20; เหลือ B10, C50; ตารางหมดอายุสะท้อนยอดใหม่"
+
+[[tc]]
+id = "TC-EXP-004"
+module = "8. หมดอายุ & FIFO"
+req = "req-fc-013"
+priority = "High"
+type = "Positive"
+tags = ["P9"]
+pre = "ก้อนเก่าสุดหมดอายุแล้ว"
+data = ""
+steps = [
+  "แลกคูปอง",
+  "query allocations",
+]
+expected = "ไม่หักจากก้อนที่หมดอายุ"
+
+[[tc]]
+id = "TC-EXP-005"
+module = "8. หมดอายุ & FIFO"
+req = "req-fc-011"
+priority = "High"
+type = "Positive"
+tags = ["P8", "P9"]
+pre = "มีพอยท์หมดอายุ"
+data = ""
+steps = [
+  "backdate ให้ M3 มีแต้มหมดอายุ 50 จาก 150",
+  "{{CHK_LIFF}}",
+  "{{POS_LOGIN}} ค้นหา M3",
+  "{{CHK_CMS}}",
+  "รายงาน \"สมาชิกและแต้มคงเหลือ\"",
+]
+expected = "ตรงกันทั้ง 4 ที่"
+
+[[tc]]
+id = "TC-EXP-006"
+module = "8. หมดอายุ & FIFO"
+req = "req-fc-011"
+priority = "Medium"
+type = "Reliability"
+tags = ["P9", "P10"]
+pre = ""
+data = ""
+steps = [
+  "ขอ Dev รัน cron snapshot หมดอายุ 2 ครั้งติดกัน",
+  "{{CHK_DB}}",
+]
+expected = "ไม่ตัดซ้ำ"
+
+[[tc]]
+id = "TC-EXP-007"
+module = "8. หมดอายุ & FIFO"
+req = "req-fc-011"
+priority = "Medium"
+type = "Boundary"
+tags = ["P9"]
+pre = ""
+data = "ได้พอยท์ 23:59 และ 00:01 (เวลาไทย)"
+steps = [
+  "backdate ตามเวลา",
+  "ดูวันหมดอายุ",
+]
+expected = "คิดตามเวลาไทย (Asia/Bangkok) ไม่เลื่อนวันจาก UTC"
+
+[[tc]]
+id = "TC-EXP-008"
+module = "8. หมดอายุ & FIFO"
+req = "live-02"
+priority = "High"
+type = "Positive"
+tags = ["P9"]
+pre = "รูปแบบ = ไม่หมดอายุ, Dev backdate ได้"
+data = "แต้มที่ได้เมื่อ 3 ปีก่อน"
+steps = [
+  "backdate ตาม Test Data",
+  "{{CHK_LIFF}}",
+  "ขอ Dev รัน cron หมดอายุ",
+]
+expected = "แต้มยังอยู่ครบ ไม่มี EXPIRE"
+
+[[tc]]
+id = "TC-EXP-009"
+module = "8. หมดอายุ & FIFO"
+req = "live-02"
+priority = "High"
+type = "Positive"
+tags = ["P9", "P14"]
+pre = "แต้มสะสมช่วงไม่หมดอายุ (backdate 2 ปี)"
+data = "ไม่หมดอายุ → 12 เดือน"
+steps = [
+  "{{NAV_EARN}} → เปลี่ยนรูปแบบตาม Test Data → บันทึก",
+  "{{CHK_LIFF}} + ดูวันหมดอายุ",
+]
+expected = "แต้มเก่าหมดทันที หรือเริ่มนับจากวันเปลี่ยน — ตาม policy"
+notes = "OI-9"
+
+[[tc]]
+id = "TC-EXP-010"
+module = "8. หมดอายุ & FIFO"
+req = "live-02"
+priority = "Medium"
+type = "Boundary"
+tags = ["P9"]
+pre = "อายุแต้ม 1 เดือน"
+data = "ได้แต้ม 31/01, 30/03"
+steps = [
+  "backdate ตาม Test Data",
+  "ดูวันหมดอายุ",
+]
+expected = "31/01 + 1 เดือน = 28/29 ก.พ. (หรือ 03/03); 30/03 → 30/04 ตรงนิยามที่ยืนยัน"
+notes = "OI-10"
+
+[[tc]]
+id = "TC-EXP-011"
+module = "8. หมดอายุ & FIFO"
+req = "req-fc-011, req-fc-015"
+priority = "High"
+type = "Boundary"
+tags = ["P9"]
+pre = "มี 100 แต้มหมดวันนี้"
+data = ""
+steps = [
+  "23:55 แลกคูปอง 100 ใน LIFF",
+  "อีกคน: 00:05 ลองแลก",
+]
+expected = "ก่อนเที่ยงคืนแลกได้; หลังเที่ยงคืนแต้มหาย แลกไม่ได้"
+notes = "ต้องรันกลางดึก/ขอ Dev ปรับเวลา"
+
+[[tc]]
+id = "TC-EXP-012"
+module = "8. หมดอายุ & FIFO"
+req = "req-fc-011, req-fc-015"
+priority = "Medium"
+type = "Boundary"
+tags = ["P9", "P10"]
+pre = "มีแต้มจะหมดใน 2 นาที (backdate)"
+data = ""
+steps = [
+  "เปิดหน้า pop-up ยืนยันแลกค้างไว้",
+  "รอข้ามเวลาหมดอายุ",
+  "กดยืนยัน",
+]
+expected = "server ตรวจยอดใหม่ ปฏิเสธพร้อมข้อความ ไม่ติดลบ"
+
+[[tc]]
+id = "TC-EXP-013"
+module = "8. หมดอายุ & FIFO"
+req = "req-fc-011, req-fc-015"
+priority = "High"
+type = "Positive"
+tags = ["P5", "P9"]
+pre = "แต้มของสมาชิกเพิ่งหมด"
+data = ""
+steps = [
+  "{{POS_LOGIN}}",
+  "ช่อง \"ค้นหาลูกค้าสมาชิก (ctrl + M)\" พิมพ์เบอร์ของ M3 → Enter → ใน modal กด \"เลือก\" → ตรวจ panel: รหัสสมาชิก / ชื่อสมาชิก / จำนวนคูปองที่มี / แต้มสะสมที่มี",
+  "เปิดแลกพอยท์ลงบิล",
+]
+expected = "POS แสดงยอดหลังหักหมดอายุ แลกเกินยอดไม่ได้"
+
+[[tc]]
+id = "TC-EXP-014"
+module = "8. หมดอายุ & FIFO"
+req = "req-fc-013, req-fc-019"
+priority = "Medium"
+type = "Positive"
+tags = ["P9"]
+pre = "ก้อน A20, B30; แลก 40 (A20+B20); บิลของ B ถูก void"
+data = ""
+steps = [
+  "Void บิลที่ให้ก้อน B",
+  "query allocations / ledger",
+]
+expected = "หักตาม policy (VOID ใหม่) ไม่แก้ allocation เดิมแบบทำลายประวัติ"
+notes = "OI-7"
+
+[[tc]]
+id = "TC-CPT-001"
+module = "9. ต้นแบบคูปอง (crm-cms)"
+req = "req-fc-014"
+priority = "High"
+type = "Positive"
+tags = ["P6"]
+pre = ""
+data = "ชื่อ (TH) \"QA ลด 50\", เลขอ้างอิงคูปอง QA-CPN-50, ประเภทส่วนลด = ส่วนลดเงินสด (บาท), มูลค่า 50, เปิดใช้งาน"
+steps = [
+  "{{NAV_COUPON}}",
+  "กรอกตาม Test Data (อายุคูปองใช้ค่าเริ่มต้น 3 เดือน)",
+  "\"บันทึก\"",
+  "{{NAV_COUPONS}} ค้นหาชื่อ",
+]
+expected = [
+  "อยู่ในตาราง สถานะใช้งาน",
+  "ยังไม่แสดงในแท็บ \"แลกพอยท์\" ของ LIFF จนกว่าผูกแคมเปญ (TC-RDM-014)",
+]
+notes = "คูปองไม่มีช่องพอยท์ (F6)"
+
+[[tc]]
+id = "TC-CPT-002"
+module = "9. ต้นแบบคูปอง (crm-cms)"
+req = "req-fc-014"
+priority = "High"
+type = "Positive"
+tags = ["P6"]
+pre = ""
+data = "ประเภทส่วนลด = ส่วนลดเปอร์เซ็นต์ (%), มูลค่า 10"
+steps = [
+  "{{NAV_COUPON}}",
+  "กรอกตาม Test Data → บันทึก",
+]
+expected = "สร้างสำเร็จ แสดงเป็น % ในตาราง/LIFF"
+
+[[tc]]
+id = "TC-CPT-003"
+module = "9. ต้นแบบคูปอง (crm-cms)"
+req = "req-fc-014, req-fc-018"
+priority = "High"
+type = "Positive"
+tags = ["P6"]
+pre = "สินค้า 2 รายการมีสต๊อก"
+data = "ประเภทส่วนลด = ของแถม"
+steps = [
+  "{{NAV_COUPON}}",
+  "ประเภทส่วนลด \"ของแถม\" → ระบุสินค้า/หน่วย/จำนวน (ถ้ามี) → บันทึก",
+]
+expected = "บันทึกครบ; หน่วยเลือกได้เฉพาะของสินค้านั้น"
+notes = "ยังไม่เห็นช่องเลือกสินค้า (OI-D3)"
+
+[[tc]]
+id = "TC-CPT-004"
+module = "9. ต้นแบบคูปอง (crm-cms)"
+req = "req-fc-014"
+priority = "High"
+type = "Negative"
+tags = ["P6"]
+pre = ""
+data = "มูลค่า % = 0 / 101 / -5 / 10.5; บาท = 0 / -1 / abc; ชื่อ (TH) ว่าง"
+steps = [
+  "{{NAV_COUPON}}",
+  "กรอกทีละค่า → บันทึก",
+]
+expected = "validation ไม่บันทึก (10.5% ตามที่กำหนด)"
+
+[[tc]]
+id = "TC-CPT-005"
+module = "9. ต้นแบบคูปอง (crm-cms)"
+req = "req-fc-018"
+priority = "Medium"
+type = "Negative"
+tags = ["P6"]
+pre = ""
+data = "ของแถมไม่ระบุสินค้า / จำนวน 0"
+steps = [
+  "{{NAV_COUPON}}",
+  "สร้างคูปองของแถมตาม Test Data",
+]
+expected = "validation ไม่บันทึก"
+notes = "OI-D3"
+
+[[tc]]
+id = "TC-CPT-006"
+module = "9. ต้นแบบคูปอง (crm-cms)"
+req = "req-fc-014"
+priority = "Medium"
+type = "Negative"
+tags = ["P6"]
+pre = "มีคูปอง QA-CPN-50"
+data = "เลขอ้างอิงซ้ำ / ว่าง / ตัวเล็ก qa-cpn-50"
+steps = [
+  "{{NAV_COUPON}}",
+  "ใช้เลขอ้างอิงตาม Test Data → บันทึก",
+]
+expected = "ปฏิเสธเลขซ้ำ (รวมต่างตัวพิมพ์ตามที่กำหนด); ว่างได้หรือไม่ตามที่ยืนยัน"
+
+[[tc]]
+id = "TC-CPT-007"
+module = "9. ต้นแบบคูปอง (crm-cms)"
+req = "req-fc-014"
+priority = "High"
+type = "Positive"
+tags = ["P6", "P14"]
+pre = "M3 แลกคูปอง QA ลด 50 แล้ว"
+data = "มูลค่า 50 → 80"
+steps = [
+  "{{NAV_COUPONS}} → แก้คูปอง → บันทึก",
+  "M3 ดูคูปองที่ถืออยู่",
+  "M4 แลกใบใหม่",
+  "ใช้ทั้งสองใบที่ POS",
+]
+expected = "ใบเก่าลด 50 ใบใหม่ลด 80"
+
+[[tc]]
+id = "TC-CPT-008"
+module = "9. ต้นแบบคูปอง (crm-cms)"
+req = "req-fc-014"
+priority = "High"
+type = "Positive"
+tags = ["P6", "P14"]
+pre = "M3 ถือคูปองพร้อมใช้"
+data = ""
+steps = [
+  "{{NAV_COUPONS}} → เอาติ๊ก \"เปิดใช้งาน\" ออก (หรือลบ)",
+  "LIFF \"แลกพอยท์\" และ \"คูปอง\"",
+  "POS สแกนใบที่ M3 ถือ",
+]
+expected = "หายจากหน้าแลก; ใบที่ถืออยู่เป็นไปตาม policy"
+notes = "OI-8"
+
+[[tc]]
+id = "TC-CPT-009"
+module = "9. ต้นแบบคูปอง (crm-cms)"
+req = "req-fc-027"
+priority = "Medium"
+type = "Positive"
+tags = ["P6"]
+pre = ""
+data = ""
+steps = [
+  "สร้าง แก้ ปิด คูปอง",
+  "ดู audit",
+]
+expected = "มี log ครบ 3 action"
+
+[[tc]]
+id = "TC-CPT-010"
+module = "9. ต้นแบบคูปอง (crm-cms)"
+req = "req-fc-014"
+priority = "High"
+type = "Boundary"
+tags = ["P6", "P9"]
+pre = ""
+data = "\"ระบุจำนวนวัน\": (เดือน 0, วัน 1) / (3, 0) / (0, 0) / ติดลบ"
+steps = [
+  "{{NAV_COUPON}}",
+  "ตั้งอายุคูปองตาม Test Data → บันทึก",
+  "แลกแล้วดูวันหมดอายุใน LIFF",
+]
+expected = "(0,0)/ติดลบ ไม่ผ่าน; วันหมดอายุ = วันที่แลก + อายุ"
+
+[[tc]]
+id = "TC-CPT-011"
+module = "9. ต้นแบบคูปอง (crm-cms)"
+req = "req-fc-042"
+priority = "Low"
+type = "Review"
+tags = ["P6"]
+pre = "สิทธิ์อ่าน DB"
+data = ""
+steps = [
+  "สร้างคูปอง QA 1 ใบ",
+  "query ตาราง coupons หาแถวใหม่ (owner = company 1469)",
+  "ตรวจว่าไม่มีตารางคูปองใหม่ซ้ำซ้อน",
+]
+expected = "ไม่สร้างตารางซ้ำซ้อน"
+
+[[tc]]
+id = "TC-CPT-012"
+module = "9. ต้นแบบคูปอง (crm-cms)"
+req = "req-fc-014"
+priority = "High"
+type = "Boundary"
+tags = ["P6", "P9"]
+pre = ""
+data = "\"ระบุวันที่\" = เมื่อวาน / วันนี้ / พรุ่งนี้"
+steps = [
+  "{{NAV_COUPON}}",
+  "อายุคูปอง → \"ระบุวันที่\" → บันทึก",
+  "แลกและใช้คูปองในวันที่หมด 23:59 / 00:01",
+]
+expected = "วันที่ผ่านมาแล้วไม่ผ่าน; ใช้ได้ถึงสิ้นวันที่ระบุ (เวลาไทย)"
+
+[[tc]]
+id = "TC-CPT-013"
+module = "9. ต้นแบบคูปอง (crm-cms)"
+req = "req-fc-014"
+priority = "Low"
+type = "Positive"
+tags = ["P6"]
+pre = "มีคูปองหลายใบ หลายหมวด"
+data = "ลำดับการแสดง 1/2/3; หมวดหมู่ของคูปอง"
+steps = [
+  "{{NAV_COUPON}} ตั้งลำดับและหมวด",
+  "LIFF \"แลกพอยท์\"",
+]
+expected = "เรียงตามลำดับ; กรองหมวดถูก"
+
+[[tc]]
+id = "TC-CPT-014"
+module = "9. ต้นแบบคูปอง (crm-cms)"
+req = "req-fc-014"
+priority = "Medium"
+type = "Positive"
+tags = ["P6"]
+pre = ""
+data = "รายละเอียด/เงื่อนไข 1,000 ตัวอักษร + ขึ้นบรรทัด + รูปคูปอง"
+steps = [
+  "{{NAV_COUPON}}",
+  "กรอก/อัปโหลดตาม Test Data → บันทึก",
+  "เปิดคูปองใน LIFF",
+]
+expected = "แสดงครบ ไม่ล้น รูปไม่แตก"
+
+[[tc]]
+id = "TC-CPT-015"
+module = "9. ต้นแบบคูปอง (crm-cms)"
+req = "req-fc-014"
+priority = "Medium"
+type = "Positive"
+tags = ["P6"]
+pre = "มีคูปองใช้งาน/ไม่ใช้งาน"
+data = ""
+steps = [
+  "{{NAV_COUPONS}}",
+  "เลือกสถานะ ใช้งาน → ตรวจผล",
+  "เลือก ไม่ใช้งาน → ตรวจผล",
+  "พิมพ์ชื่อบางส่วนใน \"ค้นหาชื่อคูปอง\"",
+  "ล้างตัวกรอง",
+]
+expected = "ผลกรอง/ค้นหาถูก"
+
+[[tc]]
+id = "TC-CPT-016"
+module = "9. ต้นแบบคูปอง (crm-cms)"
+req = "req-fc-014, live-03"
+priority = "Medium"
+type = "Positive"
+tags = ["P6", "P14"]
+pre = "M3 (Silver) ถือคูปองที่ตั้งสำหรับ Silver"
+data = "เอา Silver ออกจากสำหรับระดับ"
+steps = [
+  "{{NAV_COUPONS}} → แก้สำหรับระดับ → บันทึก",
+  "M3 ดูคูปองที่ถือ + ใช้ที่ POS",
+]
+expected = "ใบที่ถืออยู่ใช้ได้/ไม่ได้ตาม policy; หน้าแลกไม่แสดงให้ Silver"
+notes = "OI-8"
+
+[[tc]]
+id = "TC-CPT-017"
+module = "9. ต้นแบบคูปอง (crm-cms)"
+req = "req-fc-014"
+priority = "Low"
+type = "Negative"
+tags = ["P6"]
+pre = ""
+data = "ชื่อ (TH) ซ้ำกับคูปองเดิม"
+steps = [
+  "{{NAV_COUPON}}",
+  "สร้างตาม Test Data",
+]
+expected = "อนุญาตหรือเตือน (บันทึกพฤติกรรม) ลูกค้าแยกได้จากเลขอ้างอิง/รายละเอียด"
+
+[[tc]]
+id = "TC-CPT-018"
+module = "9. ต้นแบบคูปอง (crm-cms)"
+req = "req-fc-014, req-fc-017"
+priority = "Medium"
+type = "Boundary"
+tags = ["P6"]
+pre = ""
+data = "% = 100 กับบิล 300"
+steps = [
+  "{{NAV_COUPON}} สร้าง 100%",
+  "แลกแล้วใช้ที่ POS",
+]
+expected = "บิล 0 ไม่ติดลบ; แต้มจากบิลนี้ = 0"
+
+[[tc]]
+id = "TC-CPT-019"
+module = "9. ต้นแบบคูปอง (crm-cms)"
+req = "req-fc-014"
+priority = "Medium"
+type = "Negative"
+tags = ["P6", "P11"]
+pre = ""
+data = "รูปคูปอง 15MB / PDF / SVG"
+steps = [
+  "{{NAV_COUPON}}",
+  "อัปโหลดทีละไฟล์",
+]
+expected = "ปฏิเสธพร้อมข้อความ"
+
+[[tc]]
+id = "TC-CPT-020"
+module = "9. ต้นแบบคูปอง (crm-cms)"
+req = "req-fc-014"
+priority = "Low"
+type = "Reliability"
+tags = ["P6", "P10"]
+pre = "ผู้จัดการ 2 คนเปิดคูปองเดียวกัน"
+data = ""
+steps = [
+  "คนที่ 1 แก้มูลค่า → บันทึก",
+  "คนที่ 2 (หน้าเก่า) แก้ชื่อ → บันทึก",
+]
+expected = "ไม่ทับค่ากันเงียบ ๆ"
+
+[[tc]]
+id = "TC-RDM-001"
+module = "10. แลกพอยท์"
+req = "req-fc-015, req-fc-013"
+priority = "High"
+type = "E2E"
+tags = ["P1", "P5"]
+pre = "M3 มี 150 แต้ม; แคมเปญ QA แลก 100 (TC-RDM-014)"
+data = ""
+steps = [
+  "{{OPEN_LIFF}}",
+  "แท็บ \"แลกพอยท์\" → เลือกแคมเปญ",
+  "อ่านรายละเอียด → กดแลก → ยืนยันใน pop-up",
+  "แท็บ \"คูปอง\"",
+  "{{CHK_CMS}}",
+  "{{CHK_DB}}",
+]
+expected = [
+  "pop-up แสดงแต้มที่ใช้ 100 และคงเหลือ 50",
+  "ได้คูปองใน \"คูปอง\" (พร้อมใช้) มีวันหมดอายุ",
+  "ledger REDEEM -100; crm-cms ตรง",
+]
+
+[[tc]]
+id = "TC-RDM-002"
+module = "10. แลกพอยท์"
+req = "req-fc-015"
+priority = "High"
+type = "Negative"
+tags = ["P1", "P5"]
+pre = "มี 99 แต้ม"
+data = "แคมเปญ 100"
+steps = [
+  "{{OPEN_LIFF}}",
+  "แท็บ \"แลกพอยท์\" → เลือกแคมเปญ",
+]
+expected = "ปุ่มแลก disabled หรือแจ้งแต้มไม่พอ ไม่หัก"
+
+[[tc]]
+id = "TC-RDM-003"
+module = "10. แลกพอยท์"
+req = "req-fc-015"
+priority = "High"
+type = "Boundary"
+tags = ["P1", "P5"]
+pre = "มี 100 แต้ม"
+data = "แคมเปญ 100"
+steps = [
+  "{{OPEN_LIFF}}",
+  "แท็บ \"แลกพอยท์\" → เลือกแคมเปญ",
+  "อ่านรายละเอียด → กดแลก → ยืนยันใน pop-up",
+]
+expected = "สำเร็จ เหลือ 0"
+
+[[tc]]
+id = "TC-RDM-004"
+module = "10. แลกพอยท์"
+req = "req-fc-015"
+priority = "High"
+type = "Negative"
+tags = ["P1", "P5"]
+pre = "M5 แต้มติดลบ"
+data = ""
+steps = [
+  "{{OPEN_LIFF}}",
+  "แท็บ \"แลกพอยท์\" → เลือกแคมเปญ",
+]
+expected = "ปฏิเสธ"
+
+[[tc]]
+id = "TC-RDM-005"
+module = "10. แลกพอยท์"
+req = "req-fc-015"
+priority = "High"
+type = "Reliability"
+tags = ["P1", "P5", "P10"]
+pre = "มี 100 แต้ม"
+data = "ยิง redeem พร้อมกัน 2 request"
+steps = [
+  "กดยืนยันรัว ๆ / ยิง API พร้อมกัน",
+  "{{CHK_DB}}",
+]
+expected = "สำเร็จ 1 ใบ แต้มไม่ติดลบ"
+
+[[tc]]
+id = "TC-RDM-006"
+module = "10. แลกพอยท์"
+req = "req-nfc-012"
+priority = "High"
+type = "Security"
+tags = ["P1", "P5", "P11"]
+pre = ""
+data = "แลก 50 ใบ (ร้าน A)"
+steps = [
+  "แลกคูปองหลายใบ (หลายบัญชี/ปรับแต้มช่วย)",
+  "เก็บรหัสทั้งหมด วิเคราะห์รูปแบบ",
+]
+expected = "ไม่ซ้ำ ไม่เรียงลำดับ เดาไม่ได้"
+notes = "OI-D2"
+
+[[tc]]
+id = "TC-RDM-007"
+module = "10. แลกพอยท์"
+req = "req-fc-016"
+priority = "Medium"
+type = "Positive"
+tags = ["P1", "P5"]
+pre = "มีคูปองพร้อมใช้/ใช้แล้ว/หมดอายุ"
+data = ""
+steps = [
+  "{{OPEN_LIFF}}",
+  "แท็บ \"คูปอง\" สลับสถานะ",
+]
+expected = "แต่ละสถานะแสดงถูก; ไม่มีคูปองแสดง empty state"
+
+[[tc]]
+id = "TC-RDM-008"
+module = "10. แลกพอยท์"
+req = "req-fc-016"
+priority = "High"
+type = "Positive"
+tags = ["P1", "P5"]
+pre = "มีคูปองพร้อมใช้"
+data = ""
+steps = [
+  "แท็บ \"คูปอง\" → เปิดคูปอง → QR/Barcode",
+  "สแกนทั้งสองแบบ",
+]
+expected = "QR = Barcode = รหัสที่แสดง; เครื่องสแกนหน้าร้านอ่านได้"
+
+[[tc]]
+id = "TC-RDM-009"
+module = "10. แลกพอยท์"
+req = "req-fc-015"
+priority = "Low"
+type = "Usability"
+tags = ["P1", "P5"]
+pre = "มีคูปองหลายหมวด"
+data = ""
+steps = [
+  "{{OPEN_LIFF}}",
+  "\"แลกพอยท์\" กรองตามหมวด",
+]
+expected = "กรองถูก จำนวนถูก"
+
+[[tc]]
+id = "TC-RDM-010"
+module = "10. แลกพอยท์"
+req = "req-fc-015, req-fc-013"
+priority = "High"
+type = "E2E"
+tags = ["P1", "P3", "P5"]
+pre = "M6 ไม่มี LINE มี 150 แต้ม"
+data = ""
+steps = [
+  "{{POS_LOGIN}}",
+  "ช่อง \"ค้นหาลูกค้าสมาชิก (ctrl + M)\" พิมพ์เบอร์ของ M6 → Enter → ใน modal กด \"เลือก\" → ตรวจ panel: รหัสสมาชิก / ชื่อสมาชิก / จำนวนคูปองที่มี / แต้มสะสมที่มี",
+  "เปิดเมนูแลกพอยท์ POS-CRM → เลือกแคมเปญ → แลกลงบิลนี้",
+  "สแกน/ค้นหาสินค้า ยอด 300 ใส่ตะกร้า",
+  "{{POS_PAY}}",
+  "{{CHK_CMS}}",
+]
+expected = [
+  "หักแต้ม FIFO",
+  "ส่วนลดเข้าบิลทันที",
+  "ใบเสร็จแสดงรายการแลก",
+]
+notes = "ยืนยัน label POS (OI-18)"
+
+[[tc]]
+id = "TC-RDM-011"
+module = "10. แลกพอยท์"
+req = "req-fc-018"
+priority = "High"
+type = "Negative"
+tags = ["P1", "P5"]
+pre = "คูปองของแถม สต๊อกสาขา 0"
+data = ""
+steps = [
+  "{{POS_LOGIN}}",
+  "ช่อง \"ค้นหาลูกค้าสมาชิก (ctrl + M)\" พิมพ์เบอร์ของ M3 → Enter → ใน modal กด \"เลือก\" → ตรวจ panel: รหัสสมาชิก / ชื่อสมาชิก / จำนวนคูปองที่มี / แต้มสะสมที่มี",
+  "แลกคูปองของแถมลงบิล",
+]
+expected = "แจ้งสต๊อกไม่พอ ไม่หักแต้ม"
+
+[[tc]]
+id = "TC-RDM-012"
+module = "10. แลกพอยท์"
+req = "req-fc-019"
+priority = "High"
+type = "Positive"
+tags = ["P1", "P5"]
+pre = "แลกลงบิลที่ POS แล้ว"
+data = ""
+steps = [
+  "ยกเลิก/คืนบิลนั้น",
+  "{{CHK_CMS}}",
+]
+expected = "แต้ม/คูปองคืนตาม policy"
+notes = "OI-7"
+
+[[tc]]
+id = "TC-RDM-013"
+module = "10. แลกพอยท์"
+req = "req-fc-013"
+priority = "Medium"
+type = "Reliability"
+tags = ["P1", "P5", "P10"]
+pre = "มี 100 แต้ม"
+data = ""
+steps = [
+  "เตรียม M3 มี 100 แต้ม",
+  "ผู้ทดสอบ 1 เปิด pop-up แลกใน LIFF ค้างไว้",
+  "ผู้ทดสอบ 2 เปิดแลกลงบิลที่ POS ค้างไว้",
+  "นับ 3-2-1 กดยืนยันพร้อมกัน",
+  "{{CHK_DB}}",
+]
+expected = "สำเร็จ 1 รายการ แต้มไม่ติดลบ"
+
+[[tc]]
+id = "TC-RDM-014"
+module = "10. แลกพอยท์"
+req = "live-06, req-fc-015"
+priority = "High"
+type = "Positive"
+tags = ["P1", "P5"]
+pre = "มีคูปอง QA ลด 50 (TC-CPT-001)"
+data = "ชื่อ (TH) \"QA แลก 100\", เลขอ้างอิงแคมเปญ QA-RDM-100, ประเภท = แลกพอยท์เป็นคูปอง, คูปองที่จะได้รับ = QA ลด 50, จำนวนพอยท์ที่ใช้ 100, เปิดใช้งาน"
+steps = [
+  "{{NAV_CAMPAIGN}}",
+  "กรอกตาม Test Data → บันทึก",
+  "{{OPEN_LIFF}} → \"แลกพอยท์\"",
+]
+expected = [
+  "แคมเปญอยู่ในตาราง",
+  "LIFF แสดงแคมเปญพร้อม 100 พอยท์ รูป/ชื่อ/เงื่อนไขถูก",
+]
+notes = "F6 — ก่อน TC-RDM-001"
+
+[[tc]]
+id = "TC-RDM-015"
+module = "10. แลกพอยท์"
+req = "live-06"
+priority = "High"
+type = "Positive"
+tags = ["P1", "P5"]
+pre = "M3 มี 200 แต้ม"
+data = "ประเภท = แลกพอยท์เป็นเงินสดหรือส่วนลดสินค้า, 100 พอยท์"
+steps = [
+  "{{NAV_CAMPAIGN}} สร้างตาม Test Data",
+  "แท็บ \"แลกพอยท์\" → เลือกแคมเปญ",
+  "อ่านรายละเอียด → กดแลก → ยืนยันใน pop-up",
+  "ใช้สิทธิ์ที่ POS",
+]
+expected = "หัก 100; ได้สิทธิ์ตามที่ตั้ง ใช้ที่ POS ได้"
+notes = "OI-17"
+
+[[tc]]
+id = "TC-RDM-016"
+module = "10. แลกพอยท์"
+req = "live-06"
+priority = "High"
+type = "Boundary"
+tags = ["P1", "P5"]
+pre = "M3 มี 500 แต้ม"
+data = "จำกัดสิทธิ์ต่อคน = 1"
+steps = [
+  "{{NAV_CAMPAIGN}} ตั้งจำกัดต่อคน",
+  "LIFF แลกครั้งที่ 1 และ 2",
+]
+expected = "ครั้งที่ 1 สำเร็จ; ครั้งที่ 2 ปฏิเสธ ไม่หักแต้ม"
+
+[[tc]]
+id = "TC-RDM-017"
+module = "10. แลกพอยท์"
+req = "live-06"
+priority = "High"
+type = "Boundary"
+tags = ["P1", "P5"]
+pre = "สมาชิก 3 คน มีแต้มพอ"
+data = "จำกัดสิทธิ์ต่อแคมเปญ = 2"
+steps = [
+  "ตั้งจำกัดต่อแคมเปญ",
+  "3 คนแลกตามลำดับ",
+]
+expected = "2 คนแรกสำเร็จ; คนที่ 3 แจ้งสิทธิ์เต็ม/แคมเปญหายจาก LIFF"
+
+[[tc]]
+id = "TC-RDM-018"
+module = "10. แลกพอยท์"
+req = "live-06"
+priority = "High"
+type = "Reliability"
+tags = ["P1", "P5", "P10"]
+pre = "จำกัดต่อแคมเปญ = 1, 2 สมาชิก"
+data = ""
+steps = [
+  "{{NAV_CAMPAIGN}} → จำกัดสิทธิ์ต่อแคมเปญ 1",
+  "M3 และ M4 เปิด pop-up ยืนยันแลกค้างไว้",
+  "กดยืนยันพร้อมกัน",
+  "ดูตัวนับใน crm-cms + ledger",
+]
+expected = "สำเร็จ 1 คน ไม่เกินลิมิต"
+
+[[tc]]
+id = "TC-RDM-019"
+module = "10. แลกพอยท์"
+req = "live-06"
+priority = "High"
+type = "Boundary"
+tags = ["P1", "P5", "P9"]
+pre = ""
+data = "ช่วงเวลา: เริ่มพรุ่งนี้ / สิ้นสุดเมื่อวาน / สิ้นสุดวันนี้ / เริ่ม > สิ้นสุด"
+steps = [
+  "{{NAV_CAMPAIGN}} ตั้งช่วงวันที่ตาม Test Data",
+  "ดู LIFF และแลก",
+]
+expected = "นอกช่วงไม่แสดง/แลกไม่ได้; วันสุดท้ายแลกได้ถึงสิ้นวัน; เริ่ม > สิ้นสุด validation"
+
+[[tc]]
+id = "TC-RDM-020"
+module = "10. แลกพอยท์"
+req = "live-06"
+priority = "Medium"
+type = "Negative"
+tags = ["P1", "P5"]
+pre = ""
+data = "จำนวนพอยท์ที่ใช้ 0 / -1 / ว่าง; จำกัดสิทธิ์ 0 / -1; ไม่เลือกคูปองที่จะได้รับ"
+steps = [
+  "{{NAV_CAMPAIGN}}",
+  "กรอกตาม Test Data → บันทึก",
+]
+expected = "validation ไม่บันทึก; จำกัดสิทธิ์ว่าง = ไม่จำกัด"
+
+[[tc]]
+id = "TC-RDM-021"
+module = "10. แลกพอยท์"
+req = "live-06"
+priority = "Medium"
+type = "Positive"
+tags = ["P1", "P5", "P14"]
+pre = "มีแคมเปญใช้งาน"
+data = ""
+steps = [
+  "เอาติ๊ก \"เปิดใช้งาน\" ของแคมเปญออก",
+  "ดู LIFF",
+  "เปิดลิงก์แคมเปญตรง",
+]
+expected = "หายจาก LIFF; ลิงก์ตรงแจ้งปิด; คูปองที่แลกแล้วยังใช้ได้"
+
+[[tc]]
+id = "TC-RDM-022"
+module = "10. แลกพอยท์"
+req = "live-06"
+priority = "Medium"
+type = "Positive"
+tags = ["P1", "P5"]
+pre = "crm-admin ตั้ง LIFF ID แล้ว"
+data = ""
+steps = [
+  "{{NAV_CAMPAIGN}}",
+  "ดูส่วน QR / ลิงก์แคมเปญ",
+  "สแกน QR ด้วย LINE",
+]
+expected = "แสดง QR/ลิงก์ เปิดตรงไปแคมเปญใน LIFF"
+notes = "Fail ปัจจุบัน \"ยังไม่ได้ตั้งค่า LIFF ของร้าน\" (BUG-B2)"
+
+[[tc]]
+id = "TC-RDM-023"
+module = "10. แลกพอยท์"
+req = "live-06, req-fc-015"
+priority = "Medium"
+type = "Positive"
+tags = ["P1", "P5"]
+pre = "แคมเปญจำกัดต่อคน 3"
+data = ""
+steps = [
+  "แลก 1 ครั้ง",
+  "ดูตัวนับใน LIFF และ crm-cms",
+]
+expected = "ตัวนับสิทธิ์ที่เหลือ/แลกไปแล้วถูกต้อง"
+
+[[tc]]
+id = "TC-RDM-024"
+module = "10. แลกพอยท์"
+req = "live-06"
+priority = "High"
+type = "Reliability"
+tags = ["P1", "P5", "P14"]
+pre = "M3 มี 150 แต้ม; แคมเปญ 100"
+data = "เปลี่ยนเป็น 120 ระหว่างลูกค้าเปิด pop-up"
+steps = [
+  "{{OPEN_LIFF}}",
+  "แท็บ \"แลกพอยท์\" → เลือกแคมเปญ",
+  "เปิด pop-up ยืนยันค้างไว้",
+  "crm-cms แก้จำนวนพอยท์เป็น 120 → บันทึก",
+  "ลูกค้ากดยืนยัน",
+]
+expected = "server ใช้ค่าปัจจุบันและแจ้งลูกค้า (หรือให้ยืนยันใหม่) — ไม่หักไม่ตรงกับที่แสดงโดยไม่บอก"
+
+[[tc]]
+id = "TC-RDM-025"
+module = "10. แลกพอยท์"
+req = "live-06"
+priority = "Medium"
+type = "Reliability"
+tags = ["P1", "P5", "P14"]
+pre = ""
+data = ""
+steps = [
+  "ลูกค้าเปิด pop-up ยืนยันค้าง",
+  "ผู้จัดการปิดแคมเปญ",
+  "ลูกค้ากดยืนยัน",
+]
+expected = "ปฏิเสธพร้อมข้อความ ไม่หักแต้ม"
+
+[[tc]]
+id = "TC-RDM-026"
+module = "10. แลกพอยท์"
+req = "live-06, req-fc-019"
+priority = "Medium"
+type = "Exploratory"
+tags = ["P1", "P5"]
+pre = "M3 แลกคูปองแล้ว (ยังไม่ใช้)"
+data = ""
+steps = [
+  "หาเมนูยกเลิกการแลก/คืนแต้มใน crm-cms",
+  "ถ้ามี: ยกเลิก → ดูแต้ม คูปอง ตัวนับลิมิต",
+]
+expected = "แต้มคืน คูปองถูกยกเลิก ตัวนับลิมิตคืน 1; ถ้าไม่มีเมนู บันทึกเป็นช่องว่างให้ PO"
+
+[[tc]]
+id = "TC-RDM-027"
+module = "10. แลกพอยท์"
+req = "live-06"
+priority = "Medium"
+type = "Usability"
+tags = ["P1", "P5"]
+pre = ""
+data = ""
+steps = [
+  "{{OPEN_LIFF}}",
+  "แท็บ \"แลกพอยท์\" → เลือกแคมเปญ",
+  "อ่านหน้า detail + pop-up",
+]
+expected = "เห็นชื่อ รูป แต้มที่ใช้ แต้มคงเหลือหลังแลก อายุคูปอง เงื่อนไข ก่อนกดยืนยัน"
+
+[[tc]]
+id = "TC-RDM-028"
+module = "10. แลกพอยท์"
+req = "req-fc-024"
+priority = "High"
+type = "Negative"
+tags = ["P1", "P5", "P14"]
+pre = "ปิดระบบสะสมแต้ม"
+data = ""
+steps = [
+  "{{OPEN_LIFF}}",
+  "แท็บ \"แลกพอยท์\" → เลือกแคมเปญ",
+  "อ่านรายละเอียด → กดแลก → ยืนยันใน pop-up",
+]
+expected = "แลกไม่ได้ แจ้งปิดบริการ"
+notes = "คืนค่าตั้งค่าเดิมหลังเทส"
+
+[[tc]]
+id = "TC-RDM-029"
+module = "10. แลกพอยท์"
+req = "live-06, live-03"
+priority = "High"
+type = "Positive"
+tags = ["P1", "P5"]
+pre = "แคมเปญ: เฉพาะ Gold + จำกัดต่อคน 1 + ช่วงวันนี้–พรุ่งนี้"
+data = "M3 Silver / M4 Gold"
+steps = [
+  "M3 เปิด LIFF แลก",
+  "M4 แลก 2 ครั้ง",
+]
+expected = "M3 ไม่เห็น; M4 ครั้งแรกสำเร็จ ครั้งที่ 2 ปฏิเสธ (ทุกเงื่อนไขบังคับพร้อมกัน)"
+
+[[tc]]
+id = "TC-RDM-030"
+module = "10. แลกพอยท์"
+req = "live-06"
+priority = "High"
+type = "E2E"
+tags = ["P1", "P3", "P5"]
+pre = "แคมเปญเงินสด/ส่วนลด 100 แต้ม = ลด 50 บาท"
+data = ""
+steps = [
+  "{{POS_LOGIN}}",
+  "ช่อง \"ค้นหาลูกค้าสมาชิก (ctrl + M)\" พิมพ์เบอร์ของ M6 → Enter → ใน modal กด \"เลือก\" → ตรวจ panel: รหัสสมาชิก / ชื่อสมาชิก / จำนวนคูปองที่มี / แต้มสะสมที่มี",
+  "แลกแคมเปญเงินสดลงบิล",
+  "สแกน/ค้นหาสินค้า ยอด 300 ใส่ตะกร้า",
+  "{{POS_PAY}}",
+  "{{CHK_CMS}}",
+]
+expected = "บิลลด 50; หัก 100 แต้ม FIFO; ใบเสร็จระบุ"
+notes = "OI-17"
+
+[[tc]]
+id = "TC-RDM-031"
+module = "10. แลกพอยท์"
+req = "live-06, req-fc-002"
+priority = "Medium"
+type = "Positive"
+tags = ["P1", "P5"]
+pre = "L3 ยังไม่เป็นสมาชิก"
+data = ""
+steps = [
+  "L3 สแกน QR แคมเปญ",
+  "สมัครสมาชิก",
+  "ดูหน้าที่ไปถึงหลังสมัคร",
+]
+expected = "หลังสมัครพากลับไปแคมเปญเดิม (deep link ไม่หาย)"
+
+[[tc]]
+id = "TC-RDM-032"
+module = "10. แลกพอยท์"
+req = "live-06"
+priority = "Low"
+type = "Usability"
+tags = ["P1", "P5"]
+pre = "แคมเปญสิทธิ์เต็มแล้ว"
+data = ""
+steps = [
+  "ทำให้แคมเปญสิทธิ์เต็ม (TC-RDM-017)",
+  "{{OPEN_LIFF}} ด้วยคนที่ยังไม่ได้แลก",
+  "ดูแคมเปญใน \"แลกพอยท์\"",
+  "{{NAV_CMS}} → \"แลกพอยท์\" ดูตัวนับ",
+]
+expected = "LIFF แสดง \"สิทธิ์เต็ม\" หรือซ่อน สม่ำเสมอ; crm-cms ตัวเลขตรง"
+
+[[tc]]
+id = "TC-USE-001"
+module = "11. ใช้คูปอง (POS / LIFF)"
+req = "req-fc-017"
+priority = "High"
+type = "E2E"
+tags = ["P5"]
+pre = "M3 มีคูปองลด 50 พร้อมใช้"
+data = "บิล 300"
+steps = [
+  "{{POS_LOGIN}}",
+  "ช่อง \"ค้นหาลูกค้าสมาชิก (ctrl + M)\" พิมพ์เบอร์ของ M3 → Enter → ใน modal กด \"เลือก\" → ตรวจ panel: รหัสสมาชิก / ชื่อสมาชิก / จำนวนคูปองที่มี / แต้มสะสมที่มี",
+  "สแกน/ค้นหาสินค้า ยอด 300 ใส่ตะกร้า",
+  "กดปุ่ม \"คูปอง (N) / X คะแนน\" → modal \"Coupon Redeem\" → สแกน/กรอก Coupon Code จาก LIFF → \"Check\" → \"ใช้ Coupon\"",
+  "{{POS_PAY}}",
+  "LIFF แท็บ \"คูปอง\"",
+  "{{CHK_CMS}}",
+]
+expected = [
+  "ลด 50 ยอดจ่าย 250",
+  "คูปองเป็นใช้แล้ว ผูกเลขบิล",
+  "LIFF ย้ายไปแท็บใช้แล้ว",
+  "ใบเสร็จแสดงบรรทัดคูปอง",
+]
+
+[[tc]]
+id = "TC-USE-002"
+module = "11. ใช้คูปอง (POS / LIFF)"
+req = "req-fc-017"
+priority = "High"
+type = "Positive"
+tags = ["P5"]
+pre = "คูปอง 10%"
+data = "บิล 1,000"
+steps = [
+  "{{POS_LOGIN}}",
+  "ช่อง \"ค้นหาลูกค้าสมาชิก (ctrl + M)\" พิมพ์เบอร์ของ M3 → Enter → ใน modal กด \"เลือก\" → ตรวจ panel: รหัสสมาชิก / ชื่อสมาชิก / จำนวนคูปองที่มี / แต้มสะสมที่มี",
+  "สแกน/ค้นหาสินค้า ยอด 300 ใส่ตะกร้า",
+  "กดปุ่ม \"คูปอง (N) / X คะแนน\" → modal \"Coupon Redeem\" → สแกน/กรอก Coupon Code จาก LIFF → \"Check\" → \"ใช้ Coupon\"",
+  "{{POS_PAY}}",
+]
+expected = "ลด 100"
+
+[[tc]]
+id = "TC-USE-003"
+module = "11. ใช้คูปอง (POS / LIFF)"
+req = "req-fc-017"
+priority = "Medium"
+type = "Boundary"
+tags = ["P5"]
+pre = "คูปองลด 50"
+data = "บิล 30"
+steps = [
+  "{{POS_LOGIN}}",
+  "ช่อง \"ค้นหาลูกค้าสมาชิก (ctrl + M)\" พิมพ์เบอร์ของ M3 → Enter → ใน modal กด \"เลือก\" → ตรวจ panel: รหัสสมาชิก / ชื่อสมาชิก / จำนวนคูปองที่มี / แต้มสะสมที่มี",
+  "สแกน/ค้นหาสินค้า ยอด 300 ใส่ตะกร้า",
+  "กดปุ่ม \"คูปอง (N) / X คะแนน\" → modal \"Coupon Redeem\" → สแกน/กรอก Coupon Code จาก LIFF → \"Check\" → \"ใช้ Coupon\"",
+  "{{POS_PAY}}",
+]
+expected = "ยอดไม่ติดลบ (0) หรือไม่ให้ใช้ ตามที่ยืนยัน"
+
+[[tc]]
+id = "TC-USE-004"
+module = "11. ใช้คูปอง (POS / LIFF)"
+req = "req-fc-018"
+priority = "High"
+type = "Positive"
+tags = ["P5"]
+pre = "คูปองของแถม 2 รายการ"
+data = ""
+steps = [
+  "{{POS_LOGIN}}",
+  "ช่อง \"ค้นหาลูกค้าสมาชิก (ctrl + M)\" พิมพ์เบอร์ของ M3 → Enter → ใน modal กด \"เลือก\" → ตรวจ panel: รหัสสมาชิก / ชื่อสมาชิก / จำนวนคูปองที่มี / แต้มสะสมที่มี",
+  "สแกน/ค้นหาสินค้า ยอด 300 ใส่ตะกร้า",
+  "กดปุ่ม \"คูปอง (N) / X คะแนน\" → modal \"Coupon Redeem\" → สแกน/กรอก Coupon Code จาก LIFF → \"Check\" → \"ใช้ Coupon\"",
+  "{{POS_PAY}}",
+  "ตรวจสต๊อกสินค้าแถม",
+]
+expected = "เพิ่มสินค้า+หน่วย+จำนวนตามต้นแบบ ราคา 0; ตัดสต๊อก"
+notes = "OI-D3"
+
+[[tc]]
+id = "TC-USE-005"
+module = "11. ใช้คูปอง (POS / LIFF)"
+req = "req-fc-017"
+priority = "High"
+type = "Negative"
+tags = ["P5"]
+pre = "คูปองใช้แล้ว"
+data = ""
+steps = [
+  "{{POS_LOGIN}}",
+  "สแกนคูปองเดิมซ้ำ",
+]
+expected = "แจ้งว่าใช้แล้ว (เมื่อไหร่/บิลไหน) ไม่ให้ส่วนลด"
+
+[[tc]]
+id = "TC-USE-006"
+module = "11. ใช้คูปอง (POS / LIFF)"
+req = "req-fc-017"
+priority = "High"
+type = "Reliability"
+tags = ["P5", "P10"]
+pre = "คูปองพร้อมใช้ 1 ใบ, POS 2 เครื่อง"
+data = ""
+steps = [
+  "เปิด POS 2 เครื่อง (2 พนักงาน) ผูก M3 คนละบิล",
+  "สแกนคูปองใบเดียวกันทั้งสองเครื่อง",
+  "กดชำระพร้อมกัน",
+  "ดูผลทั้งสองเครื่อง + สถานะคูปองใน DB",
+]
+expected = "สำเร็จ 1 เครื่อง อีกเครื่องแจ้งใช้แล้ว"
+
+[[tc]]
+id = "TC-USE-007"
+module = "11. ใช้คูปอง (POS / LIFF)"
+req = "req-fc-017"
+priority = "High"
+type = "Negative"
+tags = ["P5", "P9"]
+pre = "คูปองหมดอายุ (backdate)"
+data = ""
+steps = [
+  "{{POS_LOGIN}}",
+  "สแกน",
+]
+expected = "ปฏิเสธ แจ้งหมดอายุ"
+
+[[tc]]
+id = "TC-USE-008"
+module = "11. ใช้คูปอง (POS / LIFF)"
+req = "req-nfc-010"
+priority = "High"
+type = "Security"
+tags = ["P5", "P11"]
+pre = "คูปองของร้าน B"
+data = ""
+steps = [
+  "ร้าน B สร้างคูปอง + สมาชิกร้าน B แลก",
+  "{{POS_LOGIN}} (ร้าน A)",
+  "ช่อง \"ค้นหาลูกค้าสมาชิก (ctrl + M)\" พิมพ์เบอร์ของ M3 → Enter → ใน modal กด \"เลือก\" → ตรวจ panel: รหัสสมาชิก / ชื่อสมาชิก / จำนวนคูปองที่มี / แต้มสะสมที่มี",
+  "สแกน/พิมพ์รหัสคูปองร้าน B",
+]
+expected = "ปฏิเสธ ไม่เผยข้อมูลร้าน B"
+
+[[tc]]
+id = "TC-USE-009"
+module = "11. ใช้คูปอง (POS / LIFF)"
+req = "req-fc-017"
+priority = "Medium"
+type = "Negative"
+tags = ["P5"]
+pre = "คูปองของ M3"
+data = "บิลผูก M4 / ไม่ผูกลูกค้า"
+steps = [
+  "{{POS_LOGIN}}",
+  "บิลตาม Test Data → สแกนคูปองของ M3",
+]
+expected = "ตาม policy ที่ยืนยัน (ปฏิเสธ หรือใช้ได้ทุกคน)"
+
+[[tc]]
+id = "TC-USE-010"
+module = "11. ใช้คูปอง (POS / LIFF)"
+req = "req-fc-017"
+priority = "Medium"
+type = "Negative"
+tags = ["P5", "P11"]
+pre = ""
+data = "พิมพ์รหัสเอง / มั่ว / ตัวเล็ก / มีช่องว่าง / SQL ' OR 1=1--"
+steps = [
+  "{{POS_LOGIN}}",
+  "พิมพ์รหัสตาม Test Data",
+]
+expected = "ใช้ได้เฉพาะรหัสจริง error ชัด ไม่ 500"
+
+[[tc]]
+id = "TC-USE-011"
+module = "11. ใช้คูปอง (POS / LIFF)"
+req = "req-fc-017"
+priority = "Medium"
+type = "Positive"
+tags = ["P5"]
+pre = "M3 มีคูปองพร้อมใช้ 2 ใบ ใช้แล้ว 1 ใบ"
+data = ""
+steps = [
+  "{{POS_LOGIN}}",
+  "ช่อง \"ค้นหาลูกค้าสมาชิก (ctrl + M)\" พิมพ์เบอร์ของ M3 → Enter → ใน modal กด \"เลือก\" → ตรวจ panel: รหัสสมาชิก / ชื่อสมาชิก / จำนวนคูปองที่มี / แต้มสะสมที่มี",
+  "เปิดหน้าคูปอง",
+]
+expected = "แสดงเฉพาะ 2 ใบที่พร้อมใช้"
+
+[[tc]]
+id = "TC-USE-012"
+module = "11. ใช้คูปอง (POS / LIFF)"
+req = "req-fc-019"
+priority = "High"
+type = "Positive"
+tags = ["P5"]
+pre = "บิลใช้คูปองแล้ว"
+data = ""
+steps = [
+  "Void บิล",
+  "LIFF \"คูปอง\"",
+]
+expected = "คูปองกลับพร้อมใช้หรือไม่ ตาม policy"
+notes = "OI-7"
+
+[[tc]]
+id = "TC-USE-013"
+module = "11. ใช้คูปอง (POS / LIFF)"
+req = "req-fc-005, live-01"
+priority = "High"
+type = "Positive"
+tags = ["P5"]
+pre = "กติกา 25:1 ปัดลง ยอดสุทธิ"
+data = "บิล 500 ใช้คูปองลด 150"
+steps = [
+  "{{POS_LOGIN}}",
+  "ช่อง \"ค้นหาลูกค้าสมาชิก (ctrl + M)\" พิมพ์เบอร์ของ M3 → Enter → ใน modal กด \"เลือก\" → ตรวจ panel: รหัสสมาชิก / ชื่อสมาชิก / จำนวนคูปองที่มี / แต้มสะสมที่มี",
+  "สแกน/ค้นหาสินค้า ยอด 300 ใส่ตะกร้า",
+  "กดปุ่ม \"คูปอง (N) / X คะแนน\" → modal \"Coupon Redeem\" → สแกน/กรอก Coupon Code จาก LIFF → \"Check\" → \"ใช้ Coupon\"",
+  "{{POS_PAY}}",
+  "{{CHK_MODAL}}",
+]
+expected = "ได้ 14 แต้ม (คิดหลังหักคูปอง)"
+notes = "OI-15"
+
+[[tc]]
+id = "TC-USE-014"
+module = "11. ใช้คูปอง (POS / LIFF)"
+req = "live-07, req-fc-017"
+priority = "High"
+type = "E2E"
+tags = ["P5"]
+pre = "คูปองติ๊ก \"ยืนยันการใช้งานคูปองใน LIFF ได้\", M3 แลกแล้ว"
+data = ""
+steps = [
+  "{{OPEN_LIFF}} → \"คูปอง\" → เปิดคูปอง",
+  "กดใช้คูปอง → ยืนยัน",
+  "POS สแกนรหัสเดียวกัน",
+  "{{CHK_CMS}}",
+]
+expected = [
+  "LIFF เป็นใช้แล้ว มีเวลา",
+  "POS ปฏิเสธเพราะใช้แล้ว",
+  "crm-cms บันทึกการใช้ (ไม่มีเลขบิล)",
+]
+notes = "F7"
+
+[[tc]]
+id = "TC-USE-015"
+module = "11. ใช้คูปอง (POS / LIFF)"
+req = "live-07"
+priority = "High"
+type = "Negative"
+tags = ["P5"]
+pre = "คูปองไม่ติ๊ก \"ยืนยันการใช้งานคูปองใน LIFF ได้\""
+data = ""
+steps = [
+  "{{NAV_COUPON}} → ไม่ติ๊ก \"ยืนยันการใช้งานคูปองใน LIFF ได้\" → ผูกแคมเปญ",
+  "M3 แลกคูปองนั้น",
+  "{{OPEN_LIFF}} → \"คูปอง\" → เปิดคูปอง",
+]
+expected = "ไม่มีปุ่มใช้เอง แสดงเฉพาะ QR/Barcode"
+
+[[tc]]
+id = "TC-USE-016"
+module = "11. ใช้คูปอง (POS / LIFF)"
+req = "live-07"
+priority = "Medium"
+type = "Negative"
+tags = ["P5"]
+pre = "คูปองใช้ใน LIFF ได้"
+data = ""
+steps = [
+  "{{OPEN_LIFF}} → \"คูปอง\" → เปิดคูปองที่ใช้ใน LIFF ได้",
+  "กดใช้คูปอง",
+  "หน้ายืนยัน → กดยกเลิก",
+  "ดูสถานะใน LIFF และ crm-cms",
+]
+expected = "คูปองยังพร้อมใช้"
+
+[[tc]]
+id = "TC-USE-017"
+module = "11. ใช้คูปอง (POS / LIFF)"
+req = "live-07"
+priority = "High"
+type = "Reliability"
+tags = ["P5", "P10"]
+pre = "คูปองใช้ใน LIFF ได้ 1 ใบ"
+data = ""
+steps = [
+  "{{OPEN_LIFF}} → เปิดคูปอง (ผู้ทดสอบ 1)",
+  "{{POS_LOGIN}} → สแกนคูปองเดียวกันค้างไว้ (ผู้ทดสอบ 2)",
+  "กดยืนยันใน LIFF พร้อมชำระที่ POS",
+  "รอบที่ 2: กดยืนยันใน LIFF รัว ๆ 5 ครั้ง",
+  "{{CHK_DB}}",
+]
+expected = "ใช้ได้ครั้งเดียว"
+
+[[tc]]
+id = "TC-USE-018"
+module = "11. ใช้คูปอง (POS / LIFF)"
+req = "live-07"
+priority = "Medium"
+type = "Negative"
+tags = ["P5", "P9"]
+pre = "คูปองใช้ใน LIFF ได้ แต่หมดอายุ"
+data = ""
+steps = [
+  "backdate คูปองที่ใช้ใน LIFF ได้ให้หมดอายุ",
+  "{{OPEN_LIFF}} → \"คูปอง\"",
+  "เปิดแท็บพร้อมใช้ และหมดอายุ",
+  "พยายามกดใช้",
+]
+expected = "อยู่แท็บหมดอายุ กดใช้ไม่ได้"
+
+[[tc]]
+id = "TC-USE-019"
+module = "11. ใช้คูปอง (POS / LIFF)"
+req = "req-fc-017"
+priority = "High"
+type = "Positive"
+tags = ["P5"]
+pre = "M3 มีคูปองลด 50 สองใบ"
+data = "บิล 500"
+steps = [
+  "{{POS_LOGIN}}",
+  "ช่อง \"ค้นหาลูกค้าสมาชิก (ctrl + M)\" พิมพ์เบอร์ของ M3 → Enter → ใน modal กด \"เลือก\" → ตรวจ panel: รหัสสมาชิก / ชื่อสมาชิก / จำนวนคูปองที่มี / แต้มสะสมที่มี",
+  "สแกน/ค้นหาสินค้า ยอด 300 ใส่ตะกร้า",
+  "กดปุ่ม \"คูปอง (N) / X คะแนน\" → modal \"Coupon Redeem\" → สแกน/กรอก Coupon Code จาก LIFF → \"Check\" → \"ใช้ Coupon\"",
+  "ใช้คูปองใบที่ 2 ในบิลเดียวกัน",
+]
+expected = "อนุญาต/ปฏิเสธ stacking ตาม policy; ยอดถูก"
+notes = "OI-20"
+
+[[tc]]
+id = "TC-USE-020"
+module = "11. ใช้คูปอง (POS / LIFF)"
+req = "req-fc-017, req-nfc-003"
+priority = "High"
+type = "Compatibility"
+tags = ["P5", "P13"]
+pre = "คูปอง POS-CRM + คูปอง HATO/MaxMe/โปรร้าน"
+data = "บิล 500"
+steps = [
+  "{{POS_LOGIN}}",
+  "ช่อง \"ค้นหาลูกค้าสมาชิก (ctrl + M)\" พิมพ์เบอร์ของ M3 → Enter → ใน modal กด \"เลือก\" → ตรวจ panel: รหัสสมาชิก / ชื่อสมาชิก / จำนวนคูปองที่มี / แต้มสะสมที่มี",
+  "สแกน/ค้นหาสินค้า ยอด 300 ใส่ตะกร้า",
+  "กดปุ่ม \"คูปอง (N) / X คะแนน\" → modal \"Coupon Redeem\" → สแกน/กรอก Coupon Code จาก LIFF → \"Check\" → \"ใช้ Coupon\"",
+  "ใช้คูปองระบบเดิมในบิลเดียวกัน",
+  "{{POS_PAY}}",
+]
+expected = "ใช้ร่วมได้ตาม policy; ส่วนลดรวมถูก; คูปองระบบเดิมทำงานปกติ"
+notes = "OI-20"
+
+[[tc]]
+id = "TC-USE-021"
+module = "11. ใช้คูปอง (POS / LIFF)"
+req = "req-fc-017"
+priority = "High"
+type = "Positive"
+tags = ["P5", "P10"]
+pre = "M3 มีคูปองพร้อมใช้"
+data = ""
+steps = [
+  "{{POS_LOGIN}}",
+  "ช่อง \"ค้นหาลูกค้าสมาชิก (ctrl + M)\" พิมพ์เบอร์ของ M3 → Enter → ใน modal กด \"เลือก\" → ตรวจ panel: รหัสสมาชิก / ชื่อสมาชิก / จำนวนคูปองที่มี / แต้มสะสมที่มี",
+  "สแกน/ค้นหาสินค้า ยอด 300 ใส่ตะกร้า",
+  "กดปุ่ม \"คูปอง (N) / X คะแนน\" → modal \"Coupon Redeem\" → สแกน/กรอก Coupon Code จาก LIFF → \"Check\" → \"ใช้ Coupon\"",
+  "ลบคูปองออกจากบิล / พักบิล / ยกเลิกบิลก่อนชำระ",
+  "LIFF \"คูปอง\"",
+]
+expected = "คูปองยังพร้อมใช้ (ไม่ถูกล็อกค้าง)"
+
+[[tc]]
+id = "TC-USE-022"
+module = "11. ใช้คูปอง (POS / LIFF)"
+req = "req-fc-018"
+priority = "Medium"
+type = "Positive"
+tags = ["P5"]
+pre = "คูปองของแถม"
+data = ""
+steps = [
+  "{{POS_LOGIN}}",
+  "ช่อง \"ค้นหาลูกค้าสมาชิก (ctrl + M)\" พิมพ์เบอร์ของ M3 → Enter → ใน modal กด \"เลือก\" → ตรวจ panel: รหัสสมาชิก / ชื่อสมาชิก / จำนวนคูปองที่มี / แต้มสะสมที่มี",
+  "สแกน/ค้นหาสินค้า ยอด 300 ใส่ตะกร้า",
+  "กดปุ่ม \"คูปอง (N) / X คะแนน\" → modal \"Coupon Redeem\" → สแกน/กรอก Coupon Code จาก LIFF → \"Check\" → \"ใช้ Coupon\"",
+  "{{POS_PAY}}",
+  "ดูใบเสร็จ + แต้มที่ได้",
+]
+expected = "ของแถมราคา 0 บนใบเสร็จ ไม่นับเป็นฐานแต้ม"
+
+[[tc]]
+id = "TC-USE-023"
+module = "11. ใช้คูปอง (POS / LIFF)"
+req = "req-fc-017"
+priority = "Medium"
+type = "Positive"
+tags = ["P5"]
+pre = "คูปองแลกที่สาขา 1"
+data = ""
+steps = [
+  "M3 แลกคูปองขณะอยู่ที่สาขา 1",
+  "Login POS สาขา 2 ด้วยพนักงานขาย",
+  "ช่อง \"ค้นหาลูกค้าสมาชิก (ctrl + M)\" พิมพ์เบอร์ของ M3 → Enter → ใน modal กด \"เลือก\" → ตรวจ panel: รหัสสมาชิก / ชื่อสมาชิก / จำนวนคูปองที่มี / แต้มสะสมที่มี",
+  "สแกนคูปอง → ชำระ",
+  "รายงาน \"การใช้คูปอง\" ดูสาขา",
+]
+expected = "ใช้ได้; รายงานระบุสาขาที่ใช้"
+
+[[tc]]
+id = "TC-USE-024"
+module = "11. ใช้คูปอง (POS / LIFF)"
+req = "req-fc-016, req-fc-017"
+priority = "Medium"
+type = "Exploratory"
+tags = ["P5", "P11"]
+pre = ""
+data = ""
+steps = [
+  "แคปหน้าจอ Barcode คูปองส่งให้ L2",
+  "L2/อีกคนนำภาพมาใช้ที่ POS",
+]
+expected = "บันทึกพฤติกรรม: ใช้ได้ (code static) หรือไม่ — ส่งต่อ PO ตัดสิน"
+
+[[tc]]
+id = "TC-USE-025"
+module = "11. ใช้คูปอง (POS / LIFF)"
+req = "req-fc-017"
+priority = "Medium"
+type = "Positive"
+tags = ["P5", "P10"]
+pre = "M3 เปิดคูปองใน LIFF ค้างไว้"
+data = ""
+steps = [
+  "POS ใช้คูปองนั้น",
+  "ใน LIFF รีเฟรช/สลับแท็บ",
+]
+expected = "สถานะเปลี่ยนเป็นใช้แล้ว ไม่ต้องปิดแอป"
+
+[[tc]]
+id = "TC-USE-026"
+module = "11. ใช้คูปอง (POS / LIFF)"
+req = "req-fc-017"
+priority = "High"
+type = "Negative"
+tags = ["P5"]
+pre = ""
+data = ""
+steps = [
+  "{{POS_LOGIN}}",
+  "ไม่ผูกสมาชิก → พยายามเปิดคูปอง POS-CRM",
+]
+expected = "บังคับให้ผูกสมาชิกก่อน หรือใช้ได้ตาม policy (สอดคล้อง TC-USE-009)"
+
+[[tc]]
+id = "TC-VOD-001"
+module = "12. คืนสินค้า / Void"
+req = "req-fc-019, req-fc-028"
+priority = "High"
+type = "E2E"
+tags = ["P5", "P8"]
+pre = "บิลได้ +50, ยอด 120"
+data = ""
+steps = [
+  "{{POS_LOGIN}}",
+  "คืนสินค้า/void บิลนั้น (ใส่เหตุผล)",
+  "{{CHK_LIFF}}",
+  "{{CHK_DB}}",
+]
+expected = "แถวใหม่ VOID -50 (EARN เดิมยังอยู่), ยอด 70, audit VOID_POINTS"
+
+[[tc]]
+id = "TC-VOD-002"
+module = "12. คืนสินค้า / Void"
+req = "req-fc-019"
+priority = "High"
+type = "Positive"
+tags = ["P5", "P8"]
+pre = "ยอด 20 แต่บิลได้ 50"
+data = ""
+steps = [
+  "ทำให้ M3 ได้ +50 จากบิล X แล้วแลกจนเหลือ 20",
+  "{{POS_LOGIN}}",
+  "เปิดบิล X → คืนสินค้า/void (ใส่เหตุผล)",
+  "อ่านคำเตือน → ยืนยัน",
+  "{{CHK_LIFF}}",
+]
+expected = "POS เตือนขาด 30 ให้ยืนยัน → ยอด -30"
+
+[[tc]]
+id = "TC-VOD-003"
+module = "12. คืนสินค้า / Void"
+req = "req-fc-019"
+priority = "Medium"
+type = "Negative"
+tags = ["P5", "P8"]
+pre = "เหมือน TC-VOD-002"
+data = ""
+steps = [
+  "เตรียมเหมือน TC-VOD-002",
+  "{{POS_LOGIN}} → เปิดบิล X → void",
+  "ที่คำเตือนกดยกเลิก",
+  "ดูสถานะบิล + แต้ม",
+]
+expected = "ไม่หักแต้ม บิลไม่ถูก void"
+
+[[tc]]
+id = "TC-VOD-004"
+module = "12. คืนสินค้า / Void"
+req = "req-fc-019"
+priority = "Medium"
+type = "Positive"
+tags = ["P5", "P8", "P9"]
+pre = "แต้มของบิลเดิมหมดอายุแล้ว"
+data = ""
+steps = [
+  "void บิล",
+  "{{CHK_DB}}",
+]
+expected = "ยังหักจากยอดปัจจุบัน"
+
+[[tc]]
+id = "TC-VOD-005"
+module = "12. คืนสินค้า / Void"
+req = "req-fc-019"
+priority = "High"
+type = "Negative"
+tags = ["P5", "P8", "P10"]
+pre = "บิลถูก void แล้ว"
+data = ""
+steps = [
+  "{{POS_LOGIN}} → เปิดบิลที่ void แล้ว",
+  "หาปุ่ม void อีกครั้ง (ต้อง disable)",
+  "เปิด DevTools/Proxy (Burp) จับ request จริงจาก UI เป็นต้นแบบ",
+  "ยิง request void ซ้ำ",
+  "{{CHK_DB}}",
+]
+expected = "หักครั้งเดียว"
+
+[[tc]]
+id = "TC-VOD-006"
+module = "12. คืนสินค้า / Void"
+req = "req-fc-019"
+priority = "High"
+type = "Positive"
+tags = ["P5", "P8"]
+pre = "บิล 2 รายการ (250 + 100) ได้ 14"
+data = "คืน 1 รายการ (100)"
+steps = [
+  "คืนสินค้าบางส่วน",
+  "{{CHK_CMS}}",
+]
+expected = "หักตามสัดส่วน (-4) หรือทั้งบิล ตามที่ยืนยัน"
+notes = "OI-7"
+
+[[tc]]
+id = "TC-VOD-007"
+module = "12. คืนสินค้า / Void"
+req = "req-fc-019"
+priority = "Low"
+type = "Positive"
+tags = ["P5", "P8"]
+pre = "บิลไม่ผูกสมาชิก"
+data = ""
+steps = [
+  "{{POS_LOGIN}} → ขายไม่ผูกสมาชิก",
+  "void บิลนั้น",
+  "query ledger ว่าไม่มีแถวใหม่",
+]
+expected = "ไม่มี ledger"
+
+[[tc]]
+id = "TC-VOD-008"
+module = "12. คืนสินค้า / Void"
+req = "req-fc-019"
+priority = "Medium"
+type = "Positive"
+tags = ["P5", "P8"]
+pre = "มี VOID และยอดติดลบ"
+data = ""
+steps = [
+  "{{OPEN_LIFF}}",
+  "\"ประวัติการใช้บริการ\"",
+]
+expected = "เห็นรายการ VOID อ้างเลขบิล และยอดติดลบชัดเจน"
+
+[[tc]]
+id = "TC-VOD-009"
+module = "12. คืนสินค้า / Void"
+req = "req-fc-019"
+priority = "High"
+type = "Positive"
+tags = ["P5", "P8"]
+pre = "บิลใช้คูปองลด 50 และได้ +10"
+data = ""
+steps = [
+  "void บิล",
+  "{{CHK_CMS}}",
+  "LIFF \"คูปอง\"",
+]
+expected = "VOID -10; คูปองคืน/ไม่คืนตาม policy — ทั้งสองอย่างสอดคล้องกัน"
+notes = "OI-7"
+
+[[tc]]
+id = "TC-VOD-010"
+module = "12. คืนสินค้า / Void"
+req = "req-fc-019"
+priority = "Medium"
+type = "Positive"
+tags = ["P5", "P8", "P9"]
+pre = "บิลของเมื่อวาน ปิดกะ/ปิดวันแล้ว"
+data = ""
+steps = [
+  "เลือกบิลของ M3 เมื่อวาน (ปิดกะแล้ว)",
+  "{{POS_LOGIN}}",
+  "คืนสินค้า/void บิลนั้น",
+  "{{CHK_CMS}}",
+]
+expected = "หักแต้มถูก; วันที่ VOID เป็นวันนี้ อ้างบิลเดิม"
+
+[[tc]]
+id = "TC-VOD-011"
+module = "12. คืนสินค้า / Void"
+req = "req-fc-019"
+priority = "Medium"
+type = "Positive"
+tags = ["P5", "P8"]
+pre = "บิลขายสาขา 1"
+data = ""
+steps = [
+  "ขายให้ M3 ที่สาขา 1 (จดเลขบิล)",
+  "Login POS สาขา 2",
+  "ค้นหาบิลสาขา 1 → คืนสินค้า",
+  "{{CHK_CMS}}",
+]
+expected = "หักแต้มถูกคน ถูกยอด; รายงานระบุสาขา"
+
+[[tc]]
+id = "TC-VOD-012"
+module = "12. คืนสินค้า / Void"
+req = "req-fc-019, req-fc-028"
+priority = "Medium"
+type = "Positive"
+tags = ["P5", "P8"]
+pre = ""
+data = ""
+steps = [
+  "void บิล",
+  "ดู audit",
+]
+expected = "audit มีพนักงานที่ทำ เหตุผล เวลา เลขบิล และแก้/ลบไม่ได้"
+
+[[tc]]
+id = "TC-LIN-001"
+module = "13. LINE แจ้งเตือน / Token / Webhook"
+req = "req-fc-009"
+priority = "High"
+type = "E2E"
+tags = ["P1"]
+pre = "M3 ผูก LINE; token ที่ \"LINE Official Account\" ใช้ได้ (TC-LIN-007)"
+data = ""
+steps = [
+  "{{POS_LOGIN}}",
+  "ช่อง \"ค้นหาลูกค้าสมาชิก (ctrl + M)\" พิมพ์เบอร์ของ M3 → Enter → ใน modal กด \"เลือก\" → ตรวจ panel: รหัสสมาชิก / ชื่อสมาชิก / จำนวนคูปองที่มี / แต้มสะสมที่มี",
+  "สแกน/ค้นหาสินค้า ยอด 250 ใส่ตะกร้า",
+  "{{POS_PAY}}",
+  "เปิดแชท OA ร้าน A ใน LINE ของ M3",
+]
+expected = "ได้ข้อความแจ้งพอยท์จาก OA ร้าน A ภายใน 1 นาที ยอดถูก"
+notes = "ยืนยันว่าแจ้งพอยท์ใช้ token นี้ (OI-3)"
+
+[[tc]]
+id = "TC-LIN-002"
+module = "13. LINE แจ้งเตือน / Token / Webhook"
+req = "req-fc-010, req-nfc-005"
+priority = "High"
+type = "Reliability"
+tags = ["P1", "P10"]
+pre = "M3 block OA"
+data = ""
+steps = [
+  "{{POS_LOGIN}}",
+  "ช่อง \"ค้นหาลูกค้าสมาชิก (ctrl + M)\" พิมพ์เบอร์ของ M3 → Enter → ใน modal กด \"เลือก\" → ตรวจ panel: รหัสสมาชิก / ชื่อสมาชิก / จำนวนคูปองที่มี / แต้มสะสมที่มี",
+  "สแกน/ค้นหาสินค้า ยอด 100 ใส่ตะกร้า",
+  "{{POS_PAY}}",
+  "ดู log job",
+]
+expected = "แต้มยังบันทึก; job retry ตามกติกาแล้วหยุด ไม่กระทบการขาย"
+notes = "OI-3"
+
+[[tc]]
+id = "TC-LIN-003"
+module = "13. LINE แจ้งเตือน / Token / Webhook"
+req = "req-fc-020"
+priority = "High"
+type = "Positive"
+tags = ["P1", "P4"]
+pre = "ร้าน A, B ใส่ token คนละ OA; M7 เป็นสมาชิกทั้งสอง"
+data = ""
+steps = [
+  "ขายร้าน A ผูก M7",
+  "ขายร้าน B ผูก M7",
+]
+expected = "ข้อความออกจาก OA ที่ถูกร้าน ยอดของร้านนั้น"
+notes = "OI-3"
+
+[[tc]]
+id = "TC-LIN-004"
+module = "13. LINE แจ้งเตือน / Token / Webhook"
+req = "req-fc-023"
+priority = "High"
+type = "Positive"
+tags = ["P1"]
+pre = "ตั้ง Rich menu แล้ว"
+data = ""
+steps = [
+  "เปิดห้องแชท OA ร้าน A",
+  "กด Rich menu ทีละปุ่ม",
+  "จด URL ที่เปิด (provider_code) และหน้าที่ไปถึง",
+]
+expected = "เปิด LIFF ถูกร้าน ถูก provider_code ถูกหน้า"
+
+[[tc]]
+id = "TC-LIN-005"
+module = "13. LINE แจ้งเตือน / Token / Webhook"
+req = "req-fc-022"
+priority = "Medium"
+type = "Positive"
+tags = ["P1"]
+pre = ""
+data = ""
+steps = [
+  "M3 unfollow OA",
+  "query สถานะ follow",
+  "M3 follow กลับ",
+  "query อีกครั้ง",
+]
+expected = "สถานะ follow อัปเดตถูกคนถูกร้าน"
+notes = "Blocked: ไม่มี webhook URL (OI-3)"
+
+[[tc]]
+id = "TC-LIN-006"
+module = "13. LINE แจ้งเตือน / Token / Webhook"
+req = "req-fc-002"
+priority = "High"
+type = "Security"
+tags = ["P1", "P11"]
+pre = ""
+data = ""
+steps = [
+  "L2 ขอ OTP ด้วยเบอร์ A",
+  "L3 ขอ OTP ด้วยเบอร์ B ทันที",
+  "ตรวจข้อความที่แต่ละเบอร์ได้",
+]
+expected = "OTP ส่งถึงคนที่ขอเท่านั้น จากช่องทางที่ถูกร้าน"
+notes = "ช่องทาง OTP (OI-3)"
+
+[[tc]]
+id = "TC-LIN-007"
+module = "13. LINE แจ้งเตือน / Token / Webhook"
+req = "live-04, req-fc-020"
+priority = "High"
+type = "Positive"
+tags = ["P1", "P6"]
+pre = "Channel access token ของ OA ทดสอบ"
+data = "token ถูกต้อง"
+steps = [
+  "{{NAV_LINEOA}}",
+  "ใส่ token ในช่อง \"ใส่ token ใหม่เพื่อเปลี่ยน\" → \"บันทึก\"",
+  "\"ตรวจสอบ token กับ LINE อีกครั้ง\"",
+]
+expected = "บันทึกสำเร็จ; ตรวจสอบผ่าน แสดงข้อมูล OA ที่ผูก"
+notes = "แทน ADM-011 เดิม (F4)"
+
+[[tc]]
+id = "TC-LIN-008"
+module = "13. LINE แจ้งเตือน / Token / Webhook"
+req = "live-04"
+priority = "High"
+type = "Negative"
+tags = ["P1", "P6"]
+pre = ""
+data = "token ผิด / หมดอายุ / ของ channel อื่น / มีช่องว่างท้าย"
+steps = [
+  "{{NAV_LINEOA}}",
+  "ใส่ token ตาม Test Data → บันทึก → ตรวจสอบ",
+]
+expected = "แจ้ง token ไม่ถูกต้อง; ไม่ทับ token เดิมที่ใช้ได้ (หรือเตือนชัด); ช่องว่างถูก trim"
+
+[[tc]]
+id = "TC-LIN-009"
+module = "13. LINE แจ้งเตือน / Token / Webhook"
+req = "live-04"
+priority = "High"
+type = "Positive"
+tags = ["P1", "P6"]
+pre = "มี token ที่ใช้ได้อยู่แล้ว"
+data = "ช่อง token ว่าง"
+steps = [
+  "{{NAV_LINEOA}}",
+  "ไม่กรอก token แล้วกด \"บันทึก\" (หรือบันทึกแท็บอื่น)",
+  "ตรวจสอบ token",
+]
+expected = "token เดิมยังอยู่และใช้ได้"
+
+[[tc]]
+id = "TC-LIN-010"
+module = "13. LINE แจ้งเตือน / Token / Webhook"
+req = "live-04, req-nfc-009"
+priority = "High"
+type = "Security"
+tags = ["P1", "P11"]
+pre = "สิทธิ์อ่าน DB staging"
+data = ""
+steps = [
+  "{{NAV_LINEOA}} บันทึก token",
+  "ดู HTML/DevTools + response GET /companies/crm/settings + Debugbar",
+  "query ตารางที่เก็บ token",
+]
+expected = "หน้าจอ/API/Debugbar ไม่มี token เต็ม; DB เข้ารหัส"
+notes = "แทน ADM-010 เดิม (F4)"
+
+[[tc]]
+id = "TC-LIN-011"
+module = "13. LINE แจ้งเตือน / Token / Webhook"
+req = "live-04, req-fc-021"
+priority = "High"
+type = "Security"
+tags = ["P1", "P11"]
+pre = "user ร้าน A สิทธิ์พนักงาน"
+data = ""
+steps = [
+  "Login crm-cms ด้วย user สิทธิ์พนักงาน",
+  "{{NAV_LINEOA}} → แก้ token",
+]
+expected = "เฉพาะสิทธิ์ที่กำหนดแก้ได้"
+notes = "ขัด req-fc-021 (OI-13)"
+
+[[tc]]
+id = "TC-LIN-012"
+module = "13. LINE แจ้งเตือน / Token / Webhook"
+req = "req-fc-009, req-fc-043"
+priority = "Medium"
+type = "Usability"
+tags = ["P1", "P15"]
+pre = "TC-LIN-001 ผ่าน"
+data = ""
+steps = [
+  "ทำ TC-LIN-001",
+  "เปิดข้อความแจ้งพอยท์ใน LINE",
+  "กดลิงก์ในข้อความ",
+]
+expected = "ภาษาไทย มีชื่อร้าน แต้มที่ได้ ยอดคงเหลือ ลิงก์ LIFF; ไม่มีเบอร์เต็ม/ข้อมูลเกิน"
+
+[[tc]]
+id = "TC-LIN-013"
+module = "13. LINE แจ้งเตือน / Token / Webhook"
+req = "req-fc-010"
+priority = "Medium"
+type = "Negative"
+tags = ["P1", "P3"]
+pre = "M6 ไม่มี LINE"
+data = ""
+steps = [
+  "{{POS_LOGIN}}",
+  "ช่อง \"ค้นหาลูกค้าสมาชิก (ctrl + M)\" พิมพ์เบอร์ของ M6 → Enter → ใน modal กด \"เลือก\" → ตรวจ panel: รหัสสมาชิก / ชื่อสมาชิก / จำนวนคูปองที่มี / แต้มสะสมที่มี",
+  "สแกน/ค้นหาสินค้า ยอด 100 ใส่ตะกร้า",
+  "{{POS_PAY}}",
+  "ดู log",
+]
+expected = "ไม่พยายามส่ง/ไม่ error; การขายปกติ"
+
+[[tc]]
+id = "TC-LIN-014"
+module = "13. LINE แจ้งเตือน / Token / Webhook"
+req = "req-fc-009"
+priority = "Medium"
+type = "Reliability"
+tags = ["P1", "P10"]
+pre = "M3 ผูก LINE"
+data = "3 บิลติดกันภายใน 30 วิ"
+steps = [
+  "ขาย 3 บิลเร็ว ๆ",
+  "ดูแชท OA",
+]
+expected = "ได้ 3 ข้อความ ยอดคงเหลือเรียงถูก ไม่ซ้ำ ไม่หาย"
+
+[[tc]]
+id = "TC-LIN-015"
+module = "13. LINE แจ้งเตือน / Token / Webhook"
+req = "live-04"
+priority = "Medium"
+type = "Positive"
+tags = ["P1", "P14"]
+pre = "token เดิมใช้ได้"
+data = "token ใหม่ของ OA เดียวกัน"
+steps = [
+  "{{NAV_LINEOA}} เปลี่ยน token → บันทึก",
+  "ขายผูก M3",
+]
+expected = "ข้อความถัดไปส่งด้วย token ใหม่สำเร็จ"
+
+[[tc]]
+id = "TC-RPT-001"
+module = "14. รายงาน & Audit"
+req = "req-fc-026"
+priority = "Medium"
+type = "Positive"
+tags = ["P8"]
+pre = "มีธุรกรรมครบทุกประเภท"
+data = "ช่วงวันที่เทส"
+steps = [
+  "{{NAV_REPORT}}",
+  "เลือกรายงาน \"ความเคลื่อนไหวพอยท์รายเดือน\" → ช่วงวันที่เทส → \"สร้างรายงาน\"",
+]
+expected = "ยอดแจก/ใช้/หมดอายุ/void/ปรับ ตรงกับ Σ ledger"
+
+[[tc]]
+id = "TC-RPT-002"
+module = "14. รายงาน & Audit"
+req = "req-fc-026"
+priority = "Medium"
+type = "Positive"
+tags = ["P8"]
+pre = ""
+data = ""
+steps = [
+  "{{NAV_REPORT}}",
+  "เลือกรายงาน \"การใช้คูปอง\" → ช่วงวันที่เทส → \"สร้างรายงาน\"",
+]
+expected = "ออก/ใช้/หมดอายุ ต่อคูปอง ตรงกับ DB"
+
+[[tc]]
+id = "TC-RPT-003"
+module = "14. รายงาน & Audit"
+req = "req-fc-027"
+priority = "High"
+type = "Review"
+tags = ["P8"]
+pre = "ทำเคสโมดูล 2–12 แล้ว"
+data = ""
+steps = [
+  "จด action ทุกครั้งที่ทำในโมดูล 2–12 (เวลา ผู้ทำ ชนิด)",
+  "ดึง audit log ช่วงเวลาเดียวกัน",
+  "จับคู่ทีละรายการ",
+]
+expected = "ทุก action มี log ไม่ตกหล่น"
+
+[[tc]]
+id = "TC-RPT-004"
+module = "14. รายงาน & Audit"
+req = "req-fc-026"
+priority = "Low"
+type = "Positive"
+tags = ["P8"]
+pre = ""
+data = "ประเภท / วันนี้ / 7 / 30 วัน / keyword"
+steps = [
+  "{{NAV_REPORT}}",
+  "ใช้ตัวกรองแต่ละตัว → ล้างตัวกรอง",
+]
+expected = "ผลและตัวนับถูก"
+
+[[tc]]
+id = "TC-RPT-005"
+module = "14. รายงาน & Audit"
+req = "req-fc-044"
+priority = "Medium"
+type = "Security"
+tags = ["P8", "P15"]
+pre = ""
+data = ""
+steps = [
+  "เปิดรายละเอียด audit ของ: สมัคร, ปรับแต้ม, ตั้ง token",
+  "ดู raw JSON / DB",
+  "ค้นหาเบอร์เต็ม OTP token",
+]
+expected = "ไม่มีข้อมูลเกินจำเป็น (เบอร์เต็ม/token/OTP)"
+
+[[tc]]
+id = "TC-RPT-006"
+module = "14. รายงาน & Audit"
+req = "req-fc-028"
+priority = "High"
+type = "Security"
+tags = ["P8", "P11"]
+pre = ""
+data = ""
+steps = [
+  "หาเมนูแก้/ลบ audit ใน crm-cms",
+  "เปิด DevTools/Proxy (Burp) จับ request จริงจาก UI เป็นต้นแบบ",
+  "ยิง PUT/DELETE ไปที่ audit",
+  "query ว่าไม่เปลี่ยน",
+]
+expected = "ทำไม่ได้"
+
+[[tc]]
+id = "TC-RPT-007"
+module = "14. รายงาน & Audit"
+req = "req-fc-008, req-fc-027"
+priority = "High"
+type = "Review"
+tags = ["P8"]
+pre = "จบทุกเคส"
+data = ""
+steps = [
+  "รวบรวมรายชื่อสมาชิกที่เทส",
+  "รัน query: current_points เทียบ SUM(ledger) ที่ยังไม่หมดอายุ",
+  "อธิบายทุกส่วนต่าง",
+]
+expected = "ตรง 100%"
+
+[[tc]]
+id = "TC-RPT-008"
+module = "14. รายงาน & Audit"
+req = "req-fc-026"
+priority = "Medium"
+type = "Positive"
+tags = ["P8"]
+pre = "มีขายผูกสมาชิก 5 บิล ไม่ผูก 3 บิล"
+data = ""
+steps = [
+  "{{NAV_REPORT}}",
+  "เลือกรายงาน \"ข้อมูลซื้อ-ขาย\" → ช่วงวันที่เทส → \"สร้างรายงาน\"",
+  "เทียบกับรายการขาย POS",
+]
+expected = "จำนวนบิล/ยอดของสมาชิกตรง POS"
+
+[[tc]]
+id = "TC-RPT-009"
+module = "14. รายงาน & Audit"
+req = "req-fc-026"
+priority = "High"
+type = "Positive"
+tags = ["P8"]
+pre = ""
+data = ""
+steps = [
+  "{{NAV_REPORT}}",
+  "เลือกรายงาน \"สมาชิกและแต้มคงเหลือ\" → ช่วงวันที่เทส → \"สร้างรายงาน\"",
+  "สุ่ม 5 สมาชิกเทียบ LIFF/crm-cms",
+]
+expected = "แต้มคงเหลือ/ระดับตรงกันทุกคน"
+
+[[tc]]
+id = "TC-RPT-010"
+module = "14. รายงาน & Audit"
+req = "live-06"
+priority = "Medium"
+type = "Positive"
+tags = ["P8"]
+pre = "มีแคมเปญมีคนแลก"
+data = ""
+steps = [
+  "{{NAV_REPORT}}",
+  "เลือกรายงาน \"แคมเปญแลกพอยท์\" → ช่วงวันที่เทส → \"สร้างรายงาน\"",
+]
+expected = "จำนวนแลก/แต้มที่ใช้ต่อแคมเปญ ตรง ledger และตัวนับลิมิต"
+
+[[tc]]
+id = "TC-RPT-011"
+module = "14. รายงาน & Audit"
+req = "req-fc-026"
+priority = "Low"
+type = "Positive"
+tags = ["P8"]
+pre = ""
+data = ""
+steps = [
+  "{{NAV_REPORT}}",
+  "เลือกรายงาน \"การขายรายสินค้า\" → ช่วงวันที่เทส → \"สร้างรายงาน\"",
+]
+expected = "จำนวน/ยอดต่อสินค้าของสมาชิกตรง POS"
+
+[[tc]]
+id = "TC-RPT-012"
+module = "14. รายงาน & Audit"
+req = "req-fc-026"
+priority = "Medium"
+type = "Boundary"
+tags = ["P8", "P9"]
+pre = "มีธุรกรรม 23:59 วันที่ 30 และ 00:01 วันที่ 1"
+data = "ช่วงสิ้นเดือน"
+steps = [
+  "{{NAV_REPORT}}",
+  "เลือกรายงาน \"ความเคลื่อนไหวพอยท์รายเดือน\" → ช่วงวันที่เทส → \"สร้างรายงาน\"",
+  "เลือก 2 เดือนติดกัน",
+]
+expected = "ธุรกรรมตกเดือนถูกตามเวลาไทย"
+
+[[tc]]
+id = "TC-RPT-013"
+module = "14. รายงาน & Audit"
+req = "req-fc-026"
+priority = "Medium"
+type = "Positive"
+tags = ["P8"]
+pre = ""
+data = ""
+steps = [
+  "{{NAV_REPORT}}",
+  "เลือกรายงาน \"สมาชิกและแต้มคงเหลือ\" → ช่วงวันที่เทส → \"สร้างรายงาน\"",
+  "ดาวน์โหลด (CSV/Excel) → เปิดใน Excel",
+]
+expected = "ภาษาไทยไม่เพี้ยน ตัวเลข/วันที่ถูกรูปแบบ เบอร์ไม่ถูกตัด 0 นำหน้า"
+
+[[tc]]
+id = "TC-RPT-014"
+module = "14. รายงาน & Audit"
+req = "req-fc-026"
+priority = "Low"
+type = "Boundary"
+tags = ["P8"]
+pre = ""
+data = "ช่วงไม่มีข้อมูล / ช่วง 1 ปี"
+steps = [
+  "{{NAV_REPORT}}",
+  "เลือกรายงาน \"ข้อมูลซื้อ-ขาย\" → ช่วงวันที่เทส → \"สร้างรายงาน\"",
+]
+expected = "ไม่มีข้อมูลแสดงข้อความ; 1 ปีโหลดได้ในเวลาที่ยอมรับ"
+
+[[tc]]
+id = "TC-RPT-015"
+module = "14. รายงาน & Audit"
+req = "req-nfc-010"
+priority = "High"
+type = "Security"
+tags = ["P8", "P11"]
+pre = "ร้าน A, B มีธุรกรรม"
+data = ""
+steps = [
+  "ร้าน A สร้างทุกรายงาน",
+  "ยิง API รายงานด้วย company ร้าน B",
+]
+expected = "มีเฉพาะข้อมูลร้าน A; API ปฏิเสธร้าน B"
+
+[[tc]]
+id = "TC-SEC-001"
+module = "15. Security & Tenant Isolation"
+req = "req-nfc-010"
+priority = "High"
+type = "Security"
+tags = ["P11"]
+pre = "session ร้าน A"
+data = "company id/slug ร้าน B"
+steps = [
+  "เปิด DevTools/Proxy (Burp) จับ request จริงจาก UI เป็นต้นแบบ",
+  "{{NAV_CMS}} ร้าน A เปิดสมาชิก/คูปอง/แคมเปญ/รายงาน จับ request",
+  "แก้ company/slug เป็นของร้าน B → ยิงทีละ endpoint",
+  "ตรวจ response",
+]
+expected = "403/404 ไม่มีข้อมูลรั่ว"
+
+[[tc]]
+id = "TC-SEC-002"
+module = "15. Security & Tenant Isolation"
+req = "req-nfc-010"
+priority = "High"
+type = "Security"
+tags = ["P11"]
+pre = "LIFF token ของ L1"
+data = "member_id/coupon_id ของคนอื่น"
+steps = [
+  "เปิด DevTools/Proxy (Burp) จับ request จริงจาก UI เป็นต้นแบบ",
+  "{{OPEN_LIFF}} ด้วย L1 จับ request สมาชิก/คูปอง/ประวัติ",
+  "แก้ member_id / coupon_id เป็นของ M2 → ยิง",
+  "ตรวจ response",
+]
+expected = "ปฏิเสธ"
+
+[[tc]]
+id = "TC-SEC-003"
+module = "15. Security & Tenant Isolation"
+req = "req-fc-022"
+priority = "High"
+type = "Security"
+tags = ["P11"]
+pre = ""
+data = "ไม่มี / ผิด X-Line-Signature"
+steps = [
+  "เตรียม payload webhook follow ตัวอย่าง",
+  "POST ไป webhook URL โดยไม่มี X-Line-Signature",
+  "POST ด้วย signature ผิด",
+  "ตรวจผลและ log",
+]
+expected = "401 ไม่ประมวลผล"
+notes = "Blocked (OI-3)"
+
+[[tc]]
+id = "TC-SEC-004"
+module = "15. Security & Tenant Isolation"
+req = "req-nfc-011"
+priority = "High"
+type = "Security"
+tags = ["P11"]
+pre = ""
+data = "ไม่มี JWT / JWT หมดอายุ / JWT แก้ payload"
+steps = [
+  "เปิด DevTools/Proxy (Burp) จับ request จริงจาก UI เป็นต้นแบบ",
+  "จับ request POS → crm-api ตอนขายผูกสมาชิก",
+  "ยิงซ้ำ: ไม่มี JWT / JWT หมดอายุ / แก้ payload",
+  "ตรวจ response",
+]
+expected = "401"
+
+[[tc]]
+id = "TC-SEC-005"
+module = "15. Security & Tenant Isolation"
+req = "req-nfc-002"
+priority = "Medium"
+type = "Load"
+tags = ["P11"]
+pre = ""
+data = "70 req/นาที"
+steps = [
+  "เขียนสคริปต์ยิง API สมาชิกด้วย token เดียว 70 ครั้งใน 1 นาที",
+  "ยิงจาก IP เดียวหลาย token",
+  "จด status ของแต่ละครั้ง",
+]
+expected = "429 หลัง 60 req/นาที"
+notes = "OI-11"
+
+[[tc]]
+id = "TC-SEC-006"
+module = "15. Security & Tenant Isolation"
+req = "req-fc-015, req-nfc-010"
+priority = "High"
+type = "Security"
+tags = ["P11"]
+pre = ""
+data = "แก้ body: points_cost=1 / campaign ร้าน B"
+steps = [
+  "เปิด DevTools/Proxy (Burp) จับ request จริงจาก UI เป็นต้นแบบ",
+  "จับ request redeem ใน LIFF",
+  "แก้ points_cost = 1 → ยิง",
+  "แก้ campaign_id เป็นของร้าน B → ยิง",
+  "{{CHK_DB}}",
+]
+expected = "คิดจากแคมเปญจริง; ปฏิเสธแคมเปญข้ามร้าน"
+
+[[tc]]
+id = "TC-SEC-007"
+module = "15. Security & Tenant Isolation"
+req = "req-fc-006"
+priority = "High"
+type = "Security"
+tags = ["P11"]
+pre = ""
+data = "net_total ปลอม"
+steps = [
+  "เปิด DevTools/Proxy (Burp) จับ request จริงจาก UI เป็นต้นแบบ",
+  "จับ request ที่ POS ส่งตอนขายผูกสมาชิก",
+  "ยิงซ้ำโดยแก้ net_total และ receipt ที่ไม่มีจริง",
+  "{{CHK_DB}}",
+]
+expected = "ทำไม่ได้"
+
+[[tc]]
+id = "TC-SEC-008"
+module = "15. Security & Tenant Isolation"
+req = "req-nfc-010"
+priority = "Medium"
+type = "Security"
+tags = ["P11"]
+pre = ""
+data = "<script>alert(1)</script>, ' OR 1=1--"
+steps = [
+  "ใส่ในชื่อสมาชิก ชื่อคูปอง ชื่อแคมเปญ เหตุผลปรับแต้ม ช่องค้นหา",
+  "เปิดดูใน LIFF/crm-cms/POS",
+]
+expected = "ไม่ execute ไม่ error"
+
+[[tc]]
+id = "TC-SEC-009"
+module = "15. Security & Tenant Isolation"
+req = "req-nfc-011"
+priority = "Low"
+type = "Security"
+tags = ["P11"]
+pre = ""
+data = ""
+steps = [
+  "เปิด DevTools/Proxy (Burp) จับ request จริงจาก UI เป็นต้นแบบ",
+  "ยิง endpoint หลักด้วย body ผิดรูป / id ไม่มี / type ผิด",
+  "ตรวจ response body",
+]
+expected = "ไม่เผย stack trace/ข้อมูลภายใน"
+
+[[tc]]
+id = "TC-SEC-010"
+module = "15. Security & Tenant Isolation"
+req = "req-nfc-007"
+priority = "Medium"
+type = "Review"
+tags = ["P11"]
+pre = ""
+data = ""
+steps = [
+  "เปิด crm-admin ใน Chrome (Safe Browsing เปิด)",
+  "เปิด crm-cms",
+  "เปิด crm-liff",
+  "ตรวจผล Google Safe Browsing ของโดเมน",
+]
+expected = "ไม่ถูก flag \"Dangerous\""
+notes = "ภาพ 04/12 ถูก flag (OI-12)"
+
+[[tc]]
+id = "TC-SEC-011"
+module = "15. Security & Tenant Isolation"
+req = "req-nfc-011"
+priority = "High"
+type = "Security"
+tags = ["P11"]
+pre = ""
+data = ""
+steps = [
+  "เปิดหน้าใดก็ได้ของ crm-cms และ crm-admin",
+  "ดูแถบล่าง / เรียก /_debugbar",
+]
+expected = "ไม่มี Laravel Debugbar"
+notes = "Fail ปัจจุบัน (BUG-B1)"
+
+[[tc]]
+id = "TC-SEC-012"
+module = "15. Security & Tenant Isolation"
+req = "req-nfc-010"
+priority = "High"
+type = "Security"
+tags = ["P11"]
+pre = "L1 สมาชิกร้าน A"
+data = "provider_code ร้าน B"
+steps = [
+  "เปิด DevTools/Proxy (Burp) จับ request จริงจาก UI เป็นต้นแบบ",
+  "{{OPEN_LIFF}} ด้วย L1 จับ request",
+  "แก้ provider_code เป็นของร้าน B → ยิง",
+  "ตรวจ response ว่ามีข้อมูลร้าน A ไหม",
+]
+expected = "ได้เฉพาะ context ร้าน B (ไม่ใช่สมาชิก) ไม่เห็นข้อมูลร้าน A ข้ามไปมา"
+
+[[tc]]
+id = "TC-SEC-013"
+module = "15. Security & Tenant Isolation"
+req = "req-nfc-011"
+priority = "High"
+type = "Security"
+tags = ["P11"]
+pre = ""
+data = "id_token จาก LIFF channel อื่น / หมดอายุ"
+steps = [
+  "เปิด DevTools/Proxy (Burp) จับ request จริงจาก UI เป็นต้นแบบ",
+  "จับ POST /v3/crm-liff/auth/line",
+  "ยิงด้วย id_token จาก LIFF channel อื่น",
+  "ยิงด้วย id_token หมดอายุ",
+]
+expected = "ปฏิเสธ"
+
+[[tc]]
+id = "TC-SEC-014"
+module = "15. Security & Tenant Isolation"
+req = "req-fc-002, req-nfc-002"
+priority = "High"
+type = "Security"
+tags = ["P11"]
+pre = ""
+data = "ขอ OTP 20 ครั้ง/เบอร์เดียว; 20 เบอร์/บัญชีเดียว"
+steps = [
+  "ยิงขอ OTP เบอร์เดียว 20 ครั้งติด",
+  "ยิงขอ OTP 20 เบอร์จากบัญชี LINE เดียว",
+  "จดครั้งที่เริ่มถูกจำกัด",
+]
+expected = "ถูกจำกัด (กัน SMS bombing/ค่าใช้จ่าย)"
+notes = "OI-11"
+
+[[tc]]
+id = "TC-SEC-015"
+module = "15. Security & Tenant Isolation"
+req = "req-nfc-011"
+priority = "Medium"
+type = "Security"
+tags = ["P11"]
+pre = ""
+data = ""
+steps = [
+  "Logout crm-cms แล้วใช้ cookie เดิม",
+  "ส่ง POST บันทึกตั้งค่าโดยไม่มี CSRF token",
+]
+expected = "session ใช้ไม่ได้; CSRF ถูกปฏิเสธ"
+
+[[tc]]
+id = "TC-SEC-016"
+module = "15. Security & Tenant Isolation"
+req = "req-nfc-011"
+priority = "Medium"
+type = "Security"
+tags = ["P11"]
+pre = ""
+data = ""
+steps = [
+  "ตรวจ cookie flags + URL/log",
+  "ตรวจว่า code/id_token ไม่ค้างใน URL หลัง login LIFF",
+]
+expected = "Secure/HttpOnly/SameSite; ไม่มี token ใน URL/log"
+
+[[tc]]
+id = "TC-SEC-017"
+module = "15. Security & Tenant Isolation"
+req = "req-fc-021"
+priority = "High"
+type = "Security"
+tags = ["P11"]
+pre = "user crm-cms ร้าน A"
+data = ""
+steps = [
+  "เปิดหน้า login crm-admin",
+  "ใช้ user/password ของ crm-cms ร้าน A",
+  "ลองเปิด URL ภายใน crm-admin ตรง ๆ",
+]
+expected = "เข้าไม่ได้"
+
+[[tc]]
+id = "TC-NFR-001"
+module = "16. Performance & Compatibility"
+req = "req-nfc-001"
+priority = "High"
+type = "Performance"
+tags = ["P13"]
+pre = ""
+data = "30 บิลแต่ละแบบ"
+steps = [
+  "{{POS_LOGIN}}",
+  "ทำ 30 บิลไม่ผูกสมาชิก จับเวลา checkout",
+  "ทำ 30 บิลผูกสมาชิก",
+  "คำนวณ p95 ทั้งสองแบบ",
+]
+expected = "ต่างไม่เกินเกณฑ์ที่ตกลง"
+
+[[tc]]
+id = "TC-NFR-002"
+module = "16. Performance & Compatibility"
+req = "req-nfc-008"
+priority = "Medium"
+type = "Load"
+tags = ["P13"]
+pre = ""
+data = "200 บิล/นาที 10 นาที"
+steps = [
+  "ยิงการขายผูกสมาชิก",
+  "{{CHK_DB}}",
+]
+expected = "แต้มเข้าครบไม่ซ้ำภายใน SLA"
+notes = "staging มี limit DB connection"
+
+[[tc]]
+id = "TC-NFR-003"
+module = "16. Performance & Compatibility"
+req = "req-nfc-003"
+priority = "High"
+type = "Compatibility"
+tags = ["P13"]
+pre = ""
+data = ""
+steps = [
+  "{{POS_LOGIN}}",
+  "ขายปกติ + ใช้คูปอง HATO/MaxMe",
+  "สมัคร/แก้ลูกค้า",
+  "คืนสินค้า",
+  "ปิดกะ",
+  "ออกใบกำกับภาษี",
+]
+expected = "ไม่พัง"
+
+[[tc]]
+id = "TC-NFR-004"
+module = "16. Performance & Compatibility"
+req = "req-nfc-004"
+priority = "Medium"
+type = "Performance"
+tags = ["P12", "P13"]
+pre = ""
+data = "4G / Wi-Fi"
+steps = [
+  "ล้าง cache LINE",
+  "กด Rich menu → จับเวลาจนเห็นพอยท์ทั้งหมด",
+  "ทำซ้ำ 5 ครั้ง บน 4G และ Wi-Fi",
+]
+expected = "ค่าเฉลี่ย ≤ 3 วิ (หรือเกณฑ์ที่ตกลง)"
+
+[[tc]]
+id = "TC-NFR-005"
+module = "16. Performance & Compatibility"
+req = "req-nfc-003"
+priority = "High"
+type = "Compatibility"
+tags = ["P13"]
+pre = "ร้านที่ไม่เปิด POS-CRM"
+data = ""
+steps = [
+  "Login POS ร้านที่ไม่เปิด POS-CRM",
+  "ขาย / คืน / ค้นหาลูกค้า",
+  "ดู network ว่าไม่มี request crm-api ที่ error/ช้า",
+]
+expected = "ไม่มี UI/การเรียก API POS-CRM ที่ทำให้ช้า/error"
+
+[[tc]]
+id = "TC-NFR-006"
+module = "16. Performance & Compatibility"
+req = "req-nfc-005"
+priority = "High"
+type = "Reliability"
+tags = ["P10", "P13"]
+pre = "ขอ Dev ปิด crm-api ชั่วคราว"
+data = ""
+steps = [
+  "{{POS_LOGIN}}",
+  "ขายผูก/ไม่ผูกสมาชิก",
+  "เปิด crm-api",
+  "{{CHK_DB}}",
+]
+expected = "POS ขายได้ (degrade) แสดงแจ้งว่าระบบสมาชิกไม่พร้อม; แต้มเข้าภายหลังครบ"
+
+[[tc]]
+id = "TC-TIR-001"
+module = "17. ระดับสมาชิก / Tier"
+req = "live-03"
+priority = "High"
+type = "Positive"
+tags = ["P6"]
+pre = "จำนวนระดับ < 10"
+data = "ชื่อระดับ (TH/EN) \"QA Tier\", แต้มที่ต้องถึง 2000"
+steps = [
+  "{{NAV_TIER}}",
+  "กรอกตาม Test Data → \"สร้างระดับใหม่\" → \"บันทึก\"",
+  "Refresh",
+]
+expected = "ระดับใหม่อยู่ระหว่าง Silver กับ Gold เรียงตามแต้ม"
+notes = "ลบระดับ QA หลังเทส"
+
+[[tc]]
+id = "TC-TIR-002"
+module = "17. ระดับสมาชิก / Tier"
+req = "live-03"
+priority = "High"
+type = "Negative"
+tags = ["P6"]
+pre = ""
+data = "ชื่อ (TH) ว่าง / แต้ม -1 / abc / ซ้ำกับ Gold (3000) / ชื่อซ้ำ"
+steps = [
+  "{{NAV_TIER}}",
+  "สร้างทีละค่า",
+]
+expected = "validation ไม่บันทึก"
+
+[[tc]]
+id = "TC-TIR-003"
+module = "17. ระดับสมาชิก / Tier"
+req = "live-03"
+priority = "Medium"
+type = "Boundary"
+tags = ["P6"]
+pre = "มี 6 ระดับ"
+data = "สร้างจนครบ 10 แล้วสร้างที่ 11"
+steps = [
+  "{{NAV_TIER}}",
+  "สร้างระดับ QA ทีละอัน",
+]
+expected = "ที่ 10 ได้; ที่ 11 ปฏิเสธ/ปุ่ม disable"
+notes = "ลบระดับ QA หลังเทส"
+
+[[tc]]
+id = "TC-TIR-004"
+module = "17. ระดับสมาชิก / Tier"
+req = "live-03"
+priority = "High"
+type = "Positive"
+tags = ["P1", "P6"]
+pre = "L1 ยังไม่เป็นสมาชิก"
+data = ""
+steps = [
+  "สมัครสมาชิกใหม่",
+  "ดู LIFF + crm-cms คอลัมน์ \"ระดับสมาชิก\"",
+]
+expected = "ได้ระดับต่ำสุด ตรงกันทั้งสองที่"
+
+[[tc]]
+id = "TC-TIR-005"
+module = "17. ระดับสมาชิก / Tier"
+req = "live-03"
+priority = "High"
+type = "Boundary"
+tags = ["P5", "P6"]
+pre = "M3 สะสมรอบปี 990 (Silver = 1,000)"
+data = "ขาย +9 แล้ว +1"
+steps = [
+  "ขายให้ M3 ทีละบิล",
+  "{{OPEN_LIFF}}",
+]
+expected = "999 → Bronze \"อีก 1 พอยท์ เลื่อนเป็น Silver\"; 1,000 → Silver; crm-cms + ประวัติเปลี่ยนระดับตรง"
+
+[[tc]]
+id = "TC-TIR-006"
+module = "17. ระดับสมาชิก / Tier"
+req = "live-03"
+priority = "High"
+type = "Positive"
+tags = ["P6"]
+pre = "M3 Silver (สะสมรอบปี 1,000)"
+data = "แลกคูปอง 500"
+steps = [
+  "แลกคูปอง",
+  "ดูระดับ",
+]
+expected = "ระดับไม่ลด (คิดจากแต้มสะสม ไม่ใช่คงเหลือ)"
+notes = "OI-14"
+
+[[tc]]
+id = "TC-TIR-007"
+module = "17. ระดับสมาชิก / Tier"
+req = "live-03, req-fc-019"
+priority = "High"
+type = "Positive"
+tags = ["P6"]
+pre = "M3 เพิ่งขึ้น Silver จากบิลล่าสุด"
+data = ""
+steps = [
+  "Void บิลนั้น",
+  "ดูระดับ + ประวัติ",
+]
+expected = "ลดระดับทันที หรือคงไว้ — ตาม policy"
+notes = "OI-14"
+
+[[tc]]
+id = "TC-TIR-008"
+module = "17. ระดับสมาชิก / Tier"
+req = "live-03, live-05"
+priority = "Medium"
+type = "Positive"
+tags = ["P6"]
+pre = "M3 สะสมรอบปี 990"
+data = "ปรับแต้ม +10"
+steps = [
+  "{{NAV_MEMBER}} ปรับแต้ม",
+  "ดูระดับ",
+]
+expected = "นับเข้าแต้มสะสมหรือไม่ — ตาม policy"
+notes = "OI-14"
+
+[[tc]]
+id = "TC-TIR-009"
+module = "17. ระดับสมาชิก / Tier"
+req = "live-03"
+priority = "Medium"
+type = "Positive"
+tags = ["P6"]
+pre = "M3 เคยเปลี่ยนระดับ"
+data = ""
+steps = [
+  "ทำให้ M3 เลื่อน 1 ครั้ง และลด 1 ครั้ง",
+  "{{NAV_MEMBER}} (M3)",
+  "แท็บ \"ประวัติการเปลี่ยนระดับสมาชิก\"",
+]
+expected = "แสดงเดิม → ใหม่ วันที่ สาเหตุ ครบทุกครั้ง"
+
+[[tc]]
+id = "TC-TIR-010"
+module = "17. ระดับสมาชิก / Tier"
+req = "live-03"
+priority = "High"
+type = "Boundary"
+tags = ["P6", "P9"]
+pre = "Dev backdate ได้"
+data = "M4 Gold สิ้นรอบปี"
+steps = [
+  "ข้ามรอบปี (backdate แต้มสะสมเป็นปีก่อน)",
+  "ดูระดับ + ประวัติ",
+]
+expected = "รีเซ็ต/ลดระดับตาม policy และบันทึกประวัติ"
+notes = "OI-14"
+
+[[tc]]
+id = "TC-TIR-011"
+module = "17. ระดับสมาชิก / Tier"
+req = "live-03, req-fc-014"
+priority = "High"
+type = "Positive"
+tags = ["P6"]
+pre = "M3 Silver, M4 Gold"
+data = "คูปองสำหรับระดับ Gold + แคมเปญ"
+steps = [
+  "{{NAV_COUPON}} ติ๊กเฉพาะ Gold → ผูกแคมเปญ",
+  "M3 และ M4 เปิด \"แลกพอยท์\"",
+]
+expected = "M4 เห็นและแลกได้; M3 ไม่เห็น"
+
+[[tc]]
+id = "TC-TIR-012"
+module = "17. ระดับสมาชิก / Tier"
+req = "live-03, live-06"
+priority = "High"
+type = "Security"
+tags = ["P6", "P11"]
+pre = "แคมเปญเฉพาะ Gold"
+data = ""
+steps = [
+  "เปิด DevTools/Proxy (Burp) จับ request จริงจาก UI เป็นต้นแบบ",
+  "M4 (Gold) แลกแคมเปญเพื่อจับ request",
+  "ยิงซ้ำด้วย token ของ M3 (Silver)",
+  "{{CHK_DB}}",
+]
+expected = "ปฏิเสธ ไม่หักแต้ม"
+
+[[tc]]
+id = "TC-TIR-013"
+module = "17. ระดับสมาชิก / Tier"
+req = "live-03"
+priority = "Medium"
+type = "Positive"
+tags = ["P6", "P14"]
+pre = "Silver สะสม 1,200"
+data = "Silver 1,000 → 1,500"
+steps = [
+  "{{NAV_TIER}} แก้ → บันทึก",
+  "ดูระดับสมาชิก",
+]
+expected = "คำนวณใหม่หรือไม่ — ตาม policy"
+notes = "OI-14; คืนค่าตั้งค่าเดิมหลังเทส"
+
+[[tc]]
+id = "TC-TIR-014"
+module = "17. ระดับสมาชิก / Tier"
+req = "live-03"
+priority = "Medium"
+type = "Negative"
+tags = ["P6", "P14"]
+pre = "QA Tier มีสมาชิก"
+data = ""
+steps = [
+  "ทำให้มีสมาชิกอยู่ใน QA Tier",
+  "{{NAV_TIER}}",
+  "ลบ QA Tier → บันทึก",
+  "ดูระดับของสมาชิกนั้น",
+]
+expected = "ปฏิเสธ หรือย้ายสมาชิกไประดับที่ถูกต้อง"
+notes = "OI-14"
+
+[[tc]]
+id = "TC-TIR-015"
+module = "17. ระดับสมาชิก / Tier"
+req = "live-03"
+priority = "Medium"
+type = "Positive"
+tags = ["P6"]
+pre = "ข้อมูลสมาชิก มีสิทธิประโยชน์ต่อระดับ"
+data = ""
+steps = [
+  "{{OPEN_LIFF}}",
+  "\"ดูสิทธิสมาชิก\"",
+]
+expected = "แสดงสิทธิประโยชน์ของระดับตัวเอง"
+
+[[tc]]
+id = "TC-TIR-016"
+module = "17. ระดับสมาชิก / Tier"
+req = "live-03"
+priority = "Low"
+type = "Positive"
+tags = ["P6"]
+pre = "M3 อยู่ระดับสูงสุด"
+data = ""
+steps = [
+  "ทำให้ M3 อยู่ระดับสูงสุด (ปรับแต้ม)",
+  "{{OPEN_LIFF}}",
+  "อ่านข้อความระดับบนบัตร",
+]
+expected = "ไม่แสดง \"อีก X พอยท์\" หรือแสดงข้อความระดับสูงสุด"
+
+[[tc]]
+id = "TC-TIR-017"
+module = "17. ระดับสมาชิก / Tier"
+req = "live-03"
+priority = "Medium"
+type = "Positive"
+tags = ["P6", "P14"]
+pre = "M4 ถือคูปอง Gold แล้วถูกลดเป็น Silver"
+data = ""
+steps = [
+  "ลดระดับ (TC-TIR-007/010)",
+  "ใช้คูปอง Gold ที่ POS",
+]
+expected = "ใช้ได้/ไม่ได้ตาม policy และ LIFF แสดงสอดคล้อง"
+notes = "OI-14"
+
+[[tc]]
+id = "TC-TIR-018"
+module = "17. ระดับสมาชิก / Tier"
+req = "live-03"
+priority = "Medium"
+type = "Positive"
+tags = ["P6", "P14"]
+pre = "เปลี่ยนชื่อระดับ Silver → Silver+"
+data = ""
+steps = [
+  "{{NAV_TIER}} แก้ชื่อ → บันทึก",
+  "ดู LIFF / crm-cms / POS",
+]
+expected = "ชื่อใหม่ทุกที่ ประวัติเก่ายังอ่านเข้าใจ"
+notes = "คืนค่าตั้งค่าเดิมหลังเทส"
+
+[[tc]]
+id = "TC-EXT-001"
+module = "18. Segments / Broadcast / RFM (Exploratory)"
+req = "live-08"
+priority = "Medium"
+type = "Exploratory"
+tags = ["P6"]
+pre = ""
+data = "ระดับ = Gold, แต้ม ≥ 100"
+steps = [
+  "{{NAV_CMS}} → \"Segments\"",
+  "สร้าง segment ตาม Test Data",
+  "กดดูตัวอย่าง",
+  "เทียบรายชื่อกับ query DB",
+]
+expected = "จำนวน/รายชื่อตรงเงื่อนไข เฉพาะร้าน A"
+notes = "OI-2"
+
+[[tc]]
+id = "TC-EXT-002"
+module = "18. Segments / Broadcast / RFM (Exploratory)"
+req = "live-08, live-04"
+priority = "Medium"
+type = "Exploratory"
+tags = ["P6"]
+pre = "segment มีเฉพาะบัญชี QA"
+data = ""
+steps = [
+  "สร้าง segment ที่มีเฉพาะบัญชี QA",
+  "{{NAV_CMS}} → \"บรอดแคสต์ครั้งเดียว\"",
+  "เลือก segment → เขียนข้อความ → ส่ง",
+  "ตรวจข้อความในบัญชี QA และว่าไม่มีคนอื่นได้",
+]
+expected = "ส่งถึงเฉพาะบัญชี QA จาก OA ร้าน A"
+notes = "ห้ามส่งถึงลูกค้าจริง (OI-2)"
+
+[[tc]]
+id = "TC-EXT-003"
+module = "18. Segments / Broadcast / RFM (Exploratory)"
+req = "live-08, live-03"
+priority = "Medium"
+type = "Exploratory"
+tags = ["P6", "P9"]
+pre = ""
+data = "วันเกิด, แต้มใกล้หมดอายุ, หายไปนาน, เลื่อนระดับ, สมาชิกใหม่"
+steps = [
+  "{{NAV_CMS}} → \"บรอดแคสต์อัตโนมัติ\" เปิดทีละประเภท",
+  "ทำให้เกิดเหตุการณ์กับบัญชี QA",
+]
+expected = "ส่งเมื่อเกิดเหตุการณ์ ครั้งเดียว ถูกคน"
+notes = "OI-2"
+
+[[tc]]
+id = "TC-EXT-004"
+module = "18. Segments / Broadcast / RFM (Exploratory)"
+req = "live-08"
+priority = "Low"
+type = "Exploratory"
+tags = ["P6"]
+pre = ""
+data = ""
+steps = [
+  "{{NAV_CMS}} → \"รายงาน RFM\"",
+  "เลือก \"รายคน\" → \"สร้างรายงาน\"",
+  "\"ดาวน์โหลด CSV\" → เปิดใน Excel",
+]
+expected = "เฉพาะร้าน A; CSV ภาษาไทยไม่เพี้ยน"
+notes = "OI-2"
+
+[[tc]]
+id = "TC-UX-001"
+module = "19. UX / อุปกรณ์ / เครือข่าย"
+req = "req-nfc-004"
+priority = "High"
+type = "Compatibility"
+tags = ["P12"]
+pre = ""
+data = "iOS LINE ล่าสุด + รุ่นก่อน; Android LINE ล่าสุด + รุ่นก่อน"
+steps = [
+  "เตรียมเครื่องตาม Test Data",
+  "สมัครสมาชิก",
+  "ดูบัตรสมาชิก + QR",
+  "แลกคูปอง",
+  "เปิดคูปอง",
+  "ดูประวัติ",
+]
+expected = "ทำงานครบทุกเครื่อง"
+
+[[tc]]
+id = "TC-UX-002"
+module = "19. UX / อุปกรณ์ / เครือข่าย"
+req = "req-nfc-004"
+priority = "Medium"
+type = "Usability"
+tags = ["P12"]
+pre = ""
+data = "จอ 320px; ขนาดตัวอักษรระบบใหญ่สุด"
+steps = [
+  "{{OPEN_LIFF}}",
+  "เปิดทุกหน้า",
+]
+expected = "ไม่ล้น ไม่ทับ ปุ่มกดได้ ตัวเลขแต้มไม่ถูกตัด"
+
+[[tc]]
+id = "TC-UX-003"
+module = "19. UX / อุปกรณ์ / เครือข่าย"
+req = "req-nfc-004"
+priority = "Low"
+type = "Usability"
+tags = ["P12"]
+pre = ""
+data = "Dark mode (iOS/Android)"
+steps = [
+  "{{OPEN_LIFF}}",
+  "เปิดทุกหน้า",
+]
+expected = "อ่านออก คอนทราสต์พอ QR/Barcode สแกนได้"
+
+[[tc]]
+id = "TC-UX-004"
+module = "19. UX / อุปกรณ์ / เครือข่าย"
+req = "req-nfc-004"
+priority = "High"
+type = "Reliability"
+tags = ["P10", "P12"]
+pre = ""
+data = "เน็ต 3G ช้า / ตัดเน็ตกลางทาง"
+steps = [
+  "{{OPEN_LIFF}}",
+  "เปิดหน้า/แลก/ใช้คูปอง ขณะเน็ตช้าและขาด",
+]
+expected = "มี loading; ข้อความ error ภาษาไทย + ปุ่มลองใหม่; ไม่ค้างหน้าขาว ไม่ทำรายการซ้ำ"
+
+[[tc]]
+id = "TC-UX-005"
+module = "19. UX / อุปกรณ์ / เครือข่าย"
+req = ""
+priority = "Medium"
+type = "Compatibility"
+tags = ["P6", "P12"]
+pre = ""
+data = "Chrome / Safari / Edge; จอ 1366×768"
+steps = [
+  "เปิด crm-cms ในแต่ละ browser",
+  "ตั้งค่าแต้ม → บันทึก",
+  "สร้างคูปอง + แคมเปญ",
+  "ค้นหาสมาชิก + ปรับแต้ม",
+  "สร้างรายงาน",
+]
+expected = "ใช้ได้ครบ layout ไม่พัง"
+
+[[tc]]
+id = "TC-UX-006"
+module = "19. UX / อุปกรณ์ / เครือข่าย"
+req = ""
+priority = "Medium"
+type = "Usability"
+tags = ["P6", "P12"]
+pre = ""
+data = "ข้อมูลผิดหลายช่องพร้อมกัน"
+steps = [
+  "{{NAV_COUPON}}",
+  "เว้นชื่อ (TH) + ใส่มูลค่า -1 + % 101",
+  "กดบันทึก",
+  "แก้ทีละช่องแล้วบันทึกใหม่",
+]
+expected = "ข้อความไทยใต้ช่องที่ผิด ไฮไลต์ช่อง ค่าที่กรอกไม่หาย"
+
+[[tc]]
+id = "TC-UX-007"
+module = "19. UX / อุปกรณ์ / เครือข่าย"
+req = ""
+priority = "Low"
+type = "Usability"
+tags = ["P12"]
+pre = ""
+data = "ชื่อคูปอง/แคมเปญ/ระดับ 100 ตัวอักษรไทย"
+steps = [
+  "สร้างตาม Test Data",
+  "ดูในตาราง crm-cms, การ์ด LIFF, POS, ใบเสร็จ",
+]
+expected = "ตัดด้วย … หรือขึ้นบรรทัดอย่างเหมาะสม ไม่ทับ"
+
+[[tc]]
+id = "TC-UX-008"
+module = "19. UX / อุปกรณ์ / เครือข่าย"
+req = ""
+priority = "Medium"
+type = "Usability"
+tags = ["P12"]
+pre = ""
+data = ""
+steps = [
+  "เปิด LIFF ทุกหน้า",
+  "เปิด crm-cms ทุกเมนู",
+  "ดู POS + ใบเสร็จ",
+  "อ่านข้อความ LINE",
+  "จดคำว่า แต้ม/พอยท์ และรูปแบบตัวเลข",
+]
+expected = "คำว่า \"แต้ม\" / \"พอยท์\" ใช้สม่ำเสมอ (ตอนนี้ปนกัน); หน่วยบาท/คอมมา/ทศนิยมสม่ำเสมอ"
+notes = "เสนอ PO เลือกคำเดียว"
+
+[[tc]]
+id = "TC-UX-009"
+module = "19. UX / อุปกรณ์ / เครือข่าย"
+req = ""
+priority = "Medium"
+type = "Usability"
+tags = ["P9", "P12"]
+pre = ""
+data = ""
+steps = [
+  "ดูวันเกิดใน LIFF / crm-cms / POS",
+  "ดูวันหมดอายุแต้มและคูปอง",
+  "ดูวันที่ในประวัติและรายงาน",
+]
+expected = "รูปแบบ พ.ศ./ค.ศ. และเขตเวลาสม่ำเสมอ"
+
+[[tc]]
+id = "TC-UX-010"
+module = "19. UX / อุปกรณ์ / เครือข่าย"
+req = ""
+priority = "Low"
+type = "Usability"
+tags = ["P12"]
+pre = ""
+data = ""
+steps = [
+  "เปิด VoiceOver (iOS) / TalkBack (Android)",
+  "ไล่ปุ่มหลักใน LIFF",
+  "วัดคอนทราสต์ด้วยเครื่องมือ",
+  "วัดขนาดปุ่ม",
+]
+expected = "ปุ่มหลักมี label อ่านได้ คอนทราสต์ ≥ 4.5:1 ปุ่ม ≥ 44px"
+
+[[tc]]
+id = "TC-UX-011"
+module = "19. UX / อุปกรณ์ / เครือข่าย"
+req = "req-fc-002"
+priority = "Medium"
+type = "Usability"
+tags = ["P1", "P12"]
+pre = "ผู้สูงอายุ/ผู้ใช้ไม่คุ้น (ทดสอบกับผู้ใช้จริง 2–3 คน)"
+data = ""
+steps = [
+  "ให้สมัครเองโดยไม่ช่วย",
+  "จับเวลา + จดจุดที่ติด",
+]
+expected = "สมัครสำเร็จ < 3 นาที; ข้อความแนะนำชัด; OTP autofill"
+
+[[tc]]
+id = "TC-UX-012"
+module = "19. UX / อุปกรณ์ / เครือข่าย"
+req = "req-nfc-001"
+priority = "Medium"
+type = "Usability"
+tags = ["P5", "P12"]
+pre = "พนักงานขาย"
+data = ""
+steps = [
+  "{{POS_LOGIN}}",
+  "บิลปกติ: จับเวลา/คลิก",
+  "บิลผูกสมาชิก + ใช้คูปอง + แลกแต้ม: จับเวลา/คลิก",
+  "จดทุก pop-up ที่โผล่",
+]
+expected = "เพิ่มจากบิลปกติไม่เกิน ~15 วิ ไม่มี pop-up เกินจำเป็น"
+
+[[tc]]
+id = "TC-JRN-001"
+module = "20. Journey ข้ามระบบ (E2E ตามบทบาท)"
+req = "req-fc-002, req-fc-005, req-fc-009, req-fc-015, req-fc-017"
+priority = "High"
+type = "E2E"
+tags = ["P1", "P5", "P8"]
+pre = "ร้าน A ตั้งค่าครบ (Day 0); L1 ยังไม่ add OA"
+data = ""
+steps = [
+  "L1 สแกน QR OA ที่ร้าน → add friend",
+  "กด Rich menu → สมัคร (เบอร์ → OTP → ข้อมูล)",
+  "ซื้อที่ POS 500 บาท ผูกสมาชิก",
+  "รับข้อความแจ้งแต้ม",
+  "แลกคูปองใน LIFF",
+  "ซื้อครั้งที่ 2 ใช้คูปอง",
+  "ดูประวัติใน LIFF",
+  "ผู้จัดการดูสมาชิก/รายงานใน crm-cms",
+]
+expected = [
+  "ทุกขั้นสำเร็จโดยไม่ต้องให้พนักงานช่วยนอกขั้นปกติ",
+  "แต้ม/คูปอง/ประวัติ ตรงกันทุกที่ (LIFF, POS, crm-cms, รายงาน, DB)",
+]
+notes = "ลูกค้าใหม่"
+
+[[tc]]
+id = "TC-JRN-002"
+module = "20. Journey ข้ามระบบ (E2E ตามบทบาท)"
+req = "req-fc-003, req-fc-004, req-fc-015"
+priority = "High"
+type = "E2E"
+tags = ["P2"]
+pre = "M2 ซื้อหน้าร้านมา 3 บิล มี 120 แต้ม ไม่มี LINE ผูก"
+data = ""
+steps = [
+  "M2 add OA → เปิด LIFF → กรอกเบอร์ → OTP",
+  "ตรวจแต้ม 120 + ประวัติ 3 บิล",
+  "แลกคูปอง 100",
+  "ใช้คูปองที่ POS",
+]
+expected = "ไม่สร้างซ้ำ ข้อมูลเดิมครบ ใช้งานต่อได้ทันที"
+notes = "ลูกค้าเดิม"
+
+[[tc]]
+id = "TC-JRN-003"
+module = "20. Journey ข้ามระบบ (E2E ตามบทบาท)"
+req = "req-fc-001, req-fc-015, req-fc-019"
+priority = "High"
+type = "E2E"
+tags = ["P3", "P5"]
+pre = "M6 ไม่มี LINE"
+data = ""
+steps = [
+  "สมัครที่ POS",
+  "ซื้อ 2,500 → ได้ 100",
+  "แลกแต้มลงบิลที่ POS (ประเภทคูปอง/เงินสด)",
+  "คืนสินค้า 1 บิล",
+  "ดูแต้มที่ POS + crm-cms",
+]
+expected = "ทำได้ครบที่ POS แต้มถูกทุกขั้น"
+notes = "ลูกค้าไม่มี LINE"
+
+[[tc]]
+id = "TC-JRN-004"
+module = "20. Journey ข้ามระบบ (E2E ตามบทบาท)"
+req = "req-fc-020, req-fc-024, req-fc-014, live-04, live-06, live-03"
+priority = "High"
+type = "E2E"
+tags = ["P6", "P7"]
+pre = "ร้านใหม่ที่ยังไม่เคยเปิดระบบ"
+data = ""
+steps = [
+  "Arincare Admin ตั้ง crm-admin (ADM-001)",
+  "ร้านตั้งข้อมูลแบรนด์/ข้อมูลสมาชิก/หมวดหมู่/ระดับ/กติกาแต้ม/LINE OA token",
+  "สร้างคูปอง + แคมเปญ",
+  "ใส่ลิงก์ใน Rich menu",
+  "ลูกค้าคนแรกสมัครและซื้อ",
+]
+expected = "เปิดใช้ได้ภายในวันเดียวตามคู่มือ ไม่มีขั้นที่ต้องให้ Dev ช่วย"
+notes = "เจ้าของร้านเริ่มใช้"
+
+[[tc]]
+id = "TC-JRN-005"
+module = "20. Journey ข้ามระบบ (E2E ตามบทบาท)"
+req = "req-fc-005, req-fc-017, req-fc-019, req-fc-026"
+priority = "High"
+type = "E2E"
+tags = ["P5", "P8", "P13"]
+pre = "พนักงานขาย 1 คน กะปกติ"
+data = "10 บิล: 4 สมาชิก, 3 ไม่ใช่สมาชิก, 1 ใช้คูปอง, 1 แลกแต้มลงบิล, 1 คืนสินค้า"
+steps = [
+  "ขายตาม Test Data",
+  "ปิดกะ",
+  "เทียบสรุปกะ POS กับรายงาน crm-cms",
+]
+expected = "การขายไม่สะดุด; ยอด/แต้ม/คูปองตรงกัน"
+notes = "วันทำงานพนักงาน"
+
+[[tc]]
+id = "TC-JRN-006"
+module = "20. Journey ข้ามระบบ (E2E ตามบทบาท)"
+req = "req-fc-026, req-fc-008"
+priority = "High"
+type = "E2E"
+tags = ["P8"]
+pre = "จบรอบเทส 1 เดือน"
+data = ""
+steps = [
+  "ดึงรายงานความเคลื่อนไหวพอยท์รายเดือน + การใช้คูปอง + แคมเปญ",
+  "query reconcile ledger",
+  "เทียบยอดขาย POS ของสมาชิก",
+]
+expected = "ทุกตัวเลขตรงกัน อธิบายส่วนต่างได้ 100%"
+notes = "บัญชี/สิ้นเดือน"
+
+[[tc]]
+id = "TC-JRN-007"
+module = "20. Journey ข้ามระบบ (E2E ตามบทบาท)"
+req = "live-03, req-fc-015"
+priority = "Medium"
+type = "E2E"
+tags = ["P6", "P9"]
+pre = "M3 Bronze"
+data = ""
+steps = [
+  "ซื้อจนขึ้น Gold",
+  "เห็นแคมเปญ Gold ใน LIFF → แลก → ใช้",
+  "ข้ามรอบปี (backdate)",
+  "ดูระดับและคูปองที่ถือ",
+]
+expected = "ระดับ/สิทธิ์เปลี่ยนตาม policy และแจ้งลูกค้า"
+notes = "ลูกค้าเลื่อนระดับ; OI-14"
+
+[[tc]]
+id = "TC-JRN-008"
+module = "20. Journey ข้ามระบบ (E2E ตามบทบาท)"
+req = "req-nfc-010, req-fc-020"
+priority = "High"
+type = "E2E"
+tags = ["P4", "P11"]
+pre = "M7 สมาชิกร้าน A และ B"
+data = ""
+steps = [
+  "ซื้อร้าน A → แลกที่ร้าน A",
+  "ซื้อร้าน B",
+  "สลับเปิด LIFF A/B",
+  "ลองใช้คูปองร้าน A ที่ร้าน B",
+]
+expected = "แต้ม/คูปอง/ข้อความแยกร้านถูกต้อง ใช้ข้ามร้านไม่ได้"
+notes = "ลูกค้าหลายร้าน"
+
+[[tc]]
+id = "TC-JRN-009"
+module = "20. Journey ข้ามระบบ (E2E ตามบทบาท)"
+req = "req-fc-024, req-fc-025"
+priority = "Medium"
+type = "E2E"
+tags = ["P14"]
+pre = "ร้านมีสมาชิกถือแต้ม/คูปอง"
+data = ""
+steps = [
+  "ร้านปิดระบบ 1 สัปดาห์",
+  "ลูกค้าเปิด LIFF / ใช้คูปองที่ร้าน",
+  "เปิดกลับ",
+]
+expected = "ช่วงปิดแจ้งชัด; เปิดกลับข้อมูลครบ (คูปองหมดอายุช่วงปิดตาม policy)"
+notes = "ร้านพักใช้; OI-4"
+
+[[tc]]
+id = "TC-JRN-010"
+module = "20. Journey ข้ามระบบ (E2E ตามบทบาท)"
+req = "req-fc-003"
+priority = "High"
+type = "E2E"
+tags = ["P4", "P11"]
+pre = "M3 มือถือหาย ใช้ LINE บัญชีใหม่ L3 (เบอร์เดิม)"
+data = ""
+steps = [
+  "L3 เปิด LIFF → กรอกเบอร์ M3 → OTP",
+  "ดูแต้ม/คูปองเดิม",
+  "L1 (บัญชีเก่า) เปิด LIFF",
+]
+expected = "ย้ายการผูกไป L3 ตาม policy (ยืนยัน OTP) แต้มไม่หาย; L1 ไม่เห็นข้อมูลแล้ว"
+notes = "เปลี่ยนเครื่อง/บัญชี; OI-23"
+
+[[tc]]
+id = "TC-PDP-001"
+module = "21. PDPA & ความเป็นส่วนตัว"
+req = "req-fc-043"
+priority = "High"
+type = "Positive"
+tags = ["P15"]
+pre = ""
+data = ""
+steps = [
+  "สมัครสมาชิกใหม่",
+  "เปิดลิงก์นโยบายความเป็นส่วนตัว/เงื่อนไข",
+  "query DB การยินยอม",
+]
+expected = "ลิงก์เปิดได้ เนื้อหาตรงร้าน; DB เก็บการยินยอม + เวอร์ชัน + เวลา"
+
+[[tc]]
+id = "TC-PDP-002"
+module = "21. PDPA & ความเป็นส่วนตัว"
+req = "req-fc-043"
+priority = "High"
+type = "Exploratory"
+tags = ["P15"]
+pre = "M3 ต้องการถอนความยินยอม/ลบบัญชี"
+data = ""
+steps = [
+  "หาเมนูใน LIFF หรือขั้นตอนผ่านร้าน",
+  "ทำตามขั้นตอน (ถ้ามี)",
+  "ดู LIFF/crm-cms/POS/DB",
+]
+expected = "มีช่องทางตามกฎหมาย; ข้อมูลถูกลบ/ทำนิรนามตาม policy; แต้มตาม policy"
+notes = "OI-19"
+
+[[tc]]
+id = "TC-PDP-003"
+module = "21. PDPA & ความเป็นส่วนตัว"
+req = "req-fc-043, req-fc-044"
+priority = "Medium"
+type = "Security"
+tags = ["P11", "P15"]
+pre = "user crm-cms สิทธิ์พนักงาน"
+data = ""
+steps = [
+  "Login crm-cms ด้วยพนักงานสิทธิ์จำกัด",
+  "{{NAV_MEMBERS}}",
+  "เปิดรายละเอียดสมาชิก",
+  "ดาวน์โหลดรายงานสมาชิก",
+]
+expected = "เห็นข้อมูลส่วนบุคคลเท่าที่จำเป็นตามสิทธิ์ (เบอร์ mask/ส่งออกได้เฉพาะผู้มีสิทธิ์)"
+notes = "OI-22"
+
+[[tc]]
+id = "TC-PDP-004"
+module = "21. PDPA & ความเป็นส่วนตัว"
+req = "req-fc-043"
+priority = "Low"
+type = "Exploratory"
+tags = ["P15"]
+pre = ""
+data = ""
+steps = [
+  "สอบถามร้าน/Dev ขั้นตอนขอสำเนาข้อมูล",
+  "ถ้ามีเครื่องมือ: ส่งออกข้อมูลของ M3",
+  "ตรวจความครบถ้วน",
+]
+expected = "มีขั้นตอน/เครื่องมือส่งออกข้อมูลรายบุคคล หรือบันทึกเป็นช่องว่าง"
+notes = "OI-19"
+
+[[tc]]
+id = "TC-PDP-005"
+module = "21. PDPA & ความเป็นส่วนตัว"
+req = "req-fc-043, live-08"
+priority = "High"
+type = "Positive"
+tags = ["P15"]
+pre = "M3 ไม่ยินยอมรับข่าวสารการตลาด (ถ้ามีตัวเลือก)"
+data = ""
+steps = [
+  "ตั้ง M3 ไม่ยินยอมรับข่าวสาร (ถ้ามีตัวเลือก)",
+  "สร้าง segment ที่มี M3 + บัญชี QA อื่น",
+  "ส่งบรอดแคสต์",
+  "ขายให้ M3 (ข้อความแจ้งแต้ม)",
+]
+expected = "M3 ไม่ได้รับข้อความการตลาด แต่ยังได้แจ้งแต้ม (ข้อความบริการ)"
+notes = "OI-19"
+
+[[tc]]
+id = "TC-PDP-006"
+module = "21. PDPA & ความเป็นส่วนตัว"
+req = "req-fc-043"
+priority = "Medium"
+type = "Review"
+tags = ["P15"]
+pre = ""
+data = ""
+steps = [
+  "ดู scope ที่ขอตอน LINE consent",
+  "ตรวจ DB ข้อมูล LINE ที่เก็บ",
+]
+expected = "ขอเฉพาะ openid/profile ที่จำเป็น; เก็บเท่าที่ใช้"
+
+[[tc]]
+id = "TC-PDP-007"
+module = "21. PDPA & ความเป็นส่วนตัว"
+req = "req-fc-044"
+priority = "Medium"
+type = "Review"
+tags = ["P11", "P15"]
+pre = "สิทธิ์ดู log"
+data = ""
+steps = [
+  "ขอสิทธิ์ดู log ของ crm-api/queue",
+  "ทำสมัคร + OTP + ตั้ง token",
+  "ค้น log หาเบอร์เต็ม OTP token",
+]
+expected = "ไม่มี OTP/token; เบอร์ถูก mask"

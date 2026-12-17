@@ -1,0 +1,166 @@
+- banner:
+  - navigation:
+    - img
+    - paragraph: ผู้ดูแลระบบ
+    - list:
+      - listitem:
+        - link "ผู้ใช้งาน":
+          - /url: https://admin-stg.arincare.com/users
+      - listitem:
+        - link "สินค้า":
+          - /url: https://admin-stg.arincare.com/products
+      - listitem:
+        - link "โรคประจำตัว":
+          - /url: https://admin-stg.arincare.com/diseases
+      - listitem:
+        - link "ข้อมูลจังหวัด":
+          - /url: https://admin-stg.arincare.com/address
+      - listitem:
+        - link "สิทธิ์การเข้าถึง":
+          - /url: https://admin-stg.arincare.com/roles
+      - listitem:
+        - link "รายงาน":
+          - /url: https://admin-stg.arincare.com/reports/sale-report
+      - listitem:
+        - link "Import":
+          - /url: https://admin-stg.arincare.com/data-import
+      - listitem:
+        - link "การเชื่อมต่อภายนอก":
+          - /url: https://admin-stg.arincare.com/integrations/kbank
+      - listitem:
+        - link "Bank Settlement":
+          - /url: https://admin-stg.arincare.com/bank-settlement
+      - listitem:
+        - link "MaxMe":
+          - /url: https://admin-stg.arincare.com/maxme/max-card-point-report
+      - listitem:
+        - link "Arinshare":
+          - /url: https://admin-stg.arincare.com/arinshare
+      - listitem:
+        - link "Package":
+          - /url: https://admin-stg.arincare.com/package
+      - listitem:
+        - link "OCR GR":
+          - /url: https://admin-stg.arincare.com/ocr-gr
+      - listitem:
+        - link "Arinlink":
+          - /url: https://admin-stg.arincare.com/arinlink/order-management
+        - list:
+          - listitem:
+            - link "Billing":
+              - /url: https://admin-stg.arincare.com/arinlink/billing
+          - listitem:
+            - link "Scheduled Jobs":
+              - /url: https://admin-stg.arincare.com/arinlink/scheduled_jobs
+          - listitem:
+            - link "Shipping Methods":
+              - /url: https://admin-stg.arincare.com/arinlink/shipping-method
+          - listitem:
+            - link "Payment Type":
+              - /url: https://admin-stg.arincare.com/arinlink/payment-type
+          - listitem:
+            - link "Order Management":
+              - /url: https://admin-stg.arincare.com/arinlink/order-management
+          - listitem:
+            - link "Catalog items":
+              - /url: https://admin-stg.arincare.com/arinlink/catalog
+          - listitem:
+            - link "Tier Setup":
+              - /url: https://admin-stg.arincare.com/arinlink/tier-setup
+          - listitem:
+            - link "Reward Catalog":
+              - /url: https://admin-stg.arincare.com/arinlink/reward-catalog
+          - listitem:
+            - link "Calculate Rebate":
+              - /url: https://admin-stg.arincare.com/arinlink/calculate-rebate
+          - listitem:
+            - link "Coupons":
+              - /url: https://admin-stg.arincare.com/arinlink/coupons
+          - listitem:
+            - link "Calculate Promotion":
+              - /url: https://admin-stg.arincare.com/arinlink/calculate-promotion
+          - listitem:
+            - link "Express":
+              - /url: https://admin-stg.arincare.com/arinlink/express
+      - listitem:
+        - link "Export Medcare sales data":
+          - /url: https://admin-stg.arincare.com/export-excel
+      - listitem:
+        - link "Avision":
+          - /url: https://admin-stg.arincare.com/avision/post-orders
+    - list:
+      - listitem:
+        - link "Arincare":
+          - /url: "#"
+- article:
+  - list:
+    - listitem:
+      - link "หน้าหลัก":
+        - /url: https://admin-stg.arincare.com
+    - listitem:
+      - text: /
+      - link "Arinlink":
+        - /url: https://admin-stg.arincare.com/arinlink/billing
+    - listitem: / Reward Catalog
+  - heading "Reward Catalog" [level=1]
+  - paragraph: จัดการรายการของรางวัลที่ร้านค้าสามารถใช้แต้มแลกได้
+  - heading " รายการของรางวัล (Rewards)" [level=2]
+  - text: "แก้ไขล่าสุด: 14 ก.ค. 2569 10:55"
+  - button " เพิ่มรางวัล"
+  - table:
+    - rowgroup:
+      - row "รูป ชื่อรางวัล แต้มที่ต้องใช้ ลำดับ สถานะ จัดการ":
+        - columnheader "รูป"
+        - columnheader "ชื่อรางวัล"
+        - columnheader "แต้มที่ต้องใช้"
+        - columnheader "ลำดับ"
+        - columnheader "สถานะ"
+        - columnheader "จัดการ"
+    - rowgroup:
+      - row "reward_free_shipping reward_free_shipping 1,000 1 Active  ":
+        - cell
+        - cell "reward_free_shipping reward_free_shipping"
+        - cell "1,000"
+        - cell "1"
+        - cell "Active"
+        - cell " ":
+          - button ""
+          - button ""
+      - row "reward_cashback reward_cashback 1,000 3 Active  ":
+        - cell
+        - cell "reward_cashback reward_cashback"
+        - cell "1,000"
+        - cell "3"
+        - cell "Active"
+        - cell " ":
+          - button ""
+          - button ""
+      - row "reward_gift_box reward_gift_box 1,000 6 Active  ":
+        - cell
+        - cell "reward_gift_box reward_gift_box"
+        - cell "1,000"
+        - cell "6"
+        - cell "Active"
+        - cell " ":
+          - button ""
+          - button ""
+      - row "reward_discount reward_discount 1,000 7 Active  ":
+        - cell
+        - cell "reward_discount reward_discount"
+        - cell "1,000"
+        - cell "7"
+        - cell "Active"
+        - cell " ":
+          - button ""
+          - button ""
+      - row "reward_gift_card reward_gift_card 1,000 99 Active  ":
+        - cell
+        - cell "reward_gift_card reward_gift_card"
+        - cell "1,000"
+        - cell "99"
+        - cell "Active"
+        - cell " ":
+          - button ""
+          - button ""
+  - text: "* ร้านค้าจะเห็นเฉพาะรางวัลที่สถานะเป็น Active เท่านั้น รวมรางวัลทั้งหมด: 5 รายการ Copyright © arincare 2026"
+- text: "Messages Timeline Exceptions Views7 Route Queries8 Mails Auth Gate Session Request  37.6ms  2MB  GET arinlink/reward-catalog  web: patiwat"

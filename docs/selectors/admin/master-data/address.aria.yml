@@ -1,0 +1,188 @@
+- banner:
+  - navigation:
+    - img
+    - paragraph: ผู้ดูแลระบบ
+    - list:
+      - listitem:
+        - link "ผู้ใช้งาน":
+          - /url: https://admin-stg.arincare.com/users
+      - listitem:
+        - link "สินค้า":
+          - /url: https://admin-stg.arincare.com/products
+      - listitem:
+        - link "โรคประจำตัว":
+          - /url: https://admin-stg.arincare.com/diseases
+      - listitem:
+        - link "ข้อมูลจังหวัด":
+          - /url: https://admin-stg.arincare.com/address
+      - listitem:
+        - link "สิทธิ์การเข้าถึง":
+          - /url: https://admin-stg.arincare.com/roles
+      - listitem:
+        - link "รายงาน":
+          - /url: https://admin-stg.arincare.com/reports/sale-report
+      - listitem:
+        - link "Import":
+          - /url: https://admin-stg.arincare.com/data-import
+      - listitem:
+        - link "การเชื่อมต่อภายนอก":
+          - /url: https://admin-stg.arincare.com/integrations/kbank
+      - listitem:
+        - link "Bank Settlement":
+          - /url: https://admin-stg.arincare.com/bank-settlement
+      - listitem:
+        - link "MaxMe":
+          - /url: https://admin-stg.arincare.com/maxme/max-card-point-report
+      - listitem:
+        - link "Arinshare":
+          - /url: https://admin-stg.arincare.com/arinshare
+      - listitem:
+        - link "Package":
+          - /url: https://admin-stg.arincare.com/package
+      - listitem:
+        - link "OCR GR":
+          - /url: https://admin-stg.arincare.com/ocr-gr
+      - listitem:
+        - link "Arinlink":
+          - /url: https://admin-stg.arincare.com/arinlink/order-management
+      - listitem:
+        - link "Export Medcare sales data":
+          - /url: https://admin-stg.arincare.com/export-excel
+      - listitem:
+        - link "Avision":
+          - /url: https://admin-stg.arincare.com/avision/post-orders
+    - list:
+      - listitem:
+        - link "Arincare":
+          - /url: "#"
+- article:
+  - list:
+    - listitem:
+      - link "หน้าหลัก":
+        - /url: https://admin-stg.arincare.com
+    - listitem: / ข้อมูลจังหวัด
+  - heading "รายการจังหวัด อำเภอ ตำบล" [level=2]
+  - group "Basic example":
+    - button "เพิ่มจังหวัด"
+    - button "เพิ่มอำเภอ"
+    - button "เพิ่มตำบล"
+  - searchbox "จังหวัด อำเภอ ตำบล"
+  - button "ค้นหา"
+  - link "ลบคำค้นหา":
+    - /url: https://admin-stg.arincare.com/address
+  - separator
+  - table:
+    - rowgroup:
+      - row "# จังหวัด อำเภอ / เขต ตำบล / แขวง Actions":
+        - columnheader "#"
+        - columnheader "จังหวัด"
+        - columnheader "อำเภอ / เขต"
+        - columnheader "ตำบล / แขวง"
+        - columnheader "Actions"
+    - rowgroup:
+      - row "1 กรุงเทพมหานคร เขตพระนคร พระบรมมหาราชวัง แก้ไขข้อมูล":
+        - cell "1"
+        - cell "กรุงเทพมหานคร"
+        - cell "เขตพระนคร"
+        - cell "พระบรมมหาราชวัง"
+        - cell "แก้ไขข้อมูล":
+          - button "แก้ไขข้อมูล"
+      - row "2 กรุงเทพมหานคร เขตพระนคร วังบูรพาภิรมย์ แก้ไขข้อมูล":
+        - cell "2"
+        - cell "กรุงเทพมหานคร"
+        - cell "เขตพระนคร"
+        - cell "วังบูรพาภิรมย์"
+        - cell "แก้ไขข้อมูล":
+          - button "แก้ไขข้อมูล"
+      - row "3 กรุงเทพมหานคร เขตพระนคร วัดราชบพิธ แก้ไขข้อมูล":
+        - cell "3"
+        - cell "กรุงเทพมหานคร"
+        - cell "เขตพระนคร"
+        - cell "วัดราชบพิธ"
+        - cell "แก้ไขข้อมูล":
+          - button "แก้ไขข้อมูล"
+      - row "4 กรุงเทพมหานคร เขตพระนคร สำราญราษฎร์ แก้ไขข้อมูล":
+        - cell "4"
+        - cell "กรุงเทพมหานคร"
+        - cell "เขตพระนคร"
+        - cell "สำราญราษฎร์"
+        - cell "แก้ไขข้อมูล":
+          - button "แก้ไขข้อมูล"
+      - row "5 กรุงเทพมหานคร เขตพระนคร ศาลเจ้าพ่อเสือ แก้ไขข้อมูล":
+        - cell "5"
+        - cell "กรุงเทพมหานคร"
+        - cell "เขตพระนคร"
+        - cell "ศาลเจ้าพ่อเสือ"
+        - cell "แก้ไขข้อมูล":
+          - button "แก้ไขข้อมูล"
+      - row "6 กรุงเทพมหานคร เขตพระนคร เสาชิงช้า แก้ไขข้อมูล":
+        - cell "6"
+        - cell "กรุงเทพมหานคร"
+        - cell "เขตพระนคร"
+        - cell "เสาชิงช้า"
+        - cell "แก้ไขข้อมูล":
+          - button "แก้ไขข้อมูล"
+      - row "7 กรุงเทพมหานคร เขตพระนคร บวรนิเวศ แก้ไขข้อมูล":
+        - cell "7"
+        - cell "กรุงเทพมหานคร"
+        - cell "เขตพระนคร"
+        - cell "บวรนิเวศ"
+        - cell "แก้ไขข้อมูล":
+          - button "แก้ไขข้อมูล"
+      - row "8 กรุงเทพมหานคร เขตพระนคร ตลาดยอด แก้ไขข้อมูล":
+        - cell "8"
+        - cell "กรุงเทพมหานคร"
+        - cell "เขตพระนคร"
+        - cell "ตลาดยอด"
+        - cell "แก้ไขข้อมูล":
+          - button "แก้ไขข้อมูล"
+      - row "9 กรุงเทพมหานคร เขตพระนคร ชนะสงคราม แก้ไขข้อมูล":
+        - cell "9"
+        - cell "กรุงเทพมหานคร"
+        - cell "เขตพระนคร"
+        - cell "ชนะสงคราม"
+        - cell "แก้ไขข้อมูล":
+          - button "แก้ไขข้อมูล"
+      - row "10 กรุงเทพมหานคร เขตพระนคร บ้านพานถม แก้ไขข้อมูล":
+        - cell "10"
+        - cell "กรุงเทพมหานคร"
+        - cell "เขตพระนคร"
+        - cell "บ้านพานถม"
+        - cell "แก้ไขข้อมูล":
+          - button "แก้ไขข้อมูล"
+  - list:
+    - listitem: «
+    - listitem: "1"
+    - listitem:
+      - link "2":
+        - /url: https://admin-stg.arincare.com/address?page=2
+    - listitem:
+      - link "3":
+        - /url: https://admin-stg.arincare.com/address?page=3
+    - listitem:
+      - link "4":
+        - /url: https://admin-stg.arincare.com/address?page=4
+    - listitem:
+      - link "5":
+        - /url: https://admin-stg.arincare.com/address?page=5
+    - listitem:
+      - link "6":
+        - /url: https://admin-stg.arincare.com/address?page=6
+    - listitem:
+      - link "7":
+        - /url: https://admin-stg.arincare.com/address?page=7
+    - listitem:
+      - link "8":
+        - /url: https://admin-stg.arincare.com/address?page=8
+    - listitem: ...
+    - listitem:
+      - link "891":
+        - /url: https://admin-stg.arincare.com/address?page=891
+    - listitem:
+      - link "892":
+        - /url: https://admin-stg.arincare.com/address?page=892
+    - listitem:
+      - link "»":
+        - /url: https://admin-stg.arincare.com/address?page=2
+  - text: Copyright © arincare 2026
+- text: "Messages Timeline Exceptions Views11 Route Queries13 Mails Auth Gate Session Request  584.97ms  4MB  GET address  web: patiwat"

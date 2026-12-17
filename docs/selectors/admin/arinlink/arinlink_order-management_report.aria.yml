@@ -1,0 +1,254 @@
+- banner:
+  - navigation:
+    - img
+    - paragraph: ผู้ดูแลระบบ
+    - list:
+      - listitem:
+        - link "ผู้ใช้งาน":
+          - /url: https://admin-stg.arincare.com/users
+      - listitem:
+        - link "สินค้า":
+          - /url: https://admin-stg.arincare.com/products
+      - listitem:
+        - link "โรคประจำตัว":
+          - /url: https://admin-stg.arincare.com/diseases
+      - listitem:
+        - link "ข้อมูลจังหวัด":
+          - /url: https://admin-stg.arincare.com/address
+      - listitem:
+        - link "สิทธิ์การเข้าถึง":
+          - /url: https://admin-stg.arincare.com/roles
+      - listitem:
+        - link "รายงาน":
+          - /url: https://admin-stg.arincare.com/reports/sale-report
+      - listitem:
+        - link "Import":
+          - /url: https://admin-stg.arincare.com/data-import
+      - listitem:
+        - link "การเชื่อมต่อภายนอก":
+          - /url: https://admin-stg.arincare.com/integrations/kbank
+      - listitem:
+        - link "Bank Settlement":
+          - /url: https://admin-stg.arincare.com/bank-settlement
+      - listitem:
+        - link "MaxMe":
+          - /url: https://admin-stg.arincare.com/maxme/max-card-point-report
+      - listitem:
+        - link "Arinshare":
+          - /url: https://admin-stg.arincare.com/arinshare
+      - listitem:
+        - link "Package":
+          - /url: https://admin-stg.arincare.com/package
+      - listitem:
+        - link "OCR GR":
+          - /url: https://admin-stg.arincare.com/ocr-gr
+      - listitem:
+        - link "Arinlink":
+          - /url: https://admin-stg.arincare.com/arinlink/order-management
+        - list:
+          - listitem:
+            - link "Billing":
+              - /url: https://admin-stg.arincare.com/arinlink/billing
+          - listitem:
+            - link "Scheduled Jobs":
+              - /url: https://admin-stg.arincare.com/arinlink/scheduled_jobs
+          - listitem:
+            - link "Shipping Methods":
+              - /url: https://admin-stg.arincare.com/arinlink/shipping-method
+          - listitem:
+            - link "Payment Type":
+              - /url: https://admin-stg.arincare.com/arinlink/payment-type
+          - listitem:
+            - link "Order Management":
+              - /url: https://admin-stg.arincare.com/arinlink/order-management
+          - listitem:
+            - link "Catalog items":
+              - /url: https://admin-stg.arincare.com/arinlink/catalog
+          - listitem:
+            - link "Tier Setup":
+              - /url: https://admin-stg.arincare.com/arinlink/tier-setup
+          - listitem:
+            - link "Reward Catalog":
+              - /url: https://admin-stg.arincare.com/arinlink/reward-catalog
+          - listitem:
+            - link "Calculate Rebate":
+              - /url: https://admin-stg.arincare.com/arinlink/calculate-rebate
+          - listitem:
+            - link "Coupons":
+              - /url: https://admin-stg.arincare.com/arinlink/coupons
+          - listitem:
+            - link "Calculate Promotion":
+              - /url: https://admin-stg.arincare.com/arinlink/calculate-promotion
+          - listitem:
+            - link "Express":
+              - /url: https://admin-stg.arincare.com/arinlink/express
+      - listitem:
+        - link "Export Medcare sales data":
+          - /url: https://admin-stg.arincare.com/export-excel
+      - listitem:
+        - link "Avision":
+          - /url: https://admin-stg.arincare.com/avision/post-orders
+    - list:
+      - listitem:
+        - link "Arincare":
+          - /url: "#"
+- article:
+  - list:
+    - listitem:
+      - link "หน้าหลัก":
+        - /url: https://admin-stg.arincare.com
+    - listitem:
+      - text: /
+      - link "Arinlink":
+        - /url: https://admin-stg.arincare.com/arinlink/billing
+    - listitem: / Order Management
+  - 'heading "ค้นหารายการ : ออเดอร์" [level=2]'
+  - text: ARC ID
+  - textbox
+  - text: Sale Zone
+  - textbox
+  - text: ประเภทของตะกร้า
+  - combobox:
+    - option "ทั้งหมด"
+    - option "OR"
+    - option "MOR"
+  - text: seller
+  - textbox
+  - text: ออเดอร์ตั้งแต่วันที่
+  - textbox: 2026-12-01
+  - text: ออเดอร์ถึงวันที่
+  - textbox: 2026-12-31
+  - button "ค้นหา"
+  - tablist:
+    - link "รายการตะกร้า":
+      - /url: /arinlink/order-management/cart
+    - text: "148"
+    - link "รายการออเดอร์":
+      - /url: /arinlink/order-management/order
+    - link "ดูรายการยอดขาย":
+      - /url: /arinlink/calculate-promotion/sale-report
+    - link "คำนวณยอดขาย":
+      - /url: /arinlink/calculate-promotion/calculate
+    - link "ทำใบเสนอราคา":
+      - /url: /arinlink/sales-manage-order/po
+    - text: รายงานออเดอร์
+  - heading "รายการ" [level=4]
+  - table:
+    - rowgroup:
+      - row "# ARC ID Company Buyer Sale Zone Seller Order ID Payment Date Total":
+        - columnheader "#"
+        - columnheader "ARC ID"
+        - columnheader "Company Buyer"
+        - columnheader "Sale Zone"
+        - columnheader "Seller"
+        - columnheader "Order ID"
+        - columnheader "Payment Date"
+        - columnheader "Total"
+    - rowgroup:
+      - row "1 ARC198 Arincare Pharmacy ARINCARE SHOP (For Test) OR-261217-0018 2026-12-17 11:06:20 2,046":
+        - cell "1"
+        - cell "ARC198"
+        - cell "Arincare Pharmacy"
+        - cell
+        - cell "ARINCARE SHOP (For Test)"
+        - cell "OR-261217-0018"
+        - cell "2026-12-17 11:06:20"
+        - cell "2,046"
+      - row "2 ARC1258 Watcharin TestTest BKK01 ARINCARE SHOP (For Test) MOR-261217-0006 2026-12-17 11:07:13 1,941":
+        - cell "2"
+        - cell "ARC1258"
+        - cell "Watcharin TestTest"
+        - cell "BKK01"
+        - cell "ARINCARE SHOP (For Test)"
+        - cell "MOR-261217-0006"
+        - cell "2026-12-17 11:07:13"
+        - cell "1,941"
+      - row "3 ARC198 Arincare Pharmacy ARINCARE SHOP (For Test) OR-261217-0017 2026-12-17 09:28:55 2,046":
+        - cell "3"
+        - cell "ARC198"
+        - cell "Arincare Pharmacy"
+        - cell
+        - cell "ARINCARE SHOP (For Test)"
+        - cell "OR-261217-0017"
+        - cell "2026-12-17 09:28:55"
+        - cell "2,046"
+      - row "4 ARC1258 Watcharin TestTest BKK01 ARINCARE SHOP (For Test) MOR-261217-0005 2026-12-17 09:29:31 1,941":
+        - cell "4"
+        - cell "ARC1258"
+        - cell "Watcharin TestTest"
+        - cell "BKK01"
+        - cell "ARINCARE SHOP (For Test)"
+        - cell "MOR-261217-0005"
+        - cell "2026-12-17 09:29:31"
+        - cell "1,941"
+      - row "5 ARC1258 Watcharin TestTest BKK01 ARINCARE SHOP (For Test) MOR-261217-0004 2026-12-17 09:13:43 2,483":
+        - cell "5"
+        - cell "ARC1258"
+        - cell "Watcharin TestTest"
+        - cell "BKK01"
+        - cell "ARINCARE SHOP (For Test)"
+        - cell "MOR-261217-0004"
+        - cell "2026-12-17 09:13:43"
+        - cell "2,483"
+      - row "6 ARC198 Arincare Pharmacy ARINCARE SHOP (For Test) OR-261216-0016 2026-12-16 17:12:17 2,046":
+        - cell "6"
+        - cell "ARC198"
+        - cell "Arincare Pharmacy"
+        - cell
+        - cell "ARINCARE SHOP (For Test)"
+        - cell "OR-261216-0016"
+        - cell "2026-12-16 17:12:17"
+        - cell "2,046"
+      - row "7 ARC1258 Watcharin TestTest BKK01 ARINCARE SHOP (For Test) MOR-261216-0003 2026-12-16 17:14:02 1,941":
+        - cell "7"
+        - cell "ARC1258"
+        - cell "Watcharin TestTest"
+        - cell "BKK01"
+        - cell "ARINCARE SHOP (For Test)"
+        - cell "MOR-261216-0003"
+        - cell "2026-12-16 17:14:02"
+        - cell "1,941"
+      - row "8 ARC1258 Watcharin TestTest BKK01 ARINCARE SHOP (For Test) MOR-261216-0001 2026-12-16 13:49:47 2,483":
+        - cell "8"
+        - cell "ARC1258"
+        - cell "Watcharin TestTest"
+        - cell "BKK01"
+        - cell "ARINCARE SHOP (For Test)"
+        - cell "MOR-261216-0001"
+        - cell "2026-12-16 13:49:47"
+        - cell "2,483"
+      - row "9 ARC198 Arincare Pharmacy ARINCARE SHOP (For Test) OR-261216-0014 2026-12-16 14:23:03 2,046":
+        - cell "9"
+        - cell "ARC198"
+        - cell "Arincare Pharmacy"
+        - cell
+        - cell "ARINCARE SHOP (For Test)"
+        - cell "OR-261216-0014"
+        - cell "2026-12-16 14:23:03"
+        - cell "2,046"
+      - row "10 ARC198 Arincare Pharmacy ARINCARE SHOP (For Test) OR-261215-0011 2026-12-15 09:39:17 1,500":
+        - cell "10"
+        - cell "ARC198"
+        - cell "Arincare Pharmacy"
+        - cell
+        - cell "ARINCARE SHOP (For Test)"
+        - cell "OR-261215-0011"
+        - cell "2026-12-15 09:39:17"
+        - cell "1,500"
+  - text: "Total Seller : 3 Total Order : 14 Total Amount : 29,223"
+  - navigation "Page navigation":
+    - list:
+      - listitem:
+        - button "First"
+      - listitem:
+        - button "Previous"
+      - listitem:
+        - button "1"
+      - listitem:
+        - button "2"
+      - listitem:
+        - button "Next"
+      - listitem:
+        - button "Last"
+  - text: Copyright © arincare 2026
+- text: "Messages Timeline Exceptions Views7 Route Queries8 Mails Auth Gate Session Request  38.86ms  2MB  GET arinlink/order-management/report  web: patiwat"

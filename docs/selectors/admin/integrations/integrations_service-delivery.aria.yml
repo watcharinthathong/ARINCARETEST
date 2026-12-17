@@ -1,0 +1,339 @@
+- banner:
+  - navigation:
+    - img
+    - paragraph: ผู้ดูแลระบบ
+    - list:
+      - listitem:
+        - link "ผู้ใช้งาน":
+          - /url: https://admin-stg.arincare.com/users
+      - listitem:
+        - link "สินค้า":
+          - /url: https://admin-stg.arincare.com/products
+      - listitem:
+        - link "โรคประจำตัว":
+          - /url: https://admin-stg.arincare.com/diseases
+      - listitem:
+        - link "ข้อมูลจังหวัด":
+          - /url: https://admin-stg.arincare.com/address
+      - listitem:
+        - link "สิทธิ์การเข้าถึง":
+          - /url: https://admin-stg.arincare.com/roles
+      - listitem:
+        - link "รายงาน":
+          - /url: https://admin-stg.arincare.com/reports/sale-report
+      - listitem:
+        - link "Import":
+          - /url: https://admin-stg.arincare.com/data-import
+      - listitem:
+        - link "การเชื่อมต่อภายนอก":
+          - /url: https://admin-stg.arincare.com/integrations/kbank
+        - list:
+          - listitem:
+            - link "K PLUS SHOP":
+              - /url: https://admin-stg.arincare.com/integrations/kbank
+          - listitem:
+            - link "K PLUS SHOP (Bulk)":
+              - /url: https://admin-stg.arincare.com/integrations/kbank/bulk
+          - listitem:
+            - link "K PLUS Merchants":
+              - /url: https://admin-stg.arincare.com/integrations/kbank/merchants
+          - listitem:
+            - link "K PLUS QR Payments":
+              - /url: https://admin-stg.arincare.com/integrations/kbank/payments
+          - listitem:
+            - link "IMS Report":
+              - /url: https://admin-stg.arincare.com/integrations/iqvia
+          - listitem:
+            - link "IMS Setting Code":
+              - /url: https://admin-stg.arincare.com/integrations/iqvia-location-code
+          - listitem:
+            - link "IMS Select Company Manual Report":
+              - /url: https://admin-stg.arincare.com/integrations/iqvia-company-manual
+          - listitem:
+            - link "Service Delivery":
+              - /url: https://admin-stg.arincare.com/integrations/service-delivery
+          - listitem:
+            - link "รายได้เสริมกับ arincare":
+              - /url: https://admin-stg.arincare.com/integrations/supplemental-income-with-banner
+          - listitem:
+            - link "Payment Method":
+              - /url: https://admin-stg.arincare.com/integrations/payment-methods
+          - listitem:
+            - link "Line Notification Types":
+              - /url: https://admin-stg.arincare.com/integrations/line-notification-types
+      - listitem:
+        - link "Bank Settlement":
+          - /url: https://admin-stg.arincare.com/bank-settlement
+      - listitem:
+        - link "MaxMe":
+          - /url: https://admin-stg.arincare.com/maxme/max-card-point-report
+      - listitem:
+        - link "Arinshare":
+          - /url: https://admin-stg.arincare.com/arinshare
+      - listitem:
+        - link "Package":
+          - /url: https://admin-stg.arincare.com/package
+      - listitem:
+        - link "OCR GR":
+          - /url: https://admin-stg.arincare.com/ocr-gr
+      - listitem:
+        - link "Arinlink":
+          - /url: https://admin-stg.arincare.com/arinlink/order-management
+      - listitem:
+        - link "Export Medcare sales data":
+          - /url: https://admin-stg.arincare.com/export-excel
+      - listitem:
+        - link "Avision":
+          - /url: https://admin-stg.arincare.com/avision/post-orders
+    - list:
+      - listitem:
+        - link "Arincare":
+          - /url: "#"
+- article:
+  - list:
+    - listitem:
+      - link "หน้าหลัก":
+        - /url: https://admin-stg.arincare.com
+    - listitem:
+      - text: /
+      - link "การเชื่อมต่อภายนอก":
+        - /url: https://admin-stg.arincare.com/integrations/kbank
+    - listitem: / Service Delivery Report
+  - text: Search
+  - searchbox "รหัสอ้างอิง"
+  - text: จากวันที่สร้าง
+  - textbox "จากวันที่สร้าง"
+  - button ""
+  - text: ถึงวันที่สร้าง
+  - textbox "ถึงวันที่สร้าง"
+  - button ""
+  - text: ผุ้ให้บริการ
+  - combobox "ผุ้ให้บริการ":
+    - option "ทั้งหมด" [selected]
+    - option "FOODPANDA"
+  - text: สถานะออเดอร์
+  - combobox "สถานะออเดอร์":
+    - option "ทั้งหมด" [selected]
+    - option "แบบร่าง"
+    - option "ยืนยันแล้ว"
+    - option "รอชำระเงิน"
+    - option "กำลังหาคนขับ"
+    - option "ทำรายการไม่สำเร็จ"
+    - option "คนขับกำลังไปรับพัสดุ"
+    - option "คนขับใกล้ถึงร้าน"
+    - option "อยู่ระหว่างขนส่ง"
+    - option "คนขับใกล้ถึงผู้รับ"
+    - option "ทำรายการสำเร็จ"
+    - option "ทำรายการไม่สำเร็จ"
+    - option "ยกเลิกออเดอร์"
+    - option "ยกเลิกออเดอร์ (ลองใหม่)"
+  - text: สถานะชำระเงิน
+  - combobox "สถานะชำระเงิน":
+    - option "ทั้งหมด" [selected]
+    - option "รอชำระเงิน"
+    - option "ชำระด้วย Thai QR"
+    - option "ชำระด้วย Thai QR (รอคืนเงิน)"
+    - option "คืนเงินแล้ว"
+    - option "ถูกโอนไปยังออเดอร์ใหม่"
+    - option "FREE"
+  - text: จำนวนต่อหน้า
+  - combobox "จำนวนต่อหน้า":
+    - option "12" [selected]
+    - option "25"
+    - option "50"
+    - option "100"
+  - button "ค้นหา"
+  - text: Service Delivery
+  - button "Export Excel"
+  - table:
+    - rowgroup:
+      - row "ผู้ให้บริการ ร้านยา เวลาที่สร้าง รหัสอ้างอิง สถานะ ระยะทาง ค่าบริการ service free ค่าบริการที่ชำระ สถานะการชำระเงิน สร้างโดย":
+        - columnheader "ผู้ให้บริการ"
+        - columnheader "ร้านยา"
+        - columnheader "เวลาที่สร้าง"
+        - columnheader "รหัสอ้างอิง"
+        - columnheader "สถานะ"
+        - columnheader "ระยะทาง"
+        - columnheader "ค่าบริการ"
+        - columnheader "service free"
+        - columnheader "ค่าบริการที่ชำระ"
+        - columnheader "สถานะการชำระเงิน"
+        - columnheader "สร้างโดย"
+        - columnheader
+    - rowgroup:
+      - row "FOODPANDA (4-4) Arincare Pharmacy - arincare 2023-03-02 10:31:39 ARNTH-JJSHZ4CWT แบบร่าง 1.21 40.00 5.00 45.00 รอชำระเงิน ร้านยา":
+        - cell "FOODPANDA"
+        - cell "(4-4) Arincare Pharmacy - arincare"
+        - cell "2023-03-02 10:31:39"
+        - cell "ARNTH-JJSHZ4CWT"
+        - cell "แบบร่าง"
+        - cell "1.21"
+        - cell "40.00"
+        - cell "5.00"
+        - cell "45.00"
+        - cell "รอชำระเงิน"
+        - cell "ร้านยา"
+        - cell
+      - row "FOODPANDA (4-476) Arincare Pharmacy - ขอนแก่น 2022-09-22 11:13:35 ARNTH-VKAPGFGCT ทำรายการไม่สำเร็จ 9.04 77.00 23.00 100.00 FREE บริษัท ID 1346":
+        - cell "FOODPANDA"
+        - cell "(4-476) Arincare Pharmacy - ขอนแก่น"
+        - cell "2022-09-22 11:13:35"
+        - cell "ARNTH-VKAPGFGCT"
+        - cell "ทำรายการไม่สำเร็จ"
+        - cell "9.04"
+        - cell "77.00"
+        - cell "23.00"
+        - cell "100.00"
+        - cell "FREE"
+        - cell "บริษัท ID 1346"
+        - cell
+      - row "FOODPANDA (4-476) Arincare Pharmacy - ขอนแก่น 2022-09-14 15:04:15 ARNTH-TJHFOTM6Q ทำรายการไม่สำเร็จ 9.04 77.00 23.00 100.00 FREE บริษัท ID 1346":
+        - cell "FOODPANDA"
+        - cell "(4-476) Arincare Pharmacy - ขอนแก่น"
+        - cell "2022-09-14 15:04:15"
+        - cell "ARNTH-TJHFOTM6Q"
+        - cell "ทำรายการไม่สำเร็จ"
+        - cell "9.04"
+        - cell "77.00"
+        - cell "23.00"
+        - cell "100.00"
+        - cell "FREE"
+        - cell "บริษัท ID 1346"
+        - cell
+      - row "FOODPANDA (4-476) Arincare Pharmacy - ขอนแก่น 2022-09-14 14:35:41 ARNTH-EA2DSEAPB ยกเลิกออเดอร์ (ลองใหม่) 9.04 77.00 23.00 100.00 FREE บริษัท ID 1346":
+        - cell "FOODPANDA"
+        - cell "(4-476) Arincare Pharmacy - ขอนแก่น"
+        - cell "2022-09-14 14:35:41"
+        - cell "ARNTH-EA2DSEAPB"
+        - cell "ยกเลิกออเดอร์ (ลองใหม่)"
+        - cell "9.04"
+        - cell "77.00"
+        - cell "23.00"
+        - cell "100.00"
+        - cell "FREE"
+        - cell "บริษัท ID 1346"
+        - cell
+      - row "FOODPANDA (4-476) Arincare Pharmacy - ขอนแก่น 2022-08-15 12:57:19 ARNTH-12T501ZL2 ทำรายการไม่สำเร็จ 0.29 40.00 3.00 43.00 FREE บริษัท ID 1346":
+        - cell "FOODPANDA"
+        - cell "(4-476) Arincare Pharmacy - ขอนแก่น"
+        - cell "2022-08-15 12:57:19"
+        - cell "ARNTH-12T501ZL2"
+        - cell "ทำรายการไม่สำเร็จ"
+        - cell "0.29"
+        - cell "40.00"
+        - cell "3.00"
+        - cell "43.00"
+        - cell "FREE"
+        - cell "บริษัท ID 1346"
+        - cell
+      - row "FOODPANDA (4-7) Arincare Pharmacy - สยามสแควร์ 2022-06-30 11:19:56 ARNTH-JXUIASLDD แบบร่าง 6.83 56.00 24.00 80.00 รอชำระเงิน ร้านยา":
+        - cell "FOODPANDA"
+        - cell "(4-7) Arincare Pharmacy - สยามสแควร์"
+        - cell "2022-06-30 11:19:56"
+        - cell "ARNTH-JXUIASLDD"
+        - cell "แบบร่าง"
+        - cell "6.83"
+        - cell "56.00"
+        - cell "24.00"
+        - cell "80.00"
+        - cell "รอชำระเงิน"
+        - cell "ร้านยา"
+        - cell
+      - row "FOODPANDA (4-7) Arincare Pharmacy - สยามสแควร์ 2022-06-30 11:19:28 ARNTH-8LX4QAQ0W แบบร่าง 6.83 56.00 24.00 80.00 รอชำระเงิน ร้านยา":
+        - cell "FOODPANDA"
+        - cell "(4-7) Arincare Pharmacy - สยามสแควร์"
+        - cell "2022-06-30 11:19:28"
+        - cell "ARNTH-8LX4QAQ0W"
+        - cell "แบบร่าง"
+        - cell "6.83"
+        - cell "56.00"
+        - cell "24.00"
+        - cell "80.00"
+        - cell "รอชำระเงิน"
+        - cell "ร้านยา"
+        - cell
+      - row "FOODPANDA (4-7) Arincare Pharmacy - สยามสแควร์ 2022-06-30 11:18:51 ARNTH-ZFXN7NRZG แบบร่าง 6.83 56.00 24.00 80.00 รอชำระเงิน ร้านยา":
+        - cell "FOODPANDA"
+        - cell "(4-7) Arincare Pharmacy - สยามสแควร์"
+        - cell "2022-06-30 11:18:51"
+        - cell "ARNTH-ZFXN7NRZG"
+        - cell "แบบร่าง"
+        - cell "6.83"
+        - cell "56.00"
+        - cell "24.00"
+        - cell "80.00"
+        - cell "รอชำระเงิน"
+        - cell "ร้านยา"
+        - cell
+      - row "FOODPANDA (4-7) Arincare Pharmacy - สยามสแควร์ 2022-06-30 11:17:05 ARNTH-N6QDM8QPA แบบร่าง 6.83 56.00 24.00 80.00 รอชำระเงิน ร้านยา":
+        - cell "FOODPANDA"
+        - cell "(4-7) Arincare Pharmacy - สยามสแควร์"
+        - cell "2022-06-30 11:17:05"
+        - cell "ARNTH-N6QDM8QPA"
+        - cell "แบบร่าง"
+        - cell "6.83"
+        - cell "56.00"
+        - cell "24.00"
+        - cell "80.00"
+        - cell "รอชำระเงิน"
+        - cell "ร้านยา"
+        - cell
+      - row "FOODPANDA (4-476) Arincare Pharmacy - ขอนแก่น 2022-06-02 10:22:42 ARNTH-KXSOY5XQK ทำรายการไม่สำเร็จ 5.99 49.00 20.00 69.00 FREE บริษัท ID 1346":
+        - cell "FOODPANDA"
+        - cell "(4-476) Arincare Pharmacy - ขอนแก่น"
+        - cell "2022-06-02 10:22:42"
+        - cell "ARNTH-KXSOY5XQK"
+        - cell "ทำรายการไม่สำเร็จ"
+        - cell "5.99"
+        - cell "49.00"
+        - cell "20.00"
+        - cell "69.00"
+        - cell "FREE"
+        - cell "บริษัท ID 1346"
+        - cell
+      - row "FOODPANDA (1367-1701) Akkaranat Pharmacy (STG) - TEMPสำนักงานใหญ่ 2022-05-19 11:13:25 ARNTH-M9GTR5VKQ แบบร่าง 1.49 40.00 5.00 45.00 รอชำระเงิน ร้านยา":
+        - cell "FOODPANDA"
+        - cell "(1367-1701) Akkaranat Pharmacy (STG) - TEMPสำนักงานใหญ่"
+        - cell "2022-05-19 11:13:25"
+        - cell "ARNTH-M9GTR5VKQ"
+        - cell "แบบร่าง"
+        - cell "1.49"
+        - cell "40.00"
+        - cell "5.00"
+        - cell "45.00"
+        - cell "รอชำระเงิน"
+        - cell "ร้านยา"
+        - cell
+      - row "FOODPANDA (4-476) Arincare Pharmacy - ขอนแก่น 2022-05-03 14:59:57 ARNTH-PGKJRNIT4 รอชำระเงิน 0.66 40.00 3.00 43.00 รอชำระเงิน ร้านยา":
+        - cell "FOODPANDA"
+        - cell "(4-476) Arincare Pharmacy - ขอนแก่น"
+        - cell "2022-05-03 14:59:57"
+        - cell "ARNTH-PGKJRNIT4"
+        - cell "รอชำระเงิน"
+        - cell "0.66"
+        - cell "40.00"
+        - cell "3.00"
+        - cell "43.00"
+        - cell "รอชำระเงิน"
+        - cell "ร้านยา"
+        - cell
+  - navigation "Page navigation":
+    - list:
+      - listitem:
+        - button "Previous"
+      - listitem:
+        - button "1"
+      - listitem:
+        - button "2"
+      - listitem:
+        - button "3"
+      - listitem:
+        - button "4"
+      - listitem:
+        - button "5"
+      - listitem:
+        - button "Next group"
+      - listitem:
+        - button "Next"
+  - text: Copyright © arincare 2026
+- text: "Messages Timeline Exceptions Views7 Route Queries8 Mails Auth Gate Session Request  33.83ms  2MB  GET integrations/service-delivery  web: patiwat"

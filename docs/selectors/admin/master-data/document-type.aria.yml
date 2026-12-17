@@ -1,0 +1,157 @@
+- banner:
+  - navigation:
+    - img
+    - paragraph: ผู้ดูแลระบบ
+    - list:
+      - listitem:
+        - link "ผู้ใช้งาน":
+          - /url: https://admin-stg.arincare.com/users
+        - list:
+          - listitem:
+            - link "ผู้ใช้งาน":
+              - /url: https://admin-stg.arincare.com/users
+          - listitem:
+            - link "บริษัท":
+              - /url: https://admin-stg.arincare.com/companies
+          - listitem:
+            - link "ประเภทเอกสาร":
+              - /url: https://admin-stg.arincare.com/document-type
+          - listitem:
+            - link "Sales Zone":
+              - /url: https://admin-stg.arincare.com/sales-zones
+          - listitem:
+            - link "Supplier Offline":
+              - /url: https://admin-stg.arincare.com/supplier-offlines
+          - listitem:
+            - link "ADS condition setting":
+              - /url: https://admin-stg.arincare.com/ads-conditions
+          - listitem:
+            - link "บล็อกการเข้าถึง (Security / Blocklist)":
+              - /url: https://admin-stg.arincare.com/blocked-access-rules
+          - listitem:
+            - link "การแจ้งเตือนป็อปอัพ":
+              - /url: https://admin-stg.arincare.com/popup-notifications
+      - listitem:
+        - link "สินค้า":
+          - /url: https://admin-stg.arincare.com/products
+      - listitem:
+        - link "โรคประจำตัว":
+          - /url: https://admin-stg.arincare.com/diseases
+      - listitem:
+        - link "ข้อมูลจังหวัด":
+          - /url: https://admin-stg.arincare.com/address
+      - listitem:
+        - link "สิทธิ์การเข้าถึง":
+          - /url: https://admin-stg.arincare.com/roles
+      - listitem:
+        - link "รายงาน":
+          - /url: https://admin-stg.arincare.com/reports/sale-report
+      - listitem:
+        - link "Import":
+          - /url: https://admin-stg.arincare.com/data-import
+      - listitem:
+        - link "การเชื่อมต่อภายนอก":
+          - /url: https://admin-stg.arincare.com/integrations/kbank
+      - listitem:
+        - link "Bank Settlement":
+          - /url: https://admin-stg.arincare.com/bank-settlement
+      - listitem:
+        - link "MaxMe":
+          - /url: https://admin-stg.arincare.com/maxme/max-card-point-report
+      - listitem:
+        - link "Arinshare":
+          - /url: https://admin-stg.arincare.com/arinshare
+      - listitem:
+        - link "Package":
+          - /url: https://admin-stg.arincare.com/package
+      - listitem:
+        - link "OCR GR":
+          - /url: https://admin-stg.arincare.com/ocr-gr
+      - listitem:
+        - link "Arinlink":
+          - /url: https://admin-stg.arincare.com/arinlink/order-management
+      - listitem:
+        - link "Export Medcare sales data":
+          - /url: https://admin-stg.arincare.com/export-excel
+      - listitem:
+        - link "Avision":
+          - /url: https://admin-stg.arincare.com/avision/post-orders
+    - list:
+      - listitem:
+        - link "Arincare":
+          - /url: "#"
+- article:
+  - list:
+    - listitem:
+      - link "หน้าหลัก":
+        - /url: https://admin-stg.arincare.com
+    - listitem: / Document Type
+  - heading "ประเภทเอกสาร" [level=2]
+  - link "+ เพิ่มประเภทเอกสาร":
+    - /url: https://admin-stg.arincare.com/document-type/create
+  - table:
+    - rowgroup:
+      - row "# ประเภทเอกสาร SLUG":
+        - columnheader "#"
+        - columnheader "ประเภทเอกสาร"
+        - columnheader "SLUG"
+        - columnheader
+    - rowgroup:
+      - row "1 สำเนาบัตรประชาชน CITIZEN_ID ✏ แก้ไข Toggle Dropdown":
+        - cell "1"
+        - cell "สำเนาบัตรประชาชน"
+        - cell "CITIZEN_ID"
+        - cell "✏ แก้ไข Toggle Dropdown":
+          - link "✏ แก้ไข":
+            - /url: https://admin-stg.arincare.com/document-type/1/edit
+          - button "Toggle Dropdown"
+      - row "2 สำเนาทะเบียนบ้าน HOUSEHOLD_REGISTRATION ✏ แก้ไข Toggle Dropdown":
+        - cell "2"
+        - cell "สำเนาทะเบียนบ้าน"
+        - cell "HOUSEHOLD_REGISTRATION"
+        - cell "✏ แก้ไข Toggle Dropdown":
+          - link "✏ แก้ไข":
+            - /url: https://admin-stg.arincare.com/document-type/2/edit
+          - button "Toggle Dropdown"
+      - row "3 ใบทะเบียนพาณิชย์ BUSINESS_REGISTRATION ✏ แก้ไข Toggle Dropdown":
+        - cell "3"
+        - cell "ใบทะเบียนพาณิชย์"
+        - cell "BUSINESS_REGISTRATION"
+        - cell "✏ แก้ไข Toggle Dropdown":
+          - link "✏ แก้ไข":
+            - /url: https://admin-stg.arincare.com/document-type/3/edit
+          - button "Toggle Dropdown"
+      - row "4 ใบทะเบียนภาษีมูลค่าเพิ่ม (ภพ 20) VAT_REGISTRATION ✏ แก้ไข Toggle Dropdown":
+        - cell "4"
+        - cell "ใบทะเบียนภาษีมูลค่าเพิ่ม (ภพ 20)"
+        - cell "VAT_REGISTRATION"
+        - cell "✏ แก้ไข Toggle Dropdown":
+          - link "✏ แก้ไข":
+            - /url: https://admin-stg.arincare.com/document-type/4/edit
+          - button "Toggle Dropdown"
+      - row "5 ใบอนุญาตขายยาแผนปัจจุบัน (ขย ๕) LP ✏ แก้ไข Toggle Dropdown":
+        - cell "5"
+        - cell "ใบอนุญาตขายยาแผนปัจจุบัน (ขย ๕)"
+        - cell "LP"
+        - cell "✏ แก้ไข Toggle Dropdown":
+          - link "✏ แก้ไข":
+            - /url: https://admin-stg.arincare.com/document-type/5/edit
+          - button "Toggle Dropdown"
+      - row "6 ใบอนุญาตผู้ประกอบวิชาชีพเภสัชกรรม PR ✏ แก้ไข Toggle Dropdown":
+        - cell "6"
+        - cell "ใบอนุญาตผู้ประกอบวิชาชีพเภสัชกรรม"
+        - cell "PR"
+        - cell "✏ แก้ไข Toggle Dropdown":
+          - link "✏ แก้ไข":
+            - /url: https://admin-stg.arincare.com/document-type/6/edit
+          - button "Toggle Dropdown"
+      - row "7 สมุดบัญชี ACCOUNT_BOOK ✏ แก้ไข Toggle Dropdown":
+        - cell "7"
+        - cell "สมุดบัญชี"
+        - cell "ACCOUNT_BOOK"
+        - cell "✏ แก้ไข Toggle Dropdown":
+          - link "✏ แก้ไข":
+            - /url: https://admin-stg.arincare.com/document-type/7/edit
+          - button "Toggle Dropdown"
+  - text: Copyright © arincare 2026
+- text: "Messages Timeline Exceptions Views7 Route Queries9 Mails Auth Gate Session Request  133.77ms  2MB  GET document-type  web: patiwat"

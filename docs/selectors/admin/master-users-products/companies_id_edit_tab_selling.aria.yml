@@ -1,0 +1,170 @@
+- banner:
+  - navigation:
+    - img
+    - paragraph: ผู้ดูแลระบบ
+    - list:
+      - listitem:
+        - link "ผู้ใช้งาน":
+          - /url: https://admin-stg.arincare.com/users
+        - list:
+          - listitem:
+            - link "ผู้ใช้งาน":
+              - /url: https://admin-stg.arincare.com/users
+          - listitem:
+            - link "บริษัท":
+              - /url: https://admin-stg.arincare.com/companies
+          - listitem:
+            - link "ประเภทเอกสาร":
+              - /url: https://admin-stg.arincare.com/document-type
+          - listitem:
+            - link "Sales Zone":
+              - /url: https://admin-stg.arincare.com/sales-zones
+          - listitem:
+            - link "Supplier Offline":
+              - /url: https://admin-stg.arincare.com/supplier-offlines
+          - listitem:
+            - link "ADS condition setting":
+              - /url: https://admin-stg.arincare.com/ads-conditions
+          - listitem:
+            - link "บล็อกการเข้าถึง (Security / Blocklist)":
+              - /url: https://admin-stg.arincare.com/blocked-access-rules
+          - listitem:
+            - link "การแจ้งเตือนป็อปอัพ":
+              - /url: https://admin-stg.arincare.com/popup-notifications
+      - listitem:
+        - link "สินค้า":
+          - /url: https://admin-stg.arincare.com/products
+      - listitem:
+        - link "โรคประจำตัว":
+          - /url: https://admin-stg.arincare.com/diseases
+      - listitem:
+        - link "ข้อมูลจังหวัด":
+          - /url: https://admin-stg.arincare.com/address
+      - listitem:
+        - link "สิทธิ์การเข้าถึง":
+          - /url: https://admin-stg.arincare.com/roles
+      - listitem:
+        - link "รายงาน":
+          - /url: https://admin-stg.arincare.com/reports/sale-report
+      - listitem:
+        - link "Import":
+          - /url: https://admin-stg.arincare.com/data-import
+      - listitem:
+        - link "การเชื่อมต่อภายนอก":
+          - /url: https://admin-stg.arincare.com/integrations/kbank
+      - listitem:
+        - link "Bank Settlement":
+          - /url: https://admin-stg.arincare.com/bank-settlement
+      - listitem:
+        - link "MaxMe":
+          - /url: https://admin-stg.arincare.com/maxme/max-card-point-report
+      - listitem:
+        - link "Arinshare":
+          - /url: https://admin-stg.arincare.com/arinshare
+      - listitem:
+        - link "Package":
+          - /url: https://admin-stg.arincare.com/package
+      - listitem:
+        - link "OCR GR":
+          - /url: https://admin-stg.arincare.com/ocr-gr
+      - listitem:
+        - link "Arinlink":
+          - /url: https://admin-stg.arincare.com/arinlink/order-management
+      - listitem:
+        - link "Export Medcare sales data":
+          - /url: https://admin-stg.arincare.com/export-excel
+      - listitem:
+        - link "Avision":
+          - /url: https://admin-stg.arincare.com/avision/post-orders
+    - list:
+      - listitem:
+        - link "Arincare":
+          - /url: "#"
+- article:
+  - list:
+    - listitem:
+      - link "หน้าหลัก":
+        - /url: /
+    - listitem:
+      - text: /
+      - link "รายการบริษัท":
+        - /url: /companies
+    - listitem:
+      - text: /
+      - link "แก้ไขข้อมูลบริษัท":
+        - /url: /companies/1/edit
+    - listitem: / ตั้งค่าข้อมูลการขาย
+  - heading "แก้ไขข้อมูลบริษัท บริษัทของฉัน" [level=1]
+  - list:
+    - listitem:
+      - link "ข้อมูลทั่วไป":
+        - /url: "#general"
+    - listitem:
+      - link "การขาย":
+        - /url: "#selling"
+    - listitem:
+      - link "เอกสารยืนยัน":
+        - /url: "#documents"
+    - listitem:
+      - link "สาขา":
+        - /url: "#branches"
+    - listitem:
+      - link "ข้อมูล Subscription":
+        - /url: "#subscription"
+    - listitem:
+      - link "Line Account":
+        - /url: "#line-account"
+  - heading "ตั้งค่าข้อมูลการขาย" [level=4]
+  - heading "ตั้งค่าการใช้งาน POS" [level=4]
+  - text: ภาษีมูลค่าเพิ่ม
+  - spinbutton "ภาษีมูลค่าเพิ่ม": "7"
+  - text: "% พิมพ์ใบเสร็จรับเงิน"
+  - combobox "พิมพ์ใบเสร็จรับเงิน":
+    - option "พิมพ์" [selected]
+    - option "ไม่พิมพ์"
+  - text: วิธีคิดภาษีใน POS
+  - combobox "วิธีคิดภาษีใน POS":
+    - option "ไม่มีภาษี"
+    - option "ราคารวมภาษีแล้ว"
+    - option "ราคายังไม่รวมภาษี" [selected]
+  - text: แสดงภาษีในใบเสร็จรับเงินอย่างย่อ
+  - combobox "แสดงภาษีในใบเสร็จรับเงินอย่างย่อ":
+    - option "แสดง"
+    - option "ไม่แสดง" [selected]
+  - text: สามารถปรับเปลี่ยนภาษีขายส่ง
+  - combobox "สามารถปรับเปลี่ยนภาษีขายส่ง":
+    - option "เปิด"
+    - option "ปิด" [selected]
+  - text: วิธีคิดภาษีในขายส่ง
+  - combobox "วิธีคิดภาษีในขายส่ง":
+    - option "ไม่มีภาษี"
+    - option "ราคารวมภาษีแล้ว"
+    - option "ราคายังไม่รวมภาษี" [selected]
+  - text: วิธีคิดค่าธรรมเนียมบัตรเครคิต
+  - combobox "วิธีคิดค่าธรรมเนียมบัตรเครคิต":
+    - option "ไม่มีค่าธรรมเนียมบัตรเครคิต" [selected]
+    - option "ราคารวมค่าธรรมเนียมบัตรเครคิตแล้ว"
+    - option "ราคายังไม่รวมค่าธรรมเนียมบัตรเครคิต"
+  - checkbox "สามารถทำ e-Referral ได้" [checked]
+  - text: สามารถทำ e-Referral ได้
+  - checkbox "สามารถทำ e-Prescription ได้" [checked]
+  - text: สามารถทำ e-Prescription ได้
+  - heading "ระดับราคาสมาชิก" [level=4]
+  - text: ราคาขายปลีกสำหรับสมาชิก
+  - combobox "ราคาขายปลีกสำหรับสมาชิก":
+    - option "ระดับสูงสุด (Level 1)" [selected]
+    - option "ระดับสูง (Level 2)"
+    - option "ระดับกลาง (Level 3)"
+    - option "ระดับต่ำ (Level 4)"
+    - option "ระดับต่ำสุด (Level 5)"
+  - text: ราคาขายส่งสำหรับสมาชิก
+  - combobox "ราคาขายส่งสำหรับสมาชิก":
+    - option "ระดับสูงสุด (Level 1)" [selected]
+    - option "ระดับสูง (Level 2)"
+    - option "ระดับกลาง (Level 3)"
+    - option "ระดับต่ำ (Level 4)"
+    - option "ระดับต่ำสุด (Level 5)"
+  - separator
+  - button "บันทึก"
+  - text: Copyright © arincare 2026
+- text: "Messages Timeline Exceptions Views6 Route Queries9 Mails Auth Gate Session Request  254.08ms  2MB  GET companies/{companies}/edit  web: patiwat"

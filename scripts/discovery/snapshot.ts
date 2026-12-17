@@ -134,7 +134,9 @@ const page = await browser.newPage({ baseURL: BASE[system] || undefined, locale:
 await page.addInitScript('window.__name = (f) => f'); // tsx ใส่ __name ในฟังก์ชันที่ส่งเข้า browser
 fs.mkdirSync(outDir, { recursive: true });
 // ลิงก์ GET ที่อาจเปลี่ยนข้อมูล/ดาวน์โหลด — ไม่เปิด
-const UNSAFE = /delete|destroy|remove|cancel|void|approve|reject|confirm|logout|export|download|print|pdf|excel|sync|send|duplicate|copy|clone|restore|close|toggle|status|activate|deactivate|reset|import|issue|mark|paid|refund|number|connect|authorize|oauth|callback|revoke|unlink|subscribe|checkout|upgrade|buy|invite|resend|verify/i;
+const UNSAFE = /delete|destroy|remove|cancel|void|approve|reject|confirm|logout|export|download|print|pdf|excel|sync|send|duplicate|copy|clone|restore|close|toggle|status|activate|deactivate|reset|import|issue|mark|paid|refund|number|connect|authorize|oauth|callback|revoke|unlink|subscribe|checkout|upgrade|buy|invite|resend|verify|clear|cache|flush|purge|refresh|rebuild|recalc|execute|trigger|\brun\b/i;
+// ชื่อแท็บ/ปุ่มภาษาไทยที่อาจเปลี่ยนข้อมูล — ไม่คลิก
+const UNSAFE_TH = /ล้าง|ลบ|ยกเลิก|อนุมัติ|ยืนยัน|ชำระ|ออกเลข|คำนวณ|ซิงค์|นำเข้า|ส่งออก|ดาวน์โหลด|รีเซ็ต|บันทึก|ส่งข้อความ|ส่งอีเมล|เริ่ม|รัน/;
 const pattern = (u: string) => {
   const { pathname, searchParams } = new URL(u);
   // query ที่เป็น "ชื่อ" (เช่น ?report=bestseller) = คนละหน้า; ตัวเลข/วันที่/page = หน้าเดิม
@@ -147,7 +149,8 @@ const index: string[] = [];
 /** เขียนไฟล์ของสถานะหน้าปัจจุบัน + บรรทัดใน README */
 async function writeSnap(slug: string, pat: string) {
   const rows = await fields(page);
-  await page.screenshot({ path: path.join(outDir, `${slug}.png`), fullPage: true });
+  const png = path.join(outDir, `${slug}.png`); // หน้ายาวมาก fullPage ไม่จบ → ถ่ายแค่ viewport
+  await page.screenshot({ path: png, fullPage: true, timeout: 20_000 }).catch(() => page.screenshot({ path: png, timeout: 20_000 }).catch(() => {}));
   fs.writeFileSync(path.join(outDir, `${slug}.aria.yml`), await page.locator('body').ariaSnapshot());
   fs.writeFileSync(path.join(outDir, `${slug}.fields.md`), [
     `# ${page.url()}`, `เก็บเมื่อ ${new Date().toLocaleString('th-TH')} · ${rows.length} element`, '',
@@ -171,14 +174,22 @@ const tabIndexes = () => page.locator(TABS).evaluateAll((els) => els.map((e, i) 
 async function capture(url: string) {
   await page.goto(url, { waitUntil: 'networkidle' }).catch(() => {});
   await page.waitForTimeout(1500);
+  if (system !== 'none' && /\/login/.test(new URL(page.url()).pathname)) // session หลุด/ระบบ login ล่ม — หยุด ไม่เก็บหน้า login ปน
+    throw new Error(`session หลุดที่ ${url} (เด้งไป ${page.url()}) — หยุดเก็บ`);
   const pat = pattern(page.url());
   if (done.has(pat)) return page.url();
   done.add(pat);
   const slug = pat.replace(/^\/|\/$/g, '').replace(/:/g, '').replace(/[^\w-]+/g, '_') || 'home';
-  await writeSnap(slug, pat);
+  // บางหน้า redirect/reload ตัวเองหลังโหลด → รอให้นิ่งแล้วลองใหม่ 1 ครั้ง ไม่ได้ก็ข้าม (ไม่ให้ทั้งรอบล้ม)
+  const ok = await writeSnap(slug, pat).then(() => true).catch(async () => {
+    await page.waitForLoadState('networkidle').catch(() => {});
+    await page.waitForTimeout(3000);
+    return writeSnap(slug, pat).then(() => true).catch((e) => { console.log(`⚠️ ข้าม ${url}: ${(e as Error).message.split('\n')[0]}`); return false; });
+  });
+  if (!ok) return page.url();
   const tabs = await tabIndexes();
   for (const [n, t] of tabs.entries()) {
-    if (n === 0 || !t.name || UNSAFE.test(t.name)) continue; // แท็บแรก = สถานะที่เก็บไปแล้ว
+    if (n === 0 || !t.name || UNSAFE.test(t.name) || UNSAFE_TH.test(t.name)) continue; // แท็บแรก = สถานะที่เก็บไปแล้ว
     await page.locator(TABS).nth(t.i).click({ timeout: 5000 }).catch(() => {});
     await page.waitForTimeout(1200);
     const p2 = pattern(page.url()); // แท็บที่เปลี่ยน ?tab= ใช้ชื่อจาก URL ใหม่

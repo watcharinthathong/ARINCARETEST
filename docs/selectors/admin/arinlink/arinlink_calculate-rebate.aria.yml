@@ -1,0 +1,322 @@
+- banner:
+  - navigation:
+    - img
+    - paragraph: ผู้ดูแลระบบ
+    - list:
+      - listitem:
+        - link "ผู้ใช้งาน":
+          - /url: https://admin-stg.arincare.com/users
+      - listitem:
+        - link "สินค้า":
+          - /url: https://admin-stg.arincare.com/products
+      - listitem:
+        - link "โรคประจำตัว":
+          - /url: https://admin-stg.arincare.com/diseases
+      - listitem:
+        - link "ข้อมูลจังหวัด":
+          - /url: https://admin-stg.arincare.com/address
+      - listitem:
+        - link "สิทธิ์การเข้าถึง":
+          - /url: https://admin-stg.arincare.com/roles
+      - listitem:
+        - link "รายงาน":
+          - /url: https://admin-stg.arincare.com/reports/sale-report
+      - listitem:
+        - link "Import":
+          - /url: https://admin-stg.arincare.com/data-import
+      - listitem:
+        - link "การเชื่อมต่อภายนอก":
+          - /url: https://admin-stg.arincare.com/integrations/kbank
+      - listitem:
+        - link "Bank Settlement":
+          - /url: https://admin-stg.arincare.com/bank-settlement
+      - listitem:
+        - link "MaxMe":
+          - /url: https://admin-stg.arincare.com/maxme/max-card-point-report
+      - listitem:
+        - link "Arinshare":
+          - /url: https://admin-stg.arincare.com/arinshare
+      - listitem:
+        - link "Package":
+          - /url: https://admin-stg.arincare.com/package
+      - listitem:
+        - link "OCR GR":
+          - /url: https://admin-stg.arincare.com/ocr-gr
+      - listitem:
+        - link "Arinlink":
+          - /url: https://admin-stg.arincare.com/arinlink/order-management
+        - list:
+          - listitem:
+            - link "Billing":
+              - /url: https://admin-stg.arincare.com/arinlink/billing
+          - listitem:
+            - link "Scheduled Jobs":
+              - /url: https://admin-stg.arincare.com/arinlink/scheduled_jobs
+          - listitem:
+            - link "Shipping Methods":
+              - /url: https://admin-stg.arincare.com/arinlink/shipping-method
+          - listitem:
+            - link "Payment Type":
+              - /url: https://admin-stg.arincare.com/arinlink/payment-type
+          - listitem:
+            - link "Order Management":
+              - /url: https://admin-stg.arincare.com/arinlink/order-management
+          - listitem:
+            - link "Catalog items":
+              - /url: https://admin-stg.arincare.com/arinlink/catalog
+          - listitem:
+            - link "Tier Setup":
+              - /url: https://admin-stg.arincare.com/arinlink/tier-setup
+          - listitem:
+            - link "Reward Catalog":
+              - /url: https://admin-stg.arincare.com/arinlink/reward-catalog
+          - listitem:
+            - link "Calculate Rebate":
+              - /url: https://admin-stg.arincare.com/arinlink/calculate-rebate
+          - listitem:
+            - link "Coupons":
+              - /url: https://admin-stg.arincare.com/arinlink/coupons
+          - listitem:
+            - link "Calculate Promotion":
+              - /url: https://admin-stg.arincare.com/arinlink/calculate-promotion
+          - listitem:
+            - link "Express":
+              - /url: https://admin-stg.arincare.com/arinlink/express
+      - listitem:
+        - link "Export Medcare sales data":
+          - /url: https://admin-stg.arincare.com/export-excel
+      - listitem:
+        - link "Avision":
+          - /url: https://admin-stg.arincare.com/avision/post-orders
+    - list:
+      - listitem:
+        - link "Arincare":
+          - /url: "#"
+- article:
+  - list:
+    - listitem:
+      - link "หน้าหลัก":
+        - /url: https://admin-stg.arincare.com
+    - listitem:
+      - text: /
+      - link "Arinlink":
+        - /url: https://admin-stg.arincare.com/arinlink/billing
+    - listitem: / Calculate Rebate
+  - heading "Calculate Rebate" [level=1]
+  - paragraph: ข้อมูลคะแนนร้านค้า (Store Point Ledger)
+  - text: ค้นหาชื่อร้านค้า / รหัสร้านค้า 
+  - textbox "ระบุชื่อร้านค้า..."
+  - text: ระดับสมาชิก (Tier)
+  - combobox:
+    - option "-- ทั้งหมด --" [selected]
+    - option "MedEx Starter"
+    - option "MedEx Plus"
+    - option "MedEx Pro"
+    - option "MedEx Max"
+    - option "MedEx Ultimateeeee"
+    - option "MedEx Ultra"
+    - option "MedEx Super"
+  - button "ค้นหา"
+  - button "ล้างค่า"
+  - strong: "ผลการค้นหา: 580 รายการ"
+  - button " Export Excel"
+  - table:
+    - rowgroup:
+      - row "รหัสร้าน ชื่อบริษัท / ร้านค้า Tier ปัจจุบัน ยอดสะสมเดือนนี้ ยอดสะสมรอบนี้ ยอดสะสมปีนี้ คะแนนคงเหลือ (Pt.) จัดการ":
+        - columnheader "รหัสร้าน"
+        - columnheader "ชื่อบริษัท / ร้านค้า"
+        - columnheader "Tier ปัจจุบัน"
+        - columnheader "ยอดสะสมเดือนนี้"
+        - columnheader "ยอดสะสมรอบนี้"
+        - columnheader "ยอดสะสมปีนี้"
+        - columnheader "คะแนนคงเหลือ (Pt.)"
+        - columnheader "จัดการ"
+    - rowgroup:
+      - row "ARC1258 Watcharin TestTest MedEx Super 17,289.00 73,501.25 1,965,364.38 39,322.50  ปรับคะแนน  ดูประวัติ":
+        - cell "ARC1258"
+        - cell "Watcharin TestTest":
+          - button "Watcharin TestTest"
+        - cell "MedEx Super"
+        - cell "17,289.00"
+        - cell "73,501.25"
+        - cell "1,965,364.38"
+        - cell "39,322.50"
+        - cell " ปรับคะแนน  ดูประวัติ":
+          - button " ปรับคะแนน"
+          - button " ดูประวัติ"
+      - row "ARC198 Arincare Pharmacy MedEx Starter 9,684.00 9,684.00 446,266.28 8,136.00  ปรับคะแนน  ดูประวัติ":
+        - cell "ARC198"
+        - cell "Arincare Pharmacy":
+          - button "Arincare Pharmacy"
+        - cell "MedEx Starter"
+        - cell "9,684.00"
+        - cell "9,684.00"
+        - cell "446,266.28"
+        - cell "8,136.00"
+        - cell " ปรับคะแนน  ดูประวัติ":
+          - button " ปรับคะแนน"
+          - button " ดูประวัติ"
+      - row "ARC1259 ร้านยาอรินแคร์ พลัส MedEx Starter 0.00 0.00 125,271.00 1,252.00  ปรับคะแนน  ดูประวัติ":
+        - cell "ARC1259"
+        - cell "ร้านยาอรินแคร์ พลัส":
+          - button "ร้านยาอรินแคร์ พลัส"
+        - cell "MedEx Starter"
+        - cell "0.00"
+        - cell "0.00"
+        - cell "125,271.00"
+        - cell "1,252.00"
+        - cell " ปรับคะแนน  ดูประวัติ":
+          - button " ปรับคะแนน"
+          - button " ดูประวัติ"
+      - row "ARC823 นางฟ้าเภสัช MedEx Max 2,250.00 4,950.00 86,782.04 1,203.75  ปรับคะแนน  ดูประวัติ":
+        - cell "ARC823"
+        - cell "นางฟ้าเภสัช":
+          - button "นางฟ้าเภสัช"
+        - cell "MedEx Max"
+        - cell "2,250.00"
+        - cell "4,950.00"
+        - cell "86,782.04"
+        - cell "1,203.75"
+        - cell " ปรับคะแนน  ดูประวัติ":
+          - button " ปรับคะแนน"
+          - button " ดูประวัติ"
+      - row "ARC00015 แล้วแต่ดวงเภสัช MedEx Starter 0.00 0.00 63,230.00 681.00  ปรับคะแนน  ดูประวัติ":
+        - cell "ARC00015"
+        - cell "แล้วแต่ดวงเภสัช":
+          - button "แล้วแต่ดวงเภสัช"
+        - cell "MedEx Starter"
+        - cell "0.00"
+        - cell "0.00"
+        - cell "63,230.00"
+        - cell "681.00"
+        - cell " ปรับคะแนน  ดูประวัติ":
+          - button " ปรับคะแนน"
+          - button " ดูประวัติ"
+      - row "- DRUGS24 CO.,LTD. MedEx Starter 0.00 0.00 15,800.00 158.00  ปรับคะแนน  ดูประวัติ":
+        - cell "-"
+        - cell "DRUGS24 CO.,LTD.":
+          - button "DRUGS24 CO.,LTD."
+        - cell "MedEx Starter"
+        - cell "0.00"
+        - cell "0.00"
+        - cell "15,800.00"
+        - cell "158.00"
+        - cell " ปรับคะแนน  ดูประวัติ":
+          - button " ปรับคะแนน"
+          - button " ดูประวัติ"
+      - row "ARC1257 watcharin pharmary MedEx Starter 0.00 0.00 12,624.00 1,902.00  ปรับคะแนน  ดูประวัติ":
+        - cell "ARC1257"
+        - cell "watcharin pharmary":
+          - button "watcharin pharmary"
+        - cell "MedEx Starter"
+        - cell "0.00"
+        - cell "0.00"
+        - cell "12,624.00"
+        - cell "1,902.00"
+        - cell " ปรับคะแนน  ดูประวัติ":
+          - button " ปรับคะแนน"
+          - button " ดูประวัติ"
+      - row "- กระปุกยา MedEx Starter 0.00 0.00 11,060.00 110.00  ปรับคะแนน  ดูประวัติ":
+        - cell "-"
+        - cell "กระปุกยา":
+          - button "กระปุกยา"
+        - cell "MedEx Starter"
+        - cell "0.00"
+        - cell "0.00"
+        - cell "11,060.00"
+        - cell "110.00"
+        - cell " ปรับคะแนน  ดูประวัติ":
+          - button " ปรับคะแนน"
+          - button " ดูประวัติ"
+      - row "1245 คลังยา 24 MedEx Starter 0.00 0.00 6,950.00 68.00  ปรับคะแนน  ดูประวัติ":
+        - cell "1245"
+        - cell "คลังยา 24":
+          - button "คลังยา 24"
+        - cell "MedEx Starter"
+        - cell "0.00"
+        - cell "0.00"
+        - cell "6,950.00"
+        - cell "68.00"
+        - cell " ปรับคะแนน  ดูประวัติ":
+          - button " ปรับคะแนน"
+          - button " ดูประวัติ"
+      - row "- ทิพวัฒน์เภสัช MedEx Starter 0.00 0.00 5,449.00 53.00  ปรับคะแนน  ดูประวัติ":
+        - cell "-"
+        - cell "ทิพวัฒน์เภสัช":
+          - button "ทิพวัฒน์เภสัช"
+        - cell "MedEx Starter"
+        - cell "0.00"
+        - cell "0.00"
+        - cell "5,449.00"
+        - cell "53.00"
+        - cell " ปรับคะแนน  ดูประวัติ":
+          - button " ปรับคะแนน"
+          - button " ดูประวัติ"
+      - row "- MedEx Starter 0.00 0.00 0.00 0.00  ปรับคะแนน  ดูประวัติ":
+        - cell "-"
+        - cell:
+          - button
+        - cell "MedEx Starter"
+        - cell "0.00"
+        - cell "0.00"
+        - cell "0.00"
+        - cell "0.00"
+        - cell " ปรับคะแนน  ดูประวัติ":
+          - button " ปรับคะแนน"
+          - button " ดูประวัติ"
+      - row "- ธ เจริญเภสัช MedEx Starter 0.00 0.00 0.00 0.00  ปรับคะแนน  ดูประวัติ":
+        - cell "-"
+        - cell "ธ เจริญเภสัช":
+          - button "ธ เจริญเภสัช"
+        - cell "MedEx Starter"
+        - cell "0.00"
+        - cell "0.00"
+        - cell "0.00"
+        - cell "0.00"
+        - cell " ปรับคะแนน  ดูประวัติ":
+          - button " ปรับคะแนน"
+          - button " ดูประวัติ"
+      - row "- 29ฟาร์มาซี MedEx Starter 0.00 0.00 0.00 0.00  ปรับคะแนน  ดูประวัติ":
+        - cell "-"
+        - cell "29ฟาร์มาซี":
+          - button "29ฟาร์มาซี"
+        - cell "MedEx Starter"
+        - cell "0.00"
+        - cell "0.00"
+        - cell "0.00"
+        - cell "0.00"
+        - cell " ปรับคะแนน  ดูประวัติ":
+          - button " ปรับคะแนน"
+          - button " ดูประวัติ"
+      - row "- 911 DRUG STORE MedEx Starter 0.00 0.00 0.00 0.00  ปรับคะแนน  ดูประวัติ":
+        - cell "-"
+        - cell "911 DRUG STORE":
+          - button "911 DRUG STORE"
+        - cell "MedEx Starter"
+        - cell "0.00"
+        - cell "0.00"
+        - cell "0.00"
+        - cell "0.00"
+        - cell " ปรับคะแนน  ดูประวัติ":
+          - button " ปรับคะแนน"
+          - button " ดูประวัติ"
+      - row "- A MedEx Starter 0.00 0.00 0.00 0.00  ปรับคะแนน  ดูประวัติ":
+        - cell "-"
+        - cell "A":
+          - button "A"
+        - cell "MedEx Starter"
+        - cell "0.00"
+        - cell "0.00"
+        - cell "0.00"
+        - cell "0.00"
+        - cell " ปรับคะแนน  ดูประวัติ":
+          - button " ปรับคะแนน"
+          - button " ดูประวัติ"
+  - text: แสดง 1 ถึง 15 จาก 580 รายการ
+  - button "ก่อนหน้า" [disabled]
+  - button "1"
+  - button "2"
+  - button "3"
+  - button "ถัดไป"
+  - text: Copyright © arincare 2026
+- text: "Messages Timeline Exceptions Views7 Route Queries8 Mails Auth Gate Session Request  31.7ms  2MB  GET arinlink/calculate-rebate  web: patiwat"

@@ -1,0 +1,250 @@
+- banner:
+  - navigation:
+    - img
+    - paragraph: ผู้ดูแลระบบ
+    - list:
+      - listitem:
+        - link "ผู้ใช้งาน":
+          - /url: https://admin-stg.arincare.com/users
+      - listitem:
+        - link "สินค้า":
+          - /url: https://admin-stg.arincare.com/products
+      - listitem:
+        - link "โรคประจำตัว":
+          - /url: https://admin-stg.arincare.com/diseases
+      - listitem:
+        - link "ข้อมูลจังหวัด":
+          - /url: https://admin-stg.arincare.com/address
+      - listitem:
+        - link "สิทธิ์การเข้าถึง":
+          - /url: https://admin-stg.arincare.com/roles
+      - listitem:
+        - link "รายงาน":
+          - /url: https://admin-stg.arincare.com/reports/sale-report
+      - listitem:
+        - link "Import":
+          - /url: https://admin-stg.arincare.com/data-import
+      - listitem:
+        - link "การเชื่อมต่อภายนอก":
+          - /url: https://admin-stg.arincare.com/integrations/kbank
+      - listitem:
+        - link "Bank Settlement":
+          - /url: https://admin-stg.arincare.com/bank-settlement
+      - listitem:
+        - link "MaxMe":
+          - /url: https://admin-stg.arincare.com/maxme/max-card-point-report
+      - listitem:
+        - link "Arinshare":
+          - /url: https://admin-stg.arincare.com/arinshare
+      - listitem:
+        - link "Package":
+          - /url: https://admin-stg.arincare.com/package
+      - listitem:
+        - link "OCR GR":
+          - /url: https://admin-stg.arincare.com/ocr-gr
+      - listitem:
+        - link "Arinlink":
+          - /url: https://admin-stg.arincare.com/arinlink/order-management
+        - list:
+          - listitem:
+            - link "Billing":
+              - /url: https://admin-stg.arincare.com/arinlink/billing
+          - listitem:
+            - link "Scheduled Jobs":
+              - /url: https://admin-stg.arincare.com/arinlink/scheduled_jobs
+          - listitem:
+            - link "Shipping Methods":
+              - /url: https://admin-stg.arincare.com/arinlink/shipping-method
+          - listitem:
+            - link "Payment Type":
+              - /url: https://admin-stg.arincare.com/arinlink/payment-type
+          - listitem:
+            - link "Order Management":
+              - /url: https://admin-stg.arincare.com/arinlink/order-management
+          - listitem:
+            - link "Catalog items":
+              - /url: https://admin-stg.arincare.com/arinlink/catalog
+          - listitem:
+            - link "Tier Setup":
+              - /url: https://admin-stg.arincare.com/arinlink/tier-setup
+          - listitem:
+            - link "Reward Catalog":
+              - /url: https://admin-stg.arincare.com/arinlink/reward-catalog
+          - listitem:
+            - link "Calculate Rebate":
+              - /url: https://admin-stg.arincare.com/arinlink/calculate-rebate
+          - listitem:
+            - link "Coupons":
+              - /url: https://admin-stg.arincare.com/arinlink/coupons
+          - listitem:
+            - link "Calculate Promotion":
+              - /url: https://admin-stg.arincare.com/arinlink/calculate-promotion
+          - listitem:
+            - link "Express":
+              - /url: https://admin-stg.arincare.com/arinlink/express
+      - listitem:
+        - link "Export Medcare sales data":
+          - /url: https://admin-stg.arincare.com/export-excel
+      - listitem:
+        - link "Avision":
+          - /url: https://admin-stg.arincare.com/avision/post-orders
+    - list:
+      - listitem:
+        - link "Arincare":
+          - /url: "#"
+- article:
+  - list:
+    - listitem:
+      - link "หน้าหลัก":
+        - /url: https://admin-stg.arincare.com
+    - listitem:
+      - text: /
+      - link "Arinlink":
+        - /url: https://admin-stg.arincare.com/arinlink/billing
+    - listitem: / Tier Setup
+  - heading "Tier Configuration" [level=1]
+  - paragraph: ตั้งค่าระดับสมาชิก เงื่อนไขการเลื่อนระดับ และอัตราคะแนนสะสม
+  - text: 
+  - heading "รอบคำนวณระดับ Tier" [level=3]
+  - paragraph: ระบบจะใช้ยอดซื้อ/จำนวนออเดอร์ย้อนหลังตามรอบนี้ เพื่อเลื่อนขึ้นหรือปรับลดระดับ Tier ของร้านค้า
+  - combobox:
+    - option "1 เดือน"
+    - option "2 เดือน (Default)" [selected]
+    - option "3 เดือน"
+    - option "6 เดือน"
+  - button "บันทึก"
+  - text: " อัปเดตล่าสุด: 05 ส.ค. 2569 07:34 โดย"
+  - strong: Arincare Patiwat
+  - text: 
+  - heading "รอบสะสมยอดซื้อเพื่อพิจารณา Rebate" [level=3]
+  - paragraph: ระยะเวลานับยอดซื้อรวมของร้านค้า เพื่อใช้ประกอบการพิจารณา Rebate
+  - combobox:
+    - option "รายครึ่งปี (6 เดือน)" [selected]
+    - option "รายปี (12 เดือน)"
+  - button "บันทึก"
+  - text: " อัปเดตล่าสุด: 05 ส.ค. 2569 07:34 โดย"
+  - strong: Arincare Patiwat
+  - heading " ระดับสมาชิกและเงื่อนไข (Tier Conditions)" [level=2]
+  - text: "แก้ไขล่าสุด: 05 ส.ค. 2569 10:16"
+  - button " เพิ่ม Tier"
+  - table:
+    - rowgroup:
+      - row "Level ชื่อ Tier (Name) รูปบัตร (Card) เงื่อนไข ยอดซื้อสะสมขั้นต่ำ/รอบ (บาท) จำนวนออเดอร์ขั้นต่ำ/รอบ อัตราคะแนนสะสม จำนวนร้านค้าในระดับนี้ สถานะ จัดการ":
+        - columnheader "Level"
+        - columnheader "ชื่อ Tier (Name)"
+        - columnheader "รูปบัตร (Card)"
+        - columnheader "เงื่อนไข"
+        - columnheader "ยอดซื้อสะสมขั้นต่ำ/รอบ (บาท)"
+        - columnheader "จำนวนออเดอร์ขั้นต่ำ/รอบ"
+        - columnheader "อัตราคะแนนสะสม"
+        - columnheader "จำนวนร้านค้าในระดับนี้"
+        - columnheader "สถานะ"
+        - columnheader "จัดการ"
+    - rowgroup:
+      - row "0 MedEx Starter สิทธิประโยชน์สำหรับลูกค้า MedEx บัตร MedEx Starter OR 0 0 ทุก 100 บาท = 1 คะแนน 578 Active  ":
+        - cell "0"
+        - cell "MedEx Starter สิทธิประโยชน์สำหรับลูกค้า MedEx"
+        - cell "บัตร MedEx Starter":
+          - img "บัตร MedEx Starter"
+        - cell "OR"
+        - cell "0"
+        - cell "0"
+        - cell "ทุก 100 บาท = 1 คะแนน"
+        - cell "578":
+          - button "578"
+        - cell "Active"
+        - cell " ":
+          - button ""
+          - button ""
+      - row "1 MedEx Plus สิทธิประโยชน์สำหรับลูกค้า MedEx บัตร MedEx Plus OR 5,000 2 ทุก 100 บาท = 1.25 คะแนน 0 Active  ":
+        - cell "1"
+        - cell "MedEx Plus สิทธิประโยชน์สำหรับลูกค้า MedEx"
+        - cell "บัตร MedEx Plus":
+          - img "บัตร MedEx Plus"
+        - cell "OR"
+        - cell "5,000"
+        - cell "2"
+        - cell "ทุก 100 บาท = 1.25 คะแนน"
+        - cell "0":
+          - button "0" [disabled]
+        - cell "Active"
+        - cell " ":
+          - button ""
+          - button ""
+      - row "2 MedEx Pro สิทธิประโยชน์สำหรับลูกค้า MedEx บัตร MedEx Pro OR 10,000 10 ทุก 100 บาท = 1.5 คะแนน 0 Active  ":
+        - cell "2"
+        - cell "MedEx Pro สิทธิประโยชน์สำหรับลูกค้า MedEx"
+        - cell "บัตร MedEx Pro":
+          - img "บัตร MedEx Pro"
+        - cell "OR"
+        - cell "10,000"
+        - cell "10"
+        - cell "ทุก 100 บาท = 1.5 คะแนน"
+        - cell "0":
+          - button "0" [disabled]
+        - cell "Active"
+        - cell " ":
+          - button ""
+          - button ""
+      - row "3 MedEx Max สิทธิประโยชน์สำหรับลูกค้า MedEx บัตร MedEx Max OR 15,000 20 ทุก 100 บาท = 1.75 คะแนน 1 Active  ":
+        - cell "3"
+        - cell "MedEx Max สิทธิประโยชน์สำหรับลูกค้า MedEx"
+        - cell "บัตร MedEx Max":
+          - img "บัตร MedEx Max"
+        - cell "OR"
+        - cell "15,000"
+        - cell "20"
+        - cell "ทุก 100 บาท = 1.75 คะแนน"
+        - cell "1":
+          - button "1"
+        - cell "Active"
+        - cell " ":
+          - button ""
+          - button ""
+      - row "4 MedEx Ultimateeeee สิทธิประโยชน์สำหรับลูกค้า MedEx บัตร MedEx Ultimateeeee OR 30,000 25 ทุก 100 บาท = 2 คะแนน 0 Active  ":
+        - cell "4"
+        - cell "MedEx Ultimateeeee สิทธิประโยชน์สำหรับลูกค้า MedEx"
+        - cell "บัตร MedEx Ultimateeeee":
+          - img "บัตร MedEx Ultimateeeee"
+        - cell "OR"
+        - cell "30,000"
+        - cell "25"
+        - cell "ทุก 100 บาท = 2 คะแนน"
+        - cell "0":
+          - button "0" [disabled]
+        - cell "Active"
+        - cell " ":
+          - button ""
+          - button ""
+      - row "5 MedEx Ultra สิทธิประโยชน์สำหรับลูกค้า MedEx บัตร MedEx Ultra OR 45,000 40 ทุก 100 บาท = 2.5 คะแนน 0 Active  ":
+        - cell "5"
+        - cell "MedEx Ultra สิทธิประโยชน์สำหรับลูกค้า MedEx"
+        - cell "บัตร MedEx Ultra":
+          - img "บัตร MedEx Ultra"
+        - cell "OR"
+        - cell "45,000"
+        - cell "40"
+        - cell "ทุก 100 บาท = 2.5 คะแนน"
+        - cell "0":
+          - button "0" [disabled]
+        - cell "Active"
+        - cell " ":
+          - button ""
+          - button ""
+      - row "6 MedEx Super สิทธิพิเศษ [auto-edited] [auto-edited] [auto-edited] บัตร MedEx Super OR 100,000 50 ทุก 100 บาท = 3 คะแนน 1 Active  ":
+        - cell "6"
+        - cell "MedEx Super สิทธิพิเศษ [auto-edited] [auto-edited] [auto-edited]"
+        - cell "บัตร MedEx Super":
+          - img "บัตร MedEx Super"
+        - cell "OR"
+        - cell "100,000"
+        - cell "50"
+        - cell "ทุก 100 บาท = 3 คะแนน"
+        - cell "1":
+          - button "1"
+        - cell "Active"
+        - cell " ":
+          - button ""
+          - button ""
+  - text: "* ร้านค้าแต่ละร้านจะอยู่ได้เพียง 1 Tier ต่อรอบ โดยระบบจะจัดให้อยู่ใน Tier สูงสุดที่ผ่านเงื่อนไข รวมร้านค้าในระบบทั้งหมด: 580 ร้าน Copyright © arincare 2026"
+- text: "Messages Timeline Exceptions Views7 Route Queries8 Mails Auth Gate Session Request  35.01ms  2MB  GET arinlink/tier-setup  web: patiwat"

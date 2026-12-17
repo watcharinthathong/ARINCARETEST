@@ -1,0 +1,294 @@
+- banner:
+  - navigation:
+    - img
+    - paragraph: ผู้ดูแลระบบ
+    - list:
+      - listitem:
+        - link "ผู้ใช้งาน":
+          - /url: https://admin-stg.arincare.com/users
+      - listitem:
+        - link "สินค้า":
+          - /url: https://admin-stg.arincare.com/products
+      - listitem:
+        - link "โรคประจำตัว":
+          - /url: https://admin-stg.arincare.com/diseases
+      - listitem:
+        - link "ข้อมูลจังหวัด":
+          - /url: https://admin-stg.arincare.com/address
+      - listitem:
+        - link "สิทธิ์การเข้าถึง":
+          - /url: https://admin-stg.arincare.com/roles
+      - listitem:
+        - link "รายงาน":
+          - /url: https://admin-stg.arincare.com/reports/sale-report
+      - listitem:
+        - link "Import":
+          - /url: https://admin-stg.arincare.com/data-import
+      - listitem:
+        - link "การเชื่อมต่อภายนอก":
+          - /url: https://admin-stg.arincare.com/integrations/kbank
+        - list:
+          - listitem:
+            - link "K PLUS SHOP":
+              - /url: https://admin-stg.arincare.com/integrations/kbank
+          - listitem:
+            - link "K PLUS SHOP (Bulk)":
+              - /url: https://admin-stg.arincare.com/integrations/kbank/bulk
+          - listitem:
+            - link "K PLUS Merchants":
+              - /url: https://admin-stg.arincare.com/integrations/kbank/merchants
+          - listitem:
+            - link "K PLUS QR Payments":
+              - /url: https://admin-stg.arincare.com/integrations/kbank/payments
+          - listitem:
+            - link "IMS Report":
+              - /url: https://admin-stg.arincare.com/integrations/iqvia
+          - listitem:
+            - link "IMS Setting Code":
+              - /url: https://admin-stg.arincare.com/integrations/iqvia-location-code
+          - listitem:
+            - link "IMS Select Company Manual Report":
+              - /url: https://admin-stg.arincare.com/integrations/iqvia-company-manual
+          - listitem:
+            - link "Service Delivery":
+              - /url: https://admin-stg.arincare.com/integrations/service-delivery
+          - listitem:
+            - link "รายได้เสริมกับ arincare":
+              - /url: https://admin-stg.arincare.com/integrations/supplemental-income-with-banner
+          - listitem:
+            - link "Payment Method":
+              - /url: https://admin-stg.arincare.com/integrations/payment-methods
+          - listitem:
+            - link "Line Notification Types":
+              - /url: https://admin-stg.arincare.com/integrations/line-notification-types
+      - listitem:
+        - link "Bank Settlement":
+          - /url: https://admin-stg.arincare.com/bank-settlement
+      - listitem:
+        - link "MaxMe":
+          - /url: https://admin-stg.arincare.com/maxme/max-card-point-report
+      - listitem:
+        - link "Arinshare":
+          - /url: https://admin-stg.arincare.com/arinshare
+      - listitem:
+        - link "Package":
+          - /url: https://admin-stg.arincare.com/package
+      - listitem:
+        - link "OCR GR":
+          - /url: https://admin-stg.arincare.com/ocr-gr
+      - listitem:
+        - link "Arinlink":
+          - /url: https://admin-stg.arincare.com/arinlink/order-management
+      - listitem:
+        - link "Export Medcare sales data":
+          - /url: https://admin-stg.arincare.com/export-excel
+      - listitem:
+        - link "Avision":
+          - /url: https://admin-stg.arincare.com/avision/post-orders
+    - list:
+      - listitem:
+        - link "Arincare":
+          - /url: "#"
+- article:
+  - list:
+    - listitem:
+      - link "หน้าหลัก":
+        - /url: https://admin-stg.arincare.com
+    - listitem:
+      - text: /
+      - link "การเชื่อมต่อภายนอก":
+        - /url: https://admin-stg.arincare.com/integrations/kbank
+    - listitem: / IMS Report
+  - heading "ค้นหารายการ" [level=2]
+  - searchbox "เลขที่ ID ชื่อบริษัท"
+  - button "ค้นหา"
+  - text: สถานะ
+  - checkbox "ส่งรายงานแล้ว"
+  - text: ส่งรายงานแล้ว
+  - checkbox "สร้างรายงานแล้ว"
+  - text: สร้างรายงานแล้ว ช่วงเวลา
+  - combobox:
+    - option "2026" [selected]
+    - option "2025"
+    - option "2024"
+    - option "2023"
+    - option "2022"
+    - option "2021"
+    - option "2020"
+    - option "2019"
+    - option "2018"
+    - option "2017"
+    - option "2016"
+  - combobox:
+    - option "มกราคม"
+    - option "กุมภาพันธ์"
+    - option "มีนาคม"
+    - option "เมษายน"
+    - option "พฤษภาคม"
+    - option "มิถุนายน"
+    - option "กรกฎาคม"
+    - option "สิงหาคม"
+    - option "กันยายน"
+    - option "ตุลาคม"
+    - option "พฤศจิกายน"
+    - option "ธันวาคม" [selected]
+  - button "สร้างรายงาน"
+  - button "ส่งรายงานทั้งหมด (ที่ยังไม่ส่ง)"
+  - heading "รายงาน IMS Report" [level=2]
+  - table:
+    - rowgroup:
+      - row "ID ชื่อบริษัท ชื่อสาขา ผู้ส่งรายงาน ส่งรายงานเมื่อ สถานะ ส่งอีเมลเมื่อ ชื่อไฟล์":
+        - columnheader "ID"
+        - columnheader "ชื่อบริษัท"
+        - columnheader "ชื่อสาขา"
+        - columnheader "ผู้ส่งรายงาน"
+        - columnheader "ส่งรายงานเมื่อ"
+        - columnheader "สถานะ"
+        - columnheader "ส่งอีเมลเมื่อ"
+        - columnheader "ชื่อไฟล์"
+        - columnheader
+    - rowgroup:
+      - row "1508 Watcharin TestTest สำนักงานใหญ่ Administrator Administrator 2026-12-05 ส่งรายงานแล้ว 2026-12-05 IMS-Report-9b5dea06-93c4-4f0e-91bc-5e2d27314d53-2026-11  สร้างรายงาน  ส่งอีเมล":
+        - cell "1508"
+        - cell "Watcharin TestTest"
+        - cell "สำนักงานใหญ่"
+        - cell "Administrator Administrator"
+        - cell "2026-12-05"
+        - cell "ส่งรายงานแล้ว"
+        - cell "2026-12-05"
+        - cell "IMS-Report-9b5dea06-93c4-4f0e-91bc-5e2d27314d53-2026-11"
+        - cell " สร้างรายงาน  ส่งอีเมล":
+          - button " สร้างรายงาน"
+          - button " ส่งอีเมล"
+      - row "1495 PharmaWee PharmaSea - 2026-12-01 สร้างรายงานแล้ว - IMS-Report-67846b79-4880-4c0b-8d49-c5b2a92686dd-2026-11  สร้างรายงาน  ส่งอีเมล":
+        - cell "1495"
+        - cell "PharmaWee"
+        - cell "PharmaSea"
+        - cell "-"
+        - cell "2026-12-01"
+        - cell "สร้างรายงานแล้ว"
+        - cell "-"
+        - cell "IMS-Report-67846b79-4880-4c0b-8d49-c5b2a92686dd-2026-11"
+        - cell " สร้างรายงาน  ส่งอีเมล":
+          - button " สร้างรายงาน"
+          - button " ส่งอีเมล"
+      - row "1496 PharmaWee PharmaWorld - 2026-12-01 สร้างรายงานแล้ว - IMS-Report-87e4ceab-0218-4f1d-86f9-8fa0cd320c3f-2026-11  สร้างรายงาน  ส่งอีเมล":
+        - cell "1496"
+        - cell "PharmaWee"
+        - cell "PharmaWorld"
+        - cell "-"
+        - cell "2026-12-01"
+        - cell "สร้างรายงานแล้ว"
+        - cell "-"
+        - cell "IMS-Report-87e4ceab-0218-4f1d-86f9-8fa0cd320c3f-2026-11"
+        - cell " สร้างรายงาน  ส่งอีเมล":
+          - button " สร้างรายงาน"
+          - button " ส่งอีเมล"
+      - row "1497 แล้วแต่ดวงเภสัช สำนักงานใหญ่ - 2026-12-01 สร้างรายงานแล้ว - IMS-Report-26ec88b3-081b-441a-952f-6862c1651471-2026-11  สร้างรายงาน  ส่งอีเมล":
+        - cell "1497"
+        - cell "แล้วแต่ดวงเภสัช"
+        - cell "สำนักงานใหญ่"
+        - cell "-"
+        - cell "2026-12-01"
+        - cell "สร้างรายงานแล้ว"
+        - cell "-"
+        - cell "IMS-Report-26ec88b3-081b-441a-952f-6862c1651471-2026-11"
+        - cell " สร้างรายงาน  ส่งอีเมล":
+          - button " สร้างรายงาน"
+          - button " ส่งอีเมล"
+      - row "1498 แล้วแต่ดวงเภสัช 1234 - 2026-12-01 สร้างรายงานแล้ว - IMS-Report-82ea37b8-3cbf-4b30-8310-3fb92a6696a4-2026-11  สร้างรายงาน  ส่งอีเมล":
+        - cell "1498"
+        - cell "แล้วแต่ดวงเภสัช"
+        - cell "1234"
+        - cell "-"
+        - cell "2026-12-01"
+        - cell "สร้างรายงานแล้ว"
+        - cell "-"
+        - cell "IMS-Report-82ea37b8-3cbf-4b30-8310-3fb92a6696a4-2026-11"
+        - cell " สร้างรายงาน  ส่งอีเมล":
+          - button " สร้างรายงาน"
+          - button " ส่งอีเมล"
+      - row "1499 แล้วแต่ดวงเภสัช TestNoAddress - 2026-12-01 สร้างรายงานแล้ว - IMS-Report-a0364ab8-bbe2-4a76-a8a0-9f5d456cad71-2026-11  สร้างรายงาน  ส่งอีเมล":
+        - cell "1499"
+        - cell "แล้วแต่ดวงเภสัช"
+        - cell "TestNoAddress"
+        - cell "-"
+        - cell "2026-12-01"
+        - cell "สร้างรายงานแล้ว"
+        - cell "-"
+        - cell "IMS-Report-a0364ab8-bbe2-4a76-a8a0-9f5d456cad71-2026-11"
+        - cell " สร้างรายงาน  ส่งอีเมล":
+          - button " สร้างรายงาน"
+          - button " ส่งอีเมล"
+      - row "1500 แล้วแต่ดวงเภสัช ทดสอบรับโอน - 2026-12-01 สร้างรายงานแล้ว - IMS-Report-d5bc5441-ee04-43c3-8d2b-ae3d0b680665-2026-11  สร้างรายงาน  ส่งอีเมล":
+        - cell "1500"
+        - cell "แล้วแต่ดวงเภสัช"
+        - cell "ทดสอบรับโอน"
+        - cell "-"
+        - cell "2026-12-01"
+        - cell "สร้างรายงานแล้ว"
+        - cell "-"
+        - cell "IMS-Report-d5bc5441-ee04-43c3-8d2b-ae3d0b680665-2026-11"
+        - cell " สร้างรายงาน  ส่งอีเมล":
+          - button " สร้างรายงาน"
+          - button " ส่งอีเมล"
+      - row "1501 แล้วแต่ดวงการคลัง เจ้าของเดียวกับ แล้วแต่ดวงค้ายา สำนักงานใหญ่ - 2026-12-01 สร้างรายงานแล้ว - IMS-Report-4532f478-fd09-48ac-bc47-52f2f591afa3-2026-11  สร้างรายงาน  ส่งอีเมล":
+        - cell "1501"
+        - cell "แล้วแต่ดวงการคลัง เจ้าของเดียวกับ แล้วแต่ดวงค้ายา"
+        - cell "สำนักงานใหญ่"
+        - cell "-"
+        - cell "2026-12-01"
+        - cell "สร้างรายงานแล้ว"
+        - cell "-"
+        - cell "IMS-Report-4532f478-fd09-48ac-bc47-52f2f591afa3-2026-11"
+        - cell " สร้างรายงาน  ส่งอีเมล":
+          - button " สร้างรายงาน"
+          - button " ส่งอีเมล"
+      - row "1502 ลบออก บริษัทซ้ำ สำนักงานใหญ่ - 2026-12-01 สร้างรายงานแล้ว - IMS-Report-a9618a6c-45e2-450a-b341-815d8b1bb28d-2026-11  สร้างรายงาน  ส่งอีเมล":
+        - cell "1502"
+        - cell "ลบออก บริษัทซ้ำ"
+        - cell "สำนักงานใหญ่"
+        - cell "-"
+        - cell "2026-12-01"
+        - cell "สร้างรายงานแล้ว"
+        - cell "-"
+        - cell "IMS-Report-a9618a6c-45e2-450a-b341-815d8b1bb28d-2026-11"
+        - cell " สร้างรายงาน  ส่งอีเมล":
+          - button " สร้างรายงาน"
+          - button " ส่งอีเมล"
+      - row "1503 ลบออก บริษัทซ้ำ MedCare สุขุมวิท 101/1 - 2026-12-01 สร้างรายงานแล้ว - IMS-Report-8335f52c-64ef-479a-ace4-d580968a91c8-2026-11  สร้างรายงาน  ส่งอีเมล":
+        - cell "1503"
+        - cell "ลบออก บริษัทซ้ำ"
+        - cell "MedCare สุขุมวิท 101/1"
+        - cell "-"
+        - cell "2026-12-01"
+        - cell "สร้างรายงานแล้ว"
+        - cell "-"
+        - cell "IMS-Report-8335f52c-64ef-479a-ace4-d580968a91c8-2026-11"
+        - cell " สร้างรายงาน  ส่งอีเมล":
+          - button " สร้างรายงาน"
+          - button " ส่งอีเมล"
+  - navigation "Page navigation":
+    - list:
+      - listitem:
+        - button "First"
+      - listitem:
+        - button "Previous"
+      - listitem:
+        - button "1"
+      - listitem:
+        - button "2"
+      - listitem:
+        - button "3"
+      - listitem:
+        - button "4"
+      - listitem:
+        - button "5"
+      - listitem:
+        - button "Next group"
+      - listitem:
+        - button "Next"
+      - listitem:
+        - button "Last"
+  - text: Copyright © arincare 2026
+- text: "Messages Timeline Exceptions Views7 Route Queries8 Mails Auth Gate Session Request  30.12ms  2MB  GET integrations/iqvia  web: patiwat"

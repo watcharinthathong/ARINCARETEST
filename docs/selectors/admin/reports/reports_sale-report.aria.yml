@@ -1,0 +1,133 @@
+- banner:
+  - navigation:
+    - img
+    - paragraph: ผู้ดูแลระบบ
+    - list:
+      - listitem:
+        - link "ผู้ใช้งาน":
+          - /url: https://admin-stg.arincare.com/users
+      - listitem:
+        - link "สินค้า":
+          - /url: https://admin-stg.arincare.com/products
+      - listitem:
+        - link "โรคประจำตัว":
+          - /url: https://admin-stg.arincare.com/diseases
+      - listitem:
+        - link "ข้อมูลจังหวัด":
+          - /url: https://admin-stg.arincare.com/address
+      - listitem:
+        - link "สิทธิ์การเข้าถึง":
+          - /url: https://admin-stg.arincare.com/roles
+      - listitem:
+        - link "รายงาน":
+          - /url: https://admin-stg.arincare.com/reports/sale-report
+        - list:
+          - listitem:
+            - link "ไม่มียอดขายนานเกินปกติ":
+              - /url: https://admin-stg.arincare.com/reports/sellno-active
+          - listitem:
+            - link "สมัครเข้ามาแต่ไม่มียอดขาย":
+              - /url: https://admin-stg.arincare.com/reports/never-use
+          - listitem:
+            - link "รายงานการสมัครล่าสุด":
+              - /url: https://admin-stg.arincare.com/reports/last-register
+          - listitem:
+            - link "รายงานเซลส์":
+              - /url: https://admin-stg.arincare.com/reports/sale-report
+          - listitem:
+            - link "รายงานเการขายแยกตามจังหวัด":
+              - /url: https://admin-stg.arincare.com/reports/sale-report-by-province
+          - listitem:
+            - link "สรุปยอดขายประจำวัน (MedEx)":
+              - /url: https://admin-stg.arincare.com/reports/medex-daily-report
+          - listitem:
+            - link "Marketplace Dashboard":
+              - /url: https://admin-stg.arincare.com/reports/marketplace-dashboard
+          - listitem:
+            - link "Company Analysis":
+              - /url: https://admin-stg.arincare.com/reports/company-analysis
+          - listitem:
+            - link "Product Analysis":
+              - /url: https://admin-stg.arincare.com/reports/product-analysis
+          - listitem:
+            - link "User Rating":
+              - /url: https://admin-stg.arincare.com/reports/user-ratings
+      - listitem:
+        - link "Import":
+          - /url: https://admin-stg.arincare.com/data-import
+      - listitem:
+        - link "การเชื่อมต่อภายนอก":
+          - /url: https://admin-stg.arincare.com/integrations/kbank
+      - listitem:
+        - link "Bank Settlement":
+          - /url: https://admin-stg.arincare.com/bank-settlement
+      - listitem:
+        - link "MaxMe":
+          - /url: https://admin-stg.arincare.com/maxme/max-card-point-report
+      - listitem:
+        - link "Arinshare":
+          - /url: https://admin-stg.arincare.com/arinshare
+      - listitem:
+        - link "Package":
+          - /url: https://admin-stg.arincare.com/package
+      - listitem:
+        - link "OCR GR":
+          - /url: https://admin-stg.arincare.com/ocr-gr
+      - listitem:
+        - link "Arinlink":
+          - /url: https://admin-stg.arincare.com/arinlink/order-management
+      - listitem:
+        - link "Export Medcare sales data":
+          - /url: https://admin-stg.arincare.com/export-excel
+      - listitem:
+        - link "Avision":
+          - /url: https://admin-stg.arincare.com/avision/post-orders
+    - list:
+      - listitem:
+        - link "Arincare":
+          - /url: "#"
+- article:
+  - heading "รายงานเซลส์" [level=3]
+  - text: เลือกร้านยา เลือกร้านยา
+  - combobox:
+    - option "ทั้งหมด" [selected]
+  - text: ตั้งแต่วันที่
+  - textbox "ตั้งแต่วันที่": 2026-12-01
+  - button ""
+  - text: ถึง
+  - textbox "ถึง": 2026-12-31
+  - button ""
+  - button "GO"
+  - heading "สินค้าขายดี เทียบเป็นหน่วยเล็กสุด (จากขายมากไปขายน้อย)" [level=6]
+  - table:
+    - rowgroup:
+      - row "# Code ชื่อสินค้า จำนวนบิลขาย จำนวนขาย จำนวนคงเหลือ จำนวนซื้อล่าสุด หน่วย ราคาซื้อล่าสุด ซื้อล่าสุดจาก ซื้อล่าสุดเมื่อ รายละเอียด":
+        - columnheader "#"
+        - columnheader "Code"
+        - columnheader "ชื่อสินค้า"
+        - columnheader "จำนวนบิลขาย"
+        - columnheader "จำนวนขาย"
+        - columnheader "จำนวนคงเหลือ"
+        - columnheader "จำนวนซื้อล่าสุด"
+        - columnheader "หน่วย"
+        - columnheader "ราคาซื้อล่าสุด"
+        - columnheader "ซื้อล่าสุดจาก"
+        - columnheader "ซื้อล่าสุดเมื่อ"
+        - columnheader "รายละเอียด"
+    - rowgroup:
+      - row "ไม่มีรายการ":
+        - cell "ไม่มีรายการ"
+  - navigation "Page navigation":
+    - list:
+      - listitem:
+        - button "First"
+      - listitem:
+        - button "Previous"
+      - listitem:
+        - button "1"
+      - listitem:
+        - button "Next"
+      - listitem:
+        - button "Last"
+  - text: Copyright © arincare 2026
+- text: "Messages Timeline Exceptions Views6 Route Queries8 Mails Auth Gate Session Request  180.3ms  2MB  GET reports/sale-report  web: patiwat"

@@ -1,0 +1,306 @@
+- banner:
+  - navigation:
+    - img
+    - paragraph: ผู้ดูแลระบบ
+    - list:
+      - listitem:
+        - link "ผู้ใช้งาน":
+          - /url: https://admin-stg.arincare.com/users
+      - listitem:
+        - link "สินค้า":
+          - /url: https://admin-stg.arincare.com/products
+      - listitem:
+        - link "โรคประจำตัว":
+          - /url: https://admin-stg.arincare.com/diseases
+      - listitem:
+        - link "ข้อมูลจังหวัด":
+          - /url: https://admin-stg.arincare.com/address
+      - listitem:
+        - link "สิทธิ์การเข้าถึง":
+          - /url: https://admin-stg.arincare.com/roles
+      - listitem:
+        - link "รายงาน":
+          - /url: https://admin-stg.arincare.com/reports/sale-report
+      - listitem:
+        - link "Import":
+          - /url: https://admin-stg.arincare.com/data-import
+      - listitem:
+        - link "การเชื่อมต่อภายนอก":
+          - /url: https://admin-stg.arincare.com/integrations/kbank
+      - listitem:
+        - link "Bank Settlement":
+          - /url: https://admin-stg.arincare.com/bank-settlement
+      - listitem:
+        - link "MaxMe":
+          - /url: https://admin-stg.arincare.com/maxme/max-card-point-report
+      - listitem:
+        - link "Arinshare":
+          - /url: https://admin-stg.arincare.com/arinshare
+      - listitem:
+        - link "Package":
+          - /url: https://admin-stg.arincare.com/package
+      - listitem:
+        - link "OCR GR":
+          - /url: https://admin-stg.arincare.com/ocr-gr
+        - list:
+          - listitem:
+            - link "Dashboard":
+              - /url: https://admin-stg.arincare.com/ocr-gr?tab=ocr-gr-dashboard
+          - listitem:
+            - link "Company Orders":
+              - /url: https://admin-stg.arincare.com/ocr-gr?tab=ocr-gr-orders
+          - listitem:
+            - link "Company Credits":
+              - /url: https://admin-stg.arincare.com/ocr-gr?tab=ocr-gr-credits
+          - listitem:
+            - link "Packages":
+              - /url: https://admin-stg.arincare.com/ocr-gr?tab=ocr-gr-packages
+          - listitem:
+            - link "Documents":
+              - /url: https://admin-stg.arincare.com/ocr-gr?tab=ocr-gr-documents
+          - listitem:
+            - link "AI Runs":
+              - /url: https://admin-stg.arincare.com/ocr-gr?tab=ocr-gr-ai-runs
+      - listitem:
+        - link "Arinlink":
+          - /url: https://admin-stg.arincare.com/arinlink/order-management
+      - listitem:
+        - link "Export Medcare sales data":
+          - /url: https://admin-stg.arincare.com/export-excel
+      - listitem:
+        - link "Avision":
+          - /url: https://admin-stg.arincare.com/avision/post-orders
+    - list:
+      - listitem:
+        - link "Arincare":
+          - /url: "#"
+- article:
+  - list:
+    - listitem:
+      - link "หน้าหลัก":
+        - /url: /
+    - listitem:
+      - text: /
+      - link "OCR GR":
+        - /url: /ocr-gr
+    - listitem: / คำสั่งซื้อเครดิต
+  - heading "ค้นหา" [level=2]
+  - text: ค้นหา (รหัสคำสั่งซื้อ / ชื่อบริษัท)
+  - textbox "ค้นหา (รหัสคำสั่งซื้อ / ชื่อบริษัท)":
+    - /placeholder: เช่น OCR-ORD-...
+  - text: บริษัท Select... จากวันที่
+  - textbox "จากวันที่"
+  - button ""
+  - text: ถึงวันที่
+  - textbox "ถึงวันที่"
+  - button ""
+  - text: สถานะคำสั่งซื้อ
+  - combobox "สถานะคำสั่งซื้อ":
+    - option "ทั้งหมด" [selected]
+    - option "รอการชำระเงิน"
+    - option "แจ้งโอนแล้ว (รอตรวจสลิป)"
+    - option "ชำระเงินแล้ว (เติมเครดิตแล้ว)"
+    - option "ยกเลิกแล้ว"
+    - option "ชำระเงินไม่สำเร็จ"
+  - text: จำนวนต่อหน้า
+  - combobox "จำนวนต่อหน้า":
+    - option "12" [selected]
+    - option "25"
+    - option "50"
+    - option "100"
+  - button "ค้นหา"
+  - heading "รายการสั่งซื้อเครดิต OCR ใบรับสินค้า" [level=2]
+  - button "+ เติมเครดิตให้ลูกค้า"
+  - table:
+    - rowgroup:
+      - row "สร้างขึ้นเมื่อ หมายเลขคำสั่งซื้อ บริษัท แพ็คเกจ เครดิต ยอดรวม (บาท) ชำระโดย สถานะ การกระทำ":
+        - columnheader "สร้างขึ้นเมื่อ"
+        - columnheader "หมายเลขคำสั่งซื้อ"
+        - columnheader "บริษัท"
+        - columnheader "แพ็คเกจ"
+        - columnheader "เครดิต"
+        - columnheader "ยอดรวม (บาท)"
+        - columnheader "ชำระโดย"
+        - columnheader "สถานะ"
+        - columnheader "การกระทำ"
+    - rowgroup:
+      - row "2026-11-25 10:22:39 OCR-ORD-20261125-F18364 1453 | บริษัทของฉัน Package S +30 160.50 โอนเงิน ชำระเงินแล้ว (เติมเครดิตแล้ว) ดูรายละเอียด":
+        - cell "2026-11-25 10:22:39"
+        - cell "OCR-ORD-20261125-F18364":
+          - strong: OCR-ORD-20261125-F18364
+        - cell "1453 | บริษัทของฉัน"
+        - cell "Package S"
+        - cell "+30":
+          - strong: "+30"
+        - cell "160.50"
+        - cell "โอนเงิน"
+        - cell "ชำระเงินแล้ว (เติมเครดิตแล้ว)"
+        - cell "ดูรายละเอียด":
+          - button "ดูรายละเอียด"
+      - row "2026-11-25 10:16:37 OCR-ORD-20261125-5EBD83 1469 | Watcharin TestTest Package S +30 160.50 โอนเงิน แจ้งโอนแล้ว (มีสลิป) ดูรายละเอียด":
+        - cell "2026-11-25 10:16:37"
+        - cell "OCR-ORD-20261125-5EBD83":
+          - strong: OCR-ORD-20261125-5EBD83
+        - cell "1469 | Watcharin TestTest"
+        - cell "Package S"
+        - cell "+30":
+          - strong: "+30"
+        - cell "160.50"
+        - cell "โอนเงิน"
+        - cell "แจ้งโอนแล้ว (มีสลิป)"
+        - cell "ดูรายละเอียด":
+          - button "ดูรายละเอียด"
+      - row "2026-11-25 09:30:19 OCR-ORD-20261125-B33457 1469 | Watcharin TestTest Package M +100 481.50 โอนเงิน ยกเลิกแล้ว ดูรายละเอียด":
+        - cell "2026-11-25 09:30:19"
+        - cell "OCR-ORD-20261125-B33457":
+          - strong: OCR-ORD-20261125-B33457
+        - cell "1469 | Watcharin TestTest"
+        - cell "Package M"
+        - cell "+100":
+          - strong: "+100"
+        - cell "481.50"
+        - cell "โอนเงิน"
+        - cell "ยกเลิกแล้ว"
+        - cell "ดูรายละเอียด":
+          - button "ดูรายละเอียด"
+      - row "2026-11-25 09:30:18 OCR-ORD-20261125-AD8C4A 1469 | Watcharin TestTest Package S +30 160.50 โอนเงิน ยกเลิกแล้ว ดูรายละเอียด":
+        - cell "2026-11-25 09:30:18"
+        - cell "OCR-ORD-20261125-AD8C4A":
+          - strong: OCR-ORD-20261125-AD8C4A
+        - cell "1469 | Watcharin TestTest"
+        - cell "Package S"
+        - cell "+30":
+          - strong: "+30"
+        - cell "160.50"
+        - cell "โอนเงิน"
+        - cell "ยกเลิกแล้ว"
+        - cell "ดูรายละเอียด":
+          - button "ดูรายละเอียด"
+      - row "2026-11-25 09:29:40 OCR-ORD-20261125-48C7BC 1469 | Watcharin TestTest Package S +30 160.50 โอนเงิน ชำระเงินแล้ว (เติมเครดิตแล้ว) ดูรายละเอียด":
+        - cell "2026-11-25 09:29:40"
+        - cell "OCR-ORD-20261125-48C7BC":
+          - strong: OCR-ORD-20261125-48C7BC
+        - cell "1469 | Watcharin TestTest"
+        - cell "Package S"
+        - cell "+30":
+          - strong: "+30"
+        - cell "160.50"
+        - cell "โอนเงิน"
+        - cell "ชำระเงินแล้ว (เติมเครดิตแล้ว)"
+        - cell "ดูรายละเอียด":
+          - button "ดูรายละเอียด"
+      - row "2026-11-25 09:28:06 OCR-ORD-20261125-6C680D 1469 | Watcharin TestTest Package S +30 160.50 โอนเงิน ชำระเงินแล้ว (เติมเครดิตแล้ว) ดูรายละเอียด":
+        - cell "2026-11-25 09:28:06"
+        - cell "OCR-ORD-20261125-6C680D":
+          - strong: OCR-ORD-20261125-6C680D
+        - cell "1469 | Watcharin TestTest"
+        - cell "Package S"
+        - cell "+30":
+          - strong: "+30"
+        - cell "160.50"
+        - cell "โอนเงิน"
+        - cell "ชำระเงินแล้ว (เติมเครดิตแล้ว)"
+        - cell "ดูรายละเอียด":
+          - button "ดูรายละเอียด"
+      - row "2026-11-25 09:26:40 OCR-ORD-20261125-051903 1469 | Watcharin TestTest Package S +30 160.50 โอนเงิน ยกเลิกแล้ว ดูรายละเอียด":
+        - cell "2026-11-25 09:26:40"
+        - cell "OCR-ORD-20261125-051903":
+          - strong: OCR-ORD-20261125-051903
+        - cell "1469 | Watcharin TestTest"
+        - cell "Package S"
+        - cell "+30":
+          - strong: "+30"
+        - cell "160.50"
+        - cell "โอนเงิน"
+        - cell "ยกเลิกแล้ว"
+        - cell "ดูรายละเอียด":
+          - button "ดูรายละเอียด"
+      - row "2026-11-25 09:25:24 OCR-ORD-20261125-434F5F 1469 | Watcharin TestTest Package S +30 160.50 โอนเงิน ยกเลิกแล้ว ดูรายละเอียด":
+        - cell "2026-11-25 09:25:24"
+        - cell "OCR-ORD-20261125-434F5F":
+          - strong: OCR-ORD-20261125-434F5F
+        - cell "1469 | Watcharin TestTest"
+        - cell "Package S"
+        - cell "+30":
+          - strong: "+30"
+        - cell "160.50"
+        - cell "โอนเงิน"
+        - cell "ยกเลิกแล้ว"
+        - cell "ดูรายละเอียด":
+          - button "ดูรายละเอียด"
+      - row "2026-11-25 09:23:59 OCR-ORD-20261125-F22A67 1469 | Watcharin TestTest Package S +30 160.50 โอนเงิน ยกเลิกแล้ว ดูรายละเอียด":
+        - cell "2026-11-25 09:23:59"
+        - cell "OCR-ORD-20261125-F22A67":
+          - strong: OCR-ORD-20261125-F22A67
+        - cell "1469 | Watcharin TestTest"
+        - cell "Package S"
+        - cell "+30":
+          - strong: "+30"
+        - cell "160.50"
+        - cell "โอนเงิน"
+        - cell "ยกเลิกแล้ว"
+        - cell "ดูรายละเอียด":
+          - button "ดูรายละเอียด"
+      - row "2026-11-25 09:22:44 OCR-ORD-20261125-40DB50 1469 | Watcharin TestTest Package S +30 160.50 โอนเงิน ยกเลิกแล้ว ดูรายละเอียด":
+        - cell "2026-11-25 09:22:44"
+        - cell "OCR-ORD-20261125-40DB50":
+          - strong: OCR-ORD-20261125-40DB50
+        - cell "1469 | Watcharin TestTest"
+        - cell "Package S"
+        - cell "+30":
+          - strong: "+30"
+        - cell "160.50"
+        - cell "โอนเงิน"
+        - cell "ยกเลิกแล้ว"
+        - cell "ดูรายละเอียด":
+          - button "ดูรายละเอียด"
+      - row "2026-11-25 09:21:30 OCR-ORD-20261125-AD6E38 1469 | Watcharin TestTest Package S +30 160.50 โอนเงิน ยกเลิกแล้ว ดูรายละเอียด":
+        - cell "2026-11-25 09:21:30"
+        - cell "OCR-ORD-20261125-AD6E38":
+          - strong: OCR-ORD-20261125-AD6E38
+        - cell "1469 | Watcharin TestTest"
+        - cell "Package S"
+        - cell "+30":
+          - strong: "+30"
+        - cell "160.50"
+        - cell "โอนเงิน"
+        - cell "ยกเลิกแล้ว"
+        - cell "ดูรายละเอียด":
+          - button "ดูรายละเอียด"
+      - row "2026-11-25 09:19:42 OCR-ORD-20261125-EB516A 1468 | watcharin pharmary Package S +30 160.50 โอนเงิน ยกเลิกแล้ว ดูรายละเอียด":
+        - cell "2026-11-25 09:19:42"
+        - cell "OCR-ORD-20261125-EB516A":
+          - strong: OCR-ORD-20261125-EB516A
+        - cell "1468 | watcharin pharmary"
+        - cell "Package S"
+        - cell "+30":
+          - strong: "+30"
+        - cell "160.50"
+        - cell "โอนเงิน"
+        - cell "ยกเลิกแล้ว"
+        - cell "ดูรายละเอียด":
+          - button "ดูรายละเอียด"
+  - navigation "Page navigation":
+    - list:
+      - listitem:
+        - button "First"
+      - listitem:
+        - button "Previous"
+      - listitem:
+        - button "1"
+      - listitem:
+        - button "2"
+      - listitem:
+        - button "3"
+      - listitem:
+        - button "4"
+      - listitem:
+        - button "5"
+      - listitem:
+        - button "Next group"
+      - listitem:
+        - button "Next"
+      - listitem:
+        - button "Last"
+  - text: Copyright © arincare 2026
+- text: "Messages Timeline Exceptions Views6 Route Queries8 Mails Auth Gate Session Request  235.35ms  2MB  GET ocr-gr  web: patiwat"

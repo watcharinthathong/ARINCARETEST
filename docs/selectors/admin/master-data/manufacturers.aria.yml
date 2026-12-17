@@ -1,0 +1,299 @@
+- banner:
+  - navigation:
+    - img
+    - paragraph: ผู้ดูแลระบบ
+    - list:
+      - listitem:
+        - link "ผู้ใช้งาน":
+          - /url: https://admin-stg.arincare.com/users
+      - listitem:
+        - link "สินค้า":
+          - /url: https://admin-stg.arincare.com/products
+        - list:
+          - listitem:
+            - link "สินค้ากลาง":
+              - /url: https://admin-stg.arincare.com/products
+          - listitem:
+            - link "แก้ไขสินค้ากลาง":
+              - /url: https://admin-stg.arincare.com/products/edit
+          - listitem:
+            - link "แก้ไขสินค้า (TurnKey)":
+              - /url: https://admin-stg.arincare.com/products/turnkey
+          - listitem:
+            - link "Request Product":
+              - /url: https://admin-stg.arincare.com/products/request-product
+          - listitem:
+            - link "ระดับราคา":
+              - /url: https://admin-stg.arincare.com/price-levels
+          - listitem:
+            - link "หน่วยสินค้า":
+              - /url: https://admin-stg.arincare.com/units
+          - listitem:
+            - link "ประเภทสินค้า":
+              - /url: https://admin-stg.arincare.com/categories
+          - listitem:
+            - link "ประเภทยา":
+              - /url: https://admin-stg.arincare.com/treatment-classes
+          - listitem:
+            - link "ผู้ผลิต":
+              - /url: https://admin-stg.arincare.com/manufacturers
+          - listitem:
+            - link "หัวข้อข้อมูลยา":
+              - /url: https://admin-stg.arincare.com/medical-info-categories
+          - listitem:
+            - link "ส่วนผสม":
+              - /url: https://admin-stg.arincare.com/ingredients
+          - listitem:
+            - link "สูตรยา":
+              - /url: https://admin-stg.arincare.com/formulas
+          - listitem:
+            - link "แก้ไขหน่วยที่เล็กที่สุด":
+              - /url: https://admin-stg.arincare.com/list-smallest-units
+          - listitem:
+            - link "ราคากลาง":
+              - /url: https://admin-stg.arincare.com/prices
+          - listitem:
+            - link "เลือกสินค้า":
+              - /url: https://admin-stg.arincare.com/data-sourcing
+          - listitem:
+            - link "จับคู่สินค้า PCO":
+              - /url: https://admin-stg.arincare.com/data-merging
+          - listitem:
+            - link "เทียบราคาสินค้า":
+              - /url: https://admin-stg.arincare.com/merging-dashboard
+      - listitem:
+        - link "โรคประจำตัว":
+          - /url: https://admin-stg.arincare.com/diseases
+      - listitem:
+        - link "ข้อมูลจังหวัด":
+          - /url: https://admin-stg.arincare.com/address
+      - listitem:
+        - link "สิทธิ์การเข้าถึง":
+          - /url: https://admin-stg.arincare.com/roles
+      - listitem:
+        - link "รายงาน":
+          - /url: https://admin-stg.arincare.com/reports/sale-report
+      - listitem:
+        - link "Import":
+          - /url: https://admin-stg.arincare.com/data-import
+      - listitem:
+        - link "การเชื่อมต่อภายนอก":
+          - /url: https://admin-stg.arincare.com/integrations/kbank
+      - listitem:
+        - link "Bank Settlement":
+          - /url: https://admin-stg.arincare.com/bank-settlement
+      - listitem:
+        - link "MaxMe":
+          - /url: https://admin-stg.arincare.com/maxme/max-card-point-report
+      - listitem:
+        - link "Arinshare":
+          - /url: https://admin-stg.arincare.com/arinshare
+      - listitem:
+        - link "Package":
+          - /url: https://admin-stg.arincare.com/package
+      - listitem:
+        - link "OCR GR":
+          - /url: https://admin-stg.arincare.com/ocr-gr
+      - listitem:
+        - link "Arinlink":
+          - /url: https://admin-stg.arincare.com/arinlink/order-management
+      - listitem:
+        - link "Export Medcare sales data":
+          - /url: https://admin-stg.arincare.com/export-excel
+      - listitem:
+        - link "Avision":
+          - /url: https://admin-stg.arincare.com/avision/post-orders
+    - list:
+      - listitem:
+        - link "Arincare":
+          - /url: "#"
+- article:
+  - list:
+    - listitem:
+      - link "หน้าหลัก":
+        - /url: https://admin-stg.arincare.com
+    - listitem: / ข้อมูลผู้ผลิต
+  - heading "รายการผู้ผลิต" [level=2]
+  - link "+ เพิ่มผู้ผลิต":
+    - /url: https://admin-stg.arincare.com/manufacturers/create
+  - combobox:
+    - 'option "การแสดงบน MedEx: ทั้งหมด" [selected]'
+    - option "เฉพาะที่แสดงบน MedEx"
+    - option "เฉพาะที่ไม่แสดงบน MedEx"
+  - searchbox "ค้นหาผู้ผลิต"
+  - button "ค้นหา"
+  - link "ลบคำค้นหา":
+    - /url: https://admin-stg.arincare.com/manufacturers
+  - separator
+  - table:
+    - rowgroup:
+      - row "# ชื่อผู้ผลิต ชื่อผู้ติดต่อ ที่อยุ๋ เบอร์โทร อีเมลล์ แสดงบน MedEx สินค้าทั้งหมด บันทึกการแสดงบน MedEx (หน้านี้)":
+        - columnheader "#"
+        - columnheader "ชื่อผู้ผลิต"
+        - columnheader "ชื่อผู้ติดต่อ"
+        - columnheader "ที่อยุ๋"
+        - columnheader "เบอร์โทร"
+        - columnheader "อีเมลล์"
+        - columnheader "แสดงบน MedEx"
+        - columnheader "สินค้าทั้งหมด"
+        - columnheader "บันทึกการแสดงบน MedEx (หน้านี้)":
+          - button "บันทึกการแสดงบน MedEx (หน้านี้)"
+    - rowgroup:
+      - row "1 2B MARKETING โกวิทย์ 081-620-0320 36,38,40 ซ.รามคำแหง60(สวนสน) แขวงหัวหมาก เขตบางกะปิ กทม.10240 027353331,027353332 2B 384 ✏ แก้ไข  ลบ":
+        - cell "1"
+        - cell "2B MARKETING"
+        - cell "โกวิทย์ 081-620-0320"
+        - cell "36,38,40 ซ.รามคำแหง60(สวนสน) แขวงหัวหมาก เขตบางกะปิ กทม.10240"
+        - cell "027353331,027353332"
+        - cell
+        - cell "2B":
+          - textbox "เว้นว่าง = ชื่อเดิม": 2B
+        - cell "384"
+        - cell "✏ แก้ไข  ลบ":
+          - link "✏ แก้ไข":
+            - /url: https://admin-stg.arincare.com/manufacturers/1/edit
+          - button " ลบ"
+      - row "2 2B MARKETING 36,38,40 ซ.รามคำแหง60(สวนสน) แขวงหัวหมาก เขตบางกะปิ กทม.10240 027353331,027353332 2B MARKETING 9 ✏ แก้ไข  ลบ":
+        - cell "2"
+        - cell "2B MARKETING"
+        - cell
+        - cell "36,38,40 ซ.รามคำแหง60(สวนสน) แขวงหัวหมาก เขตบางกะปิ กทม.10240"
+        - cell "027353331,027353332"
+        - cell
+        - cell "2B MARKETING":
+          - textbox "เว้นว่าง = ชื่อเดิม": 2B MARKETING
+        - cell "9"
+        - cell "✏ แก้ไข  ลบ":
+          - link "✏ แก้ไข":
+            - /url: https://admin-stg.arincare.com/manufacturers/2/edit
+          - button " ลบ"
+      - row "3 2M (MED-MAKER) CO.,LTD. 3 ซอยรามคำแหง 199 ถนนรามคำแหง แขวงมีนบุรี กรุงเทพฯ 10510 02-5176217-8 2M (MED-MAKER) 103 ✏ แก้ไข  ลบ":
+        - cell "3"
+        - cell "2M (MED-MAKER) CO.,LTD."
+        - cell
+        - cell "3 ซอยรามคำแหง 199 ถนนรามคำแหง แขวงมีนบุรี กรุงเทพฯ 10510"
+        - cell "02-5176217-8"
+        - cell
+        - cell "2M (MED-MAKER)":
+          - textbox "เว้นว่าง = ชื่อเดิม": 2M (MED-MAKER)
+        - cell "103"
+        - cell "✏ แก้ไข  ลบ":
+          - link "✏ แก้ไข":
+            - /url: https://admin-stg.arincare.com/manufacturers/3/edit
+          - button " ลบ"
+      - row "4 3T 155/79 ถ.เพชรเกษม ต.บ้านใหม่ อ.สามพราน จ.นครปฐม 0 CEE-500 38 ✏ แก้ไข  ลบ":
+        - cell "4"
+        - cell "3T"
+        - cell
+        - cell "155/79 ถ.เพชรเกษม ต.บ้านใหม่ อ.สามพราน จ.นครปฐม"
+        - cell "0"
+        - cell
+        - cell "CEE-500":
+          - textbox "เว้นว่าง = ชื่อเดิม": CEE-500
+        - cell "38"
+        - cell "✏ แก้ไข  ลบ":
+          - link "✏ แก้ไข":
+            - /url: https://admin-stg.arincare.com/manufacturers/4/edit
+          - button " ลบ"
+      - row "5 88 GROUP 250 ม.1 ต.กรอกสมบูรณ์ อ.ศรีมหาโพธิ จ.ปราจีนบุรี 25140 Group 26 ✏ แก้ไข  ลบ":
+        - cell "5"
+        - cell "88 GROUP"
+        - cell
+        - cell "250 ม.1 ต.กรอกสมบูรณ์ อ.ศรีมหาโพธิ จ.ปราจีนบุรี 25140"
+        - cell
+        - cell
+        - cell "Group":
+          - textbox "เว้นว่าง = ชื่อเดิม": Group
+        - cell "26"
+        - cell "✏ แก้ไข  ลบ":
+          - link "✏ แก้ไข":
+            - /url: https://admin-stg.arincare.com/manufacturers/5/edit
+          - button " ลบ"
+      - row "6 A.N.B LABORATORIES CO.,LTD. เฟิร์น 081-6677-141 557 ถ.รามอินทรา แขวงคันนายาว เขต คันนายาว กรุงเทพฯ 10231 02-5100021 02-9430572-4 02-5109112-5 A.N.B 152 ✏ แก้ไข  ลบ":
+        - cell "6"
+        - cell "A.N.B LABORATORIES CO.,LTD."
+        - cell "เฟิร์น 081-6677-141"
+        - cell "557 ถ.รามอินทรา แขวงคันนายาว เขต คันนายาว กรุงเทพฯ 10231"
+        - cell "02-5100021 02-9430572-4 02-5109112-5"
+        - cell
+        - cell "A.N.B":
+          - textbox "เว้นว่าง = ชื่อเดิม": A.N.B
+        - cell "152"
+        - cell "✏ แก้ไข  ลบ":
+          - link "✏ แก้ไข":
+            - /url: https://admin-stg.arincare.com/manufacturers/6/edit
+          - button " ลบ"
+      - row "7 A.N.H.PRODUCTS LTD,PART. 103-105 ซอยเพชรบุรี 15 ถนนเพชรบุรี กรุงเทพฯ 02-2516506,2522587 A.N.H 9 ✏ แก้ไข  ลบ":
+        - cell "7"
+        - cell "A.N.H.PRODUCTS LTD,PART."
+        - cell
+        - cell "103-105 ซอยเพชรบุรี 15 ถนนเพชรบุรี กรุงเทพฯ"
+        - cell "02-2516506,2522587"
+        - cell
+        - cell "A.N.H":
+          - textbox "เว้นว่าง = ชื่อเดิม": A.N.H
+        - cell "9"
+        - cell "✏ แก้ไข  ลบ":
+          - link "✏ แก้ไข":
+            - /url: https://admin-stg.arincare.com/manufacturers/7/edit
+          - button " ลบ"
+      - row "8 A.S.EAST เอ.เอส.ตะวันออก-MAMY POKO,BABYMILD เปิ้ล 081-588-9288 A.S.EAST 106 ✏ แก้ไข  ลบ":
+        - cell "8"
+        - cell "A.S.EAST เอ.เอส.ตะวันออก-MAMY POKO,BABYMILD"
+        - cell "เปิ้ล"
+        - cell
+        - cell "081-588-9288"
+        - cell
+        - cell "A.S.EAST":
+          - textbox "เว้นว่าง = ชื่อเดิม": A.S.EAST
+        - cell "106"
+        - cell "✏ แก้ไข  ลบ":
+          - link "✏ แก้ไข":
+            - /url: https://admin-stg.arincare.com/manufacturers/8/edit
+          - button " ลบ"
+      - row "9 A.S.FARM คุณเนตรนิล ต.โป่งน้ำร้อน อ.โป่งน้ำร้อน จ.จันทบุรี 081-830-2123 A.S.FARM 8 ✏ แก้ไข  ลบ":
+        - cell "9"
+        - cell "A.S.FARM"
+        - cell "คุณเนตรนิล"
+        - cell "ต.โป่งน้ำร้อน อ.โป่งน้ำร้อน จ.จันทบุรี"
+        - cell "081-830-2123"
+        - cell
+        - cell "A.S.FARM":
+          - textbox "เว้นว่าง = ชื่อเดิม": A.S.FARM
+        - cell "8"
+        - cell "✏ แก้ไข  ลบ":
+          - link "✏ แก้ไข":
+            - /url: https://admin-stg.arincare.com/manufacturers/9/edit
+          - button " ลบ"
+      - row "10 ACDHON CO.,LTD. พรชัย พิชญจรัญกุล 086-904-7545 24 ซอย 110 (สนธิวัฒนา 2) ถ.ลาดพร้าว แขวงพลับพลา เขตวังทองหลาง กรุงเทพฯ 10310 02-5142458,5140791,039-387-043 ACDHON 36 ✏ แก้ไข  ลบ":
+        - cell "10"
+        - cell "ACDHON CO.,LTD."
+        - cell "พรชัย พิชญจรัญกุล 086-904-7545"
+        - cell "24 ซอย 110 (สนธิวัฒนา 2) ถ.ลาดพร้าว แขวงพลับพลา เขตวังทองหลาง กรุงเทพฯ 10310"
+        - cell "02-5142458,5140791,039-387-043"
+        - cell
+        - cell "ACDHON":
+          - textbox "เว้นว่าง = ชื่อเดิม": ACDHON
+        - cell "36"
+        - cell "✏ แก้ไข  ลบ":
+          - link "✏ แก้ไข":
+            - /url: https://admin-stg.arincare.com/manufacturers/10/edit
+          - button " ลบ"
+  - list:
+    - listitem: «
+    - listitem: "1"
+    - listitem:
+      - link "2":
+        - /url: /manufacturers?page=2
+    - listitem:
+      - link "3":
+        - /url: /manufacturers?page=3
+    - listitem: ...
+    - listitem:
+      - link "160":
+        - /url: /manufacturers?page=160
+    - listitem:
+      - link "»":
+        - /url: /manufacturers?page=2
+  - text: Copyright © arincare 2026
+- text: "Messages Timeline Exceptions Views8 Route Queries8 Mails Auth Gate Session Request  85.68ms  2MB  GET manufacturers  web: patiwat"

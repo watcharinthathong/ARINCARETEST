@@ -1,0 +1,391 @@
+- banner:
+  - navigation:
+    - img
+    - paragraph: ผู้ดูแลระบบ
+    - list:
+      - listitem:
+        - link "ผู้ใช้งาน":
+          - /url: https://admin-stg.arincare.com/users
+      - listitem:
+        - link "สินค้า":
+          - /url: https://admin-stg.arincare.com/products
+      - listitem:
+        - link "โรคประจำตัว":
+          - /url: https://admin-stg.arincare.com/diseases
+      - listitem:
+        - link "ข้อมูลจังหวัด":
+          - /url: https://admin-stg.arincare.com/address
+      - listitem:
+        - link "สิทธิ์การเข้าถึง":
+          - /url: https://admin-stg.arincare.com/roles
+        - list:
+          - listitem:
+            - link "ผู้ใช้งาน":
+              - /url: https://admin-stg.arincare.com/roles
+          - listitem:
+            - link "บริษัท":
+              - /url: https://admin-stg.arincare.com/company-roles
+          - listitem:
+            - link "สาขา":
+              - /url: https://admin-stg.arincare.com/branch-roles
+      - listitem:
+        - link "รายงาน":
+          - /url: https://admin-stg.arincare.com/reports/sale-report
+      - listitem:
+        - link "Import":
+          - /url: https://admin-stg.arincare.com/data-import
+      - listitem:
+        - link "การเชื่อมต่อภายนอก":
+          - /url: https://admin-stg.arincare.com/integrations/kbank
+      - listitem:
+        - link "Bank Settlement":
+          - /url: https://admin-stg.arincare.com/bank-settlement
+      - listitem:
+        - link "MaxMe":
+          - /url: https://admin-stg.arincare.com/maxme/max-card-point-report
+      - listitem:
+        - link "Arinshare":
+          - /url: https://admin-stg.arincare.com/arinshare
+      - listitem:
+        - link "Package":
+          - /url: https://admin-stg.arincare.com/package
+      - listitem:
+        - link "OCR GR":
+          - /url: https://admin-stg.arincare.com/ocr-gr
+      - listitem:
+        - link "Arinlink":
+          - /url: https://admin-stg.arincare.com/arinlink/order-management
+      - listitem:
+        - link "Export Medcare sales data":
+          - /url: https://admin-stg.arincare.com/export-excel
+      - listitem:
+        - link "Avision":
+          - /url: https://admin-stg.arincare.com/avision/post-orders
+    - list:
+      - listitem:
+        - link "Arincare":
+          - /url: "#"
+- article:
+  - list:
+    - listitem:
+      - link "หน้าหลัก":
+        - /url: https://admin-stg.arincare.com
+    - listitem:
+      - text: /
+      - link "ข้อมูลบทบาท":
+        - /url: https://admin-stg.arincare.com/company-roles
+    - listitem: / สร้าง
+  - heading "เพิ่มบทบาท" [level=3]
+  - text: ประเภท
+  - combobox:
+    - option "ประเภท ARINCARE" [selected]
+    - option "ประเภท ARINLINK"
+  - text: ชื่อบทบาท
+  - textbox "ประเภท ชื่อบทบาท":
+    - /placeholder: ชื่อ
+  - text: คำอธิบาย
+  - textbox "คำอธิบาย"
+  - text: SLUG
+  - textbox "คำอธิบาย SLUG PRIORITY":
+    - /placeholder: slug
+  - text: PRIORITY
+  - spinbutton
+  - button "บันทึก"
+  - heading "เพิ่มบทบาท" [level=3]
+  - table:
+    - rowgroup:
+      - row "เลือก ชื่อ slug":
+        - columnheader "เลือก":
+          - checkbox
+          - text: เลือก
+        - columnheader "ชื่อ"
+        - columnheader "slug"
+    - rowgroup:
+      - row "ดูข้อมูลบริษัท VIEW_COMPANY":
+        - cell:
+          - checkbox
+        - cell "ดูข้อมูลบริษัท"
+        - cell "VIEW_COMPANY"
+      - row "สร้างบริษัท CREATE_COMPANY":
+        - cell:
+          - checkbox
+        - cell "สร้างบริษัท"
+        - cell "CREATE_COMPANY"
+      - row "แก้ไขข้อมูลบริษัท UPDATE_COMPANY":
+        - cell:
+          - checkbox
+        - cell "แก้ไขข้อมูลบริษัท"
+        - cell "UPDATE_COMPANY"
+      - row "ลบข้อมูลบริษัท DELETE_COMPANY":
+        - cell:
+          - checkbox
+        - cell "ลบข้อมูลบริษัท"
+        - cell "DELETE_COMPANY"
+      - row "ดูข้อมูลสินค้า VIEW_PRODUCT":
+        - cell:
+          - checkbox
+        - cell "ดูข้อมูลสินค้า"
+        - cell "VIEW_PRODUCT"
+      - row "สร้าง / เปิดใช้งานสินค้า CREATE_PRODUCT":
+        - cell:
+          - checkbox
+        - cell "สร้าง / เปิดใช้งานสินค้า"
+        - cell "CREATE_PRODUCT"
+      - row "แก้ไขข้อมูลสินค้า UPDATE_PRODUCT":
+        - cell:
+          - checkbox
+        - cell "แก้ไขข้อมูลสินค้า"
+        - cell "UPDATE_PRODUCT"
+      - row "ลบข้อมูลสินค้า DELETE_PRODUCT":
+        - cell:
+          - checkbox
+        - cell "ลบข้อมูลสินค้า"
+        - cell "DELETE_PRODUCT"
+      - row "ดูข้อมูลกลุ่มสินค้า VIEW_PRODUCT_GROUP":
+        - cell:
+          - checkbox
+        - cell "ดูข้อมูลกลุ่มสินค้า"
+        - cell "VIEW_PRODUCT_GROUP"
+      - row "สร้างกลุ่มสินค้า CREATE_PRODUCT_GROUP":
+        - cell:
+          - checkbox
+        - cell "สร้างกลุ่มสินค้า"
+        - cell "CREATE_PRODUCT_GROUP"
+      - row "แก้ไขข้อมูลกลุ่มสินค้า UPDATE_PRODUCT_GROUP":
+        - cell:
+          - checkbox
+        - cell "แก้ไขข้อมูลกลุ่มสินค้า"
+        - cell "UPDATE_PRODUCT_GROUP"
+      - row "ลบข้อมูลกลุ่มสินค้า DELETE_PRODUCT_GROUP":
+        - cell:
+          - checkbox
+        - cell "ลบข้อมูลกลุ่มสินค้า"
+        - cell "DELETE_PRODUCT_GROUP"
+      - row "ดูข้อมูลเจ้าหนี้ VIEW_SUPPLIER":
+        - cell:
+          - checkbox
+        - cell "ดูข้อมูลเจ้าหนี้"
+        - cell "VIEW_SUPPLIER"
+      - row "สร้างเจ้าหนี้ CREATE_SUPPLIER":
+        - cell:
+          - checkbox
+        - cell "สร้างเจ้าหนี้"
+        - cell "CREATE_SUPPLIER"
+      - row "แก้ไขข้อมูลเจ้าหนี้ UPDATE_SUPPLIER":
+        - cell:
+          - checkbox
+        - cell "แก้ไขข้อมูลเจ้าหนี้"
+        - cell "UPDATE_SUPPLIER"
+      - row "ลบข้อมูลเจ้าหนี้ DELETE_SUPPLIER":
+        - cell:
+          - checkbox
+        - cell "ลบข้อมูลเจ้าหนี้"
+        - cell "DELETE_SUPPLIER"
+      - row "ดูข้อมูลสาขา VIEW_BRANCH":
+        - cell:
+          - checkbox
+        - cell "ดูข้อมูลสาขา"
+        - cell "VIEW_BRANCH"
+      - row "สร้างสาขา CREATE_BRANCH":
+        - cell:
+          - checkbox
+        - cell "สร้างสาขา"
+        - cell "CREATE_BRANCH"
+      - row "แก้ไขข้อมูลสาขา UPDATE_BRANCH":
+        - cell:
+          - checkbox
+        - cell "แก้ไขข้อมูลสาขา"
+        - cell "UPDATE_BRANCH"
+      - row "ลบข้อมูลสาขา DELETE_BRANCH":
+        - cell:
+          - checkbox
+        - cell "ลบข้อมูลสาขา"
+        - cell "DELETE_BRANCH"
+      - row "ดูข้อมูลพนักงาน VIEW_EMPLOYEE":
+        - cell:
+          - checkbox
+        - cell "ดูข้อมูลพนักงาน"
+        - cell "VIEW_EMPLOYEE"
+      - row "สร้างพนักงาน CREATE_EMPLOYEE":
+        - cell:
+          - checkbox
+        - cell "สร้างพนักงาน"
+        - cell "CREATE_EMPLOYEE"
+      - row "แก้ไขข้อมูลพนักงาน UPDATE_EMPLOYEE":
+        - cell:
+          - checkbox
+        - cell "แก้ไขข้อมูลพนักงาน"
+        - cell "UPDATE_EMPLOYEE"
+      - row "ลบข้อมูลพนักงาน DELETE_EMPLOYEE":
+        - cell:
+          - checkbox
+        - cell "ลบข้อมูลพนักงาน"
+        - cell "DELETE_EMPLOYEE"
+      - row "ดูข้อมูลรายงาน VIEW_REPORT":
+        - cell:
+          - checkbox
+        - cell "ดูข้อมูลรายงาน"
+        - cell "VIEW_REPORT"
+      - row "สร้างล๊อตสินค้าจำลอง CREATE_DUMMY_LOT":
+        - cell:
+          - checkbox
+        - cell "สร้างล๊อตสินค้าจำลอง"
+        - cell "CREATE_DUMMY_LOT"
+      - row "รายชื่อลูกค้า VIEW_CUSTOMER":
+        - cell:
+          - checkbox
+        - cell "รายชื่อลูกค้า"
+        - cell "VIEW_CUSTOMER"
+      - row "แก้ไขข้อมูลลูกค้า UPDATE_CUSTOMER":
+        - cell:
+          - checkbox
+        - cell "แก้ไขข้อมูลลูกค้า"
+        - cell "UPDATE_CUSTOMER"
+      - row "ลบข้อมูลลูกค้า DELETE_CUSTOMER":
+        - cell:
+          - checkbox
+        - cell "ลบข้อมูลลูกค้า"
+        - cell "DELETE_CUSTOMER"
+      - row "สร้างข้อมูลลูกค้า CREATE_CUSTOMER":
+        - cell:
+          - checkbox
+        - cell "สร้างข้อมูลลูกค้า"
+        - cell "CREATE_CUSTOMER"
+      - row "ดูข้อมูลใบรับสินค้า VIEW_GOODS_RECEIPT":
+        - cell:
+          - checkbox
+        - cell "ดูข้อมูลใบรับสินค้า"
+        - cell "VIEW_GOODS_RECEIPT"
+      - row "สร้างใบรับสินค้า CREATE_GOODS_RECEIPT":
+        - cell:
+          - checkbox
+        - cell "สร้างใบรับสินค้า"
+        - cell "CREATE_GOODS_RECEIPT"
+      - row "แก้ไขข้อมูลใบรับสินค้า UPDATE_GOODS_RECEIPT":
+        - cell:
+          - checkbox
+        - cell "แก้ไขข้อมูลใบรับสินค้า"
+        - cell "UPDATE_GOODS_RECEIPT"
+      - row "ลบข้อมูลใบรับสินค้า DELETE_GOODS_RECEIPT":
+        - cell:
+          - checkbox
+        - cell "ลบข้อมูลใบรับสินค้า"
+        - cell "DELETE_GOODS_RECEIPT"
+      - row "ดูข้อมูลใบสั่งซื้อสินค้า VIEW_PURCHASE_ORDER":
+        - cell:
+          - checkbox
+        - cell "ดูข้อมูลใบสั่งซื้อสินค้า"
+        - cell "VIEW_PURCHASE_ORDER"
+      - row "สร้างใบสั่งซื้อสินค้า CREATE_PURCHASE_ORDER":
+        - cell:
+          - checkbox
+        - cell "สร้างใบสั่งซื้อสินค้า"
+        - cell "CREATE_PURCHASE_ORDER"
+      - row "แก้ไขข้อมูลใบสั่งซื้อสินค้า UPDATE_PURCHASE_ORDER":
+        - cell:
+          - checkbox
+        - cell "แก้ไขข้อมูลใบสั่งซื้อสินค้า"
+        - cell "UPDATE_PURCHASE_ORDER"
+      - row "ลบข้อมูลใบสั่งซื้อสินค้า DELETE_PURCHASE_ORDER":
+        - cell:
+          - checkbox
+        - cell "ลบข้อมูลใบสั่งซื้อสินค้า"
+        - cell "DELETE_PURCHASE_ORDER"
+      - row "ดูข้อมูลใบขายสินค้า VIEW_SALES_RECEIPT":
+        - cell:
+          - checkbox
+        - cell "ดูข้อมูลใบขายสินค้า"
+        - cell "VIEW_SALES_RECEIPT"
+      - row "สร้างใบขายสินค้า CREATE_SALES_RECEIPT":
+        - cell:
+          - checkbox
+        - cell "สร้างใบขายสินค้า"
+        - cell "CREATE_SALES_RECEIPT"
+      - row "แก้ไขใบขายสินค้า UPDATE_SALES_RECEIPT":
+        - cell:
+          - checkbox
+        - cell "แก้ไขใบขายสินค้า"
+        - cell "UPDATE_SALES_RECEIPT"
+      - row "ลบใบขายสินค้า DELETE_SALES_RECEIPT":
+        - cell:
+          - checkbox
+        - cell "ลบใบขายสินค้า"
+        - cell "DELETE_SALES_RECEIPT"
+      - row "ดูข้อมูลสมุดบัญชี VIEW_BANK_ACCOUNT":
+        - cell:
+          - checkbox
+        - cell "ดูข้อมูลสมุดบัญชี"
+        - cell "VIEW_BANK_ACCOUNT"
+      - row "สร้างสมุดบัญชี CREATE_BANK_ACCOUNT":
+        - cell:
+          - checkbox
+        - cell "สร้างสมุดบัญชี"
+        - cell "CREATE_BANK_ACCOUNT"
+      - row "แก้ไขสมุดบัญชี UPDATE_BANK_ACCOUNT":
+        - cell:
+          - checkbox
+        - cell "แก้ไขสมุดบัญชี"
+        - cell "UPDATE_BANK_ACCOUNT"
+      - row "ลบสมุดบัญชี DELETE_BANK_ACCOUNT":
+        - cell:
+          - checkbox
+        - cell "ลบสมุดบัญชี"
+        - cell "DELETE_BANK_ACCOUNT"
+      - row "ดูข้อมูลการปรับสต็อคสินค้า VIEW_STOCK_ADJUSTMENT":
+        - cell:
+          - checkbox
+        - cell "ดูข้อมูลการปรับสต็อคสินค้า"
+        - cell "VIEW_STOCK_ADJUSTMENT"
+      - row "สร้างเอกสารบันทึกปรับสต็อคสินค้า CREATE_STOCK_ADJUSTMENT":
+        - cell:
+          - checkbox
+        - cell "สร้างเอกสารบันทึกปรับสต็อคสินค้า"
+        - cell "CREATE_STOCK_ADJUSTMENT"
+      - row "แก้ไข้รายการปรับสต็อคสินค้า UPDATE_STOCK_ADJUSTMENT":
+        - cell:
+          - checkbox
+        - cell "แก้ไข้รายการปรับสต็อคสินค้า"
+        - cell "UPDATE_STOCK_ADJUSTMENT"
+      - row "ลบรายการปรับสต็อคสินค้า DELETE_STOCK_ADJUSTMENT":
+        - cell:
+          - checkbox
+        - cell "ลบรายการปรับสต็อคสินค้า"
+        - cell "DELETE_STOCK_ADJUSTMENT"
+      - row "Export การปรับสต็อคไปยังใบรับสินค้า EXPORT_STOCK_ADJUSTMENT_TO_GR":
+        - cell:
+          - checkbox
+        - cell "Export การปรับสต็อคไปยังใบรับสินค้า"
+        - cell "EXPORT_STOCK_ADJUSTMENT_TO_GR"
+      - row "ดูข้อมูลยอดขายของบริษัทบนหน้า Dashboard VIEW_COMPANY_SALES_ON_DASHBOARD":
+        - cell:
+          - checkbox
+        - cell "ดูข้อมูลยอดขายของบริษัทบนหน้า Dashboard"
+        - cell "VIEW_COMPANY_SALES_ON_DASHBOARD"
+      - row "เข้าจัดการรายการ Wishlist Items ของบริษัทได้ MANAGE_WISHLIST":
+        - cell:
+          - checkbox
+        - cell "เข้าจัดการรายการ Wishlist Items ของบริษัทได้"
+        - cell "MANAGE_WISHLIST"
+      - row "ดูรายการใบขอราคาของบริษัทได้ VIEW_RFQ":
+        - cell:
+          - checkbox
+        - cell "ดูรายการใบขอราคาของบริษัทได้"
+        - cell "VIEW_RFQ"
+      - row "สร้างใบขอราคาของบริษัทได้ CREATE_RFQ":
+        - cell:
+          - checkbox
+        - cell "สร้างใบขอราคาของบริษัทได้"
+        - cell "CREATE_RFQ"
+      - row "แก้ไขใบขอราคาของบริษัทได้ UPDATE_RFQ":
+        - cell:
+          - checkbox
+        - cell "แก้ไขใบขอราคาของบริษัทได้"
+        - cell "UPDATE_RFQ"
+      - row "ลบใบขอราคาของบริษัทได้ DELETE_RFQ":
+        - cell:
+          - checkbox
+        - cell "ลบใบขอราคาของบริษัทได้"
+        - cell "DELETE_RFQ"
+  - button "บันทึก"
+  - text: Copyright © arincare 2026
+- text: "Messages Timeline Exceptions Views7 Route Queries9 Mails Auth Gate Session Request  207.99ms  2MB  GET company-roles/create  web: patiwat"

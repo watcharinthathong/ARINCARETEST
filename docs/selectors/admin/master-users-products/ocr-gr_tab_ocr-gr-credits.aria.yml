@@ -1,0 +1,237 @@
+- banner:
+  - navigation:
+    - img
+    - paragraph: ผู้ดูแลระบบ
+    - list:
+      - listitem:
+        - link "ผู้ใช้งาน":
+          - /url: https://admin-stg.arincare.com/users
+      - listitem:
+        - link "สินค้า":
+          - /url: https://admin-stg.arincare.com/products
+      - listitem:
+        - link "โรคประจำตัว":
+          - /url: https://admin-stg.arincare.com/diseases
+      - listitem:
+        - link "ข้อมูลจังหวัด":
+          - /url: https://admin-stg.arincare.com/address
+      - listitem:
+        - link "สิทธิ์การเข้าถึง":
+          - /url: https://admin-stg.arincare.com/roles
+      - listitem:
+        - link "รายงาน":
+          - /url: https://admin-stg.arincare.com/reports/sale-report
+      - listitem:
+        - link "Import":
+          - /url: https://admin-stg.arincare.com/data-import
+      - listitem:
+        - link "การเชื่อมต่อภายนอก":
+          - /url: https://admin-stg.arincare.com/integrations/kbank
+      - listitem:
+        - link "Bank Settlement":
+          - /url: https://admin-stg.arincare.com/bank-settlement
+      - listitem:
+        - link "MaxMe":
+          - /url: https://admin-stg.arincare.com/maxme/max-card-point-report
+      - listitem:
+        - link "Arinshare":
+          - /url: https://admin-stg.arincare.com/arinshare
+      - listitem:
+        - link "Package":
+          - /url: https://admin-stg.arincare.com/package
+      - listitem:
+        - link "OCR GR":
+          - /url: https://admin-stg.arincare.com/ocr-gr
+        - list:
+          - listitem:
+            - link "Dashboard":
+              - /url: https://admin-stg.arincare.com/ocr-gr?tab=ocr-gr-dashboard
+          - listitem:
+            - link "Company Orders":
+              - /url: https://admin-stg.arincare.com/ocr-gr?tab=ocr-gr-orders
+          - listitem:
+            - link "Company Credits":
+              - /url: https://admin-stg.arincare.com/ocr-gr?tab=ocr-gr-credits
+          - listitem:
+            - link "Packages":
+              - /url: https://admin-stg.arincare.com/ocr-gr?tab=ocr-gr-packages
+          - listitem:
+            - link "Documents":
+              - /url: https://admin-stg.arincare.com/ocr-gr?tab=ocr-gr-documents
+          - listitem:
+            - link "AI Runs":
+              - /url: https://admin-stg.arincare.com/ocr-gr?tab=ocr-gr-ai-runs
+      - listitem:
+        - link "Arinlink":
+          - /url: https://admin-stg.arincare.com/arinlink/order-management
+      - listitem:
+        - link "Export Medcare sales data":
+          - /url: https://admin-stg.arincare.com/export-excel
+      - listitem:
+        - link "Avision":
+          - /url: https://admin-stg.arincare.com/avision/post-orders
+    - list:
+      - listitem:
+        - link "Arincare":
+          - /url: "#"
+- article:
+  - list:
+    - listitem:
+      - link "หน้าหลัก":
+        - /url: /
+    - listitem:
+      - text: /
+      - link "OCR GR":
+        - /url: /ocr-gr
+    - listitem: / เครดิตรายบริษัท
+  - heading "ค้นหา" [level=2]
+  - text: ค้นหา (ชื่อบริษัท / รหัสบริษัท)
+  - textbox "ค้นหา (ชื่อบริษัท / รหัสบริษัท)":
+    - /placeholder: ชื่อบริษัท, slug หรือรหัสบริษัท
+  - text: บริษัท Select... ช่องทางอัปโหลด
+  - combobox "ช่องทางอัปโหลด":
+    - option "ทั้งหมด (WEB + LINE)" [selected]
+    - option "WEB"
+    - option "LINE"
+  - text: จากวันที่
+  - textbox "จากวันที่"
+  - button ""
+  - text: ถึงวันที่
+  - textbox "ถึงวันที่"
+  - button ""
+  - text: จำนวนแสดงผล
+  - combobox "จำนวนแสดงผล":
+    - option "25"
+    - option "50" [selected]
+    - option "100"
+    - option "200"
+  - button "ค้นหา"
+  - heading "จัดการโควตาและเครดิต OCR รายบริษัท" [level=2]
+  - button " ตั้งค่าเครดิตฟรีรายเดือนเริ่มต้น (5 ใบ)"
+  - button " ปรับเครดิตฟรีรายบริษัท"
+  - button "+ เติมเครดิตให้ลูกค้า"
+  - table:
+    - rowgroup:
+      - row "บริษัท เอกสารทั้งหมด สำเร็จ / รอตรวจ / ล้มเหลว เครดิตฟรีรายเดือน (คงเหลือ) เครดิตที่ซื้อคงเหลือ เครดิตคงเหลือรวม AI Tokens รวม ความแม่นยำ / คำศัพท์ การกระทำ":
+        - columnheader "บริษัท"
+        - columnheader "เอกสารทั้งหมด"
+        - columnheader "สำเร็จ / รอตรวจ / ล้มเหลว"
+        - columnheader "เครดิตฟรีรายเดือน (คงเหลือ)"
+        - columnheader "เครดิตที่ซื้อคงเหลือ"
+        - columnheader "เครดิตคงเหลือรวม"
+        - columnheader "AI Tokens รวม"
+        - columnheader "ความแม่นยำ / คำศัพท์"
+        - columnheader "การกระทำ"
+    - rowgroup:
+      - row "1469 | Watcharin TestTest 137 18 / 88 / 31 เหลือ 4 / 5 เครดิต ใช้ฟรีไป 1 เครดิต 241 เครดิต ซื้อสะสม 461 เครดิต 245 เครดิต ใช้รวม 226 เครดิต 1,456,111 tok เฉลี่ย 10,629 tok/ใบ 85.6% จำคำศัพท์ 168 คู่ ✏ เครดิตฟรี + เติมเครดิตซื้อ":
+        - cell "1469 | Watcharin TestTest":
+          - strong: 1469 | Watcharin TestTest
+        - cell "137"
+        - cell "18 / 88 / 31"
+        - cell "เหลือ 4 / 5 เครดิต ใช้ฟรีไป 1 เครดิต"
+        - cell "241 เครดิต ซื้อสะสม 461 เครดิต"
+        - cell "245 เครดิต ใช้รวม 226 เครดิต":
+          - strong: 245 เครดิต
+          - text: ใช้รวม 226 เครดิต
+        - cell "1,456,111 tok เฉลี่ย 10,629 tok/ใบ":
+          - strong: 1,456,111 tok
+          - text: เฉลี่ย 10,629 tok/ใบ
+        - cell "85.6% จำคำศัพท์ 168 คู่":
+          - strong: 85.6%
+          - text: จำคำศัพท์ 168 คู่
+        - cell "✏ เครดิตฟรี + เติมเครดิตซื้อ":
+          - button "✏ เครดิตฟรี"
+          - button "+ เติมเครดิตซื้อ"
+      - row "1453 | บริษัทของฉัน 25 2 / 22 / 1 เหลือ 1 / 5 เครดิต ใช้ฟรีไป 4 เครดิต 13 เครดิต ซื้อสะสม 30 เครดิต 14 เครดิต ใช้รวม 26 เครดิต 526,637 tok เฉลี่ย 21,065 tok/ใบ 92.7% จำคำศัพท์ 52 คู่ ✏ เครดิตฟรี + เติมเครดิตซื้อ":
+        - cell "1453 | บริษัทของฉัน":
+          - strong: 1453 | บริษัทของฉัน
+        - cell "25"
+        - cell "2 / 22 / 1"
+        - cell "เหลือ 1 / 5 เครดิต ใช้ฟรีไป 4 เครดิต"
+        - cell "13 เครดิต ซื้อสะสม 30 เครดิต"
+        - cell "14 เครดิต ใช้รวม 26 เครดิต":
+          - strong: 14 เครดิต
+          - text: ใช้รวม 26 เครดิต
+        - cell "526,637 tok เฉลี่ย 21,065 tok/ใบ":
+          - strong: 526,637 tok
+          - text: เฉลี่ย 21,065 tok/ใบ
+        - cell "92.7% จำคำศัพท์ 52 คู่":
+          - strong: 92.7%
+          - text: จำคำศัพท์ 52 คู่
+        - cell "✏ เครดิตฟรี + เติมเครดิตซื้อ":
+          - button "✏ เครดิตฟรี"
+          - button "+ เติมเครดิตซื้อ"
+      - row "1468 | watcharin pharmary 8 1 / 6 / 1 เหลือ 5 / 5 เครดิต ใช้ฟรีไป 0 เครดิต 28 เครดิต ซื้อสะสม 30 เครดิต 33 เครดิต ใช้รวม 7 เครดิต 120,344 tok เฉลี่ย 15,043 tok/ใบ 100% จำคำศัพท์ 30 คู่ ✏ เครดิตฟรี + เติมเครดิตซื้อ":
+        - cell "1468 | watcharin pharmary":
+          - strong: 1468 | watcharin pharmary
+        - cell "8"
+        - cell "1 / 6 / 1"
+        - cell "เหลือ 5 / 5 เครดิต ใช้ฟรีไป 0 เครดิต"
+        - cell "28 เครดิต ซื้อสะสม 30 เครดิต"
+        - cell "33 เครดิต ใช้รวม 7 เครดิต":
+          - strong: 33 เครดิต
+          - text: ใช้รวม 7 เครดิต
+        - cell "120,344 tok เฉลี่ย 15,043 tok/ใบ":
+          - strong: 120,344 tok
+          - text: เฉลี่ย 15,043 tok/ใบ
+        - cell "100% จำคำศัพท์ 30 คู่":
+          - strong: 100%
+          - text: จำคำศัพท์ 30 คู่
+        - cell "✏ เครดิตฟรี + เติมเครดิตซื้อ":
+          - button "✏ เครดิตฟรี"
+          - button "+ เติมเครดิตซื้อ"
+      - row "4 | Arincare Pharmacy 7 3 / 1 / 3 เหลือ 5 / 5 เครดิต ใช้ฟรีไป 0 เครดิต 280 เครดิต ซื้อสะสม 280 เครดิต 285 เครดิต ใช้รวม 4 เครดิต 49,807 tok เฉลี่ย 7,115 tok/ใบ 91.1% จำคำศัพท์ 7 คู่ ✏ เครดิตฟรี + เติมเครดิตซื้อ":
+        - cell "4 | Arincare Pharmacy":
+          - strong: 4 | Arincare Pharmacy
+        - cell "7"
+        - cell "3 / 1 / 3"
+        - cell "เหลือ 5 / 5 เครดิต ใช้ฟรีไป 0 เครดิต"
+        - cell "280 เครดิต ซื้อสะสม 280 เครดิต"
+        - cell "285 เครดิต ใช้รวม 4 เครดิต":
+          - strong: 285 เครดิต
+          - text: ใช้รวม 4 เครดิต
+        - cell "49,807 tok เฉลี่ย 7,115 tok/ใบ":
+          - strong: 49,807 tok
+          - text: เฉลี่ย 7,115 tok/ใบ
+        - cell "91.1% จำคำศัพท์ 7 คู่":
+          - strong: 91.1%
+          - text: จำคำศัพท์ 7 คู่
+        - cell "✏ เครดิตฟรี + เติมเครดิตซื้อ":
+          - button "✏ เครดิตฟรี"
+          - button "+ เติมเครดิตซื้อ"
+      - row "1367 | Akkaranat Pharmacy (STG) 1 0 / 0 / 1 เหลือ 5 / 5 เครดิต ใช้ฟรีไป 0 เครดิต 0 เครดิต ซื้อสะสม 0 เครดิต 5 เครดิต ใช้รวม 0 เครดิต 0 tok เฉลี่ย 0 tok/ใบ - จำคำศัพท์ 0 คู่ ✏ เครดิตฟรี + เติมเครดิตซื้อ":
+        - cell "1367 | Akkaranat Pharmacy (STG)":
+          - strong: 1367 | Akkaranat Pharmacy (STG)
+        - cell "1"
+        - cell "0 / 0 / 1"
+        - cell "เหลือ 5 / 5 เครดิต ใช้ฟรีไป 0 เครดิต"
+        - cell "0 เครดิต ซื้อสะสม 0 เครดิต"
+        - cell "5 เครดิต ใช้รวม 0 เครดิต":
+          - strong: 5 เครดิต
+          - text: ใช้รวม 0 เครดิต
+        - cell "0 tok เฉลี่ย 0 tok/ใบ":
+          - strong: 0 tok
+          - text: เฉลี่ย 0 tok/ใบ
+        - cell "- จำคำศัพท์ 0 คู่"
+        - cell "✏ เครดิตฟรี + เติมเครดิตซื้อ":
+          - button "✏ เครดิตฟรี"
+          - button "+ เติมเครดิตซื้อ"
+      - row "1352 | แล้วแต่ดวงเภสัช 0 0 / 0 / 0 เหลือ 5 / 5 เครดิต ใช้ฟรีไป 0 เครดิต 0 เครดิต ซื้อสะสม 0 เครดิต 5 เครดิต ใช้รวม 0 เครดิต 0 tok เฉลี่ย 0 tok/ใบ - จำคำศัพท์ 0 คู่ ✏ เครดิตฟรี + เติมเครดิตซื้อ":
+        - cell "1352 | แล้วแต่ดวงเภสัช":
+          - strong: 1352 | แล้วแต่ดวงเภสัช
+        - cell "0"
+        - cell "0 / 0 / 0"
+        - cell "เหลือ 5 / 5 เครดิต ใช้ฟรีไป 0 เครดิต"
+        - cell "0 เครดิต ซื้อสะสม 0 เครดิต"
+        - cell "5 เครดิต ใช้รวม 0 เครดิต":
+          - strong: 5 เครดิต
+          - text: ใช้รวม 0 เครดิต
+        - cell "0 tok เฉลี่ย 0 tok/ใบ":
+          - strong: 0 tok
+          - text: เฉลี่ย 0 tok/ใบ
+        - cell "- จำคำศัพท์ 0 คู่"
+        - cell "✏ เครดิตฟรี + เติมเครดิตซื้อ":
+          - button "✏ เครดิตฟรี"
+          - button "+ เติมเครดิตซื้อ"
+  - text: Copyright © arincare 2026
+- text: "Messages Timeline Exceptions Views6 Route Queries8 Mails Auth Gate Session Request  119.6ms  2MB  GET ocr-gr  web: patiwat"

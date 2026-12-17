@@ -1,0 +1,200 @@
+- banner:
+  - navigation:
+    - img
+    - paragraph: ผู้ดูแลระบบ
+    - list:
+      - listitem:
+        - link "ผู้ใช้งาน":
+          - /url: https://admin-stg.arincare.com/users
+      - listitem:
+        - link "สินค้า":
+          - /url: https://admin-stg.arincare.com/products
+      - listitem:
+        - link "โรคประจำตัว":
+          - /url: https://admin-stg.arincare.com/diseases
+      - listitem:
+        - link "ข้อมูลจังหวัด":
+          - /url: https://admin-stg.arincare.com/address
+      - listitem:
+        - link "สิทธิ์การเข้าถึง":
+          - /url: https://admin-stg.arincare.com/roles
+      - listitem:
+        - link "รายงาน":
+          - /url: https://admin-stg.arincare.com/reports/sale-report
+      - listitem:
+        - link "Import":
+          - /url: https://admin-stg.arincare.com/data-import
+      - listitem:
+        - link "การเชื่อมต่อภายนอก":
+          - /url: https://admin-stg.arincare.com/integrations/kbank
+      - listitem:
+        - link "Bank Settlement":
+          - /url: https://admin-stg.arincare.com/bank-settlement
+      - listitem:
+        - link "MaxMe":
+          - /url: https://admin-stg.arincare.com/maxme/max-card-point-report
+      - listitem:
+        - link "Arinshare":
+          - /url: https://admin-stg.arincare.com/arinshare
+      - listitem:
+        - link "Package":
+          - /url: https://admin-stg.arincare.com/package
+      - listitem:
+        - link "OCR GR":
+          - /url: https://admin-stg.arincare.com/ocr-gr
+        - list:
+          - listitem:
+            - link "Dashboard":
+              - /url: https://admin-stg.arincare.com/ocr-gr?tab=ocr-gr-dashboard
+          - listitem:
+            - link "Company Orders":
+              - /url: https://admin-stg.arincare.com/ocr-gr?tab=ocr-gr-orders
+          - listitem:
+            - link "Company Credits":
+              - /url: https://admin-stg.arincare.com/ocr-gr?tab=ocr-gr-credits
+          - listitem:
+            - link "Packages":
+              - /url: https://admin-stg.arincare.com/ocr-gr?tab=ocr-gr-packages
+          - listitem:
+            - link "Documents":
+              - /url: https://admin-stg.arincare.com/ocr-gr?tab=ocr-gr-documents
+          - listitem:
+            - link "AI Runs":
+              - /url: https://admin-stg.arincare.com/ocr-gr?tab=ocr-gr-ai-runs
+      - listitem:
+        - link "Arinlink":
+          - /url: https://admin-stg.arincare.com/arinlink/order-management
+      - listitem:
+        - link "Export Medcare sales data":
+          - /url: https://admin-stg.arincare.com/export-excel
+      - listitem:
+        - link "Avision":
+          - /url: https://admin-stg.arincare.com/avision/post-orders
+    - list:
+      - listitem:
+        - link "Arincare":
+          - /url: "#"
+- article:
+  - list:
+    - listitem:
+      - link "หน้าหลัก":
+        - /url: /
+    - listitem:
+      - text: /
+      - link "OCR GR":
+        - /url: /ocr-gr
+    - listitem: / แพ็กเกจเครดิต
+  - heading "ค้นหา" [level=2]
+  - text: ค้นหา
+  - textbox "ค้นหา":
+    - /placeholder: ชื่อแพ็คเกจ / คำอธิบาย
+  - checkbox "แสดงเฉพาะที่เปิดใช้งาน"
+  - text: แสดงเฉพาะที่เปิดใช้งาน
+  - button "ค้นหา"
+  - heading "รายการแพ็คเกจเครดิต OCR ใบรับสินค้า" [level=2]
+  - button "+ เพิ่มแพ็คเกจ OCR"
+  - table:
+    - rowgroup:
+      - row "แพ็คเกจ เครดิต (ใบ) ราคาก่อนภาษี ยอดรวม VAT 7% เฉลี่ย/เครดิต เปิดใช้งาน ขายไปแล้ว สร้างขึ้นเมื่อ การกระทำ":
+        - columnheader "แพ็คเกจ"
+        - columnheader "เครดิต (ใบ)"
+        - columnheader "ราคาก่อนภาษี"
+        - columnheader "ยอดรวม VAT 7%"
+        - columnheader "เฉลี่ย/เครดิต"
+        - columnheader "เปิดใช้งาน"
+        - columnheader "ขายไปแล้ว"
+        - columnheader "สร้างขึ้นเมื่อ"
+        - columnheader "การกระทำ"
+    - rowgroup:
+      - row "QA-PKG-DEL-62705 QA test 7 7.00 7.49 1.00 ฿ ไม่ 0 ครั้ง 2026-11-24 13:37:42 ดูรายละเอียด/แก้ไข ลบ":
+        - cell "QA-PKG-DEL-62705 QA test":
+          - strong: QA-PKG-DEL-62705
+          - text: QA test
+        - cell "7":
+          - strong: "7"
+        - cell "7.00"
+        - cell "7.49":
+          - strong: "7.49"
+        - cell "1.00 ฿"
+        - cell "ไม่"
+        - cell "0 ครั้ง":
+          - strong: "0"
+          - text: ครั้ง
+        - cell "2026-11-24 13:37:42"
+        - cell "ดูรายละเอียด/แก้ไข ลบ":
+          - button "ดูรายละเอียด/แก้ไข"
+          - button "ลบ"
+      - row "QA-PKG-10 QA test 7 7.00 7.49 1.00 ฿ ไม่ 0 ครั้ง 2026-11-24 13:38:51 ดูรายละเอียด/แก้ไข ลบ":
+        - cell "QA-PKG-10 QA test":
+          - strong: QA-PKG-10
+          - text: QA test
+        - cell "7":
+          - strong: "7"
+        - cell "7.00"
+        - cell "7.49":
+          - strong: "7.49"
+        - cell "1.00 ฿"
+        - cell "ไม่"
+        - cell "0 ครั้ง":
+          - strong: "0"
+          - text: ครั้ง
+        - cell "2026-11-24 13:38:51"
+        - cell "ดูรายละเอียด/แก้ไข ลบ":
+          - button "ดูรายละเอียด/แก้ไข"
+          - button "ลบ"
+      - row "Package S สำหรับนำเข้าเอกสารใบรับสินค้า 30 ฉบับ 30 150.00 160.50 5.00 ฿ ใช่ 10 ครั้ง ฿1,605.00 2026-11-03 16:40:17 ดูรายละเอียด/แก้ไข ลบ":
+        - cell "Package S สำหรับนำเข้าเอกสารใบรับสินค้า 30 ฉบับ":
+          - strong: Package S
+          - text: สำหรับนำเข้าเอกสารใบรับสินค้า 30 ฉบับ
+        - cell "30":
+          - strong: "30"
+        - cell "150.00"
+        - cell "160.50":
+          - strong: "160.50"
+        - cell "5.00 ฿"
+        - cell "ใช่"
+        - cell "10 ครั้ง ฿1,605.00":
+          - strong: "10"
+          - text: ครั้ง ฿1,605.00
+        - cell "2026-11-03 16:40:17"
+        - cell "ดูรายละเอียด/แก้ไข ลบ":
+          - button "ดูรายละเอียด/แก้ไข"
+          - button "ลบ"
+      - row "Package M สำหรับนำเข้าเอกสารใบรับสินค้า 100 ฉบับ 100 450.00 481.50 4.50 ฿ ใช่ 0 ครั้ง 2026-11-03 16:40:17 ดูรายละเอียด/แก้ไข ลบ":
+        - cell "Package M สำหรับนำเข้าเอกสารใบรับสินค้า 100 ฉบับ":
+          - strong: Package M
+          - text: สำหรับนำเข้าเอกสารใบรับสินค้า 100 ฉบับ
+        - cell "100":
+          - strong: "100"
+        - cell "450.00"
+        - cell "481.50":
+          - strong: "481.50"
+        - cell "4.50 ฿"
+        - cell "ใช่"
+        - cell "0 ครั้ง":
+          - strong: "0"
+          - text: ครั้ง
+        - cell "2026-11-03 16:40:17"
+        - cell "ดูรายละเอียด/แก้ไข ลบ":
+          - button "ดูรายละเอียด/แก้ไข"
+          - button "ลบ"
+      - row "Package L สำหรับนำเข้าเอกสารใบรับสินค้า 250 ฉบับ 250 990.00 1059.30 3.96 ฿ ใช่ 2 ครั้ง ฿2,118.60 2026-11-03 16:40:17 ดูรายละเอียด/แก้ไข ลบ":
+        - cell "Package L สำหรับนำเข้าเอกสารใบรับสินค้า 250 ฉบับ":
+          - strong: Package L
+          - text: สำหรับนำเข้าเอกสารใบรับสินค้า 250 ฉบับ
+        - cell "250":
+          - strong: "250"
+        - cell "990.00"
+        - cell "1059.30":
+          - strong: "1059.30"
+        - cell "3.96 ฿"
+        - cell "ใช่"
+        - cell "2 ครั้ง ฿2,118.60":
+          - strong: "2"
+          - text: ครั้ง ฿2,118.60
+        - cell "2026-11-03 16:40:17"
+        - cell "ดูรายละเอียด/แก้ไข ลบ":
+          - button "ดูรายละเอียด/แก้ไข"
+          - button "ลบ"
+  - text: Copyright © arincare 2026
+- text: "Messages Timeline Exceptions Views6 Route Queries8 Mails Auth Gate Session Request  75.71ms  2MB  GET ocr-gr  web: patiwat"

@@ -1,0 +1,232 @@
+- banner:
+  - navigation:
+    - img
+    - paragraph: ผู้ดูแลระบบ
+    - list:
+      - listitem:
+        - link "ผู้ใช้งาน":
+          - /url: https://admin-stg.arincare.com/users
+      - listitem:
+        - link "สินค้า":
+          - /url: https://admin-stg.arincare.com/products
+      - listitem:
+        - link "โรคประจำตัว":
+          - /url: https://admin-stg.arincare.com/diseases
+      - listitem:
+        - link "ข้อมูลจังหวัด":
+          - /url: https://admin-stg.arincare.com/address
+      - listitem:
+        - link "สิทธิ์การเข้าถึง":
+          - /url: https://admin-stg.arincare.com/roles
+      - listitem:
+        - link "รายงาน":
+          - /url: https://admin-stg.arincare.com/reports/sale-report
+      - listitem:
+        - link "Import":
+          - /url: https://admin-stg.arincare.com/data-import
+      - listitem:
+        - link "การเชื่อมต่อภายนอก":
+          - /url: https://admin-stg.arincare.com/integrations/kbank
+      - listitem:
+        - link "Bank Settlement":
+          - /url: https://admin-stg.arincare.com/bank-settlement
+      - listitem:
+        - link "MaxMe":
+          - /url: https://admin-stg.arincare.com/maxme/max-card-point-report
+      - listitem:
+        - link "Arinshare":
+          - /url: https://admin-stg.arincare.com/arinshare
+      - listitem:
+        - link "Package":
+          - /url: https://admin-stg.arincare.com/package
+      - listitem:
+        - link "OCR GR":
+          - /url: https://admin-stg.arincare.com/ocr-gr
+      - listitem:
+        - link "Arinlink":
+          - /url: https://admin-stg.arincare.com/arinlink/order-management
+      - listitem:
+        - link "Export Medcare sales data":
+          - /url: https://admin-stg.arincare.com/export-excel
+      - listitem:
+        - link "Avision":
+          - /url: https://admin-stg.arincare.com/avision/post-orders
+    - list:
+      - listitem:
+        - link "Arincare":
+          - /url: "#"
+- article:
+  - list:
+    - listitem:
+      - link "หน้าหลัก":
+        - /url: https://admin-stg.arincare.com
+    - listitem: / บล็อกการเข้าถึง (Security / Blocklist)
+  - heading " บล็อกการเข้าถึง (Security / Blocklist)" [level=2]
+  - link " ล้าง Redis Cache":
+    - /url: https://admin-stg.arincare.com/blocked-access-rules/clear-cache
+  - link "+ เพิ่มกฎการบล็อก":
+    - /url: https://admin-stg.arincare.com/blocked-access-rules/create
+  - text: "ประเภท:"
+  - combobox "ประเภท:":
+    - option "ทั้งหมด (All)" [selected]
+    - option "IP Address"
+    - option "User-Agent"
+  - searchbox "ค้นหา Pattern หรือคำอธิบาย..."
+  - button " ค้นหา"
+  - table:
+    - rowgroup:
+      - row "# ประเภท Pattern / Value Match Type คำอธิบาย สถานะ จัดการ":
+        - columnheader "#"
+        - columnheader "ประเภท"
+        - columnheader "Pattern / Value"
+        - columnheader "Match Type"
+        - columnheader "คำอธิบาย"
+        - columnheader "สถานะ"
+        - columnheader "จัดการ"
+    - rowgroup:
+      - row "1  User-Agent Postman contains test Postman  ปิดใช้งาน ✏ แก้ไข  ลบ":
+        - cell "1"
+        - cell " User-Agent"
+        - cell "Postman":
+          - code: Postman
+        - cell "contains"
+        - cell "test Postman"
+        - cell " ปิดใช้งาน":
+          - button " ปิดใช้งาน"
+        - cell "✏ แก้ไข  ลบ":
+          - link "✏ แก้ไข":
+            - /url: https://admin-stg.arincare.com/blocked-access-rules/16/edit
+          - button " ลบ"
+      - 'row "2  User-Agent libredtail contains Automation Tool: Redtail Scraper  เปิดใช้งาน ✏ แก้ไข  ลบ"':
+        - cell "2"
+        - cell " User-Agent"
+        - cell "libredtail":
+          - code: libredtail
+        - cell "contains"
+        - 'cell "Automation Tool: Redtail Scraper"'
+        - cell " เปิดใช้งาน":
+          - button " เปิดใช้งาน"
+        - cell "✏ แก้ไข  ลบ":
+          - link "✏ แก้ไข":
+            - /url: https://admin-stg.arincare.com/blocked-access-rules/15/edit
+          - button " ลบ"
+      - 'row "3  User-Agent python-requests contains Automation Tool: Python Requests Library  เปิดใช้งาน ✏ แก้ไข  ลบ"':
+        - cell "3"
+        - cell " User-Agent"
+        - cell "python-requests":
+          - code: python-requests
+        - cell "contains"
+        - 'cell "Automation Tool: Python Requests Library"'
+        - cell " เปิดใช้งาน":
+          - button " เปิดใช้งาน"
+        - cell "✏ แก้ไข  ลบ":
+          - link "✏ แก้ไข":
+            - /url: https://admin-stg.arincare.com/blocked-access-rules/14/edit
+          - button " ลบ"
+      - 'row "4  User-Agent python-httpx contains Automation Tool: Python HTTPX Client  เปิดใช้งาน ✏ แก้ไข  ลบ"':
+        - cell "4"
+        - cell " User-Agent"
+        - cell "python-httpx":
+          - code: python-httpx
+        - cell "contains"
+        - 'cell "Automation Tool: Python HTTPX Client"'
+        - cell " เปิดใช้งาน":
+          - button " เปิดใช้งาน"
+        - cell "✏ แก้ไข  ลบ":
+          - link "✏ แก้ไข":
+            - /url: https://admin-stg.arincare.com/blocked-access-rules/13/edit
+          - button " ลบ"
+      - 'row "5  User-Agent SlimerJS contains Automation Tool: SlimerJS  เปิดใช้งาน ✏ แก้ไข  ลบ"':
+        - cell "5"
+        - cell " User-Agent"
+        - cell "SlimerJS":
+          - code: SlimerJS
+        - cell "contains"
+        - 'cell "Automation Tool: SlimerJS"'
+        - cell " เปิดใช้งาน":
+          - button " เปิดใช้งาน"
+        - cell "✏ แก้ไข  ลบ":
+          - link "✏ แก้ไข":
+            - /url: https://admin-stg.arincare.com/blocked-access-rules/12/edit
+          - button " ลบ"
+      - 'row "6  User-Agent Selenium contains Automation Tool: Selenium  เปิดใช้งาน ✏ แก้ไข  ลบ"':
+        - cell "6"
+        - cell " User-Agent"
+        - cell "Selenium":
+          - code: Selenium
+        - cell "contains"
+        - 'cell "Automation Tool: Selenium"'
+        - cell " เปิดใช้งาน":
+          - button " เปิดใช้งาน"
+        - cell "✏ แก้ไข  ลบ":
+          - link "✏ แก้ไข":
+            - /url: https://admin-stg.arincare.com/blocked-access-rules/11/edit
+          - button " ลบ"
+      - 'row "7  User-Agent PhantomJS contains Automation Tool: PhantomJS  เปิดใช้งาน ✏ แก้ไข  ลบ"':
+        - cell "7"
+        - cell " User-Agent"
+        - cell "PhantomJS":
+          - code: PhantomJS
+        - cell "contains"
+        - 'cell "Automation Tool: PhantomJS"'
+        - cell " เปิดใช้งาน":
+          - button " เปิดใช้งาน"
+        - cell "✏ แก้ไข  ลบ":
+          - link "✏ แก้ไข":
+            - /url: https://admin-stg.arincare.com/blocked-access-rules/10/edit
+          - button " ลบ"
+      - 'row "8  User-Agent HeadlessChrome contains Automation Tool: Headless Chrome  ปิดใช้งาน ✏ แก้ไข  ลบ"':
+        - cell "8"
+        - cell " User-Agent"
+        - cell "HeadlessChrome":
+          - code: HeadlessChrome
+        - cell "contains"
+        - 'cell "Automation Tool: Headless Chrome"'
+        - cell " ปิดใช้งาน":
+          - button " ปิดใช้งาน"
+        - cell "✏ แก้ไข  ลบ":
+          - link "✏ แก้ไข":
+            - /url: https://admin-stg.arincare.com/blocked-access-rules/9/edit
+          - button " ลบ"
+      - 'row "9  User-Agent PerplexityBot contains AI Bot: Perplexity Bot  เปิดใช้งาน ✏ แก้ไข  ลบ"':
+        - cell "9"
+        - cell " User-Agent"
+        - cell "PerplexityBot":
+          - code: PerplexityBot
+        - cell "contains"
+        - 'cell "AI Bot: Perplexity Bot"'
+        - cell " เปิดใช้งาน":
+          - button " เปิดใช้งาน"
+        - cell "✏ แก้ไข  ลบ":
+          - link "✏ แก้ไข":
+            - /url: https://admin-stg.arincare.com/blocked-access-rules/8/edit
+          - button " ลบ"
+      - 'row "10  User-Agent Meta-ExternalAgent contains AI Bot: Meta External Agent  เปิดใช้งาน ✏ แก้ไข  ลบ"':
+        - cell "10"
+        - cell " User-Agent"
+        - cell "Meta-ExternalAgent":
+          - code: Meta-ExternalAgent
+        - cell "contains"
+        - 'cell "AI Bot: Meta External Agent"'
+        - cell " เปิดใช้งาน":
+          - button " เปิดใช้งาน"
+        - cell "✏ แก้ไข  ลบ":
+          - link "✏ แก้ไข":
+            - /url: https://admin-stg.arincare.com/blocked-access-rules/7/edit
+          - button " ลบ"
+  - navigation "Page navigation":
+    - list:
+      - listitem:
+        - button "First"
+      - listitem:
+        - button "Previous"
+      - listitem:
+        - button "1"
+      - listitem:
+        - button "2"
+      - listitem:
+        - button "Next"
+      - listitem:
+        - button "Last"
+  - text: ทั้งหมด 16 รายการ (หน้า 1 / 2) Copyright © arincare 2026
+- text: "Messages Timeline Exceptions Views7 Route Queries10 Mails Auth Gate Session Request  123.63ms  2MB  GET blocked-access-rules  web: patiwat"

@@ -1,0 +1,303 @@
+- banner:
+  - navigation:
+    - img
+    - paragraph: ผู้ดูแลระบบ
+    - list:
+      - listitem:
+        - link "ผู้ใช้งาน":
+          - /url: https://admin-stg.arincare.com/users
+      - listitem:
+        - link "สินค้า":
+          - /url: https://admin-stg.arincare.com/products
+      - listitem:
+        - link "โรคประจำตัว":
+          - /url: https://admin-stg.arincare.com/diseases
+      - listitem:
+        - link "ข้อมูลจังหวัด":
+          - /url: https://admin-stg.arincare.com/address
+      - listitem:
+        - link "สิทธิ์การเข้าถึง":
+          - /url: https://admin-stg.arincare.com/roles
+        - list:
+          - listitem:
+            - link "ผู้ใช้งาน":
+              - /url: https://admin-stg.arincare.com/roles
+          - listitem:
+            - link "บริษัท":
+              - /url: https://admin-stg.arincare.com/company-roles
+          - listitem:
+            - link "สาขา":
+              - /url: https://admin-stg.arincare.com/branch-roles
+      - listitem:
+        - link "รายงาน":
+          - /url: https://admin-stg.arincare.com/reports/sale-report
+      - listitem:
+        - link "Import":
+          - /url: https://admin-stg.arincare.com/data-import
+      - listitem:
+        - link "การเชื่อมต่อภายนอก":
+          - /url: https://admin-stg.arincare.com/integrations/kbank
+      - listitem:
+        - link "Bank Settlement":
+          - /url: https://admin-stg.arincare.com/bank-settlement
+      - listitem:
+        - link "MaxMe":
+          - /url: https://admin-stg.arincare.com/maxme/max-card-point-report
+      - listitem:
+        - link "Arinshare":
+          - /url: https://admin-stg.arincare.com/arinshare
+      - listitem:
+        - link "Package":
+          - /url: https://admin-stg.arincare.com/package
+      - listitem:
+        - link "OCR GR":
+          - /url: https://admin-stg.arincare.com/ocr-gr
+      - listitem:
+        - link "Arinlink":
+          - /url: https://admin-stg.arincare.com/arinlink/order-management
+      - listitem:
+        - link "Export Medcare sales data":
+          - /url: https://admin-stg.arincare.com/export-excel
+      - listitem:
+        - link "Avision":
+          - /url: https://admin-stg.arincare.com/avision/post-orders
+    - list:
+      - listitem:
+        - link "Arincare":
+          - /url: "#"
+- article:
+  - list:
+    - listitem:
+      - link "หน้าหลัก":
+        - /url: https://admin-stg.arincare.com
+    - listitem:
+      - text: /
+      - link "ข้อมูลบทบาท":
+        - /url: https://admin-stg.arincare.com/branch-roles
+    - listitem: / แก้ไข
+  - heading "แก้ไขข้อมูล เจ้าของ" [level=3]
+  - text: ชื่อบทบาท
+  - textbox "ชื่อบทบาท":
+    - /placeholder: ชื่อ
+    - text: เจ้าของ
+  - text: slug
+  - textbox "slug" [disabled]: OWNER
+  - button "บันทึก"
+  - heading "แก้ไขข้อมูล เจ้าของ" [level=3]
+  - table:
+    - rowgroup:
+      - row "เลือก ชื่อ slug":
+        - columnheader "เลือก":
+          - checkbox
+          - text: เลือก
+        - columnheader "ชื่อ"
+        - columnheader "slug"
+    - rowgroup:
+      - row "ดูข้อมูลสาขา VIEW_BRANCH":
+        - cell:
+          - checkbox [checked]
+        - cell "ดูข้อมูลสาขา"
+        - cell "VIEW_BRANCH"
+      - row "สร้างสาขา CREATE_BRANCH":
+        - cell:
+          - checkbox [checked]
+        - cell "สร้างสาขา"
+        - cell "CREATE_BRANCH"
+      - row "แก้ไขข้อมูลสาขา UPDATE_BRANCH":
+        - cell:
+          - checkbox [checked]
+        - cell "แก้ไขข้อมูลสาขา"
+        - cell "UPDATE_BRANCH"
+      - row "ลบข้อมูลสาขา DELETE_BRANCH":
+        - cell:
+          - checkbox [checked]
+        - cell "ลบข้อมูลสาขา"
+        - cell "DELETE_BRANCH"
+      - row "ดูข้อมูลพนักงาน VIEW_EMPLOYEE":
+        - cell:
+          - checkbox [checked]
+        - cell "ดูข้อมูลพนักงาน"
+        - cell "VIEW_EMPLOYEE"
+      - row "สร้างพนักงาน CREATE_EMPLOYEE":
+        - cell:
+          - checkbox [checked]
+        - cell "สร้างพนักงาน"
+        - cell "CREATE_EMPLOYEE"
+      - row "แก้ไขข้อมูลพนักงาน UPDATE_EMPLOYEE":
+        - cell:
+          - checkbox [checked]
+        - cell "แก้ไขข้อมูลพนักงาน"
+        - cell "UPDATE_EMPLOYEE"
+      - row "ลบข้อมูลพนักงาน DELETE_EMPLOYEE":
+        - cell:
+          - checkbox [checked]
+        - cell "ลบข้อมูลพนักงาน"
+        - cell "DELETE_EMPLOYEE"
+      - row "ดูข้อมูลคลังสินค้า VIEW_INVENTORY":
+        - cell:
+          - checkbox [checked]
+        - cell "ดูข้อมูลคลังสินค้า"
+        - cell "VIEW_INVENTORY"
+      - row "สร้างคลังสินค้า CREATE_INVENTORY":
+        - cell:
+          - checkbox [checked]
+        - cell "สร้างคลังสินค้า"
+        - cell "CREATE_INVENTORY"
+      - row "แก้ไขข้อมูลคลังสินค้า UPDATE_INVENTORY":
+        - cell:
+          - checkbox [checked]
+        - cell "แก้ไขข้อมูลคลังสินค้า"
+        - cell "UPDATE_INVENTORY"
+      - row "ลบข้อมูลคลังสินค้า DELETE_INVENTORY":
+        - cell:
+          - checkbox [checked]
+        - cell "ลบข้อมูลคลังสินค้า"
+        - cell "DELETE_INVENTORY"
+      - row "ดูข้อมูลรายงาน VIEW_REPORT":
+        - cell:
+          - checkbox [checked]
+        - cell "ดูข้อมูลรายงาน"
+        - cell "VIEW_REPORT"
+      - row "สร้างล๊อตสินค้าจำลอง CREATE_DUMMY_LOT":
+        - cell:
+          - checkbox [checked]
+        - cell "สร้างล๊อตสินค้าจำลอง"
+        - cell "CREATE_DUMMY_LOT"
+      - row "รายชื่อลูกค้า VIEW_CUSTOMER":
+        - cell:
+          - checkbox [checked]
+        - cell "รายชื่อลูกค้า"
+        - cell "VIEW_CUSTOMER"
+      - row "แก้ไขข้อมูลลูกค้า UPDATE_CUSTOMER":
+        - cell:
+          - checkbox [checked]
+        - cell "แก้ไขข้อมูลลูกค้า"
+        - cell "UPDATE_CUSTOMER"
+      - row "ลบข้อมูลลูกค้า DELETE_CUSTOMER":
+        - cell:
+          - checkbox [checked]
+        - cell "ลบข้อมูลลูกค้า"
+        - cell "DELETE_CUSTOMER"
+      - row "สร้างข้อมูลลูกค้า CREATE_CUSTOMER":
+        - cell:
+          - checkbox [checked]
+        - cell "สร้างข้อมูลลูกค้า"
+        - cell "CREATE_CUSTOMER"
+      - row "แต่งตั้งสิทธิ admin/manager ให้กับพนักงานในสาขา SET_ADMIN_ROLE":
+        - cell:
+          - checkbox [checked]
+        - cell "แต่งตั้งสิทธิ admin/manager ให้กับพนักงานในสาขา"
+        - cell "SET_ADMIN_ROLE"
+      - row "แต่งตั้งสิทธิ Owner ให้กับพนักงานในสาขา SET_OWNER_ROLE":
+        - cell:
+          - checkbox [checked]
+        - cell "แต่งตั้งสิทธิ Owner ให้กับพนักงานในสาขา"
+        - cell "SET_OWNER_ROLE"
+      - row "ตั้งค่า POS POS_SETUP":
+        - cell:
+          - checkbox [checked]
+        - cell "ตั้งค่า POS"
+        - cell "POS_SETUP"
+      - row "ดูรายละเอียดใบโอนย้ายสินค้า VIEW_INVENTORY_TRANSFER":
+        - cell:
+          - checkbox [checked]
+        - cell "ดูรายละเอียดใบโอนย้ายสินค้า"
+        - cell "VIEW_INVENTORY_TRANSFER"
+      - row "สร้างใบโอนย้ายสินค้า CREATE_INVENTORY_TRANSFER":
+        - cell:
+          - checkbox [checked]
+        - cell "สร้างใบโอนย้ายสินค้า"
+        - cell "CREATE_INVENTORY_TRANSFER"
+      - row "แก้ไขรายละเอียดใบโอนย้ายสินค้า UPDATE_INVENTORY_TRANSFER":
+        - cell:
+          - checkbox [checked]
+        - cell "แก้ไขรายละเอียดใบโอนย้ายสินค้า"
+        - cell "UPDATE_INVENTORY_TRANSFER"
+      - row "ลบใบโอนย้ายสินค้า DELETE_INVENTORY_TRANSFER":
+        - cell:
+          - checkbox [checked]
+        - cell "ลบใบโอนย้ายสินค้า"
+        - cell "DELETE_INVENTORY_TRANSFER"
+      - row "เปลี่ยนราคาสินค้าใน POS POS_CHANGE_PRICE":
+        - cell:
+          - checkbox [checked]
+        - cell "เปลี่ยนราคาสินค้าใน POS"
+        - cell "POS_CHANGE_PRICE"
+      - row "ดูข้อมูลใบขายสินค้า VIEW_SALES_RECEIPT":
+        - cell:
+          - checkbox [checked]
+        - cell "ดูข้อมูลใบขายสินค้า"
+        - cell "VIEW_SALES_RECEIPT"
+      - row "สร้างใบขายสินค้า CREATE_SALES_RECEIPT":
+        - cell:
+          - checkbox [checked]
+        - cell "สร้างใบขายสินค้า"
+        - cell "CREATE_SALES_RECEIPT"
+      - row "แก้ไขใบขายสินค้า UPDATE_SALES_RECEIPT":
+        - cell:
+          - checkbox [checked]
+        - cell "แก้ไขใบขายสินค้า"
+        - cell "UPDATE_SALES_RECEIPT"
+      - row "ลบใบขายสินค้า DELETE_SALES_RECEIPT":
+        - cell:
+          - checkbox [checked]
+        - cell "ลบใบขายสินค้า"
+        - cell "DELETE_SALES_RECEIPT"
+      - row "ดูข้อมูลการปรับสต็อคสินค้า VIEW_STOCK_ADJUSTMENT":
+        - cell:
+          - checkbox [checked]
+        - cell "ดูข้อมูลการปรับสต็อคสินค้า"
+        - cell "VIEW_STOCK_ADJUSTMENT"
+      - row "สร้างเอกสารบันทึกปรับสต็อคสินค้า CREATE_STOCK_ADJUSTMENT":
+        - cell:
+          - checkbox [checked]
+        - cell "สร้างเอกสารบันทึกปรับสต็อคสินค้า"
+        - cell "CREATE_STOCK_ADJUSTMENT"
+      - row "แก้ไข้รายการปรับสต็อคสินค้า UPDATE_STOCK_ADJUSTMENT":
+        - cell:
+          - checkbox [checked]
+        - cell "แก้ไข้รายการปรับสต็อคสินค้า"
+        - cell "UPDATE_STOCK_ADJUSTMENT"
+      - row "ลบรายการปรับสต็อคสินค้า DELETE_STOCK_ADJUSTMENT":
+        - cell:
+          - checkbox [checked]
+        - cell "ลบรายการปรับสต็อคสินค้า"
+        - cell "DELETE_STOCK_ADJUSTMENT"
+      - row "Export การปรับสต็อคไปยังใบรับสินค้า EXPORT_STOCK_ADJUSTMENT_TO_GR":
+        - cell:
+          - checkbox [checked]
+        - cell "Export การปรับสต็อคไปยังใบรับสินค้า"
+        - cell "EXPORT_STOCK_ADJUSTMENT_TO_GR"
+      - row "ดูข้อมูลรายการใบรับคืนสินค้า VIEW_SALES_RETURN":
+        - cell:
+          - checkbox [checked]
+        - cell "ดูข้อมูลรายการใบรับคืนสินค้า"
+        - cell "VIEW_SALES_RETURN"
+      - row "สร้างใบรับคืนสินค้า CREATE_SALES_RETURN":
+        - cell:
+          - checkbox [checked]
+        - cell "สร้างใบรับคืนสินค้า"
+        - cell "CREATE_SALES_RETURN"
+      - row "แก้ไขใบรับคืนสินค้า UPDATE_SALES_RETURN":
+        - cell:
+          - checkbox [checked]
+        - cell "แก้ไขใบรับคืนสินค้า"
+        - cell "UPDATE_SALES_RETURN"
+      - row "ลบใบรับคืนสินค้า DELETE_SALES_RETURN":
+        - cell:
+          - checkbox [checked]
+        - cell "ลบใบรับคืนสินค้า"
+        - cell "DELETE_SALES_RETURN"
+      - row "ดูข้อมูลยอดขายของสาขาบนหน้า Dashboard VIEW_BRANCH_SALES_ON_DASHBOARD":
+        - cell:
+          - checkbox [checked]
+        - cell "ดูข้อมูลยอดขายของสาขาบนหน้า Dashboard"
+        - cell "VIEW_BRANCH_SALES_ON_DASHBOARD"
+      - row "ดู สร้าง แก้ไข ใบกำกับภาษีฉบับเต็ม VIEW_TAX_INVOICES":
+        - cell:
+          - checkbox [checked]
+        - cell "ดู สร้าง แก้ไข ใบกำกับภาษีฉบับเต็ม"
+        - cell "VIEW_TAX_INVOICES"
+  - button "บันทึก"
+  - text: Copyright © arincare 2026
+- text: "Messages Timeline Exceptions Views7 Route Queries11 Mails Auth Gate Session Request  417.43ms  2MB  GET branch-roles/{branch_roles}/edit  web: patiwat"

@@ -1,0 +1,122 @@
+- banner:
+  - navigation:
+    - img
+    - paragraph: ผู้ดูแลระบบ
+    - list:
+      - listitem:
+        - link "ผู้ใช้งาน":
+          - /url: https://admin-stg.arincare.com/users
+      - listitem:
+        - link "สินค้า":
+          - /url: https://admin-stg.arincare.com/products
+      - listitem:
+        - link "โรคประจำตัว":
+          - /url: https://admin-stg.arincare.com/diseases
+      - listitem:
+        - link "ข้อมูลจังหวัด":
+          - /url: https://admin-stg.arincare.com/address
+      - listitem:
+        - link "สิทธิ์การเข้าถึง":
+          - /url: https://admin-stg.arincare.com/roles
+      - listitem:
+        - link "รายงาน":
+          - /url: https://admin-stg.arincare.com/reports/sale-report
+      - listitem:
+        - link "Import":
+          - /url: https://admin-stg.arincare.com/data-import
+      - listitem:
+        - link "การเชื่อมต่อภายนอก":
+          - /url: https://admin-stg.arincare.com/integrations/kbank
+      - listitem:
+        - link "Bank Settlement":
+          - /url: https://admin-stg.arincare.com/bank-settlement
+        - list:
+          - listitem:
+            - link "Bulk Settlements":
+              - /url: https://admin-stg.arincare.com/bank-settlement?tab=bulks
+          - listitem:
+            - link "Settlements":
+              - /url: https://admin-stg.arincare.com/bank-settlement?tab=settlements
+      - listitem:
+        - link "MaxMe":
+          - /url: https://admin-stg.arincare.com/maxme/max-card-point-report
+      - listitem:
+        - link "Arinshare":
+          - /url: https://admin-stg.arincare.com/arinshare
+      - listitem:
+        - link "Package":
+          - /url: https://admin-stg.arincare.com/package
+      - listitem:
+        - link "OCR GR":
+          - /url: https://admin-stg.arincare.com/ocr-gr
+      - listitem:
+        - link "Arinlink":
+          - /url: https://admin-stg.arincare.com/arinlink/order-management
+      - listitem:
+        - link "Export Medcare sales data":
+          - /url: https://admin-stg.arincare.com/export-excel
+      - listitem:
+        - link "Avision":
+          - /url: https://admin-stg.arincare.com/avision/post-orders
+    - list:
+      - listitem:
+        - link "Arincare":
+          - /url: "#"
+- article:
+  - list:
+    - listitem:
+      - link "หน้าหลัก":
+        - /url: /
+    - listitem:
+      - text: /
+      - link "การโอนเงินเข้าบัญชี":
+        - /url: /bank-settlement
+    - listitem: / การโอนเงินเข้าบัญชีแบบรวบรวม
+  - heading "ค้นหารายการ" [level=2]
+  - text: Bulk settlement id
+  - spinbutton "Bulk settlement id"
+  - text: สถานะ
+  - combobox "สถานะ สถานะ สถานะ":
+    - option "ทั้งหมด" [selected]
+    - option "ดำเนินการ"
+    - option "โอนเงินเรียบร้อย"
+  - text: จาก
+  - textbox "จาก จาก จาก"
+  - text: ถึง
+  - textbox "ถึง ถึง ถึง"
+  - text: จำนวนต่อหน้า
+  - combobox "จำนวนต่อหน้า จำนวนต่อหน้า จำนวนต่อหน้า":
+    - option "12" [selected]
+    - option "25"
+    - option "50"
+    - option "100"
+  - button "ค้นหา"
+  - heading "การโอนเงินเข้าบัญชีแบบรวบรวม" [level=4]
+  - group:
+    - button "Preview Make Bulk Settlements"
+    - button "Make Bulk Settlements"
+  - separator
+  - table:
+    - rowgroup:
+      - row "id จำนวนรายการโอนเงิน ยอดเงินรวม เวลา สถานะการโอนเงิน การกระทำ":
+        - columnheader "id"
+        - columnheader "จำนวนรายการโอนเงิน"
+        - columnheader "ยอดเงินรวม"
+        - columnheader "เวลา"
+        - columnheader "สถานะการโอนเงิน"
+        - columnheader "การกระทำ"
+    - rowgroup:
+      - row "ไม่มีข้อมูล":
+        - cell "ไม่มีข้อมูล"
+  - navigation "Page navigation":
+    - list:
+      - listitem:
+        - button "First"
+      - listitem:
+        - button "Previous"
+      - listitem:
+        - button "Next"
+      - listitem:
+        - button "Last"
+  - text: ทั้งหมด 0 รายการ Copyright © arincare 2026
+- text: "Messages Timeline Exceptions Views6 Route Queries8 Mails Auth Gate Session Request  179.46ms  2MB  GET bank-settlement  web: patiwat"

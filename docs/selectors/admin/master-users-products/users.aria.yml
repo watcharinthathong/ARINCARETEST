@@ -1,0 +1,282 @@
+- banner:
+  - navigation:
+    - img
+    - paragraph: ผู้ดูแลระบบ
+    - list:
+      - listitem:
+        - link "ผู้ใช้งาน":
+          - /url: https://admin-stg.arincare.com/users
+        - list:
+          - listitem:
+            - link "ผู้ใช้งาน":
+              - /url: https://admin-stg.arincare.com/users
+          - listitem:
+            - link "บริษัท":
+              - /url: https://admin-stg.arincare.com/companies
+          - listitem:
+            - link "ประเภทเอกสาร":
+              - /url: https://admin-stg.arincare.com/document-type
+          - listitem:
+            - link "Sales Zone":
+              - /url: https://admin-stg.arincare.com/sales-zones
+          - listitem:
+            - link "Supplier Offline":
+              - /url: https://admin-stg.arincare.com/supplier-offlines
+          - listitem:
+            - link "ADS condition setting":
+              - /url: https://admin-stg.arincare.com/ads-conditions
+          - listitem:
+            - link "บล็อกการเข้าถึง (Security / Blocklist)":
+              - /url: https://admin-stg.arincare.com/blocked-access-rules
+          - listitem:
+            - link "การแจ้งเตือนป็อปอัพ":
+              - /url: https://admin-stg.arincare.com/popup-notifications
+      - listitem:
+        - link "สินค้า":
+          - /url: https://admin-stg.arincare.com/products
+      - listitem:
+        - link "โรคประจำตัว":
+          - /url: https://admin-stg.arincare.com/diseases
+      - listitem:
+        - link "ข้อมูลจังหวัด":
+          - /url: https://admin-stg.arincare.com/address
+      - listitem:
+        - link "สิทธิ์การเข้าถึง":
+          - /url: https://admin-stg.arincare.com/roles
+      - listitem:
+        - link "รายงาน":
+          - /url: https://admin-stg.arincare.com/reports/sale-report
+      - listitem:
+        - link "Import":
+          - /url: https://admin-stg.arincare.com/data-import
+      - listitem:
+        - link "การเชื่อมต่อภายนอก":
+          - /url: https://admin-stg.arincare.com/integrations/kbank
+      - listitem:
+        - link "Bank Settlement":
+          - /url: https://admin-stg.arincare.com/bank-settlement
+      - listitem:
+        - link "MaxMe":
+          - /url: https://admin-stg.arincare.com/maxme/max-card-point-report
+      - listitem:
+        - link "Arinshare":
+          - /url: https://admin-stg.arincare.com/arinshare
+      - listitem:
+        - link "Package":
+          - /url: https://admin-stg.arincare.com/package
+      - listitem:
+        - link "OCR GR":
+          - /url: https://admin-stg.arincare.com/ocr-gr
+      - listitem:
+        - link "Arinlink":
+          - /url: https://admin-stg.arincare.com/arinlink/order-management
+      - listitem:
+        - link "Export Medcare sales data":
+          - /url: https://admin-stg.arincare.com/export-excel
+      - listitem:
+        - link "Avision":
+          - /url: https://admin-stg.arincare.com/avision/post-orders
+    - list:
+      - listitem:
+        - link "Arincare":
+          - /url: "#"
+- article:
+  - list:
+    - listitem:
+      - link "หน้าหลัก":
+        - /url: https://admin-stg.arincare.com
+    - listitem: / ผู้ใช้งาน
+  - button "ลงทะเบียน"
+  - heading "รายการผู้ไช้งาน" [level=3]
+  - searchbox "ค้นหาพนักงาน"
+  - button "ค้นหา"
+  - link "ลบคำค้นหา":
+    - /url: https://admin-stg.arincare.com/users
+  - separator
+  - table:
+    - rowgroup:
+      - row "ID ชื่อ-นามสกุล อีเมล์ สถานะ สมัครเมื่อ แก้ไขข้อมูลล่าสุดเมื่อ":
+        - columnheader "ID"
+        - columnheader "ชื่อ-นามสกุล"
+        - columnheader "อีเมล์"
+        - columnheader "สถานะ"
+        - columnheader "สมัครเมื่อ"
+        - columnheader "แก้ไขข้อมูลล่าสุดเมื่อ"
+        - columnheader
+    - rowgroup:
+      - row "1709 Watcharin Thathong watcharin.arincare@gmail.com  ยืนยันแล้ว 2024-07-02 15:04:53 2026-12-11 12:06:43 ✏ แก้ไข Toggle Dropdown":
+        - cell "1709"
+        - cell "Watcharin Thathong"
+        - cell "watcharin.arincare@gmail.com":
+          - link "watcharin.arincare@gmail.com":
+            - /url: "mailto: watcharin.arincare@gmail.com"
+        - cell " ยืนยันแล้ว":
+          - button " ยืนยันแล้ว"
+        - cell "2024-07-02 15:04:53"
+        - cell "2026-12-11 12:06:43"
+        - cell "✏ แก้ไข Toggle Dropdown":
+          - link "✏ แก้ไข":
+            - /url: https://admin-stg.arincare.com/users/1709/edit
+          - button "Toggle Dropdown"
+      - row "1473 Arincare ตันธนพลาภรณ์ akkaranat.arincare@gmail.com  ยืนยันแล้ว 2022-05-19 10:44:28 2026-12-09 09:57:44 ✏ แก้ไข Toggle Dropdown":
+        - cell "1473"
+        - cell "Arincare ตันธนพลาภรณ์"
+        - cell "akkaranat.arincare@gmail.com":
+          - link "akkaranat.arincare@gmail.com":
+            - /url: "mailto: akkaranat.arincare@gmail.com"
+        - cell " ยืนยันแล้ว":
+          - button " ยืนยันแล้ว"
+        - cell "2022-05-19 10:44:28"
+        - cell "2026-12-09 09:57:44"
+        - cell "✏ แก้ไข Toggle Dropdown":
+          - link "✏ แก้ไข":
+            - /url: https://admin-stg.arincare.com/users/1473/edit
+          - button "Toggle Dropdown"
+      - row "1297 Arincare Patiwat patiwat.arincare@gmail.com  ยืนยันแล้ว 2019-08-21 12:21:35 2026-12-08 10:08:41 ✏ แก้ไข Toggle Dropdown":
+        - cell "1297"
+        - cell "Arincare Patiwat"
+        - cell "patiwat.arincare@gmail.com":
+          - link "patiwat.arincare@gmail.com":
+            - /url: "mailto: patiwat.arincare@gmail.com"
+        - cell " ยืนยันแล้ว":
+          - button " ยืนยันแล้ว"
+        - cell "2019-08-21 12:21:35"
+        - cell "2026-12-08 10:08:41"
+        - cell "✏ แก้ไข Toggle Dropdown":
+          - link "✏ แก้ไข":
+            - /url: https://admin-stg.arincare.com/users/1297/edit
+          - button "Toggle Dropdown"
+      - row "1737 Arincare - teera.arincare@gmail.com  ยืนยันแล้ว 2025-09-22 16:14:22 2026-12-08 09:05:48 ✏ แก้ไข Toggle Dropdown":
+        - cell "1737"
+        - cell "Arincare -"
+        - cell "teera.arincare@gmail.com":
+          - link "teera.arincare@gmail.com":
+            - /url: "mailto: teera.arincare@gmail.com"
+        - cell " ยืนยันแล้ว":
+          - button " ยืนยันแล้ว"
+        - cell "2025-09-22 16:14:22"
+        - cell "2026-12-08 09:05:48"
+        - cell "✏ แก้ไข Toggle Dropdown":
+          - link "✏ แก้ไข":
+            - /url: https://admin-stg.arincare.com/users/1737/edit
+          - button "Toggle Dropdown"
+      - row "4 ARINCARE Demoaa test.arincare@gmail.com  ยืนยันแล้ว 2016-07-29 17:37:43 2026-12-03 10:28:06 ✏ แก้ไข Toggle Dropdown":
+        - cell "4"
+        - cell "ARINCARE Demoaa"
+        - cell "test.arincare@gmail.com":
+          - link "test.arincare@gmail.com":
+            - /url: "mailto: test.arincare@gmail.com"
+        - cell " ยืนยันแล้ว":
+          - button " ยืนยันแล้ว"
+        - cell "2016-07-29 17:37:43"
+        - cell "2026-12-03 10:28:06"
+        - cell "✏ แก้ไข Toggle Dropdown":
+          - link "✏ แก้ไข":
+            - /url: https://admin-stg.arincare.com/users/4/edit
+          - button "Toggle Dropdown"
+      - row "1592 sairungrawee arincare sairungrawee.arincare@gmail.com  ยืนยันแล้ว 2023-01-04 14:16:07 2026-12-02 11:58:22 ✏ แก้ไข Toggle Dropdown":
+        - cell "1592"
+        - cell "sairungrawee arincare"
+        - cell "sairungrawee.arincare@gmail.com":
+          - link "sairungrawee.arincare@gmail.com":
+            - /url: "mailto: sairungrawee.arincare@gmail.com"
+        - cell " ยืนยันแล้ว":
+          - button " ยืนยันแล้ว"
+        - cell "2023-01-04 14:16:07"
+        - cell "2026-12-02 11:58:22"
+        - cell "✏ แก้ไข Toggle Dropdown":
+          - link "✏ แก้ไข":
+            - /url: https://admin-stg.arincare.com/users/1592/edit
+          - button "Toggle Dropdown"
+      - row "1605 นรินทร์ฤทธิ์ จิตคติ narinrit.nj@gmail.com  ยืนยันแล้ว 2023-06-18 19:56:13 2026-11-26 23:56:33 ✏ แก้ไข Toggle Dropdown":
+        - cell "1605"
+        - cell "นรินทร์ฤทธิ์ จิตคติ"
+        - cell "narinrit.nj@gmail.com":
+          - link "narinrit.nj@gmail.com":
+            - /url: "mailto: narinrit.nj@gmail.com"
+        - cell " ยืนยันแล้ว":
+          - button " ยืนยันแล้ว"
+        - cell "2023-06-18 19:56:13"
+        - cell "2026-11-26 23:56:33"
+        - cell "✏ แก้ไข Toggle Dropdown":
+          - link "✏ แก้ไข":
+            - /url: https://admin-stg.arincare.com/users/1605/edit
+          - button "Toggle Dropdown"
+      - row "1 Administrator Administrator admin@arincare.com  ยืนยันแล้ว 2016-07-29 16:56:08 2026-11-23 11:47:10 ✏ แก้ไข Toggle Dropdown":
+        - cell "1"
+        - cell "Administrator Administrator"
+        - cell "admin@arincare.com":
+          - link "admin@arincare.com":
+            - /url: "mailto: admin@arincare.com"
+        - cell " ยืนยันแล้ว":
+          - button " ยืนยันแล้ว"
+        - cell "2016-07-29 16:56:08"
+        - cell "2026-11-23 11:47:10"
+        - cell "✏ แก้ไข Toggle Dropdown":
+          - link "✏ แก้ไข":
+            - /url: https://admin-stg.arincare.com/users/1/edit
+          - button "Toggle Dropdown"
+      - row "1672 ประภาพร สุภรัตน์ prapaporn.arincare@gmail.com  ยืนยันแล้ว 2023-08-31 13:25:00 2026-11-19 23:34:52 ✏ แก้ไข Toggle Dropdown":
+        - cell "1672"
+        - cell "ประภาพร สุภรัตน์"
+        - cell "prapaporn.arincare@gmail.com":
+          - link "prapaporn.arincare@gmail.com":
+            - /url: "mailto: prapaporn.arincare@gmail.com"
+        - cell " ยืนยันแล้ว":
+          - button " ยืนยันแล้ว"
+        - cell "2023-08-31 13:25:00"
+        - cell "2026-11-19 23:34:52"
+        - cell "✏ แก้ไข Toggle Dropdown":
+          - link "✏ แก้ไข":
+            - /url: https://admin-stg.arincare.com/users/1672/edit
+          - button "Toggle Dropdown"
+      - row "1711 watcharintest arincare watcharintestarincare@gmail.com  ยืนยันแล้ว 2024-09-10 09:45:27 2026-11-19 11:10:06 ✏ แก้ไข Toggle Dropdown":
+        - cell "1711"
+        - cell "watcharintest arincare"
+        - cell "watcharintestarincare@gmail.com":
+          - link "watcharintestarincare@gmail.com":
+            - /url: "mailto: watcharintestarincare@gmail.com"
+        - cell " ยืนยันแล้ว":
+          - button " ยืนยันแล้ว"
+        - cell "2024-09-10 09:45:27"
+        - cell "2026-11-19 11:10:06"
+        - cell "✏ แก้ไข Toggle Dropdown":
+          - link "✏ แก้ไข":
+            - /url: https://admin-stg.arincare.com/users/1711/edit
+          - button "Toggle Dropdown"
+  - list:
+    - listitem: «
+    - listitem: "1"
+    - listitem:
+      - link "2":
+        - /url: https://admin-stg.arincare.com/users?page=2
+    - listitem:
+      - link "3":
+        - /url: https://admin-stg.arincare.com/users?page=3
+    - listitem:
+      - link "4":
+        - /url: https://admin-stg.arincare.com/users?page=4
+    - listitem:
+      - link "5":
+        - /url: https://admin-stg.arincare.com/users?page=5
+    - listitem:
+      - link "6":
+        - /url: https://admin-stg.arincare.com/users?page=6
+    - listitem:
+      - link "7":
+        - /url: https://admin-stg.arincare.com/users?page=7
+    - listitem:
+      - link "8":
+        - /url: https://admin-stg.arincare.com/users?page=8
+    - listitem: ...
+    - listitem:
+      - link "151":
+        - /url: https://admin-stg.arincare.com/users?page=151
+    - listitem:
+      - link "152":
+        - /url: https://admin-stg.arincare.com/users?page=152
+    - listitem:
+      - link "»":
+        - /url: https://admin-stg.arincare.com/users?page=2
+  - text: Copyright © arincare 2026
+- text: "Messages Timeline Exceptions Views7 Route Queries10 Mails Auth Gate Session Request  284.51ms  2MB  GET users  web: patiwat"

@@ -1,0 +1,283 @@
+- banner:
+  - navigation:
+    - img
+    - paragraph: ผู้ดูแลระบบ
+    - list:
+      - listitem:
+        - link "ผู้ใช้งาน":
+          - /url: https://admin-stg.arincare.com/users
+      - listitem:
+        - link "สินค้า":
+          - /url: https://admin-stg.arincare.com/products
+        - list:
+          - listitem:
+            - link "สินค้ากลาง":
+              - /url: https://admin-stg.arincare.com/products
+          - listitem:
+            - link "แก้ไขสินค้ากลาง":
+              - /url: https://admin-stg.arincare.com/products/edit
+          - listitem:
+            - link "แก้ไขสินค้า (TurnKey)":
+              - /url: https://admin-stg.arincare.com/products/turnkey
+          - listitem:
+            - link "Request Product":
+              - /url: https://admin-stg.arincare.com/products/request-product
+          - listitem:
+            - link "ระดับราคา":
+              - /url: https://admin-stg.arincare.com/price-levels
+          - listitem:
+            - link "หน่วยสินค้า":
+              - /url: https://admin-stg.arincare.com/units
+          - listitem:
+            - link "ประเภทสินค้า":
+              - /url: https://admin-stg.arincare.com/categories
+          - listitem:
+            - link "ประเภทยา":
+              - /url: https://admin-stg.arincare.com/treatment-classes
+          - listitem:
+            - link "ผู้ผลิต":
+              - /url: https://admin-stg.arincare.com/manufacturers
+          - listitem:
+            - link "หัวข้อข้อมูลยา":
+              - /url: https://admin-stg.arincare.com/medical-info-categories
+          - listitem:
+            - link "ส่วนผสม":
+              - /url: https://admin-stg.arincare.com/ingredients
+          - listitem:
+            - link "สูตรยา":
+              - /url: https://admin-stg.arincare.com/formulas
+          - listitem:
+            - link "แก้ไขหน่วยที่เล็กที่สุด":
+              - /url: https://admin-stg.arincare.com/list-smallest-units
+          - listitem:
+            - link "ราคากลาง":
+              - /url: https://admin-stg.arincare.com/prices
+          - listitem:
+            - link "เลือกสินค้า":
+              - /url: https://admin-stg.arincare.com/data-sourcing
+          - listitem:
+            - link "จับคู่สินค้า PCO":
+              - /url: https://admin-stg.arincare.com/data-merging
+          - listitem:
+            - link "เทียบราคาสินค้า":
+              - /url: https://admin-stg.arincare.com/merging-dashboard
+      - listitem:
+        - link "โรคประจำตัว":
+          - /url: https://admin-stg.arincare.com/diseases
+      - listitem:
+        - link "ข้อมูลจังหวัด":
+          - /url: https://admin-stg.arincare.com/address
+      - listitem:
+        - link "สิทธิ์การเข้าถึง":
+          - /url: https://admin-stg.arincare.com/roles
+      - listitem:
+        - link "รายงาน":
+          - /url: https://admin-stg.arincare.com/reports/sale-report
+      - listitem:
+        - link "Import":
+          - /url: https://admin-stg.arincare.com/data-import
+      - listitem:
+        - link "การเชื่อมต่อภายนอก":
+          - /url: https://admin-stg.arincare.com/integrations/kbank
+      - listitem:
+        - link "Bank Settlement":
+          - /url: https://admin-stg.arincare.com/bank-settlement
+      - listitem:
+        - link "MaxMe":
+          - /url: https://admin-stg.arincare.com/maxme/max-card-point-report
+      - listitem:
+        - link "Arinshare":
+          - /url: https://admin-stg.arincare.com/arinshare
+      - listitem:
+        - link "Package":
+          - /url: https://admin-stg.arincare.com/package
+      - listitem:
+        - link "OCR GR":
+          - /url: https://admin-stg.arincare.com/ocr-gr
+      - listitem:
+        - link "Arinlink":
+          - /url: https://admin-stg.arincare.com/arinlink/order-management
+      - listitem:
+        - link "Export Medcare sales data":
+          - /url: https://admin-stg.arincare.com/export-excel
+      - listitem:
+        - link "Avision":
+          - /url: https://admin-stg.arincare.com/avision/post-orders
+    - list:
+      - listitem:
+        - link "Arincare":
+          - /url: "#"
+- article:
+  - list:
+    - listitem:
+      - link "หน้าหลัก":
+        - /url: https://admin-stg.arincare.com
+    - listitem: / ราคากลาง
+  - heading "ตั้งราคากลางหลักของสินค้า" [level=1]
+  - heading "ค้นหารายการ" [level=2]
+  - searchbox "ชื่อสินค้า, รหัส PCO"
+  - combobox:
+    - option "12 รายการต่อหน้า" [selected]
+    - option "50 รายการต่อหน้า"
+    - option "100 รายการต่อหน้า"
+  - button "ค้นหา"
+  - heading "รายการราคากลางสินค้า" [level=2]
+  - text: เพิ่มรายการสินค้าราคากลาง
+  - searchbox "ค้นหาสินค้า PCO"
+  - combobox:
+    - option "หน่วย" [disabled] [selected]
+  - button "เพิ่ม"
+  - table:
+    - rowgroup:
+      - row "รหัสสินค้า ชื่อสินค้า หน่วย ราคาร้านยา ราคา Partner":
+        - columnheader "รหัสสินค้า"
+        - columnheader "ชื่อสินค้า"
+        - columnheader "หน่วย"
+        - columnheader "ราคาร้านยา"
+        - columnheader "ราคา Partner"
+        - columnheader
+    - rowgroup:
+      - row "PCO12264 PLUGENOL 20G หลอด บันทึก":
+        - cell "PCO12264"
+        - cell "PLUGENOL 20G"
+        - cell "หลอด"
+        - cell:
+          - spinbutton: "138"
+        - cell:
+          - spinbutton: "130"
+        - cell "บันทึก":
+          - button "บันทึก"
+      - row "PCO01175 COZAAR 50MG.15'S. แผง บันทึก":
+        - cell "PCO01175"
+        - cell "COZAAR 50MG.15'S."
+        - cell "แผง"
+        - cell:
+          - spinbutton: "100"
+        - cell:
+          - spinbutton: "100"
+        - cell "บันทึก":
+          - button "บันทึก"
+      - row "PCO00117 ACETIN 100MG. ซอง บันทึก":
+        - cell "PCO00117"
+        - cell "ACETIN 100MG."
+        - cell "ซอง"
+        - cell:
+          - spinbutton: "32"
+        - cell:
+          - spinbutton: "15"
+        - cell "บันทึก":
+          - button "บันทึก"
+      - row "PCO05174 TYLENOL 500MG.10'S. แผง บันทึก":
+        - cell "PCO05174"
+        - cell "TYLENOL 500MG.10'S."
+        - cell "แผง"
+        - cell:
+          - spinbutton: "30"
+        - cell:
+          - spinbutton: "25"
+        - cell "บันทึก":
+          - button "บันทึก"
+      - row "PCO00008 *HYDROGEN-LP.60CC. ขวด บันทึก":
+        - cell "PCO00008"
+        - cell "*HYDROGEN-LP.60CC."
+        - cell "ขวด"
+        - cell:
+          - spinbutton: "50"
+        - cell:
+          - spinbutton: "45"
+        - cell "บันทึก":
+          - button "บันทึก"
+      - row "PCO00013 ยาแก้ไอ L.P. น้ำดำตราเสือดาว 120 มล. ขวด บันทึก":
+        - cell "PCO00013"
+        - cell "ยาแก้ไอ L.P. น้ำดำตราเสือดาว 120 มล."
+        - cell "ขวด"
+        - cell:
+          - spinbutton: "55"
+        - cell:
+          - spinbutton: "35"
+        - cell "บันทึก":
+          - button "บันทึก"
+      - row "PCO00010 KLEAN & KARE น้ำเกลือ NSS 1000 ML ขวด บันทึก":
+        - cell "PCO00010"
+        - cell "KLEAN & KARE น้ำเกลือ NSS 1000 ML"
+        - cell "ขวด"
+        - cell:
+          - spinbutton: "15"
+        - cell:
+          - spinbutton: "7"
+        - cell "บันทึก":
+          - button "บันทึก"
+      - row "PCO00170 ALCOHOL JEL PUMP 450ML. ทดสอบ ขวด บันทึก":
+        - cell "PCO00170"
+        - cell "ALCOHOL JEL PUMP 450ML. ทดสอบ"
+        - cell "ขวด"
+        - cell:
+          - spinbutton: "50"
+        - cell:
+          - spinbutton: "45"
+        - cell "บันทึก":
+          - button "บันทึก"
+      - row "PCO00012 ยาแก้ไอ L.P. น้ำดำตราเสือดาว 60 มล. ขวด บันทึก":
+        - cell "PCO00012"
+        - cell "ยาแก้ไอ L.P. น้ำดำตราเสือดาว 60 มล."
+        - cell "ขวด"
+        - cell:
+          - spinbutton: "20"
+        - cell:
+          - spinbutton: "20"
+        - cell "บันทึก":
+          - button "บันทึก"
+      - row "PCO00015 *เยนเชี่ยนไวโอเลต (LP) 15CC. ขวด บันทึก":
+        - cell "PCO00015"
+        - cell "*เยนเชี่ยนไวโอเลต (LP) 15CC."
+        - cell "ขวด"
+        - cell:
+          - spinbutton: "40"
+        - cell:
+          - spinbutton: "45"
+        - cell "บันทึก":
+          - button "บันทึก"
+      - row "PCO00017 246 รักษาเกลื้อน (20.-) ขวด บันทึก":
+        - cell "PCO00017"
+        - cell "246 รักษาเกลื้อน (20.-)"
+        - cell "ขวด"
+        - cell:
+          - spinbutton: "30"
+        - cell:
+          - spinbutton: "40"
+        - cell "บันทึก":
+          - button "บันทึก"
+      - row "PCO00014 PEPPERMINT FIELD INHALER 2 ML N/A บันทึก":
+        - cell "PCO00014"
+        - cell "PEPPERMINT FIELD INHALER 2 ML"
+        - cell "N/A"
+        - cell:
+          - spinbutton: "100"
+        - cell:
+          - spinbutton: "100"
+        - cell "บันทึก":
+          - button "บันทึก"
+  - navigation "Page navigation":
+    - list:
+      - listitem:
+        - button "First"
+      - listitem:
+        - button "Previous"
+      - listitem:
+        - button "1"
+      - listitem:
+        - button "2"
+      - listitem:
+        - button "3"
+      - listitem:
+        - button "4"
+      - listitem:
+        - button "5"
+      - listitem:
+        - button "Next group"
+      - listitem:
+        - button "Next"
+      - listitem:
+        - button "Last"
+  - text: Copyright © arincare 2026
+- text: "Messages Timeline Exceptions Views7 Route Queries8 Mails Auth Gate Session Request  106.6ms  2MB  GET prices  web: patiwat"

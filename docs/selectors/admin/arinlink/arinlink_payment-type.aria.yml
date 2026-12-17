@@ -1,0 +1,145 @@
+- banner:
+  - navigation:
+    - img
+    - paragraph: ผู้ดูแลระบบ
+    - list:
+      - listitem:
+        - link "ผู้ใช้งาน":
+          - /url: https://admin-stg.arincare.com/users
+      - listitem:
+        - link "สินค้า":
+          - /url: https://admin-stg.arincare.com/products
+      - listitem:
+        - link "โรคประจำตัว":
+          - /url: https://admin-stg.arincare.com/diseases
+      - listitem:
+        - link "ข้อมูลจังหวัด":
+          - /url: https://admin-stg.arincare.com/address
+      - listitem:
+        - link "สิทธิ์การเข้าถึง":
+          - /url: https://admin-stg.arincare.com/roles
+      - listitem:
+        - link "รายงาน":
+          - /url: https://admin-stg.arincare.com/reports/sale-report
+      - listitem:
+        - link "Import":
+          - /url: https://admin-stg.arincare.com/data-import
+      - listitem:
+        - link "การเชื่อมต่อภายนอก":
+          - /url: https://admin-stg.arincare.com/integrations/kbank
+      - listitem:
+        - link "Bank Settlement":
+          - /url: https://admin-stg.arincare.com/bank-settlement
+      - listitem:
+        - link "MaxMe":
+          - /url: https://admin-stg.arincare.com/maxme/max-card-point-report
+      - listitem:
+        - link "Arinshare":
+          - /url: https://admin-stg.arincare.com/arinshare
+      - listitem:
+        - link "Package":
+          - /url: https://admin-stg.arincare.com/package
+      - listitem:
+        - link "OCR GR":
+          - /url: https://admin-stg.arincare.com/ocr-gr
+      - listitem:
+        - link "Arinlink":
+          - /url: https://admin-stg.arincare.com/arinlink/order-management
+        - list:
+          - listitem:
+            - link "Billing":
+              - /url: https://admin-stg.arincare.com/arinlink/billing
+          - listitem:
+            - link "Scheduled Jobs":
+              - /url: https://admin-stg.arincare.com/arinlink/scheduled_jobs
+          - listitem:
+            - link "Shipping Methods":
+              - /url: https://admin-stg.arincare.com/arinlink/shipping-method
+          - listitem:
+            - link "Payment Type":
+              - /url: https://admin-stg.arincare.com/arinlink/payment-type
+          - listitem:
+            - link "Order Management":
+              - /url: https://admin-stg.arincare.com/arinlink/order-management
+          - listitem:
+            - link "Catalog items":
+              - /url: https://admin-stg.arincare.com/arinlink/catalog
+          - listitem:
+            - link "Tier Setup":
+              - /url: https://admin-stg.arincare.com/arinlink/tier-setup
+          - listitem:
+            - link "Reward Catalog":
+              - /url: https://admin-stg.arincare.com/arinlink/reward-catalog
+          - listitem:
+            - link "Calculate Rebate":
+              - /url: https://admin-stg.arincare.com/arinlink/calculate-rebate
+          - listitem:
+            - link "Coupons":
+              - /url: https://admin-stg.arincare.com/arinlink/coupons
+          - listitem:
+            - link "Calculate Promotion":
+              - /url: https://admin-stg.arincare.com/arinlink/calculate-promotion
+          - listitem:
+            - link "Express":
+              - /url: https://admin-stg.arincare.com/arinlink/express
+      - listitem:
+        - link "Export Medcare sales data":
+          - /url: https://admin-stg.arincare.com/export-excel
+      - listitem:
+        - link "Avision":
+          - /url: https://admin-stg.arincare.com/avision/post-orders
+    - list:
+      - listitem:
+        - link "Arincare":
+          - /url: "#"
+- article:
+  - list:
+    - listitem:
+      - link "หน้าหลัก":
+        - /url: https://admin-stg.arincare.com
+    - listitem: / Payment Type
+  - heading "ช่องทางการรับชำระค่าสินค้า" [level=2]
+  - link "+ เพิ่มช่องทางการรับชำระค่าสินค้า":
+    - /url: https://admin-stg.arincare.com/arinlink/payment-type/create
+  - table:
+    - rowgroup:
+      - row "# ช่องทางการรับชำระค่าสินค้า SLUG":
+        - columnheader "#"
+        - columnheader "ช่องทางการรับชำระค่าสินค้า"
+        - columnheader "SLUG"
+        - columnheader
+    - rowgroup:
+      - row "1 เงินสด CASH ✏ แก้ไข Toggle Dropdown":
+        - cell "1"
+        - cell "เงินสด"
+        - cell "CASH"
+        - cell "✏ แก้ไข Toggle Dropdown":
+          - link "✏ แก้ไข":
+            - /url: https://admin-stg.arincare.com/arinlink/payment-type/1/edit
+          - button "Toggle Dropdown"
+      - row "2 เช็ค CHEQUE ✏ แก้ไข Toggle Dropdown":
+        - cell "2"
+        - cell "เช็ค"
+        - cell "CHEQUE"
+        - cell "✏ แก้ไข Toggle Dropdown":
+          - link "✏ แก้ไข":
+            - /url: https://admin-stg.arincare.com/arinlink/payment-type/2/edit
+          - button "Toggle Dropdown"
+      - row "3 บัตรเครดิต CREDIT ✏ แก้ไข Toggle Dropdown":
+        - cell "3"
+        - cell "บัตรเครดิต"
+        - cell "CREDIT"
+        - cell "✏ แก้ไข Toggle Dropdown":
+          - link "✏ แก้ไข":
+            - /url: https://admin-stg.arincare.com/arinlink/payment-type/3/edit
+          - button "Toggle Dropdown"
+      - row "4 ค่าบริการจัดส่ง SHIPPING_1 ✏ แก้ไข Toggle Dropdown":
+        - cell "4"
+        - cell "ค่าบริการจัดส่ง"
+        - cell "SHIPPING_1"
+        - cell "✏ แก้ไข Toggle Dropdown":
+          - link "✏ แก้ไข":
+            - /url: https://admin-stg.arincare.com/arinlink/payment-type/5/edit
+          - button "Toggle Dropdown"
+  - text: Copyright © arincare 2026
+- text: "Messages Timeline Exceptions Views7 Route Queries9 Mails Auth Gate Session Request  36.81ms  2MB  GET arinlink/payment-type  web: patiwat"

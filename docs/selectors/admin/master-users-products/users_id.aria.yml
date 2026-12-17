@@ -1,0 +1,282 @@
+- banner:
+  - navigation:
+    - img
+    - paragraph: ผู้ดูแลระบบ
+    - list:
+      - listitem:
+        - link "ผู้ใช้งาน":
+          - /url: https://admin-stg.arincare.com/users
+        - list:
+          - listitem:
+            - link "ผู้ใช้งาน":
+              - /url: https://admin-stg.arincare.com/users
+          - listitem:
+            - link "บริษัท":
+              - /url: https://admin-stg.arincare.com/companies
+          - listitem:
+            - link "ประเภทเอกสาร":
+              - /url: https://admin-stg.arincare.com/document-type
+          - listitem:
+            - link "Sales Zone":
+              - /url: https://admin-stg.arincare.com/sales-zones
+          - listitem:
+            - link "Supplier Offline":
+              - /url: https://admin-stg.arincare.com/supplier-offlines
+          - listitem:
+            - link "ADS condition setting":
+              - /url: https://admin-stg.arincare.com/ads-conditions
+          - listitem:
+            - link "บล็อกการเข้าถึง (Security / Blocklist)":
+              - /url: https://admin-stg.arincare.com/blocked-access-rules
+          - listitem:
+            - link "การแจ้งเตือนป็อปอัพ":
+              - /url: https://admin-stg.arincare.com/popup-notifications
+      - listitem:
+        - link "สินค้า":
+          - /url: https://admin-stg.arincare.com/products
+      - listitem:
+        - link "โรคประจำตัว":
+          - /url: https://admin-stg.arincare.com/diseases
+      - listitem:
+        - link "ข้อมูลจังหวัด":
+          - /url: https://admin-stg.arincare.com/address
+      - listitem:
+        - link "สิทธิ์การเข้าถึง":
+          - /url: https://admin-stg.arincare.com/roles
+      - listitem:
+        - link "รายงาน":
+          - /url: https://admin-stg.arincare.com/reports/sale-report
+      - listitem:
+        - link "Import":
+          - /url: https://admin-stg.arincare.com/data-import
+      - listitem:
+        - link "การเชื่อมต่อภายนอก":
+          - /url: https://admin-stg.arincare.com/integrations/kbank
+      - listitem:
+        - link "Bank Settlement":
+          - /url: https://admin-stg.arincare.com/bank-settlement
+      - listitem:
+        - link "MaxMe":
+          - /url: https://admin-stg.arincare.com/maxme/max-card-point-report
+      - listitem:
+        - link "Arinshare":
+          - /url: https://admin-stg.arincare.com/arinshare
+      - listitem:
+        - link "Package":
+          - /url: https://admin-stg.arincare.com/package
+      - listitem:
+        - link "OCR GR":
+          - /url: https://admin-stg.arincare.com/ocr-gr
+      - listitem:
+        - link "Arinlink":
+          - /url: https://admin-stg.arincare.com/arinlink/order-management
+      - listitem:
+        - link "Export Medcare sales data":
+          - /url: https://admin-stg.arincare.com/export-excel
+      - listitem:
+        - link "Avision":
+          - /url: https://admin-stg.arincare.com/avision/post-orders
+    - list:
+      - listitem:
+        - link "Arincare":
+          - /url: "#"
+- article:
+  - text: รายละเอียดผู้ใช้งาน ข้อมูลพื้นฐาน
+  - term: ชื่อ
+  - definition: Watcharin
+  - term: นามสกุล
+  - definition: Watcharin
+  - term: ชื่ผู้ใช้
+  - definition: WatcharinTest
+  - term: อีเมล์
+  - definition: watcharin.arincare@gmail.com
+  - term: สถานะ
+  - definition: ยืนยันตัวตนแล้ว
+  - table:
+    - rowgroup:
+      - row "ประวัติการเข้าสู่ระบบ":
+        - columnheader "ประวัติการเข้าสู่ระบบ"
+      - row "# IP Address อุปกรณ์ ระบบปฏิบัติการ เว็บเบราเซอร์ รุ่น เข้าสู่ระบบเมื่อ":
+        - columnheader "#"
+        - columnheader "IP Address"
+        - columnheader "อุปกรณ์"
+        - columnheader "ระบบปฏิบัติการ"
+        - columnheader "เว็บเบราเซอร์"
+        - columnheader "รุ่น"
+        - columnheader "เข้าสู่ระบบเมื่อ"
+    - rowgroup:
+      - row "1 52.221.135.115 0 0 0 0 2026-12-17 14:25:17":
+        - cell "1"
+        - cell "52.221.135.115"
+        - cell "0"
+        - cell "0"
+        - cell "0"
+        - cell "0"
+        - cell "2026-12-17 14:25:17"
+      - row "2 52.221.135.115 0 0 0 0 2026-12-17 14:24:30":
+        - cell "2"
+        - cell "52.221.135.115"
+        - cell "0"
+        - cell "0"
+        - cell "0"
+        - cell "0"
+        - cell "2026-12-17 14:24:30"
+      - row "3 52.221.135.115 0 0 0 0 2026-12-17 14:23:25":
+        - cell "3"
+        - cell "52.221.135.115"
+        - cell "0"
+        - cell "0"
+        - cell "0"
+        - cell "0"
+        - cell "2026-12-17 14:23:25"
+      - row "4 52.221.135.115 0 0 0 0 2026-12-17 14:22:58":
+        - cell "4"
+        - cell "52.221.135.115"
+        - cell "0"
+        - cell "0"
+        - cell "0"
+        - cell "0"
+        - cell "2026-12-17 14:22:58"
+      - row "5 184.82.33.103 0 0 0 0 2026-12-17 14:22:52":
+        - cell "5"
+        - cell "184.82.33.103"
+        - cell "0"
+        - cell "0"
+        - cell "0"
+        - cell "0"
+        - cell "2026-12-17 14:22:52"
+      - row "6 52.221.135.115 0 0 0 0 2026-12-17 13:55:45":
+        - cell "6"
+        - cell "52.221.135.115"
+        - cell "0"
+        - cell "0"
+        - cell "0"
+        - cell "0"
+        - cell "2026-12-17 13:55:45"
+      - row "7 52.221.135.115 0 0 0 0 2026-12-17 13:55:00":
+        - cell "7"
+        - cell "52.221.135.115"
+        - cell "0"
+        - cell "0"
+        - cell "0"
+        - cell "0"
+        - cell "2026-12-17 13:55:00"
+      - row "8 52.221.135.115 0 0 0 0 2026-12-17 13:54:29":
+        - cell "8"
+        - cell "52.221.135.115"
+        - cell "0"
+        - cell "0"
+        - cell "0"
+        - cell "0"
+        - cell "2026-12-17 13:54:29"
+      - row "9 52.221.135.115 0 0 0 0 2026-12-17 13:53:58":
+        - cell "9"
+        - cell "52.221.135.115"
+        - cell "0"
+        - cell "0"
+        - cell "0"
+        - cell "0"
+        - cell "2026-12-17 13:53:58"
+      - row "10 52.221.135.115 0 0 0 0 2026-12-17 13:52:33":
+        - cell "10"
+        - cell "52.221.135.115"
+        - cell "0"
+        - cell "0"
+        - cell "0"
+        - cell "0"
+        - cell "2026-12-17 13:52:33"
+  - table:
+    - rowgroup:
+      - row "ประวัติการออกจากระบบ":
+        - columnheader "ประวัติการออกจากระบบ"
+      - row "# IP Address อุปกรณ์ ระบบปฏิบัติการ เว็บเบราเซอร์ รุ่น เข้าสู่ระบบเมื่อ":
+        - columnheader "#"
+        - columnheader "IP Address"
+        - columnheader "อุปกรณ์"
+        - columnheader "ระบบปฏิบัติการ"
+        - columnheader "เว็บเบราเซอร์"
+        - columnheader "รุ่น"
+        - columnheader "เข้าสู่ระบบเมื่อ"
+    - rowgroup:
+      - row "1 27.130.73.50 WebKit Windows Chrome 158.0.0.0 2026-12-11 12:06:43":
+        - cell "1"
+        - cell "27.130.73.50"
+        - cell "WebKit"
+        - cell "Windows"
+        - cell "Chrome"
+        - cell "158.0.0.0"
+        - cell "2026-12-11 12:06:43"
+      - row "2 100.64.0.11 Macintosh OS X Chrome 158.0.0.0 2026-12-04 14:46:45":
+        - cell "2"
+        - cell "100.64.0.11"
+        - cell "Macintosh"
+        - cell "OS X"
+        - cell "Chrome"
+        - cell "158.0.0.0"
+        - cell "2026-12-04 14:46:45"
+      - row "3 58.136.24.42 Macintosh OS X Chrome 158.0.0.0 2026-11-30 13:37:22":
+        - cell "3"
+        - cell "58.136.24.42"
+        - cell "Macintosh"
+        - cell "OS X"
+        - cell "Chrome"
+        - cell "158.0.0.0"
+        - cell "2026-11-30 13:37:22"
+      - row "4 184.82.119.25 Macintosh OS X Chrome 155.0.0.0 2026-11-26 09:32:37":
+        - cell "4"
+        - cell "184.82.119.25"
+        - cell "Macintosh"
+        - cell "OS X"
+        - cell "Chrome"
+        - cell "155.0.0.0"
+        - cell "2026-11-26 09:32:37"
+      - row "5 27.130.79.145 Macintosh OS X Chrome 131.0.0.0 2026-11-25 09:18:12":
+        - cell "5"
+        - cell "27.130.79.145"
+        - cell "Macintosh"
+        - cell "OS X"
+        - cell "Chrome"
+        - cell "131.0.0.0"
+        - cell "2026-11-25 09:18:12"
+      - row "6 27.130.79.145 Macintosh OS X Chrome 131.0.0.0 2026-11-25 09:16:33":
+        - cell "6"
+        - cell "27.130.79.145"
+        - cell "Macintosh"
+        - cell "OS X"
+        - cell "Chrome"
+        - cell "131.0.0.0"
+        - cell "2026-11-25 09:16:33"
+      - row "7 27.130.79.145 Macintosh OS X Chrome 131.0.0.0 2026-11-25 09:13:09":
+        - cell "7"
+        - cell "27.130.79.145"
+        - cell "Macintosh"
+        - cell "OS X"
+        - cell "Chrome"
+        - cell "131.0.0.0"
+        - cell "2026-11-25 09:13:09"
+      - row "8 27.130.79.145 Macintosh OS X Chrome 131.0.0.0 2026-11-24 14:28:12":
+        - cell "8"
+        - cell "27.130.79.145"
+        - cell "Macintosh"
+        - cell "OS X"
+        - cell "Chrome"
+        - cell "131.0.0.0"
+        - cell "2026-11-24 14:28:12"
+      - row "9 27.130.79.145 Macintosh OS X Chrome 131.0.0.0 2026-11-24 11:02:17":
+        - cell "9"
+        - cell "27.130.79.145"
+        - cell "Macintosh"
+        - cell "OS X"
+        - cell "Chrome"
+        - cell "131.0.0.0"
+        - cell "2026-11-24 11:02:17"
+      - row "10 184.82.221.201 Macintosh OS X Chrome 155.0.0.0 2026-11-11 13:16:18":
+        - cell "10"
+        - cell "184.82.221.201"
+        - cell "Macintosh"
+        - cell "OS X"
+        - cell "Chrome"
+        - cell "155.0.0.0"
+        - cell "2026-11-11 13:16:18"
+  - text: Copyright © arincare 2026
+- text: "Messages Timeline Exceptions Views6 Route Queries13 Mails Auth Gate Session Request  219.62ms  2MB  GET users/{users}  web: patiwat"

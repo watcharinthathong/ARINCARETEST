@@ -1,0 +1,160 @@
+- banner:
+  - navigation:
+    - img
+    - paragraph: ผู้ดูแลระบบ
+    - list:
+      - listitem:
+        - link "ผู้ใช้งาน":
+          - /url: https://admin-stg.arincare.com/users
+      - listitem:
+        - link "สินค้า":
+          - /url: https://admin-stg.arincare.com/products
+      - listitem:
+        - link "โรคประจำตัว":
+          - /url: https://admin-stg.arincare.com/diseases
+      - listitem:
+        - link "ข้อมูลจังหวัด":
+          - /url: https://admin-stg.arincare.com/address
+      - listitem:
+        - link "สิทธิ์การเข้าถึง":
+          - /url: https://admin-stg.arincare.com/roles
+      - listitem:
+        - link "รายงาน":
+          - /url: https://admin-stg.arincare.com/reports/sale-report
+      - listitem:
+        - link "Import":
+          - /url: https://admin-stg.arincare.com/data-import
+      - listitem:
+        - link "การเชื่อมต่อภายนอก":
+          - /url: https://admin-stg.arincare.com/integrations/kbank
+        - list:
+          - listitem:
+            - link "K PLUS SHOP":
+              - /url: https://admin-stg.arincare.com/integrations/kbank
+          - listitem:
+            - link "K PLUS SHOP (Bulk)":
+              - /url: https://admin-stg.arincare.com/integrations/kbank/bulk
+          - listitem:
+            - link "K PLUS Merchants":
+              - /url: https://admin-stg.arincare.com/integrations/kbank/merchants
+          - listitem:
+            - link "K PLUS QR Payments":
+              - /url: https://admin-stg.arincare.com/integrations/kbank/payments
+          - listitem:
+            - link "IMS Report":
+              - /url: https://admin-stg.arincare.com/integrations/iqvia
+          - listitem:
+            - link "IMS Setting Code":
+              - /url: https://admin-stg.arincare.com/integrations/iqvia-location-code
+          - listitem:
+            - link "IMS Select Company Manual Report":
+              - /url: https://admin-stg.arincare.com/integrations/iqvia-company-manual
+          - listitem:
+            - link "Service Delivery":
+              - /url: https://admin-stg.arincare.com/integrations/service-delivery
+          - listitem:
+            - link "รายได้เสริมกับ arincare":
+              - /url: https://admin-stg.arincare.com/integrations/supplemental-income-with-banner
+          - listitem:
+            - link "Payment Method":
+              - /url: https://admin-stg.arincare.com/integrations/payment-methods
+          - listitem:
+            - link "Line Notification Types":
+              - /url: https://admin-stg.arincare.com/integrations/line-notification-types
+      - listitem:
+        - link "Bank Settlement":
+          - /url: https://admin-stg.arincare.com/bank-settlement
+      - listitem:
+        - link "MaxMe":
+          - /url: https://admin-stg.arincare.com/maxme/max-card-point-report
+      - listitem:
+        - link "Arinshare":
+          - /url: https://admin-stg.arincare.com/arinshare
+      - listitem:
+        - link "Package":
+          - /url: https://admin-stg.arincare.com/package
+      - listitem:
+        - link "OCR GR":
+          - /url: https://admin-stg.arincare.com/ocr-gr
+      - listitem:
+        - link "Arinlink":
+          - /url: https://admin-stg.arincare.com/arinlink/order-management
+      - listitem:
+        - link "Export Medcare sales data":
+          - /url: https://admin-stg.arincare.com/export-excel
+      - listitem:
+        - link "Avision":
+          - /url: https://admin-stg.arincare.com/avision/post-orders
+    - list:
+      - listitem:
+        - link "Arincare":
+          - /url: "#"
+- article:
+  - list:
+    - listitem:
+      - link "หน้าหลัก":
+        - /url: https://admin-stg.arincare.com
+    - listitem:
+      - text: /
+      - link "การเชื่อมต่อภายนอก":
+        - /url: https://admin-stg.arincare.com/integrations/kbank
+    - listitem: / ประเภทการแจ้งเตือน LINE
+  - heading "ตั้งค่าประเภทการแจ้งเตือน LINE" [level=2]
+  - table:
+    - rowgroup:
+      - row "# ชื่อ Slug คำอธิบาย เปิดใช้งานฟีเจอร์ บังคับเปิดแจ้งเตือน เปิดใช้งานเริ่มต้น (สำหรับการเชื่อมต่อใหม่) จัดการ":
+        - columnheader "#"
+        - columnheader "ชื่อ"
+        - columnheader "Slug"
+        - columnheader "คำอธิบาย"
+        - columnheader "เปิดใช้งานฟีเจอร์"
+        - columnheader "บังคับเปิดแจ้งเตือน"
+        - columnheader "เปิดใช้งานเริ่มต้น (สำหรับการเชื่อมต่อใหม่)"
+        - columnheader "จัดการ"
+    - rowgroup:
+      - row "1 แจ้งเตือนการเข้าใช้งาน LOGIN_ALERT แจ้งเตือนเมื่อมีการเข้าใช้งานระบบ  แก้ไข":
+        - cell "1"
+        - cell "แจ้งเตือนการเข้าใช้งาน"
+        - cell "LOGIN_ALERT":
+          - code: LOGIN_ALERT
+        - cell "แจ้งเตือนเมื่อมีการเข้าใช้งานระบบ"
+        - cell
+        - cell
+        - cell
+        - cell " แก้ไข":
+          - button " แก้ไข"
+      - row "2 สรุปยอดขายรายวัน (รายสาขา) SALES_SUMMARY_DAILY วันที่ • ยอดขาย • จำนวนบิล — ส่งทุกสิ้นวัน  แก้ไข":
+        - cell "2"
+        - cell "สรุปยอดขายรายวัน (รายสาขา)"
+        - cell "SALES_SUMMARY_DAILY":
+          - code: SALES_SUMMARY_DAILY
+        - cell "วันที่ • ยอดขาย • จำนวนบิล — ส่งทุกสิ้นวัน"
+        - cell
+        - cell
+        - cell
+        - cell " แก้ไข":
+          - button " แก้ไข"
+      - row "3 สรุปยอดขายรายเดือน SALES_SUMMARY_MONTHLY ส่งอัตโนมัติทุกวันสิ้นเดือน  แก้ไข":
+        - cell "3"
+        - cell "สรุปยอดขายรายเดือน"
+        - cell "SALES_SUMMARY_MONTHLY":
+          - code: SALES_SUMMARY_MONTHLY
+        - cell "ส่งอัตโนมัติทุกวันสิ้นเดือน"
+        - cell
+        - cell
+        - cell
+        - cell " แก้ไข":
+          - button " แก้ไข"
+      - row "4 ข้อความสิทธิประโยชน์ & Flash deal จาก MedEx MED_EX_FLASH_DEAL ดีลพิเศษ โปรโมชั่น และสิทธิประโยชน์เฉพาะร้านคุณ — ส่งให้เสมอตามข้อตกลงการใช้งาน  แก้ไข":
+        - cell "4"
+        - cell "ข้อความสิทธิประโยชน์ & Flash deal จาก MedEx"
+        - cell "MED_EX_FLASH_DEAL":
+          - code: MED_EX_FLASH_DEAL
+        - cell "ดีลพิเศษ โปรโมชั่น และสิทธิประโยชน์เฉพาะร้านคุณ — ส่งให้เสมอตามข้อตกลงการใช้งาน"
+        - cell
+        - cell
+        - cell
+        - cell " แก้ไข":
+          - button " แก้ไข"
+  - text: Copyright © arincare 2026
+- text: "Messages Timeline Exceptions Views7 Route Queries8 Mails Auth Gate Session Request  29.41ms  2MB  GET integrations/line-notification-types  web: patiwat"

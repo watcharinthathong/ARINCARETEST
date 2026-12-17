@@ -1,0 +1,390 @@
+- banner:
+  - navigation:
+    - img
+    - paragraph: ผู้ดูแลระบบ
+    - list:
+      - listitem:
+        - link "ผู้ใช้งาน":
+          - /url: https://admin-stg.arincare.com/users
+      - listitem:
+        - link "สินค้า":
+          - /url: https://admin-stg.arincare.com/products
+      - listitem:
+        - link "โรคประจำตัว":
+          - /url: https://admin-stg.arincare.com/diseases
+      - listitem:
+        - link "ข้อมูลจังหวัด":
+          - /url: https://admin-stg.arincare.com/address
+      - listitem:
+        - link "สิทธิ์การเข้าถึง":
+          - /url: https://admin-stg.arincare.com/roles
+      - listitem:
+        - link "รายงาน":
+          - /url: https://admin-stg.arincare.com/reports/sale-report
+      - listitem:
+        - link "Import":
+          - /url: https://admin-stg.arincare.com/data-import
+      - listitem:
+        - link "การเชื่อมต่อภายนอก":
+          - /url: https://admin-stg.arincare.com/integrations/kbank
+      - listitem:
+        - link "Bank Settlement":
+          - /url: https://admin-stg.arincare.com/bank-settlement
+      - listitem:
+        - link "MaxMe":
+          - /url: https://admin-stg.arincare.com/maxme/max-card-point-report
+      - listitem:
+        - link "Arinshare":
+          - /url: https://admin-stg.arincare.com/arinshare
+      - listitem:
+        - link "Package":
+          - /url: https://admin-stg.arincare.com/package
+      - listitem:
+        - link "OCR GR":
+          - /url: https://admin-stg.arincare.com/ocr-gr
+        - list:
+          - listitem:
+            - link "Dashboard":
+              - /url: https://admin-stg.arincare.com/ocr-gr?tab=ocr-gr-dashboard
+          - listitem:
+            - link "Company Orders":
+              - /url: https://admin-stg.arincare.com/ocr-gr?tab=ocr-gr-orders
+          - listitem:
+            - link "Company Credits":
+              - /url: https://admin-stg.arincare.com/ocr-gr?tab=ocr-gr-credits
+          - listitem:
+            - link "Packages":
+              - /url: https://admin-stg.arincare.com/ocr-gr?tab=ocr-gr-packages
+          - listitem:
+            - link "Documents":
+              - /url: https://admin-stg.arincare.com/ocr-gr?tab=ocr-gr-documents
+          - listitem:
+            - link "AI Runs":
+              - /url: https://admin-stg.arincare.com/ocr-gr?tab=ocr-gr-ai-runs
+      - listitem:
+        - link "Arinlink":
+          - /url: https://admin-stg.arincare.com/arinlink/order-management
+      - listitem:
+        - link "Export Medcare sales data":
+          - /url: https://admin-stg.arincare.com/export-excel
+      - listitem:
+        - link "Avision":
+          - /url: https://admin-stg.arincare.com/avision/post-orders
+    - list:
+      - listitem:
+        - link "Arincare":
+          - /url: "#"
+- article:
+  - list:
+    - listitem:
+      - link "หน้าหลัก":
+        - /url: /
+    - listitem:
+      - text: /
+      - link "OCR GR":
+        - /url: /ocr-gr
+    - listitem: / ภาพรวม
+  - text:  โมเดลหลัก
+  - button " เปลี่ยนโมเดล"
+  - text: GEMINI
+  - strong: gemini-4-hydrogen
+  - text: "Thinking:"
+  - code: low
+  - text: "· Prompt:"
+  - code: 2026-11-26.1
+  - text:  สถานะ AI Provider
+  - link "":
+    - /url: "#"
+  - text: "Gemini (gemini-4-hydrogen): พร้อมใช้งาน Claude (claude-haiku-5-5): ไม่ได้ตั้งค่า Key  Storage & Queue Storage:"
+  - code: S3
+  - text: "(gr-ocr/) Queue Driver:"
+  - code: redis
+  - text: "· รอบบิลปัจจุบัน:"
+  - strong: 2026-12
+  - text:  ระบบซื้อเครดิต OCR ฝั่งหน้าร้าน ปิดชั่วคราว (Beta)
+  - button " เปิดให้ร้านซื้อเครดิต"
+  - text: "เลือกบริษัท: Select... จากวันที่:"
+  - textbox "YYYY-MM-DD"
+  - button ""
+  - text: "ถึงวันที่:"
+  - textbox "YYYY-MM-DD"
+  - button ""
+  - button " กรองข้อมูล"
+  - button " รีเซ็ต"
+  - text:  ค่าเฉลี่ยต่อเอกสาร
+  - strong: 12,095 Tokens / ใบ
+  - text: "โควตาฟรีเริ่มต้น:"
+  - strong: 5 เครดิต/เดือน
+  - text: "· ต้นทุน AI เฉลี่ย:"
+  - strong: $0.0170
+  - text: / ใบ รายได้แพ็กเกจ OCR รวม (รวม VAT) ฿3,724.67 ก่อนภาษี
+  - strong: ฿3,481.00
+  - text: · ชำระแล้ว
+  - strong: "13"
+  - text: รายการ · ขายแล้ว
+  - strong: "801"
+  - text: เครดิต รอชำระ 2 การใช้งานเครดิต OCR ทั้งระบบ 263 เครดิตที่ใช้ เดือนนี้ใช้ฟรี
+  - strong: "5"
+  - text: · ใช้เครดิตซื้อ
+  - strong: "0"
+  - text: · คงเหลือในกระเป๋ารวม
+  - strong: "562"
+  - text: เอกสาร OCR ทั้งหมดในระบบ 178 ใบ (301 หน้า) สำเร็จ
+  - strong: "24"
+  - text: · รอตรวจ
+  - strong: "117"
+  - text: · กำลังประมวลผล
+  - strong: "0"
+  - text: · ล้มเหลว
+  - strong: "37"
+  - text: "ความแม่นยำ OCR & ช่องทางอัปโหลด 87.5% Accuracy ช่องทาง: WEB 178 LINE 0 · แก้ไข 51/823 จุด การใช้งาน AI สะสมรวม (Tokens) 2,152,899 tok Prompt"
+  - strong: 1,882,392
+  - text: · Output
+  - strong: 202,001
+  - text: · Thinking
+  - strong: 68,506
+  - text: · เฉลี่ย
+  - strong: 12,095
+  - text: tok/ใบ ประสิทธิภาพการประมวลผล AI Runs 273 Runs (~8.93s/run) OCR
+  - strong: "169"
+  - text: · Match
+  - strong: "104"
+  - text: · สำเร็จ
+  - strong: "250"
+  - text: · ผิดพลาด
+  - strong: "23"
+  - text: อัตราจับคู่สินค้าอัตโนมัติ (Matching) 80.8% (929/1,150 รายการ) Rule/Mapping
+  - strong: "239"
+  - text: · AI Match
+  - strong: "653"
+  - text: · Manual
+  - strong: "37"
+  - text: · รอจับคู่
+  - strong: "221"
+  - text: คลังความจำจับคู่สินค้า & ต้นทุน AI 257 คู่คำศัพท์ เรียกใช้ซ้ำรวม
+  - strong: "643"
+  - text: ครั้ง · ต้นทุน AI สะสม
+  - strong: $3.0344
+  - heading "การใช้งานแยกตามโมเดล" [level=2]
+  - table:
+    - rowgroup:
+      - row "Provider / Model Runs (สำเร็จ) Tokens รวม เฉลี่ย tok/run เวลาเฉลี่ย":
+        - columnheader "Provider / Model"
+        - columnheader "Runs (สำเร็จ)"
+        - columnheader "Tokens รวม"
+        - columnheader "เฉลี่ย tok/run"
+        - columnheader "เวลาเฉลี่ย"
+    - rowgroup:
+      - row "GEMINI gemini-3.8-flash 233 (214) 1,692,890 7,266 8,277 ms":
+        - cell "GEMINI gemini-3.8-flash"
+        - cell "233 (214)":
+          - strong: "233"
+          - text: (214)
+        - cell "1,692,890":
+          - strong: 1,692,890
+        - cell "7,266"
+        - cell "8,277 ms"
+      - row "GEMINI gemini-4-hydrogen 40 (36) 460,009 11,500 12,824 ms":
+        - cell "GEMINI gemini-4-hydrogen"
+        - cell "40 (36)":
+          - strong: "40"
+          - text: (36)
+        - cell "460,009":
+          - strong: 460,009
+        - cell "11,500"
+        - cell "12,824 ms"
+  - heading "การใช้งานแยกตามขั้นตอน" [level=2]
+  - table:
+    - rowgroup:
+      - row "ขั้นตอน (Purpose) Runs Prompt / Output Tokens รวม เวลาเฉลี่ย":
+        - columnheader "ขั้นตอน (Purpose)"
+        - columnheader "Runs"
+        - columnheader "Prompt / Output"
+        - columnheader "Tokens รวม"
+        - columnheader "เวลาเฉลี่ย"
+    - rowgroup:
+      - row "MATCH จับคู่สินค้าอัตโนมัติ 104 1,172,419 / 22,133 (+29,478) 1,224,030 4,755 ms":
+        - cell "MATCH จับคู่สินค้าอัตโนมัติ"
+        - cell "104"
+        - cell "1,172,419 / 22,133 (+29,478)"
+        - cell "1,224,030":
+          - strong: 1,224,030
+        - cell "4,755 ms"
+      - row "OCR สกัดข้อมูลใบรับสินค้า 169 709,973 / 179,868 (+39,028) 928,869 11,907 ms":
+        - cell "OCR สกัดข้อมูลใบรับสินค้า"
+        - cell "169"
+        - cell "709,973 / 179,868 (+39,028)"
+        - cell "928,869":
+          - strong: 928,869
+        - cell "11,907 ms"
+  - heading "ยอดขายแพ็กเกจ" [level=2]
+  - text: "เฉลี่ยต่อ 1 เครดิต:"
+  - strong: 12,095 Tokens
+  - table:
+    - rowgroup:
+      - row "แพ็คเกจ เครดิต ยอดรวม VAT Tokens ประมาณการ ขายแล้ว รายได้รวม":
+        - columnheader "แพ็คเกจ"
+        - columnheader "เครดิต"
+        - columnheader "ยอดรวม VAT"
+        - columnheader "Tokens ประมาณการ"
+        - columnheader "ขายแล้ว"
+        - columnheader "รายได้รวม"
+    - rowgroup:
+      - row "QA-PKG-DEL-62705 ปิด 7 ฿7.49 84,665 tok 0 ครั้ง ฿0.00":
+        - cell "QA-PKG-DEL-62705 ปิด":
+          - strong: QA-PKG-DEL-62705
+          - text: ปิด
+        - cell "7"
+        - cell "฿7.49"
+        - cell "84,665 tok"
+        - cell "0 ครั้ง":
+          - strong: "0"
+          - text: ครั้ง
+        - cell "฿0.00":
+          - strong: ฿0.00
+      - row "QA-PKG-10 ปิด 7 ฿7.49 84,665 tok 0 ครั้ง ฿0.00":
+        - cell "QA-PKG-10 ปิด":
+          - strong: QA-PKG-10
+          - text: ปิด
+        - cell "7"
+        - cell "฿7.49"
+        - cell "84,665 tok"
+        - cell "0 ครั้ง":
+          - strong: "0"
+          - text: ครั้ง
+        - cell "฿0.00":
+          - strong: ฿0.00
+      - row "Package S 30 ฿160.50 362,850 tok 10 ครั้ง ฿1,605.00":
+        - cell "Package S":
+          - strong: Package S
+        - cell "30"
+        - cell "฿160.50"
+        - cell "362,850 tok"
+        - cell "10 ครั้ง":
+          - strong: "10"
+          - text: ครั้ง
+        - cell "฿1,605.00":
+          - strong: ฿1,605.00
+      - row "Package M 100 ฿481.50 1,209,500 tok 0 ครั้ง ฿0.00":
+        - cell "Package M":
+          - strong: Package M
+        - cell "100"
+        - cell "฿481.50"
+        - cell "1,209,500 tok"
+        - cell "0 ครั้ง":
+          - strong: "0"
+          - text: ครั้ง
+        - cell "฿0.00":
+          - strong: ฿0.00
+      - row "Package L 250 ฿1,059.30 3,023,750 tok 2 ครั้ง ฿2,118.60":
+        - cell "Package L":
+          - strong: Package L
+        - cell "250"
+        - cell "฿1,059.30"
+        - cell "3,023,750 tok"
+        - cell "2 ครั้ง":
+          - strong: "2"
+          - text: ครั้ง
+        - cell "฿2,118.60":
+          - strong: ฿2,118.60
+  - heading "คำศัพท์จับคู่สินค้าที่ใช้บ่อย" [level=2]
+  - table:
+    - rowgroup:
+      - row "คำศัพท์จากใบส่งของ (OCR) สินค้าในคลังที่จับคู่ หน่วย ใช้ซ้ำ (Hit)":
+        - columnheader "คำศัพท์จากใบส่งของ (OCR)"
+        - columnheader "สินค้าในคลังที่จับคู่"
+        - columnheader "หน่วย"
+        - columnheader "ใช้ซ้ำ (Hit)"
+    - rowgroup:
+      - row "คาลาไมน์ ตราเสือดาว 60มล 12ขวด/แพค (Company 1469) อภัยภูเบศร คาลาไมน์พญายอ 60 ml. User Confirmed แพค 31 ครั้ง":
+        - cell "คาลาไมน์ ตราเสือดาว 60มล 12ขวด/แพค (Company 1469)":
+          - strong: คาลาไมน์ ตราเสือดาว 60มล 12ขวด/แพค
+          - text: (Company 1469)
+        - cell "อภัยภูเบศร คาลาไมน์พญายอ 60 ml. User Confirmed"
+        - cell "แพค"
+        - cell "31 ครั้ง":
+          - strong: "31"
+          - text: ครั้ง
+      - row "คาลาไมน์ ตราเสือดาว 60มล 12ขวด/แพค (Company 1469) อภัยภูเบศร คาลาไมน์พญายอ 60 ml. User Confirmed ขวด 11 ครั้ง":
+        - cell "คาลาไมน์ ตราเสือดาว 60มล 12ขวด/แพค (Company 1469)":
+          - strong: คาลาไมน์ ตราเสือดาว 60มล 12ขวด/แพค
+          - text: (Company 1469)
+        - cell "อภัยภูเบศร คาลาไมน์พญายอ 60 ml. User Confirmed"
+        - cell "ขวด"
+        - cell "11 ครั้ง":
+          - strong: "11"
+          - text: ครั้ง
+      - row "101243846 (Company 1469) อภัยภูเบศร คาลาไมน์พญายอ 60 ml. User Confirmed ขวด 8 ครั้ง":
+        - cell "101243846 (Company 1469)":
+          - strong: "101243846"
+          - text: (Company 1469)
+        - cell "อภัยภูเบศร คาลาไมน์พญายอ 60 ml. User Confirmed"
+        - cell "ขวด"
+        - cell "8 ครั้ง":
+          - strong: "8"
+          - text: ครั้ง
+      - row "AMPI 500 T-MAN 50X10'S (Company 1469) AMPI 500 T-MAN 50X10'S User Confirmed แผง 5 ครั้ง":
+        - cell "AMPI 500 T-MAN 50X10'S (Company 1469)":
+          - strong: AMPI 500 T-MAN 50X10'S
+          - text: (Company 1469)
+        - cell "AMPI 500 T-MAN 50X10'S User Confirmed"
+        - cell "แผง"
+        - cell "5 ครั้ง":
+          - strong: "5"
+          - text: ครั้ง
+      - row "DUREX Explore 54.- (Company 1469) DUREX Explore 54.- User Confirmed กล่อง 5 ครั้ง":
+        - cell "DUREX Explore 54.- (Company 1469)":
+          - strong: DUREX Explore 54.-
+          - text: (Company 1469)
+        - cell "DUREX Explore 54.- User Confirmed"
+        - cell "กล่อง"
+        - cell "5 ครั้ง":
+          - strong: "5"
+          - text: ครั้ง
+      - row "DUREX Chocolate 94.- (Company 1469) DUREX Chocolate 94.- User Confirmed กล่อง 5 ครั้ง":
+        - cell "DUREX Chocolate 94.- (Company 1469)":
+          - strong: DUREX Chocolate 94.-
+          - text: (Company 1469)
+        - cell "DUREX Chocolate 94.- User Confirmed"
+        - cell "กล่อง"
+        - cell "5 ครั้ง":
+          - strong: "5"
+          - text: ครั้ง
+      - row "DERMATIX wound care 20 g (Company 1469) DERMATIX wound care 20 g User Confirmed หลอด 5 ครั้ง":
+        - cell "DERMATIX wound care 20 g (Company 1469)":
+          - strong: DERMATIX wound care 20 g
+          - text: (Company 1469)
+        - cell "DERMATIX wound care 20 g User Confirmed"
+        - cell "หลอด"
+        - cell "5 ครั้ง":
+          - strong: "5"
+          - text: ครั้ง
+      - row "วังว่าน น้ำมัน ลูกกลิ้ง 8 cc (Company 1469) วังว่าน น้ำมัน ลูกกลิ้ง 8 cc User Confirmed กล่อง 5 ครั้ง":
+        - cell "วังว่าน น้ำมัน ลูกกลิ้ง 8 cc (Company 1469)":
+          - strong: วังว่าน น้ำมัน ลูกกลิ้ง 8 cc
+          - text: (Company 1469)
+        - cell "วังว่าน น้ำมัน ลูกกลิ้ง 8 cc User Confirmed"
+        - cell "กล่อง"
+        - cell "5 ครั้ง":
+          - strong: "5"
+          - text: ครั้ง
+      - row "PROVAMED SCAR silicone 10g 390.- (Company 1469) PROVAMED SCAR silicone 10g 390.- User Confirmed ขวด 5 ครั้ง":
+        - cell "PROVAMED SCAR silicone 10g 390.- (Company 1469)":
+          - strong: PROVAMED SCAR silicone 10g 390.-
+          - text: (Company 1469)
+        - cell "PROVAMED SCAR silicone 10g 390.- User Confirmed"
+        - cell "ขวด"
+        - cell "5 ครั้ง":
+          - strong: "5"
+          - text: ครั้ง
+      - row "EMULAX ( เหลือง) นับเม็ด 1000's 1000 เม็ด (Company 1469) EMULAX ( เหลือง) นับเม็ด 1000's 1000 เม็ด User Confirmed ขวด 5 ครั้ง":
+        - cell "EMULAX ( เหลือง) นับเม็ด 1000's 1000 เม็ด (Company 1469)":
+          - strong: EMULAX ( เหลือง) นับเม็ด 1000's 1000 เม็ด
+          - text: (Company 1469)
+        - cell "EMULAX ( เหลือง) นับเม็ด 1000's 1000 เม็ด User Confirmed"
+        - cell "ขวด"
+        - cell "5 ครั้ง":
+          - strong: "5"
+          - text: ครั้ง
+  - text: Copyright © arincare 2026
+- text: "Messages Timeline Exceptions Views6 Route Queries8 Mails Auth Gate Session Request  244.71ms  2MB  GET ocr-gr  web: patiwat"

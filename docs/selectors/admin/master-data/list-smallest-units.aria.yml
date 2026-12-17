@@ -1,0 +1,871 @@
+- banner:
+  - navigation:
+    - img
+    - paragraph: ผู้ดูแลระบบ
+    - list:
+      - listitem:
+        - link "ผู้ใช้งาน":
+          - /url: https://admin-stg.arincare.com/users
+      - listitem:
+        - link "สินค้า":
+          - /url: https://admin-stg.arincare.com/products
+        - list:
+          - listitem:
+            - link "สินค้ากลาง":
+              - /url: https://admin-stg.arincare.com/products
+          - listitem:
+            - link "แก้ไขสินค้ากลาง":
+              - /url: https://admin-stg.arincare.com/products/edit
+          - listitem:
+            - link "แก้ไขสินค้า (TurnKey)":
+              - /url: https://admin-stg.arincare.com/products/turnkey
+          - listitem:
+            - link "Request Product":
+              - /url: https://admin-stg.arincare.com/products/request-product
+          - listitem:
+            - link "ระดับราคา":
+              - /url: https://admin-stg.arincare.com/price-levels
+          - listitem:
+            - link "หน่วยสินค้า":
+              - /url: https://admin-stg.arincare.com/units
+          - listitem:
+            - link "ประเภทสินค้า":
+              - /url: https://admin-stg.arincare.com/categories
+          - listitem:
+            - link "ประเภทยา":
+              - /url: https://admin-stg.arincare.com/treatment-classes
+          - listitem:
+            - link "ผู้ผลิต":
+              - /url: https://admin-stg.arincare.com/manufacturers
+          - listitem:
+            - link "หัวข้อข้อมูลยา":
+              - /url: https://admin-stg.arincare.com/medical-info-categories
+          - listitem:
+            - link "ส่วนผสม":
+              - /url: https://admin-stg.arincare.com/ingredients
+          - listitem:
+            - link "สูตรยา":
+              - /url: https://admin-stg.arincare.com/formulas
+          - listitem:
+            - link "แก้ไขหน่วยที่เล็กที่สุด":
+              - /url: https://admin-stg.arincare.com/list-smallest-units
+          - listitem:
+            - link "ราคากลาง":
+              - /url: https://admin-stg.arincare.com/prices
+          - listitem:
+            - link "เลือกสินค้า":
+              - /url: https://admin-stg.arincare.com/data-sourcing
+          - listitem:
+            - link "จับคู่สินค้า PCO":
+              - /url: https://admin-stg.arincare.com/data-merging
+          - listitem:
+            - link "เทียบราคาสินค้า":
+              - /url: https://admin-stg.arincare.com/merging-dashboard
+      - listitem:
+        - link "โรคประจำตัว":
+          - /url: https://admin-stg.arincare.com/diseases
+      - listitem:
+        - link "ข้อมูลจังหวัด":
+          - /url: https://admin-stg.arincare.com/address
+      - listitem:
+        - link "สิทธิ์การเข้าถึง":
+          - /url: https://admin-stg.arincare.com/roles
+      - listitem:
+        - link "รายงาน":
+          - /url: https://admin-stg.arincare.com/reports/sale-report
+      - listitem:
+        - link "Import":
+          - /url: https://admin-stg.arincare.com/data-import
+      - listitem:
+        - link "การเชื่อมต่อภายนอก":
+          - /url: https://admin-stg.arincare.com/integrations/kbank
+      - listitem:
+        - link "Bank Settlement":
+          - /url: https://admin-stg.arincare.com/bank-settlement
+      - listitem:
+        - link "MaxMe":
+          - /url: https://admin-stg.arincare.com/maxme/max-card-point-report
+      - listitem:
+        - link "Arinshare":
+          - /url: https://admin-stg.arincare.com/arinshare
+      - listitem:
+        - link "Package":
+          - /url: https://admin-stg.arincare.com/package
+      - listitem:
+        - link "OCR GR":
+          - /url: https://admin-stg.arincare.com/ocr-gr
+      - listitem:
+        - link "Arinlink":
+          - /url: https://admin-stg.arincare.com/arinlink/order-management
+      - listitem:
+        - link "Export Medcare sales data":
+          - /url: https://admin-stg.arincare.com/export-excel
+      - listitem:
+        - link "Avision":
+          - /url: https://admin-stg.arincare.com/avision/post-orders
+    - list:
+      - listitem:
+        - link "Arincare":
+          - /url: "#"
+- article:
+  - text: รายการสินค้า
+  - searchbox "ค้นหาสินค้า"
+  - button "ค้นหา"
+  - link "ลบคำค้นหา":
+    - /url: https://admin-stg.arincare.com/list-smallest-units
+  - separator
+  - table:
+    - rowgroup:
+      - row "# ชื่อสินค้า หน่วยที่เล็กที่สุด บราโค๊ด":
+        - columnheader "#"
+        - columnheader "ชื่อสินค้า"
+        - columnheader "หน่วยที่เล็กที่สุด"
+        - columnheader "บราโค๊ด"
+        - columnheader
+    - rowgroup:
+      - row "1 SMOOTH E BABYFACE-FOAM 60 G N/A  แก้ไขหน่วย":
+        - cell "1"
+        - cell "SMOOTH E BABYFACE-FOAM 60 G"
+        - cell "N/A":
+          - combobox [disabled]:
+            - option "N/A" [selected]
+            - option "AMP"
+            - option "BT"
+            - option "BX"
+            - option "CAP"
+            - option "GALL"
+            - option "KG"
+            - option "PACK"
+            - option "SET"
+            - option "TAB"
+            - option "V"
+            - option "VIAL"
+            - option "กป"
+            - option "กระป๋อง"
+            - option "กระปุก"
+            - option "กล่อง"
+            - option "ก้อน"
+            - option "แกลลอน"
+            - option "ขวด"
+            - option "คัน"
+            - option "คู่"
+            - option "เครื่อง"
+            - option "ชิ้น"
+            - option "ชุด"
+            - option "ซอง"
+            - option "ดวง"
+            - option "ด้าม"
+            - option "ตลับ"
+            - option "ตัว"
+            - option "ตู้"
+            - option "ถุง"
+            - option "ท่อ"
+            - option "แท่ง"
+            - option "ใบ"
+            - option "ปอนด์"
+            - option "ผืน"
+            - option "แผง"
+            - option "แผ่น"
+            - option "แพ็ค"
+            - option "แพ็คคู่"
+            - option "ม้วนส์"
+            - option "ลัง"
+            - option "ลูกส์"
+            - option "เส้น"
+            - option "หน่วย"
+            - option "หลอด"
+            - option "ห่อ"
+            - option "โหล"
+            - option "อัน"
+            - option "กล่อง 25"
+            - option "กล่อง 100"
+            - option "กล่อง 6"
+            - option "กล่อง 3"
+            - option "กล่อง 24"
+            - option "กล่อง 60"
+            - option "กล่อง 50"
+            - option "กุรุส"
+            - option "กล่อง 12"
+            - option "กล่อง 10"
+            - option "กล่อง 5"
+            - option "ทดสอบ"
+            - option "ทดสอบ 2"
+            - option "บาท"
+        - cell
+        - cell " แก้ไขหน่วย":
+          - button " แก้ไขหน่วย"
+      - row "2 BILAXTEN 20 MG TABLETS 10'S N/A  แก้ไขหน่วย":
+        - cell "2"
+        - cell "BILAXTEN 20 MG TABLETS 10'S"
+        - cell "N/A":
+          - combobox [disabled]:
+            - option "N/A" [selected]
+            - option "AMP"
+            - option "BT"
+            - option "BX"
+            - option "CAP"
+            - option "GALL"
+            - option "KG"
+            - option "PACK"
+            - option "SET"
+            - option "TAB"
+            - option "V"
+            - option "VIAL"
+            - option "กป"
+            - option "กระป๋อง"
+            - option "กระปุก"
+            - option "กล่อง"
+            - option "ก้อน"
+            - option "แกลลอน"
+            - option "ขวด"
+            - option "คัน"
+            - option "คู่"
+            - option "เครื่อง"
+            - option "ชิ้น"
+            - option "ชุด"
+            - option "ซอง"
+            - option "ดวง"
+            - option "ด้าม"
+            - option "ตลับ"
+            - option "ตัว"
+            - option "ตู้"
+            - option "ถุง"
+            - option "ท่อ"
+            - option "แท่ง"
+            - option "ใบ"
+            - option "ปอนด์"
+            - option "ผืน"
+            - option "แผง"
+            - option "แผ่น"
+            - option "แพ็ค"
+            - option "แพ็คคู่"
+            - option "ม้วนส์"
+            - option "ลัง"
+            - option "ลูกส์"
+            - option "เส้น"
+            - option "หน่วย"
+            - option "หลอด"
+            - option "ห่อ"
+            - option "โหล"
+            - option "อัน"
+            - option "กล่อง 25"
+            - option "กล่อง 100"
+            - option "กล่อง 6"
+            - option "กล่อง 3"
+            - option "กล่อง 24"
+            - option "กล่อง 60"
+            - option "กล่อง 50"
+            - option "กุรุส"
+            - option "กล่อง 12"
+            - option "กล่อง 10"
+            - option "กล่อง 5"
+            - option "ทดสอบ"
+            - option "ทดสอบ 2"
+            - option "บาท"
+        - cell
+        - cell " แก้ไขหน่วย":
+          - button " แก้ไขหน่วย"
+      - row "3 *ALCOHOL-LP.30CC. ขวด  แก้ไขหน่วย":
+        - cell "3"
+        - cell "*ALCOHOL-LP.30CC."
+        - cell "ขวด":
+          - combobox [disabled]:
+            - option "N/A"
+            - option "AMP"
+            - option "BT"
+            - option "BX"
+            - option "CAP"
+            - option "GALL"
+            - option "KG"
+            - option "PACK"
+            - option "SET"
+            - option "TAB"
+            - option "V"
+            - option "VIAL"
+            - option "กป"
+            - option "กระป๋อง"
+            - option "กระปุก"
+            - option "กล่อง"
+            - option "ก้อน"
+            - option "แกลลอน"
+            - option "ขวด" [selected]
+            - option "คัน"
+            - option "คู่"
+            - option "เครื่อง"
+            - option "ชิ้น"
+            - option "ชุด"
+            - option "ซอง"
+            - option "ดวง"
+            - option "ด้าม"
+            - option "ตลับ"
+            - option "ตัว"
+            - option "ตู้"
+            - option "ถุง"
+            - option "ท่อ"
+            - option "แท่ง"
+            - option "ใบ"
+            - option "ปอนด์"
+            - option "ผืน"
+            - option "แผง"
+            - option "แผ่น"
+            - option "แพ็ค"
+            - option "แพ็คคู่"
+            - option "ม้วนส์"
+            - option "ลัง"
+            - option "ลูกส์"
+            - option "เส้น"
+            - option "หน่วย"
+            - option "หลอด"
+            - option "ห่อ"
+            - option "โหล"
+            - option "อัน"
+            - option "กล่อง 25"
+            - option "กล่อง 100"
+            - option "กล่อง 6"
+            - option "กล่อง 3"
+            - option "กล่อง 24"
+            - option "กล่อง 60"
+            - option "กล่อง 50"
+            - option "กุรุส"
+            - option "กล่อง 12"
+            - option "กล่อง 10"
+            - option "กล่อง 5"
+            - option "ทดสอบ"
+            - option "ทดสอบ 2"
+            - option "บาท"
+        - cell
+        - cell " แก้ไขหน่วย":
+          - button " แก้ไขหน่วย"
+      - row "4 ALSOFF 70% ETHYL ALCOHOL SOLUTION 450 ML ขวด  แก้ไขหน่วย":
+        - cell "4"
+        - cell "ALSOFF 70% ETHYL ALCOHOL SOLUTION 450 ML"
+        - cell "ขวด":
+          - combobox [disabled]:
+            - option "N/A"
+            - option "AMP"
+            - option "BT"
+            - option "BX"
+            - option "CAP"
+            - option "GALL"
+            - option "KG"
+            - option "PACK"
+            - option "SET"
+            - option "TAB"
+            - option "V"
+            - option "VIAL"
+            - option "กป"
+            - option "กระป๋อง"
+            - option "กระปุก"
+            - option "กล่อง"
+            - option "ก้อน"
+            - option "แกลลอน"
+            - option "ขวด" [selected]
+            - option "คัน"
+            - option "คู่"
+            - option "เครื่อง"
+            - option "ชิ้น"
+            - option "ชุด"
+            - option "ซอง"
+            - option "ดวง"
+            - option "ด้าม"
+            - option "ตลับ"
+            - option "ตัว"
+            - option "ตู้"
+            - option "ถุง"
+            - option "ท่อ"
+            - option "แท่ง"
+            - option "ใบ"
+            - option "ปอนด์"
+            - option "ผืน"
+            - option "แผง"
+            - option "แผ่น"
+            - option "แพ็ค"
+            - option "แพ็คคู่"
+            - option "ม้วนส์"
+            - option "ลัง"
+            - option "ลูกส์"
+            - option "เส้น"
+            - option "หน่วย"
+            - option "หลอด"
+            - option "ห่อ"
+            - option "โหล"
+            - option "อัน"
+            - option "กล่อง 25"
+            - option "กล่อง 100"
+            - option "กล่อง 6"
+            - option "กล่อง 3"
+            - option "กล่อง 24"
+            - option "กล่อง 60"
+            - option "กล่อง 50"
+            - option "กุรุส"
+            - option "กล่อง 12"
+            - option "กล่อง 10"
+            - option "กล่อง 5"
+            - option "ทดสอบ"
+            - option "ทดสอบ 2"
+            - option "บาท"
+        - cell
+        - cell " แก้ไขหน่วย":
+          - button " แก้ไขหน่วย"
+      - row "5 *ALCOHOL-LP.60CC... ขวด  แก้ไขหน่วย":
+        - cell "5"
+        - cell "*ALCOHOL-LP.60CC..."
+        - cell "ขวด":
+          - combobox [disabled]:
+            - option "N/A"
+            - option "AMP"
+            - option "BT"
+            - option "BX"
+            - option "CAP"
+            - option "GALL"
+            - option "KG"
+            - option "PACK"
+            - option "SET"
+            - option "TAB"
+            - option "V"
+            - option "VIAL"
+            - option "กป"
+            - option "กระป๋อง"
+            - option "กระปุก"
+            - option "กล่อง"
+            - option "ก้อน"
+            - option "แกลลอน"
+            - option "ขวด" [selected]
+            - option "คัน"
+            - option "คู่"
+            - option "เครื่อง"
+            - option "ชิ้น"
+            - option "ชุด"
+            - option "ซอง"
+            - option "ดวง"
+            - option "ด้าม"
+            - option "ตลับ"
+            - option "ตัว"
+            - option "ตู้"
+            - option "ถุง"
+            - option "ท่อ"
+            - option "แท่ง"
+            - option "ใบ"
+            - option "ปอนด์"
+            - option "ผืน"
+            - option "แผง"
+            - option "แผ่น"
+            - option "แพ็ค"
+            - option "แพ็คคู่"
+            - option "ม้วนส์"
+            - option "ลัง"
+            - option "ลูกส์"
+            - option "เส้น"
+            - option "หน่วย"
+            - option "หลอด"
+            - option "ห่อ"
+            - option "โหล"
+            - option "อัน"
+            - option "กล่อง 25"
+            - option "กล่อง 100"
+            - option "กล่อง 6"
+            - option "กล่อง 3"
+            - option "กล่อง 24"
+            - option "กล่อง 60"
+            - option "กล่อง 50"
+            - option "กุรุส"
+            - option "กล่อง 12"
+            - option "กล่อง 10"
+            - option "กล่อง 5"
+            - option "ทดสอบ"
+            - option "ทดสอบ 2"
+            - option "บาท"
+        - cell
+        - cell " แก้ไขหน่วย":
+          - button " แก้ไขหน่วย"
+      - row "6 *HYDROGEN-LP.30CC. N/A  แก้ไขหน่วย":
+        - cell "6"
+        - cell "*HYDROGEN-LP.30CC."
+        - cell "N/A":
+          - combobox [disabled]:
+            - option "N/A" [selected]
+            - option "AMP"
+            - option "BT"
+            - option "BX"
+            - option "CAP"
+            - option "GALL"
+            - option "KG"
+            - option "PACK"
+            - option "SET"
+            - option "TAB"
+            - option "V"
+            - option "VIAL"
+            - option "กป"
+            - option "กระป๋อง"
+            - option "กระปุก"
+            - option "กล่อง"
+            - option "ก้อน"
+            - option "แกลลอน"
+            - option "ขวด"
+            - option "คัน"
+            - option "คู่"
+            - option "เครื่อง"
+            - option "ชิ้น"
+            - option "ชุด"
+            - option "ซอง"
+            - option "ดวง"
+            - option "ด้าม"
+            - option "ตลับ"
+            - option "ตัว"
+            - option "ตู้"
+            - option "ถุง"
+            - option "ท่อ"
+            - option "แท่ง"
+            - option "ใบ"
+            - option "ปอนด์"
+            - option "ผืน"
+            - option "แผง"
+            - option "แผ่น"
+            - option "แพ็ค"
+            - option "แพ็คคู่"
+            - option "ม้วนส์"
+            - option "ลัง"
+            - option "ลูกส์"
+            - option "เส้น"
+            - option "หน่วย"
+            - option "หลอด"
+            - option "ห่อ"
+            - option "โหล"
+            - option "อัน"
+            - option "กล่อง 25"
+            - option "กล่อง 100"
+            - option "กล่อง 6"
+            - option "กล่อง 3"
+            - option "กล่อง 24"
+            - option "กล่อง 60"
+            - option "กล่อง 50"
+            - option "กุรุส"
+            - option "กล่อง 12"
+            - option "กล่อง 10"
+            - option "กล่อง 5"
+            - option "ทดสอบ"
+            - option "ทดสอบ 2"
+            - option "บาท"
+        - cell
+        - cell " แก้ไขหน่วย":
+          - button " แก้ไขหน่วย"
+      - row "7 BILAXTEN 20 MG TABLETS 10'S แผง  แก้ไขหน่วย":
+        - cell "7"
+        - cell "BILAXTEN 20 MG TABLETS 10'S"
+        - cell "แผง":
+          - combobox [disabled]:
+            - option "N/A"
+            - option "AMP"
+            - option "BT"
+            - option "BX"
+            - option "CAP"
+            - option "GALL"
+            - option "KG"
+            - option "PACK"
+            - option "SET"
+            - option "TAB"
+            - option "V"
+            - option "VIAL"
+            - option "กป"
+            - option "กระป๋อง"
+            - option "กระปุก"
+            - option "กล่อง"
+            - option "ก้อน"
+            - option "แกลลอน"
+            - option "ขวด"
+            - option "คัน"
+            - option "คู่"
+            - option "เครื่อง"
+            - option "ชิ้น"
+            - option "ชุด"
+            - option "ซอง"
+            - option "ดวง"
+            - option "ด้าม"
+            - option "ตลับ"
+            - option "ตัว"
+            - option "ตู้"
+            - option "ถุง"
+            - option "ท่อ"
+            - option "แท่ง"
+            - option "ใบ"
+            - option "ปอนด์"
+            - option "ผืน"
+            - option "แผง" [selected]
+            - option "แผ่น"
+            - option "แพ็ค"
+            - option "แพ็คคู่"
+            - option "ม้วนส์"
+            - option "ลัง"
+            - option "ลูกส์"
+            - option "เส้น"
+            - option "หน่วย"
+            - option "หลอด"
+            - option "ห่อ"
+            - option "โหล"
+            - option "อัน"
+            - option "กล่อง 25"
+            - option "กล่อง 100"
+            - option "กล่อง 6"
+            - option "กล่อง 3"
+            - option "กล่อง 24"
+            - option "กล่อง 60"
+            - option "กล่อง 50"
+            - option "กุรุส"
+            - option "กล่อง 12"
+            - option "กล่อง 10"
+            - option "กล่อง 5"
+            - option "ทดสอบ"
+            - option "ทดสอบ 2"
+            - option "บาท"
+        - cell
+        - cell " แก้ไขหน่วย":
+          - button " แก้ไขหน่วย"
+      - row "8 *HYDROGEN-LP.60CC. ขวด  แก้ไขหน่วย":
+        - cell "8"
+        - cell "*HYDROGEN-LP.60CC."
+        - cell "ขวด":
+          - combobox [disabled]:
+            - option "N/A"
+            - option "AMP"
+            - option "BT"
+            - option "BX"
+            - option "CAP"
+            - option "GALL"
+            - option "KG"
+            - option "PACK"
+            - option "SET"
+            - option "TAB"
+            - option "V"
+            - option "VIAL"
+            - option "กป"
+            - option "กระป๋อง"
+            - option "กระปุก"
+            - option "กล่อง"
+            - option "ก้อน"
+            - option "แกลลอน"
+            - option "ขวด" [selected]
+            - option "คัน"
+            - option "คู่"
+            - option "เครื่อง"
+            - option "ชิ้น"
+            - option "ชุด"
+            - option "ซอง"
+            - option "ดวง"
+            - option "ด้าม"
+            - option "ตลับ"
+            - option "ตัว"
+            - option "ตู้"
+            - option "ถุง"
+            - option "ท่อ"
+            - option "แท่ง"
+            - option "ใบ"
+            - option "ปอนด์"
+            - option "ผืน"
+            - option "แผง"
+            - option "แผ่น"
+            - option "แพ็ค"
+            - option "แพ็คคู่"
+            - option "ม้วนส์"
+            - option "ลัง"
+            - option "ลูกส์"
+            - option "เส้น"
+            - option "หน่วย"
+            - option "หลอด"
+            - option "ห่อ"
+            - option "โหล"
+            - option "อัน"
+            - option "กล่อง 25"
+            - option "กล่อง 100"
+            - option "กล่อง 6"
+            - option "กล่อง 3"
+            - option "กล่อง 24"
+            - option "กล่อง 60"
+            - option "กล่อง 50"
+            - option "กุรุส"
+            - option "กล่อง 12"
+            - option "กล่อง 10"
+            - option "กล่อง 5"
+            - option "ทดสอบ"
+            - option "ทดสอบ 2"
+            - option "บาท"
+        - cell
+        - cell " แก้ไขหน่วย":
+          - button " แก้ไขหน่วย"
+      - row "9 *MAGNESUM SUSP.240CC. ขวด  แก้ไขหน่วย":
+        - cell "9"
+        - cell "*MAGNESUM SUSP.240CC."
+        - cell "ขวด":
+          - combobox [disabled]:
+            - option "N/A"
+            - option "AMP"
+            - option "BT"
+            - option "BX"
+            - option "CAP"
+            - option "GALL"
+            - option "KG"
+            - option "PACK"
+            - option "SET"
+            - option "TAB"
+            - option "V"
+            - option "VIAL"
+            - option "กป"
+            - option "กระป๋อง"
+            - option "กระปุก"
+            - option "กล่อง"
+            - option "ก้อน"
+            - option "แกลลอน"
+            - option "ขวด" [selected]
+            - option "คัน"
+            - option "คู่"
+            - option "เครื่อง"
+            - option "ชิ้น"
+            - option "ชุด"
+            - option "ซอง"
+            - option "ดวง"
+            - option "ด้าม"
+            - option "ตลับ"
+            - option "ตัว"
+            - option "ตู้"
+            - option "ถุง"
+            - option "ท่อ"
+            - option "แท่ง"
+            - option "ใบ"
+            - option "ปอนด์"
+            - option "ผืน"
+            - option "แผง"
+            - option "แผ่น"
+            - option "แพ็ค"
+            - option "แพ็คคู่"
+            - option "ม้วนส์"
+            - option "ลัง"
+            - option "ลูกส์"
+            - option "เส้น"
+            - option "หน่วย"
+            - option "หลอด"
+            - option "ห่อ"
+            - option "โหล"
+            - option "อัน"
+            - option "กล่อง 25"
+            - option "กล่อง 100"
+            - option "กล่อง 6"
+            - option "กล่อง 3"
+            - option "กล่อง 24"
+            - option "กล่อง 60"
+            - option "กล่อง 50"
+            - option "กุรุส"
+            - option "กล่อง 12"
+            - option "กล่อง 10"
+            - option "กล่อง 5"
+            - option "ทดสอบ"
+            - option "ทดสอบ 2"
+            - option "บาท"
+        - cell
+        - cell " แก้ไขหน่วย":
+          - button " แก้ไขหน่วย"
+      - row "10 KLEAN & KARE น้ำเกลือ NSS 1000 ML กล่อง  แก้ไขหน่วย":
+        - cell "10"
+        - cell "KLEAN & KARE น้ำเกลือ NSS 1000 ML"
+        - cell "กล่อง":
+          - combobox [disabled]:
+            - option "N/A"
+            - option "AMP"
+            - option "BT"
+            - option "BX"
+            - option "CAP"
+            - option "GALL"
+            - option "KG"
+            - option "PACK"
+            - option "SET"
+            - option "TAB"
+            - option "V"
+            - option "VIAL"
+            - option "กป"
+            - option "กระป๋อง"
+            - option "กระปุก"
+            - option "กล่อง" [selected]
+            - option "ก้อน"
+            - option "แกลลอน"
+            - option "ขวด"
+            - option "คัน"
+            - option "คู่"
+            - option "เครื่อง"
+            - option "ชิ้น"
+            - option "ชุด"
+            - option "ซอง"
+            - option "ดวง"
+            - option "ด้าม"
+            - option "ตลับ"
+            - option "ตัว"
+            - option "ตู้"
+            - option "ถุง"
+            - option "ท่อ"
+            - option "แท่ง"
+            - option "ใบ"
+            - option "ปอนด์"
+            - option "ผืน"
+            - option "แผง"
+            - option "แผ่น"
+            - option "แพ็ค"
+            - option "แพ็คคู่"
+            - option "ม้วนส์"
+            - option "ลัง"
+            - option "ลูกส์"
+            - option "เส้น"
+            - option "หน่วย"
+            - option "หลอด"
+            - option "ห่อ"
+            - option "โหล"
+            - option "อัน"
+            - option "กล่อง 25"
+            - option "กล่อง 100"
+            - option "กล่อง 6"
+            - option "กล่อง 3"
+            - option "กล่อง 24"
+            - option "กล่อง 60"
+            - option "กล่อง 50"
+            - option "กุรุส"
+            - option "กล่อง 12"
+            - option "กล่อง 10"
+            - option "กล่อง 5"
+            - option "ทดสอบ"
+            - option "ทดสอบ 2"
+            - option "บาท"
+        - cell
+        - cell " แก้ไขหน่วย":
+          - button " แก้ไขหน่วย"
+  - list:
+    - listitem: «
+    - listitem: "1"
+    - listitem:
+      - link "2":
+        - /url: https://admin-stg.arincare.com/list-smallest-units?page=2
+    - listitem:
+      - link "3":
+        - /url: https://admin-stg.arincare.com/list-smallest-units?page=3
+    - listitem:
+      - link "4":
+        - /url: https://admin-stg.arincare.com/list-smallest-units?page=4
+    - listitem:
+      - link "5":
+        - /url: https://admin-stg.arincare.com/list-smallest-units?page=5
+    - listitem:
+      - link "6":
+        - /url: https://admin-stg.arincare.com/list-smallest-units?page=6
+    - listitem:
+      - link "7":
+        - /url: https://admin-stg.arincare.com/list-smallest-units?page=7
+    - listitem:
+      - link "8":
+        - /url: https://admin-stg.arincare.com/list-smallest-units?page=8
+    - listitem: ...
+    - listitem:
+      - link "1215":
+        - /url: https://admin-stg.arincare.com/list-smallest-units?page=1215
+    - listitem:
+      - link "1216":
+        - /url: https://admin-stg.arincare.com/list-smallest-units?page=1216
+    - listitem:
+      - link "»":
+        - /url: https://admin-stg.arincare.com/list-smallest-units?page=2
+  - text: Copyright © arincare 2026
+- text: "Messages Timeline Exceptions Views6 Route Queries24 Mails Auth Gate Session Request  2.82s  8MB  GET list-smallest-units  web: patiwat"

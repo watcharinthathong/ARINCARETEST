@@ -11,6 +11,20 @@
 | app-stg | [ขาย/ลูกค้า](app/sales-customers/README.md) | 14 (รวมแท็บ) | 17/12/2026 |
 | app-stg | [รายงาน](app/reports/README.md) | 40 | 17/12/2026 |
 | app-stg | [ตั้งค่า](app/settings/README.md) | 29 (รวมแท็บ) | 17/12/2026 |
+| admin-stg | [ArinLink](admin/arinlink/README.md) | 22 | 17/12/2026 |
+| admin-stg | [Integrations](admin/integrations/README.md) | 11 | 17/12/2026 |
+| admin-stg | [รายงาน](admin/reports/README.md) | 9 | 17/12/2026 |
+| admin-stg | [ผู้ใช้/สิทธิ์/บริษัท/สินค้า/popup/package/OCR](admin/master-users-products/README.md) | 46 (รวมแท็บ) | 17/12/2026 |
+| admin-stg | [ข้อมูลหลัก/import/อื่น ๆ](admin/master-data/README.md) | 42 (รวมแท็บ) | 17/12/2026 |
+
+admin-stg ตรวจ DB ระดับทั้งระบบ 161 ตาราง (arinlink, คูปอง, popup, role, ข้อมูลหลัก, integrations ฯลฯ) — การเปิดหน้าไม่ได้สร้าง/แก้ข้อมูล (แถวที่เพิ่มระหว่างรันเป็นออเดอร์ MedEx ของคนอื่นที่สร้างทั้งวัน)
+
+## สังเกตจากการเก็บ admin-stg
+- `/reports/sellno-active` เด้งไป `/products` เองทุกครั้ง — ไม่ได้เก็บ
+- ปุ่ม "ล้าง Redis Cache" (`/blocked-access-rules/clear-cache`) เป็นลิงก์ GET แต่ GET ไป path นี้ได้ error `BlockedAccessRuleController::show() does not exist` (ไม่ได้ล้าง cache จริง) — ควรให้ Dev ตรวจว่าปุ่มใช้งานได้ไหม
+- มีลิงก์ `/companies/null/edit?tab=documents` ในหน้าแก้ไขบริษัท (id เป็น null)
+- หน้า error ของ admin แสดง stack trace (debug mode เปิดอยู่)
+- 0 element: `/integrations/payment-methods`, `/reports/never-use`, `/users/:id` (น่าจะโหลดช้า/ว่าง)
 
 ## ยังไม่ครอบคลุม (ต้องใช้ flow คลิก เพราะ URL ไปไม่ถึง)
 - หน้า detail/edit ของสินค้า, PO, ลูกค้า และบิลขายที่มีอยู่แล้ว (แถวในตารางเปิดด้วย JS ไม่ใช่ลิงก์)

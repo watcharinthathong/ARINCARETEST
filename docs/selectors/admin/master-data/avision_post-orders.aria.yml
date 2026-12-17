@@ -1,0 +1,235 @@
+- banner:
+  - navigation:
+    - img
+    - paragraph: ผู้ดูแลระบบ
+    - list:
+      - listitem:
+        - link "ผู้ใช้งาน":
+          - /url: https://admin-stg.arincare.com/users
+      - listitem:
+        - link "สินค้า":
+          - /url: https://admin-stg.arincare.com/products
+      - listitem:
+        - link "โรคประจำตัว":
+          - /url: https://admin-stg.arincare.com/diseases
+      - listitem:
+        - link "ข้อมูลจังหวัด":
+          - /url: https://admin-stg.arincare.com/address
+      - listitem:
+        - link "สิทธิ์การเข้าถึง":
+          - /url: https://admin-stg.arincare.com/roles
+      - listitem:
+        - link "รายงาน":
+          - /url: https://admin-stg.arincare.com/reports/sale-report
+      - listitem:
+        - link "Import":
+          - /url: https://admin-stg.arincare.com/data-import
+      - listitem:
+        - link "การเชื่อมต่อภายนอก":
+          - /url: https://admin-stg.arincare.com/integrations/kbank
+      - listitem:
+        - link "Bank Settlement":
+          - /url: https://admin-stg.arincare.com/bank-settlement
+      - listitem:
+        - link "MaxMe":
+          - /url: https://admin-stg.arincare.com/maxme/max-card-point-report
+      - listitem:
+        - link "Arinshare":
+          - /url: https://admin-stg.arincare.com/arinshare
+      - listitem:
+        - link "Package":
+          - /url: https://admin-stg.arincare.com/package
+      - listitem:
+        - link "OCR GR":
+          - /url: https://admin-stg.arincare.com/ocr-gr
+      - listitem:
+        - link "Arinlink":
+          - /url: https://admin-stg.arincare.com/arinlink/order-management
+      - listitem:
+        - link "Export Medcare sales data":
+          - /url: https://admin-stg.arincare.com/export-excel
+      - listitem:
+        - link "Avision":
+          - /url: https://admin-stg.arincare.com/avision/post-orders
+        - list:
+          - listitem:
+            - link "Post Orders":
+              - /url: https://admin-stg.arincare.com/avision/post-orders
+          - listitem:
+            - link "Post Customers":
+              - /url: https://admin-stg.arincare.com/avision/post-customers
+    - list:
+      - listitem:
+        - link "Arincare":
+          - /url: "#"
+- article:
+  - list:
+    - listitem:
+      - link "หน้าหลัก":
+        - /url: https://admin-stg.arincare.com
+    - listitem: / Post Order
+  - heading "Orders" [level=1]
+  - textbox "Search by Reference Code"
+  - combobox:
+    - option "all" [selected]
+    - option "success"
+    - option "fail"
+    - option "null"
+  - button "Search"
+  - table:
+    - rowgroup:
+      - row "Reference Code Supplier Current Status ID Accepted At Avision Post Status Avision Post Datetime Actions":
+        - columnheader "Reference Code"
+        - columnheader "Supplier"
+        - columnheader "Current Status ID"
+        - columnheader "Accepted At"
+        - columnheader "Avision Post Status"
+        - columnheader "Avision Post Datetime"
+        - columnheader "Actions"
+    - rowgroup:
+      - row "MOR-261117-0011 ARINCARE SHOP (For Test) ACCEPTED 2026-11-17 15:48:59 success 2026-11-17 15:49:14 Cancel เปลี่ยน Order No Post Order":
+        - cell "MOR-261117-0011"
+        - cell "ARINCARE SHOP (For Test)"
+        - cell "ACCEPTED"
+        - cell "2026-11-17 15:48:59"
+        - cell "success"
+        - cell "2026-11-17 15:49:14"
+        - cell "Cancel เปลี่ยน Order No Post Order":
+          - button "Cancel"
+          - button "เปลี่ยน Order No"
+          - button "Post Order"
+      - row "MOR-261117-0010 ARINCARE SHOP (For Test) ACCEPTED 2026-11-17 15:47:29 success 2026-11-17 15:47:45 Cancel เปลี่ยน Order No Post Order":
+        - cell "MOR-261117-0010"
+        - cell "ARINCARE SHOP (For Test)"
+        - cell "ACCEPTED"
+        - cell "2026-11-17 15:47:29"
+        - cell "success"
+        - cell "2026-11-17 15:47:45"
+        - cell "Cancel เปลี่ยน Order No Post Order":
+          - button "Cancel"
+          - button "เปลี่ยน Order No"
+          - button "Post Order"
+      - row "MOR-261117-0009 ARINCARE SHOP (For Test) ACCEPTED 2026-11-17 15:35:41 success 2026-11-17 15:35:57 Cancel เปลี่ยน Order No Post Order":
+        - cell "MOR-261117-0009"
+        - cell "ARINCARE SHOP (For Test)"
+        - cell "ACCEPTED"
+        - cell "2026-11-17 15:35:41"
+        - cell "success"
+        - cell "2026-11-17 15:35:57"
+        - cell "Cancel เปลี่ยน Order No Post Order":
+          - button "Cancel"
+          - button "เปลี่ยน Order No"
+          - button "Post Order"
+      - row "MOR-261117-0008 ARINCARE SHOP (For Test) ACCEPTED 2026-11-17 15:13:33 success 2026-11-17 15:13:48 Cancel เปลี่ยน Order No Post Order":
+        - cell "MOR-261117-0008"
+        - cell "ARINCARE SHOP (For Test)"
+        - cell "ACCEPTED"
+        - cell "2026-11-17 15:13:33"
+        - cell "success"
+        - cell "2026-11-17 15:13:48"
+        - cell "Cancel เปลี่ยน Order No Post Order":
+          - button "Cancel"
+          - button "เปลี่ยน Order No"
+          - button "Post Order"
+      - row "MOR-261117-0007 ARINCARE SHOP (For Test) ACCEPTED 2026-11-17 15:12:19 success 2026-11-17 15:12:34 Cancel เปลี่ยน Order No Post Order":
+        - cell "MOR-261117-0007"
+        - cell "ARINCARE SHOP (For Test)"
+        - cell "ACCEPTED"
+        - cell "2026-11-17 15:12:19"
+        - cell "success"
+        - cell "2026-11-17 15:12:34"
+        - cell "Cancel เปลี่ยน Order No Post Order":
+          - button "Cancel"
+          - button "เปลี่ยน Order No"
+          - button "Post Order"
+      - row "MOR-261117-0006 ARINCARE SHOP (For Test) ACCEPTED 2026-11-17 15:02:47 success 2026-11-17 15:03:03 Cancel เปลี่ยน Order No Post Order":
+        - cell "MOR-261117-0006"
+        - cell "ARINCARE SHOP (For Test)"
+        - cell "ACCEPTED"
+        - cell "2026-11-17 15:02:47"
+        - cell "success"
+        - cell "2026-11-17 15:03:03"
+        - cell "Cancel เปลี่ยน Order No Post Order":
+          - button "Cancel"
+          - button "เปลี่ยน Order No"
+          - button "Post Order"
+      - row "OR-261116-0011 ARINCARE SHOP (For Test) ACCEPTED 2026-11-16 11:57:12 success 2026-11-16 11:57:27 Cancel เปลี่ยน Order No Post Order":
+        - cell "OR-261116-0011"
+        - cell "ARINCARE SHOP (For Test)"
+        - cell "ACCEPTED"
+        - cell "2026-11-16 11:57:12"
+        - cell "success"
+        - cell "2026-11-16 11:57:27"
+        - cell "Cancel เปลี่ยน Order No Post Order":
+          - button "Cancel"
+          - button "เปลี่ยน Order No"
+          - button "Post Order"
+      - row "OR-261016-0010 ARINCARE SHOP (For Test) ACCEPTED 2026-10-16 13:22:13 success 2026-10-16 13:22:30 Cancel เปลี่ยน Order No Post Order":
+        - cell "OR-261016-0010"
+        - cell "ARINCARE SHOP (For Test)"
+        - cell "ACCEPTED"
+        - cell "2026-10-16 13:22:13"
+        - cell "success"
+        - cell "2026-10-16 13:22:30"
+        - cell "Cancel เปลี่ยน Order No Post Order":
+          - button "Cancel"
+          - button "เปลี่ยน Order No"
+          - button "Post Order"
+      - row "OR-261008-0001 ARINCARE SHOP (For Test) ACCEPTED 2026-10-08 16:24:28 success 2026-10-08 16:24:45 Cancel เปลี่ยน Order No Post Order":
+        - cell "OR-261008-0001"
+        - cell "ARINCARE SHOP (For Test)"
+        - cell "ACCEPTED"
+        - cell "2026-10-08 16:24:28"
+        - cell "success"
+        - cell "2026-10-08 16:24:45"
+        - cell "Cancel เปลี่ยน Order No Post Order":
+          - button "Cancel"
+          - button "เปลี่ยน Order No"
+          - button "Post Order"
+      - row "OR-261008-0022 ARINCARE SHOP (For Test) ACCEPTED 2026-10-02 14:36:05 success 2026-10-08 10:19:44 Cancel เปลี่ยน Order No Post Order":
+        - cell "OR-261008-0022"
+        - cell "ARINCARE SHOP (For Test)"
+        - cell "ACCEPTED"
+        - cell "2026-10-02 14:36:05"
+        - cell "success"
+        - cell "2026-10-08 10:19:44"
+        - cell "Cancel เปลี่ยน Order No Post Order":
+          - button "Cancel"
+          - button "เปลี่ยน Order No"
+          - button "Post Order"
+  - list:
+    - listitem: «
+    - listitem: "1"
+    - listitem:
+      - link "2":
+        - /url: https://admin-stg.arincare.com/avision/post-orders?search=&page=2
+    - listitem:
+      - link "3":
+        - /url: https://admin-stg.arincare.com/avision/post-orders?search=&page=3
+    - listitem:
+      - link "4":
+        - /url: https://admin-stg.arincare.com/avision/post-orders?search=&page=4
+    - listitem:
+      - link "5":
+        - /url: https://admin-stg.arincare.com/avision/post-orders?search=&page=5
+    - listitem:
+      - link "6":
+        - /url: https://admin-stg.arincare.com/avision/post-orders?search=&page=6
+    - listitem:
+      - link "7":
+        - /url: https://admin-stg.arincare.com/avision/post-orders?search=&page=7
+    - listitem:
+      - link "8":
+        - /url: https://admin-stg.arincare.com/avision/post-orders?search=&page=8
+    - listitem: ...
+    - listitem:
+      - link "102":
+        - /url: https://admin-stg.arincare.com/avision/post-orders?search=&page=102
+    - listitem:
+      - link "103":
+        - /url: https://admin-stg.arincare.com/avision/post-orders?search=&page=103
+    - listitem:
+      - link "»":
+        - /url: https://admin-stg.arincare.com/avision/post-orders?search=&page=2
+  - text: Copyright © arincare 2026
+- text: "Messages Timeline Exceptions Views7 Route Queries10 Mails Auth Gate Session Request  350.25ms  2MB  GET avision/post-orders  web: patiwat"

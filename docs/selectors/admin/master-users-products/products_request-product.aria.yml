@@ -1,0 +1,234 @@
+- banner:
+  - navigation:
+    - img
+    - paragraph: ผู้ดูแลระบบ
+    - list:
+      - listitem:
+        - link "ผู้ใช้งาน":
+          - /url: https://admin-stg.arincare.com/users
+      - listitem:
+        - link "สินค้า":
+          - /url: https://admin-stg.arincare.com/products
+        - list:
+          - listitem:
+            - link "สินค้ากลาง":
+              - /url: https://admin-stg.arincare.com/products
+          - listitem:
+            - link "แก้ไขสินค้ากลาง":
+              - /url: https://admin-stg.arincare.com/products/edit
+          - listitem:
+            - link "แก้ไขสินค้า (TurnKey)":
+              - /url: https://admin-stg.arincare.com/products/turnkey
+          - listitem:
+            - link "Request Product":
+              - /url: https://admin-stg.arincare.com/products/request-product
+          - listitem:
+            - link "ระดับราคา":
+              - /url: https://admin-stg.arincare.com/price-levels
+          - listitem:
+            - link "หน่วยสินค้า":
+              - /url: https://admin-stg.arincare.com/units
+          - listitem:
+            - link "ประเภทสินค้า":
+              - /url: https://admin-stg.arincare.com/categories
+          - listitem:
+            - link "ประเภทยา":
+              - /url: https://admin-stg.arincare.com/treatment-classes
+          - listitem:
+            - link "ผู้ผลิต":
+              - /url: https://admin-stg.arincare.com/manufacturers
+          - listitem:
+            - link "หัวข้อข้อมูลยา":
+              - /url: https://admin-stg.arincare.com/medical-info-categories
+          - listitem:
+            - link "ส่วนผสม":
+              - /url: https://admin-stg.arincare.com/ingredients
+          - listitem:
+            - link "สูตรยา":
+              - /url: https://admin-stg.arincare.com/formulas
+          - listitem:
+            - link "แก้ไขหน่วยที่เล็กที่สุด":
+              - /url: https://admin-stg.arincare.com/list-smallest-units
+          - listitem:
+            - link "ราคากลาง":
+              - /url: https://admin-stg.arincare.com/prices
+          - listitem:
+            - link "เลือกสินค้า":
+              - /url: https://admin-stg.arincare.com/data-sourcing
+          - listitem:
+            - link "จับคู่สินค้า PCO":
+              - /url: https://admin-stg.arincare.com/data-merging
+          - listitem:
+            - link "เทียบราคาสินค้า":
+              - /url: https://admin-stg.arincare.com/merging-dashboard
+      - listitem:
+        - link "โรคประจำตัว":
+          - /url: https://admin-stg.arincare.com/diseases
+      - listitem:
+        - link "ข้อมูลจังหวัด":
+          - /url: https://admin-stg.arincare.com/address
+      - listitem:
+        - link "สิทธิ์การเข้าถึง":
+          - /url: https://admin-stg.arincare.com/roles
+      - listitem:
+        - link "รายงาน":
+          - /url: https://admin-stg.arincare.com/reports/sale-report
+      - listitem:
+        - link "Import":
+          - /url: https://admin-stg.arincare.com/data-import
+      - listitem:
+        - link "การเชื่อมต่อภายนอก":
+          - /url: https://admin-stg.arincare.com/integrations/kbank
+      - listitem:
+        - link "Bank Settlement":
+          - /url: https://admin-stg.arincare.com/bank-settlement
+      - listitem:
+        - link "MaxMe":
+          - /url: https://admin-stg.arincare.com/maxme/max-card-point-report
+      - listitem:
+        - link "Arinshare":
+          - /url: https://admin-stg.arincare.com/arinshare
+      - listitem:
+        - link "Package":
+          - /url: https://admin-stg.arincare.com/package
+      - listitem:
+        - link "OCR GR":
+          - /url: https://admin-stg.arincare.com/ocr-gr
+      - listitem:
+        - link "Arinlink":
+          - /url: https://admin-stg.arincare.com/arinlink/order-management
+      - listitem:
+        - link "Export Medcare sales data":
+          - /url: https://admin-stg.arincare.com/export-excel
+      - listitem:
+        - link "Avision":
+          - /url: https://admin-stg.arincare.com/avision/post-orders
+    - list:
+      - listitem:
+        - link "Arincare":
+          - /url: "#"
+- article:
+  - list:
+    - listitem:
+      - link "หน้าหลัก":
+        - /url: https://admin-stg.arincare.com
+    - listitem: / Request Product
+  - heading "ค้นหารายการ" [level=2]
+  - searchbox "ชื่อสินค้า, บริษัท"
+  - button " ค้นหา"
+  - heading "รายการสินค้า" [level=2]
+  - table:
+    - rowgroup:
+      - row "วันที่ ชื่อสินค้า ชื่อบริษัท สถานะ":
+        - columnheader "วันที่"
+        - columnheader "ชื่อสินค้า"
+        - columnheader "ชื่อบริษัท"
+        - columnheader "สถานะ"
+        - columnheader
+    - rowgroup:
+      - row "2025-04-23 11:42:56 เทสละ ARINCARE SHOP (For Test) REQUESTED Accept Reject  ดูรายละเอียด":
+        - cell "2025-04-23 11:42:56"
+        - cell "เทสละ"
+        - cell "ARINCARE SHOP (For Test)"
+        - cell "REQUESTED"
+        - cell "Accept Reject  ดูรายละเอียด":
+          - button "Accept"
+          - button "Reject"
+          - link " ดูรายละเอียด":
+            - /url: /products/request-product/78
+      - row "2024-10-24 15:16:13 ของแถม 2 บริษัท พระบิดาโอสถ จำกัด ACCEPTED  ดูรายละเอียด":
+        - cell "2024-10-24 15:16:13"
+        - cell "ของแถม 2"
+        - cell "บริษัท พระบิดาโอสถ จำกัด"
+        - cell "ACCEPTED"
+        - cell " ดูรายละเอียด":
+          - link " ดูรายละเอียด":
+            - /url: /products/request-product/77
+      - row "2024-10-24 15:14:47 ของแถม 1 บริษัท พระบิดาโอสถ จำกัด ACCEPTED  ดูรายละเอียด":
+        - cell "2024-10-24 15:14:47"
+        - cell "ของแถม 1"
+        - cell "บริษัท พระบิดาโอสถ จำกัด"
+        - cell "ACCEPTED"
+        - cell " ดูรายละเอียด":
+          - link " ดูรายละเอียด":
+            - /url: /products/request-product/76
+      - row "2024-10-24 15:13:33 สินค้ามีโปรโมชั่นของแถม 2 บริษัท พระบิดาโอสถ จำกัด ACCEPTED  ดูรายละเอียด":
+        - cell "2024-10-24 15:13:33"
+        - cell "สินค้ามีโปรโมชั่นของแถม 2"
+        - cell "บริษัท พระบิดาโอสถ จำกัด"
+        - cell "ACCEPTED"
+        - cell " ดูรายละเอียด":
+          - link " ดูรายละเอียด":
+            - /url: /products/request-product/75
+      - row "2024-10-24 15:10:34 สินค้ามีโปรโมชั่นของแถม 1 บริษัท พระบิดาโอสถ จำกัด ACCEPTED  ดูรายละเอียด":
+        - cell "2024-10-24 15:10:34"
+        - cell "สินค้ามีโปรโมชั่นของแถม 1"
+        - cell "บริษัท พระบิดาโอสถ จำกัด"
+        - cell "ACCEPTED"
+        - cell " ดูรายละเอียด":
+          - link " ดูรายละเอียด":
+            - /url: /products/request-product/74
+      - row "2024-10-24 15:09:31 สินค้ามีโปรโมชั่นส่วนลด 2 บริษัท พระบิดาโอสถ จำกัด ACCEPTED  ดูรายละเอียด":
+        - cell "2024-10-24 15:09:31"
+        - cell "สินค้ามีโปรโมชั่นส่วนลด 2"
+        - cell "บริษัท พระบิดาโอสถ จำกัด"
+        - cell "ACCEPTED"
+        - cell " ดูรายละเอียด":
+          - link " ดูรายละเอียด":
+            - /url: /products/request-product/73
+      - row "2024-10-24 15:08:22 สินค้ามีโปรโมชั่นส่วนลด 1 บริษัท พระบิดาโอสถ จำกัด ACCEPTED  ดูรายละเอียด":
+        - cell "2024-10-24 15:08:22"
+        - cell "สินค้ามีโปรโมชั่นส่วนลด 1"
+        - cell "บริษัท พระบิดาโอสถ จำกัด"
+        - cell "ACCEPTED"
+        - cell " ดูรายละเอียด":
+          - link " ดูรายละเอียด":
+            - /url: /products/request-product/72
+      - row "2024-10-24 15:06:59 สินค้าราคาพิเศษ 2 บริษัท พระบิดาโอสถ จำกัด ACCEPTED  ดูรายละเอียด":
+        - cell "2024-10-24 15:06:59"
+        - cell "สินค้าราคาพิเศษ 2"
+        - cell "บริษัท พระบิดาโอสถ จำกัด"
+        - cell "ACCEPTED"
+        - cell " ดูรายละเอียด":
+          - link " ดูรายละเอียด":
+            - /url: /products/request-product/71
+      - row "2024-10-24 15:05:47 สินค้าราคาพิเศษ 1 บริษัท พระบิดาโอสถ จำกัด ACCEPTED  ดูรายละเอียด":
+        - cell "2024-10-24 15:05:47"
+        - cell "สินค้าราคาพิเศษ 1"
+        - cell "บริษัท พระบิดาโอสถ จำกัด"
+        - cell "ACCEPTED"
+        - cell " ดูรายละเอียด":
+          - link " ดูรายละเอียด":
+            - /url: /products/request-product/70
+      - row "2024-10-24 15:04:24 สินค้าราคาปกติ 2 บริษัท พระบิดาโอสถ จำกัด ACCEPTED  ดูรายละเอียด":
+        - cell "2024-10-24 15:04:24"
+        - cell "สินค้าราคาปกติ 2"
+        - cell "บริษัท พระบิดาโอสถ จำกัด"
+        - cell "ACCEPTED"
+        - cell " ดูรายละเอียด":
+          - link " ดูรายละเอียด":
+            - /url: /products/request-product/69
+  - navigation "Page navigation":
+    - list:
+      - listitem:
+        - button "First"
+      - listitem:
+        - button "Previous"
+      - listitem:
+        - button "1"
+      - listitem:
+        - button "2"
+      - listitem:
+        - button "3"
+      - listitem:
+        - button "4"
+      - listitem:
+        - button "5"
+      - listitem:
+        - button "Next group"
+      - listitem:
+        - button "Next"
+      - listitem:
+        - button "Last"
+  - text: Copyright © arincare 2026
+- text: "Messages Timeline Exceptions Views7 Route Queries8 Mails Auth Gate Session Request  132.88ms  2MB  GET products/request-product  web: patiwat"

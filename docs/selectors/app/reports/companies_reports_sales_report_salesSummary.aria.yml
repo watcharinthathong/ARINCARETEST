@@ -1,0 +1,231 @@
+- banner:
+  - navigation:
+    - link:
+      - /url: https://app-stg.arincare.com
+      - img
+    - paragraph:
+      - link "Watcharin TestTest":
+        - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+      - listitem:
+        - link "ข้อมูลสินค้า":
+          - /url: https://app-stg.arincare.com/companies/products
+      - listitem:
+        - link "สมาชิกการค้า":
+          - /url: https://app-stg.arincare.com/companies/suppliers
+      - listitem:
+        - link "คลังสินค้า":
+          - /url: https://app-stg.arincare.com/companies/inventories
+      - listitem:
+        - link "การซื้อ/รับ":
+          - /url: https://app-stg.arincare.com/companies/goods-receipts/list
+      - listitem:
+        - link "การขาย":
+          - /url: https://app-stg.arincare.com/companies/list-bills
+      - listitem:
+        - link "รายงาน":
+          - /url: https://app-stg.arincare.com/companies/reports
+        - list:
+          - listitem:
+            - link "รายงานการขาย":
+              - /url: https://app-stg.arincare.com/companies/reports/sales
+          - listitem:
+            - link "รายงานคลังสินค้า":
+              - /url: https://app-stg.arincare.com/companies/reports/inventories
+          - listitem:
+            - link "รายงาน ขย.":
+              - /url: https://app-stg.arincare.com/companies/reports/generate-report
+      - listitem:
+        - link "MedEx":
+          - /url: https://app-stg.arincare.com/companies/marketplace
+      - listitem:
+        - link "ตั้งค่าบริษัท":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL/edit
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://pos-stg.arincare.com/
+      - listitem: Watcharin
+- article:
+  - text: รายการงานขาย รายงาน
+  - combobox:
+    - option "บทวิเคราะห์สำหรับผู้บริหาร" [selected]
+    - option "รายงานสรุปการขายสินค้า"
+    - option "รายงานสรุปยอดขายแต่ละวัน"
+    - option "รายงานกำไร-ขาดทุน/สินค้า"
+    - option "รายงานกำไร-ขาดทุน/บิล"
+    - option "รายงานสรุปการคืนสินค้า"
+    - option "รายชื่อลูกค้าสมาชิกทั้งหมด"
+    - option "รายงานลูกค้าตามยอดขาย"
+    - option "สรุปยอดค่าธรรมเนียมบัตรเครดิต"
+    - option "รายงานการขายสินค้าล็อตจำลอง"
+    - option "รายงานการขายสินค้าชุด"
+    - option "รายงานใบกำกับภาษีฉบับเต็ม"
+    - option "รายงานใบกำกับภาษีอย่างย่อ"
+    - option "รายงานประวัติการซื้อสินค้ารายตัวของลูกค้า"
+    - option "รายงานประวัติการขายสินค้าของพนักงาน"
+    - option "รายงานการรับชำระเงินผ่าน Thai QR Payment"
+    - option "รายงานสรุปการขายสินค้าและส่วนลด"
+    - option "รายงานการขายสินค้ารายตัวและกำไรขั้นต้น"
+    - option "รายงานการใช้คูปองส่วนลด"
+    - option "รายงานการใช้บริการขนส่ง"
+    - option "รายงานการใช้บริการ Max Card Point"
+    - option "รายงานสรุปการขายสินค้าบน E-commerce Platform"
+  - text: สาขา
+  - combobox:
+    - option "ทั้งหมด" [selected]
+    - option "สำนักงานใหญ่"
+    - option "Vteg company"
+  - text: จาก
+  - img
+  - textbox "จาก": 2026-12-17
+  - text: ถึง
+  - textbox: 2026-12-17
+  - button "ดูรายงาน"
+  - heading "บทสรุปสำหรับผู้บริหาร ตั้งแต่วันที่ 2026-12-17 ถึง 2026-12-17" [level=3]:
+    - strong: บทสรุปสำหรับผู้บริหาร
+    - text: ตั้งแต่วันที่ 2026-12-17 ถึง 2026-12-17
+  - heading "เปรียบเทียบรายได้สุทธิจากการขายในแต่ละสาขา" [level=4]:
+    - img
+    - text: เปรียบเทียบรายได้สุทธิจากการขายในแต่ละสาขา
+  - text: วันที่ 2026-12-17 ถึง 2026-12-17 สาขา ทั้งหมด
+  - img "A chart.": เปรียบเทียบรายได้สุทธิจากการขายในแต่ละสาขา
+  - table:
+    - rowgroup:
+      - row "สาขา ยอดขาย":
+        - columnheader "สาขา"
+        - columnheader "ยอดขาย"
+    - rowgroup:
+      - row "สำนักงานใหญ่ 0":
+        - cell "สำนักงานใหญ่"
+        - cell "0"
+      - row "Vteg company 0":
+        - cell "Vteg company"
+        - cell "0"
+  - strong
+  - grid:
+    - rowgroup:
+      - row "สาขา ยอดขาย ยอดคืน":
+        - columnheader "สาขา"
+        - columnheader "ยอดขาย"
+        - columnheader "ยอดคืน"
+    - rowgroup:
+      - row "สำนักงานใหญ่ 0.00 บาท 0.00 บาท":
+        - gridcell "สำนักงานใหญ่"
+        - gridcell "0.00 บาท"
+        - gridcell "0.00 บาท"
+      - row "Vteg company 0.00 บาท 0.00 บาท":
+        - gridcell "Vteg company"
+        - gridcell "0.00 บาท"
+        - gridcell "0.00 บาท"
+    - rowgroup:
+      - row "รวมรายได้สุทธิ 0.00 บาท":
+        - gridcell "รวมรายได้สุทธิ":
+          - heading "รวมรายได้สุทธิ" [level=2]
+        - gridcell "0.00 บาท":
+          - heading "0.00 บาท" [level=2]
+  - heading "เปรียบเทียบยอดขายตามพนักงาน" [level=4]:
+    - img
+    - text: เปรียบเทียบยอดขายตามพนักงาน
+  - text: วันที่ 2026-12-17 ถึง 2026-12-17 สาขา ทั้งหมด
+  - img "A chart.": WatcharinQ Thathong Test Env stg stg watcharin+1 thathong+1 watcharintest arincare Arincare Patiwat ARINCARE Demoaa sairungrawee arincare ผผ ผผ -1.0 -0.5 0.0 0.5 1.0 0.00 บาท 0.00 บาท 0.00 บาท 0.00 บาท 0.00 บาท 0.00 บาท 0.00 บาท 0.00 บาท
+  - table:
+    - rowgroup:
+      - row "พนักงานขาย ยอดขาย":
+        - columnheader "พนักงานขาย"
+        - columnheader "ยอดขาย"
+    - rowgroup:
+      - row "WatcharinQ Thathong 0":
+        - cell "WatcharinQ Thathong"
+        - cell "0"
+      - row "Test Env stg stg 0":
+        - cell "Test Env stg stg"
+        - cell "0"
+      - row "watcharin+1 thathong+1 0":
+        - cell "watcharin+1 thathong+1"
+        - cell "0"
+      - row "watcharintest arincare 0":
+        - cell "watcharintest arincare"
+        - cell "0"
+      - row "Arincare Patiwat 0":
+        - cell "Arincare Patiwat"
+        - cell "0"
+      - row "ARINCARE Demoaa 0":
+        - cell "ARINCARE Demoaa"
+        - cell "0"
+      - row "sairungrawee arincare 0":
+        - cell "sairungrawee arincare"
+        - cell "0"
+      - row "ผผ ผผ 0":
+        - cell "ผผ ผผ"
+        - cell "0"
+  - strong
+  - heading "ยอดขายสาขาจำแนกตามวันในสัปดาห์" [level=4]:
+    - img
+    - text: ยอดขายสาขาจำแนกตามวันในสัปดาห์
+  - text: วันที่ 2026-12-17 ถึง 2026-12-17 สาขา ทั้งหมด
+  - strong: ไม่มีข้อมูลการขายในช่วงเวลานี้
+  - heading "จำนวนลูกค้าจำแนกตามช่วงเวลาของแต่ละวัน" [level=4]:
+    - img
+    - text: จำนวนลูกค้าจำแนกตามช่วงเวลาของแต่ละวัน
+  - text: วันที่
+  - strong: "เลือกวัน:"
+  - combobox:
+    - option "ทุกวัน" [selected]
+    - option "วันจันทร์"
+    - option "วันอังคาร"
+    - option "วันพุธ"
+    - option "วันพฤหัสบดี"
+    - option "วันศุกร์"
+    - option "วันเสาร์"
+    - option "วันอาทิตย์"
+  - text: สาขา
+  - strong
+  - button "กดเพื่อดู"
+  - heading "เปรียบเทียบยอดขายตามประเภทสินค้า" [level=4]:
+    - img
+    - text: เปรียบเทียบยอดขายตามประเภทสินค้า
+  - text: วันที่ สาขา
+  - strong
+  - text: Show
+  - combobox "Show entries":
+    - option "3" [selected]
+  - text: entries
+  - grid:
+    - rowgroup:
+      - row "No data available in table":
+        - gridcell "No data available in table"
+    - rowgroup:
+      - row:
+        - columnheader
+        - columnheader
+  - text: Previous Next
+  - button "กดเพื่อดู"
+  - heading "เปรียบเทียบยอดขายตามกลุ่มสินค้า" [level=4]:
+    - img
+    - text: เปรียบเทียบยอดขายตามกลุ่มสินค้า
+  - text: วันที่ สาขา
+  - strong
+  - text: Show
+  - combobox "Show entries":
+    - option "3" [selected]
+  - text: entries
+  - grid:
+    - rowgroup:
+      - row "No data available in table":
+        - gridcell "No data available in table"
+    - rowgroup:
+      - row:
+        - columnheader
+        - columnheader
+  - text: Previous Next
+  - button "กดเพื่อดู"
+- contentinfo:
+  - text:  คิดเห็นอย่างไรบ้างเกี่ยวกับบริการของเรา © Copyright 2026
+  - link "Terms & Condition":
+    - /url: https://arincare.com/terms.html
+  - text: "| Arincare. All Right Reserved. BETA 1.0.0"
+- text: "// // // // // // Messages Timeline Exceptions Views11 Route Queries19 Mails Auth Gate Session Request  148.63ms  4MB  GET companies/reports/sales  web: WatcharinTest"

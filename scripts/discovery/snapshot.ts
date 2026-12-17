@@ -135,7 +135,12 @@ await page.addInitScript('window.__name = (f) => f'); // tsx ใส่ __name �
 fs.mkdirSync(outDir, { recursive: true });
 // ลิงก์ GET ที่อาจเปลี่ยนข้อมูล/ดาวน์โหลด — ไม่เปิด
 const UNSAFE = /delete|destroy|remove|cancel|void|approve|reject|confirm|logout|export|download|print|pdf|excel|sync|send|duplicate|copy|clone|restore|close|toggle|status|activate|deactivate|reset|import|issue|mark|paid|refund|number/i;
-const pattern = (u: string) => new URL(u).pathname.replace(/\/\d+(?=\/|$)/g, '/:id').replace(/\/[A-Za-z0-9]{10}(?=\/|$)/g, '/:code');
+const pattern = (u: string) => {
+  const { pathname, searchParams } = new URL(u);
+  // query ที่เป็น "ชื่อ" (เช่น ?report=bestseller) = คนละหน้า; ตัวเลข/วันที่/page = หน้าเดิม
+  const q = [...searchParams].filter(([, v]) => /^[A-Za-z][\w-]*$/.test(v)).sort().map(([k, v]) => `${k}=${v}`).join('&');
+  return pathname.replace(/\/\d+(?=\/|$)/g, '/:id').replace(/\/[A-Za-z0-9]{10}(?=\/|$)/g, '/:code') + (q ? `?${q}` : '');
+};
 const done = new Set<string>();
 const index: string[] = [];
 
@@ -175,7 +180,7 @@ try {
       const p = pattern(h);
       if (p.startsWith(prefix) && !done.has(p) && !next.has(p)) next.set(p, h);
     }
-    for (const h of [...next.values()].slice(0, 12)) if (!done.has(pattern(h))) await capture(h);
+    for (const h of [...next.values()].slice(0, 50)) if (!done.has(pattern(h))) await capture(h);
   }
 } finally {
   await browser.close();

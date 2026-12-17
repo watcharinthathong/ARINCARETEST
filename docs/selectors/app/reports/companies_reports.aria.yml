@@ -1,0 +1,188 @@
+- banner:
+  - navigation:
+    - link:
+      - /url: https://app-stg.arincare.com
+      - img
+    - paragraph:
+      - link "Watcharin TestTest":
+        - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+      - listitem:
+        - link "ข้อมูลสินค้า":
+          - /url: https://app-stg.arincare.com/companies/products
+      - listitem:
+        - link "สมาชิกการค้า":
+          - /url: https://app-stg.arincare.com/companies/suppliers
+      - listitem:
+        - link "คลังสินค้า":
+          - /url: https://app-stg.arincare.com/companies/inventories
+      - listitem:
+        - link "การซื้อ/รับ":
+          - /url: https://app-stg.arincare.com/companies/goods-receipts/list
+      - listitem:
+        - link "การขาย":
+          - /url: https://app-stg.arincare.com/companies/list-bills
+      - listitem:
+        - link "รายงาน":
+          - /url: https://app-stg.arincare.com/companies/reports
+        - list:
+          - listitem:
+            - link "รายงานการขาย":
+              - /url: https://app-stg.arincare.com/companies/reports/sales
+          - listitem:
+            - link "รายงานคลังสินค้า":
+              - /url: https://app-stg.arincare.com/companies/reports/inventories
+          - listitem:
+            - link "รายงาน ขย.":
+              - /url: https://app-stg.arincare.com/companies/reports/generate-report
+      - listitem:
+        - link "MedEx":
+          - /url: https://app-stg.arincare.com/companies/marketplace
+      - listitem:
+        - link "ตั้งค่าบริษัท":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL/edit
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://pos-stg.arincare.com/
+      - listitem: Watcharin
+- article:
+  - list:
+    - listitem:
+      - link "หน้าหลัก":
+        - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+    - listitem: / รายงาน
+  - heading "รายงานการขาย" [level=1]
+  - link:
+    - /url: reports/sales
+    - img
+  - heading "บทวิเคราะห์สำหรับผู้บริหาร" [level=3]:
+    - link "บทวิเคราะห์สำหรับผู้บริหาร":
+      - /url: reports/sales?report=salesSummary
+  - heading "รายงานสรุปการขายสินค้า" [level=3]:
+    - link "รายงานสรุปการขายสินค้า":
+      - /url: reports/sales?report=productsSalesSummary
+  - heading "รายงานสรุปยอดขายแต่ละวัน" [level=3]:
+    - link "รายงานสรุปยอดขายแต่ละวัน":
+      - /url: reports/sales?report=daySummary
+  - heading "รายงานกำไร-ขาดทุน/สินค้า" [level=3]:
+    - link "รายงานกำไร-ขาดทุน/สินค้า":
+      - /url: reports/sales?report=profitSummary
+  - heading "รายงานกำไร-ขาดทุน/บิล" [level=3]:
+    - link "รายงานกำไร-ขาดทุน/บิล":
+      - /url: reports/sales?report=profitBillSummary
+  - heading "รายงานสรุปการคืนสินค้า" [level=3]:
+    - link "รายงานสรุปการคืนสินค้า":
+      - /url: reports/sales?report=salesReturns
+  - heading "รายชื่อลูกค้าสมาชิกทั้งหมด" [level=3]:
+    - link "รายชื่อลูกค้าสมาชิกทั้งหมด":
+      - /url: reports/sales?report=customers
+  - heading "รายงานลูกค้าตามยอดขาย" [level=3]:
+    - link "รายงานลูกค้าตามยอดขาย":
+      - /url: reports/sales?report=customersPurchase
+  - heading "สรุปยอดค่าธรรมเนียมบัตรเครดิต" [level=3]:
+    - link "สรุปยอดค่าธรรมเนียมบัตรเครดิต":
+      - /url: reports/sales?report=credits
+  - heading "รายงานการขายสินค้าล็อตจำลอง" [level=3]:
+    - link "รายงานการขายสินค้าล็อตจำลอง":
+      - /url: reports/sales?report=dummySales
+  - heading "รายงานการขายสินค้าชุด" [level=3]:
+    - link "รายงานการขายสินค้าชุด":
+      - /url: reports/sales?report=productSetSalesSummary
+  - heading "รายงานใบกำกับภาษีฉบับเต็ม" [level=3]:
+    - link "รายงานใบกำกับภาษีฉบับเต็ม":
+      - /url: reports/sales?report=taxInvoiceSummary
+  - heading "รายงานใบกำกับภาษีอย่างย่อ" [level=3]:
+    - link "รายงานใบกำกับภาษีอย่างย่อ":
+      - /url: reports/sales?report=abbSalesSummary
+  - heading "รายงานประวัติการซื้อสินค้ารายตัวของลูกค้า" [level=3]:
+    - link "รายงานประวัติการซื้อสินค้ารายตัวของลูกค้า":
+      - /url: reports/sales?report=customersPurchaseHistory
+  - heading "รายงานประวัติการขายสินค้าของพนักงาน" [level=3]:
+    - link "รายงานประวัติการขายสินค้าของพนักงาน":
+      - /url: reports/sales?report=employeeSalesHistory
+  - heading "รายงานการรับชำระเงินผ่าน Thai QR Payment" [level=3]:
+    - link "รายงานการรับชำระเงินผ่าน Thai QR Payment":
+      - /url: reports/sales?report=kbankPayments
+  - heading "รายงานสรุปการขายสินค้าและส่วนลด" [level=3]:
+    - link "รายงานสรุปการขายสินค้าและส่วนลด":
+      - /url: reports/sales?report=productsSalesSummaryWithDiscount
+  - heading "รายงานการขายสินค้ารายตัวและกำไรขั้นต้น" [level=3]:
+    - link "รายงานการขายสินค้ารายตัวและกำไรขั้นต้น":
+      - /url: reports/sales?report=productSalesHistory
+  - heading "รายงานการใช้คูปองส่วนลด" [level=3]:
+    - link "รายงานการใช้คูปองส่วนลด":
+      - /url: reports/sales?report=couponRedeems
+  - heading "รายงานการใช้บริการขนส่ง" [level=3]:
+    - link "รายงานการใช้บริการขนส่ง":
+      - /url: reports/sales?report=serviceDelivery
+  - heading "รายงานการใช้บริการ Max Card Point" [level=3]:
+    - link "รายงานการใช้บริการ Max Card Point":
+      - /url: reports/sales?report=maxmeServices
+  - heading "รายงานสรุปการขายสินค้าบน E-commerce Platform" [level=3]:
+    - link "รายงานสรุปการขายสินค้าบน E-commerce Platform":
+      - /url: reports/sales?report=otherChannelSalesSummary
+  - separator
+  - heading "รายงานคลังสินค้า" [level=1]
+  - link:
+    - /url: reports/inventories
+    - img
+  - heading "รายงานจำนวนสินค้าที่ขายดี" [level=3]:
+    - link "รายงานจำนวนสินค้าที่ขายดี":
+      - /url: reports/inventories?report=bestseller
+  - heading "รายงานสรุปสินค้าคงคลังทั้งหมด ณ ปัจจุบัน" [level=3]:
+    - link "รายงานสรุปสินค้าคงคลังทั้งหมด ณ ปัจจุบัน":
+      - /url: reports/inventories?report=inventorySummary
+  - heading "รายงานสินค้าใกล้หมดอายุ" [level=3]:
+    - link "รายงานสินค้าใกล้หมดอายุ":
+      - /url: reports/inventories?report=productsExpiry
+  - heading "รายงานการปรับสต็อคสินค้า" [level=3]:
+    - link "รายงานการปรับสต็อคสินค้า":
+      - /url: reports/inventories?report=stockAdjustments
+  - heading "รายงานความเคลื่อนไหวสินค้ารายตัว" [level=3]:
+    - link "รายงานความเคลื่อนไหวสินค้ารายตัว":
+      - /url: reports/inventories?report=productTransactionsHistory
+  - heading "รายงานสินค้าไม่เคลื่อนไหว" [level=3]:
+    - link "รายงานสินค้าไม่เคลื่อนไหว":
+      - /url: reports/inventories?report=noMovement
+  - heading "รายงานสรุปการส่งสินค้าคืนเจ้าหนี้ จำแนกตามเอกสาร" [level=3]:
+    - link "รายงานสรุปการส่งสินค้าคืนเจ้าหนี้ จำแนกตามเอกสาร":
+      - /url: reports/inventories?report=suppliersReturns
+  - heading "รายงานสรุปการส่งสินค้าคืนเจ้าหนี้ จำแนกตามรายการสินค้า" [level=3]:
+    - link "รายงานสรุปการส่งสินค้าคืนเจ้าหนี้ จำแนกตามรายการสินค้า":
+      - /url: reports/inventories?report=suppliersReturnsProducts
+  - heading "รายงานสรุปยอดเงินค้างรับ" [level=3]:
+    - link "รายงานสรุปยอดเงินค้างรับ":
+      - /url: reports/inventories?report=accountReceivables
+  - heading "รายงานสินค้าใกล้หมด" [level=3]:
+    - link "รายงานสินค้าใกล้หมด":
+      - /url: reports/inventories?report=stockRemaining
+  - heading "รายงานสรุปการรับสินค้า / ภาษีซื้อ" [level=3]:
+    - link "รายงานสรุปการรับสินค้า / ภาษีซื้อ":
+      - /url: reports/inventories?report=goodsReceipts
+  - heading "รายงานการรับสินค้ารายตัว" [level=3]:
+    - link "รายงานการรับสินค้ารายตัว":
+      - /url: reports/inventories?report=goodsReceiptDetails
+  - heading "รายงานคลังสินค้าตามสาขา จำแนกตามสินค้า" [level=3]:
+    - link "รายงานคลังสินค้าตามสาขา จำแนกตามสินค้า":
+      - /url: reports/inventories?report=branchInventoryList
+  - heading "รายงานการโอนย้ายสินค้าระหว่างสาขา" [level=3]:
+    - link "รายงานการโอนย้ายสินค้าระหว่างสาขา":
+      - /url: reports/inventories?report=inventoriesTransfer
+  - heading "รายงานข้อมูลชั้นวางสินค้า" [level=3]:
+    - link "รายงานข้อมูลชั้นวางสินค้า":
+      - /url: reports/inventories?report=locationCabinets
+  - separator
+  - heading "รายงาน ขย." [level=1]
+  - link:
+    - /url: /companies/reports/generate-report
+    - img
+- contentinfo:
+  - text:  คิดเห็นอย่างไรบ้างเกี่ยวกับบริการของเรา © Copyright 2026
+  - link "Terms & Condition":
+    - /url: https://arincare.com/terms.html
+  - text: "| Arincare. All Right Reserved. BETA 1.0.0"
+- text: "// // // // // // Messages Timeline Exceptions Views10 Route Queries15 Mails Auth Gate Session Request  45.58ms  2MB  GET companies/reports  web: WatcharinTest"

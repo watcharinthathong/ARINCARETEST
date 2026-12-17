@@ -1,0 +1,248 @@
+- banner:
+  - navigation:
+    - link:
+      - /url: https://app-stg.arincare.com
+      - img
+    - paragraph:
+      - link "Watcharin TestTest":
+        - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+      - listitem:
+        - link "ข้อมูลสินค้า":
+          - /url: https://app-stg.arincare.com/companies/products
+      - listitem:
+        - link "สมาชิกการค้า":
+          - /url: https://app-stg.arincare.com/companies/suppliers
+      - listitem:
+        - link "คลังสินค้า":
+          - /url: https://app-stg.arincare.com/companies/inventories
+      - listitem:
+        - link "การซื้อ/รับ":
+          - /url: https://app-stg.arincare.com/companies/goods-receipts/list
+      - listitem:
+        - link "การขาย":
+          - /url: https://app-stg.arincare.com/companies/list-bills
+      - listitem:
+        - link "รายงาน":
+          - /url: https://app-stg.arincare.com/companies/reports
+        - list:
+          - listitem:
+            - link "รายงานการขาย":
+              - /url: https://app-stg.arincare.com/companies/reports/sales
+          - listitem:
+            - link "รายงานคลังสินค้า":
+              - /url: https://app-stg.arincare.com/companies/reports/inventories
+          - listitem:
+            - link "รายงาน ขย.":
+              - /url: https://app-stg.arincare.com/companies/reports/generate-report
+      - listitem:
+        - link "MedEx":
+          - /url: https://app-stg.arincare.com/companies/marketplace
+      - listitem:
+        - link "ตั้งค่าบริษัท":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL/edit
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://pos-stg.arincare.com/
+      - listitem: Watcharin
+- article:
+  - heading "รายการงานขาย" [level=6]
+  - text: รายงาน
+  - combobox:
+    - option "บทวิเคราะห์สำหรับผู้บริหาร"
+    - option "รายงานสรุปการขายสินค้า"
+    - option "รายงานสรุปยอดขายแต่ละวัน" [selected]
+    - option "รายงานกำไร-ขาดทุน/สินค้า"
+    - option "รายงานกำไร-ขาดทุน/บิล"
+    - option "รายงานสรุปการคืนสินค้า"
+    - option "รายชื่อลูกค้าสมาชิกทั้งหมด"
+    - option "รายงานลูกค้าตามยอดขาย"
+    - option "สรุปยอดค่าธรรมเนียมบัตรเครดิต"
+    - option "รายงานการขายสินค้าล็อตจำลอง"
+    - option "รายงานการขายสินค้าชุด"
+    - option "รายงานใบกำกับภาษีฉบับเต็ม"
+    - option "รายงานใบกำกับภาษีอย่างย่อ"
+    - option "รายงานประวัติการซื้อสินค้ารายตัวของลูกค้า"
+    - option "รายงานประวัติการขายสินค้าของพนักงาน"
+    - option "รายงานการรับชำระเงินผ่าน Thai QR Payment"
+    - option "รายงานสรุปการขายสินค้าและส่วนลด"
+    - option "รายงานการขายสินค้ารายตัวและกำไรขั้นต้น"
+    - option "รายงานการใช้คูปองส่วนลด"
+    - option "รายงานการใช้บริการขนส่ง"
+    - option "รายงานการใช้บริการ Max Card Point"
+    - option "รายงานสรุปการขายสินค้าบน E-commerce Platform"
+  - text: สาขา
+  - combobox:
+    - option "สำนักงานใหญ่" [selected]
+    - option "Vteg company"
+  - text: เดือน
+  - combobox:
+    - option "มกราคม"
+    - option "กุมภาพันธ์"
+    - option "มีนาคม"
+    - option "เมษายน"
+    - option "พฤษภาคม"
+    - option "มิถุนายน"
+    - option "กรกฎาคม"
+    - option "สิงหาคม"
+    - option "กันยายน"
+    - option "ตุลาคม"
+    - option "พฤศจิกายน"
+    - option "ธันวาคม" [selected]
+  - text: ปี
+  - img
+  - combobox:
+    - option "2026" [selected]
+    - option "2025"
+    - option "2024"
+  - button " ดูรายงาน"
+  - heading "รายงานสรุปยอดขายแต่ละวัน" [level=6]
+  - button "บันทึกเป็น Excel"
+  - button " พิมพ์รายงาน"
+  - heading "Watcharin TestTest (สำนักงานใหญ่)" [level=4]
+  - text: "ข้อมูล ณ วันที่ 2026-12-17 จุดประสงค์รายงานสรุปยอดขายแต่ละวัน : รายงานสรุปยอดขายและยอดคืนสินค้ารวมแต่ละวัน โดยยอดขายคิดจากยอดขายสุทธิตามบิลขายรวมภาษีและส่วนลด ข้อมูลจากวันที่ ถึงวันที่"
+  - table:
+    - rowgroup:
+      - row "วันที่ สาขา สรุปยอดขายหลังหักส่วนลดท้ายบิล  มูลค่าภาษี ส่วนลดท้ายบิล ส่วนลดจาก Coupons / Voucher ยอดคืนสินค้า  ต้นทุน  กำไรขั้นต้น ":
+        - columnheader "วันที่"
+        - columnheader "สาขา"
+        - columnheader "สรุปยอดขายหลังหักส่วนลดท้ายบิล "
+        - columnheader "มูลค่าภาษี"
+        - columnheader "ส่วนลดท้ายบิล"
+        - columnheader "ส่วนลดจาก Coupons / Voucher"
+        - columnheader "ยอดคืนสินค้า "
+        - columnheader "ต้นทุน "
+        - columnheader "กำไรขั้นต้น "
+    - rowgroup:
+      - row "2026-12-01 สำนักงานใหญ่ 0.00 0.00 0.00 0.00 0.00 0.00 0.00":
+        - cell "2026-12-01"
+        - cell "สำนักงานใหญ่"
+        - cell "0.00"
+        - cell "0.00"
+        - cell "0.00"
+        - cell "0.00"
+        - cell "0.00"
+        - cell "0.00"
+        - cell "0.00"
+      - row "2026-12-02 สำนักงานใหญ่ 0.00 0.00 0.00 0.00 0.00 0.00 0.00":
+        - cell "2026-12-02"
+        - cell "สำนักงานใหญ่"
+        - cell "0.00"
+        - cell "0.00"
+        - cell "0.00"
+        - cell "0.00"
+        - cell "0.00"
+        - cell "0.00"
+        - cell "0.00"
+      - row "2026-12-03 สำนักงานใหญ่ 0.00 0.00 0.00 0.00 0.00 0.00 0.00":
+        - cell "2026-12-03"
+        - cell "สำนักงานใหญ่"
+        - cell "0.00"
+        - cell "0.00"
+        - cell "0.00"
+        - cell "0.00"
+        - cell "0.00"
+        - cell "0.00"
+        - cell "0.00"
+      - row "2026-12-04 สำนักงานใหญ่ 110.00 7.20 0.00 0.00 0.00 9.70 100.30":
+        - cell "2026-12-04"
+        - cell "สำนักงานใหญ่"
+        - cell "110.00"
+        - cell "7.20"
+        - cell "0.00"
+        - cell "0.00"
+        - cell "0.00"
+        - cell "9.70"
+        - cell "100.30"
+      - row "2026-12-05 สำนักงานใหญ่ 0.00 0.00 0.00 0.00 0.00 0.00 0.00":
+        - cell "2026-12-05"
+        - cell "สำนักงานใหญ่"
+        - cell "0.00"
+        - cell "0.00"
+        - cell "0.00"
+        - cell "0.00"
+        - cell "0.00"
+        - cell "0.00"
+        - cell "0.00"
+      - row "2026-12-06 สำนักงานใหญ่ 0.00 0.00 0.00 0.00 0.00 0.00 0.00":
+        - cell "2026-12-06"
+        - cell "สำนักงานใหญ่"
+        - cell "0.00"
+        - cell "0.00"
+        - cell "0.00"
+        - cell "0.00"
+        - cell "0.00"
+        - cell "0.00"
+        - cell "0.00"
+      - row "2026-12-07 สำนักงานใหญ่ 0.00 0.00 0.00 0.00 0.00 0.00 0.00":
+        - cell "2026-12-07"
+        - cell "สำนักงานใหญ่"
+        - cell "0.00"
+        - cell "0.00"
+        - cell "0.00"
+        - cell "0.00"
+        - cell "0.00"
+        - cell "0.00"
+        - cell "0.00"
+      - row "2026-12-08 สำนักงานใหญ่ 0.00 0.00 0.00 0.00 0.00 0.00 0.00":
+        - cell "2026-12-08"
+        - cell "สำนักงานใหญ่"
+        - cell "0.00"
+        - cell "0.00"
+        - cell "0.00"
+        - cell "0.00"
+        - cell "0.00"
+        - cell "0.00"
+        - cell "0.00"
+      - row "2026-12-09 สำนักงานใหญ่ 0.00 0.00 0.00 0.00 0.00 0.00 0.00":
+        - cell "2026-12-09"
+        - cell "สำนักงานใหญ่"
+        - cell "0.00"
+        - cell "0.00"
+        - cell "0.00"
+        - cell "0.00"
+        - cell "0.00"
+        - cell "0.00"
+        - cell "0.00"
+      - row "2026-12-10 สำนักงานใหญ่ 0.00 0.00 0.00 0.00 0.00 0.00 0.00":
+        - cell "2026-12-10"
+        - cell "สำนักงานใหญ่"
+        - cell "0.00"
+        - cell "0.00"
+        - cell "0.00"
+        - cell "0.00"
+        - cell "0.00"
+        - cell "0.00"
+        - cell "0.00"
+    - rowgroup:
+      - 'row "จำนวนทั้งหมด: 31 รายการ สรุปยอดขายหลังหักส่วนลดท้ายบิล 380.00 บาท"':
+        - 'cell "จำนวนทั้งหมด: 31 รายการ สรุปยอดขายหลังหักส่วนลดท้ายบิล 380.00 บาท"'
+  - navigation "Page navigation":
+    - list:
+      - listitem:
+        - button "Previous"
+      - listitem:
+        - button "1"
+      - listitem:
+        - button "2"
+      - listitem:
+        - button "3"
+      - listitem:
+        - button "4"
+      - listitem:
+        - button "Next"
+  - text: จำนวนข้อมูลต่อหน้า
+  - combobox:
+    - option "10" [selected]
+    - option "25"
+    - option "100"
+- contentinfo:
+  - text:  คิดเห็นอย่างไรบ้างเกี่ยวกับบริการของเรา © Copyright 2026
+  - link "Terms & Condition":
+    - /url: https://arincare.com/terms.html
+  - text: "| Arincare. All Right Reserved. BETA 1.0.0"
+- text: "// // // // // // Messages Timeline Exceptions Views9 Route Queries19 Mails Auth Gate Session Request  116.31ms  2MB  GET companies/reports/sales  web: WatcharinTest"

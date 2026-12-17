@@ -1,0 +1,207 @@
+- banner:
+  - navigation:
+    - link:
+      - /url: https://app-stg.arincare.com
+      - img
+    - paragraph:
+      - link "Watcharin TestTest":
+        - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+      - listitem:
+        - link "ข้อมูลสินค้า":
+          - /url: https://app-stg.arincare.com/companies/products
+      - listitem:
+        - link "สมาชิกการค้า":
+          - /url: https://app-stg.arincare.com/companies/suppliers
+      - listitem:
+        - link "คลังสินค้า":
+          - /url: https://app-stg.arincare.com/companies/inventories
+      - listitem:
+        - link "การซื้อ/รับ":
+          - /url: https://app-stg.arincare.com/companies/goods-receipts/list
+      - listitem:
+        - link "การขาย":
+          - /url: https://app-stg.arincare.com/companies/list-bills
+      - listitem:
+        - link "รายงาน":
+          - /url: https://app-stg.arincare.com/companies/reports
+        - list:
+          - listitem:
+            - link "รายงานการขาย":
+              - /url: https://app-stg.arincare.com/companies/reports/sales
+          - listitem:
+            - link "รายงานคลังสินค้า":
+              - /url: https://app-stg.arincare.com/companies/reports/inventories
+          - listitem:
+            - link "รายงาน ขย.":
+              - /url: https://app-stg.arincare.com/companies/reports/generate-report
+      - listitem:
+        - link "MedEx":
+          - /url: https://app-stg.arincare.com/companies/marketplace
+      - listitem:
+        - link "ตั้งค่าบริษัท":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL/edit
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://pos-stg.arincare.com/
+      - listitem: Watcharin
+- article:
+  - heading "รายงานคลังสินค้า" [level=6]
+  - text: รายงาน
+  - combobox:
+    - option "รายงานจำนวนสินค้าที่ขายดี"
+    - option "รายงานสรุปสินค้าคงคลังทั้งหมด ณ ปัจจุบัน"
+    - option "รายงานสินค้าใกล้หมดอายุ" [selected]
+    - option "รายงานการปรับสต็อคสินค้า"
+    - option "รายงานความเคลื่อนไหวสินค้ารายตัว"
+    - option "รายงานสินค้าไม่เคลื่อนไหว"
+    - option "รายงานสรุปการส่งสินค้าคืนเจ้าหนี้ จำแนกตามเอกสาร"
+    - option "รายงานสรุปการส่งสินค้าคืนเจ้าหนี้ จำแนกตามรายการสินค้า"
+    - option "รายงานสรุปยอดเงินค้างรับ"
+    - option "รายงานสินค้าใกล้หมด"
+    - option "รายงานสรุปการรับสินค้า / ภาษีซื้อ"
+    - option "รายงานการรับสินค้ารายตัว"
+    - option "รายงานคลังสินค้าตามสาขา จำแนกตามสินค้า"
+    - option "รายงานการโอนย้ายสินค้าระหว่างสาขา"
+    - option "รายงานข้อมูลชั้นวางสินค้า"
+  - text: สาขา
+  - combobox:
+    - option "สำนักงานใหญ่" [selected]
+    - option "Vteg company"
+  - text: เหลืออีก
+  - combobox:
+    - option "3 เดือน" [selected]
+    - option "6 เดือน"
+    - option "9 เดือน"
+    - option "12 เดือน"
+  - checkbox "รวมรายการสินค้าที่หมดอายุแล้วในรายงาน"
+  - text: รวมรายการสินค้าที่หมดอายุแล้วในรายงาน ประเภทสินค้า
+  - combobox:
+    - option "ทั้งหมด" [selected]
+    - option "ยาสามัญประจำบ้าน"
+    - option "ยาบรรจุเสร็จ"
+    - option "ยาอันตราย"
+    - option "ยาควบคุมพิเศษ"
+    - option "วิตามิน / อาหารเสริม / อาหารทางการแพทย์"
+    - option "เวชภัณฑ์ / เครื่องมือแพทย์"
+    - option "เครื่องสำอาง / ผลิตภัณฑ์บำรุงผิว"
+    - option "เบ็ดเตล็ด อื่นๆ"
+    - option "ยาแผนโบราณ"
+  - text: กลุ่มสินค้า 1
+  - combobox:
+    - option "เลือกกลุ่มสินค้า" [selected]
+    - option "FOWLO"
+    - option "newp"
+  - text: กลุ่มสินค้า 2
+  - combobox:
+    - option "เลือกกลุ่มสินค้า" [selected]
+    - option "FOWLO"
+    - option "newp"
+  - text: กลุ่มสินค้า 3
+  - combobox:
+    - option "เลือกกลุ่มสินค้า" [selected]
+    - option "FOWLO"
+    - option "newp"
+  - text: กลุ่มสินค้า 4
+  - combobox:
+    - option "เลือกกลุ่มสินค้า" [selected]
+    - option "FOWLO"
+    - option "newp"
+  - button " ดูรายงาน"
+  - heading "รายงานสินค้าใกล้หมดอายุ" [level=6]
+  - button "บันทึกเป็น Excel"
+  - button " พิมพ์รายงาน"
+  - heading "Watcharin TestTest สาขา สำนักงานใหญ่" [level=4]
+  - heading "รายงานสินค้าใกล้หมดอายุ" [level=4]
+  - table:
+    - rowgroup:
+      - row "จำนวนทั้งหมด 4 รายการ ข้อมูล ณ วันที่ 2026-12-17 ข้อมูลจากวันที่ 2026-12-17 ถึงวันที่ 2026-12-17":
+        - cell "จำนวนทั้งหมด 4 รายการ"
+        - cell "ข้อมูล ณ วันที่ 2026-12-17"
+        - cell "ข้อมูลจากวันที่ 2026-12-17 ถึงวันที่ 2026-12-17"
+  - table:
+    - rowgroup:
+      - row "# รหัสสินค้า สินค้า สาขา ผู้จัดจำหน่าย เลขที่ผลิต รหัสสินค้า จำนวนคงเหลือ หน่วย วันที่หมดอายุ เหลืออีก (วัน)":
+        - columnheader "#"
+        - columnheader "รหัสสินค้า"
+        - columnheader "สินค้า"
+        - columnheader "สาขา"
+        - columnheader "ผู้จัดจำหน่าย"
+        - columnheader "เลขที่ผลิต"
+        - columnheader "รหัสสินค้า"
+        - columnheader "จำนวนคงเหลือ"
+        - columnheader "หน่วย"
+        - columnheader "วันที่หมดอายุ"
+        - columnheader "เหลืออีก (วัน)"
+    - rowgroup:
+      - row "1 PCO01189 CRAVIT 500MG.5'S. สำนักงานใหญ่ Supplier Online 2 INV2600841 1 BX 2027-02-03 48":
+        - cell "1"
+        - cell "PCO01189"
+        - cell "CRAVIT 500MG.5'S."
+        - cell "สำนักงานใหญ่"
+        - cell "Supplier Online 2"
+        - cell
+        - cell "INV2600841"
+        - cell "1"
+        - cell "BX"
+        - cell "2027-02-03"
+        - cell "48"
+      - row "2 PCO08324 ยาน้ำแก้ตัวร้อนเขากุย 200CC. สำนักงานใหญ่ บริษัท วุฒิ อินเตอร์ดรักส์ 2010 จำกัด WOOTHI INTERDRUGS 2010 CO., LTD. (สำนักงานใหญ่) 017C18 INV2600972 144 ขวด 2027-01-25 39":
+        - cell "2"
+        - cell "PCO08324"
+        - cell "ยาน้ำแก้ตัวร้อนเขากุย 200CC."
+        - cell "สำนักงานใหญ่"
+        - cell "บริษัท วุฒิ อินเตอร์ดรักส์ 2010 จำกัด WOOTHI INTERDRUGS 2010 CO., LTD. (สำนักงานใหญ่)"
+        - cell "017C18"
+        - cell "INV2600972"
+        - cell "144"
+        - cell "ขวด"
+        - cell "2027-01-25"
+        - cell "39"
+      - row "3 PCO00001 SMOOTH E BABYFACE-FOAM 60 G สำนักงานใหญ่ Watcharin TestTest - สำนักงานใหญ่ DINV2600080 10 AMP 2027-01-21 35":
+        - cell "3"
+        - cell "PCO00001"
+        - cell "SMOOTH E BABYFACE-FOAM 60 G"
+        - cell "สำนักงานใหญ่"
+        - cell "Watcharin TestTest - สำนักงานใหญ่"
+        - cell
+        - cell "DINV2600080"
+        - cell "10"
+        - cell "AMP"
+        - cell "2027-01-21"
+        - cell "35"
+      - row "4 PCO00008 *HYDROGEN-LP.60CC. สำนักงานใหญ่ DNS1D DINV2600079 110 ขวด 2027-01-21 35":
+        - cell "4"
+        - cell "PCO00008"
+        - cell "*HYDROGEN-LP.60CC."
+        - cell "สำนักงานใหญ่"
+        - cell "DNS1D"
+        - cell
+        - cell "DINV2600079"
+        - cell "110"
+        - cell "ขวด"
+        - cell "2027-01-21"
+        - cell "35"
+  - navigation "Page navigation":
+    - list:
+      - listitem:
+        - button "Previous"
+      - listitem:
+        - button "1"
+      - listitem:
+        - button "Next"
+  - text: จำนวนข้อมูลต่อหน้า
+  - combobox:
+    - option "10" [selected]
+    - option "25"
+    - option "100"
+- contentinfo:
+  - text:  คิดเห็นอย่างไรบ้างเกี่ยวกับบริการของเรา © Copyright 2026
+  - link "Terms & Condition":
+    - /url: https://arincare.com/terms.html
+  - text: "| Arincare. All Right Reserved. BETA 1.0.0"
+- text: "// // // // // // Messages Timeline Exceptions Views9 Route Queries20 Mails Auth Gate Session Request  109.83ms  2MB  GET companies/reports/inventories  web: WatcharinTest"

@@ -12,6 +12,10 @@ import { PHARMA } from '../telepharmacy/helpers.js';
 
 const env = process.env;
 
+/** login สำเร็จ = อยู่บนเว็บ (https) และไม่ใช่หน้า login — กัน false pass ตอน server 500 แล้วหน้าเป็น chrome-error:// */
+const expectLoggedIn = (page: Page, timeout = 10_000) =>
+  expect(page).toHaveURL((u) => u.protocol === 'https:' && !u.pathname.includes('login'), { timeout });
+
 /** login ด้วยฟอร์มทั่วไป แล้วต้องหลุดจากหน้า /login; ไม่มี credential = เช็คแค่ฟอร์ม */
 async function formLogin(page: Page, url: string, user: string | undefined, pass: string | undefined, sel: { user: string; pass: string }) {
   await page.goto(url, { waitUntil: 'networkidle' });
@@ -20,19 +24,19 @@ async function formLogin(page: Page, url: string, user: string | undefined, pass
   await page.locator(sel.user).fill(user);
   await page.locator(sel.pass).fill(pass);
   await page.locator('button[type="submit"]').click();
-  await expect(page).not.toHaveURL(/\/login/, { timeout: 20_000 });
+  await expectLoggedIn(page, 20_000);
 }
 
 test('NIGHTLY-APP app-stg login', async ({ page }) => {
   const login = new LoginPage(page);
   await login.goto();
   await login.login(env.TEST_USERNAME!, env.TEST_PASSWORD!);
-  await expect(page).not.toHaveURL(/\/login/);
+  await expectLoggedIn(page);
 });
 
 test('NIGHTLY-ADMIN admin-stg login', async ({ page }) => {
   await adminLogin(page, env.ADMIN_BASE_URL ?? 'https://admin-stg.arincare.com', env.ADMIN_EMAIL!, env.ADMIN_PASSWORD!);
-  await expect(page).not.toHaveURL(/\/login/);
+  await expectLoggedIn(page);
 });
 
 test('NIGHTLY-LINK link-stg login', async ({ page }) => {

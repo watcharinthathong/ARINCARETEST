@@ -1,0 +1,123 @@
+- banner:
+  - navigation:
+    - link:
+      - /url: https://app-stg.arincare.com
+      - img
+    - paragraph:
+      - link "Watcharin TestTest":
+        - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+      - listitem:
+        - link "ข้อมูลสินค้า":
+          - /url: https://app-stg.arincare.com/companies/products
+      - listitem:
+        - link "สมาชิกการค้า":
+          - /url: https://app-stg.arincare.com/companies/suppliers
+      - listitem:
+        - link "คลังสินค้า":
+          - /url: https://app-stg.arincare.com/companies/inventories
+        - list:
+          - listitem:
+            - link "รายการสินค้าคงคลัง":
+              - /url: https://app-stg.arincare.com/companies/inventories/list
+          - listitem:
+            - link "รายการปรับสต็อคสินค้า":
+              - /url: https://app-stg.arincare.com/companies/inventory-adjustments
+          - listitem:
+            - link "ส่งสินค้าคืนบริษัท":
+              - /url: https://app-stg.arincare.com/companies/supplier-returns
+          - listitem:
+            - link "ย้าย SKU สินค้า":
+              - /url: https://app-stg.arincare.com/companies/change-sku
+          - listitem:
+            - link "บันทึกอุณหภูมิ (GPP)":
+              - /url: https://app-stg.arincare.com/companies/temperature-monitoring
+          - listitem:
+            - link "จัดการตู้ยา":
+              - /url: https://app-stg.arincare.com/companies/temperature-equipments
+      - listitem:
+        - link "การซื้อ/รับ":
+          - /url: https://app-stg.arincare.com/companies/goods-receipts/list
+      - listitem:
+        - link "การขาย":
+          - /url: https://app-stg.arincare.com/companies/list-bills
+      - listitem:
+        - link "รายงาน":
+          - /url: https://app-stg.arincare.com/companies/reports
+      - listitem:
+        - link "MedEx":
+          - /url: https://app-stg.arincare.com/companies/marketplace
+      - listitem:
+        - link "ตั้งค่าบริษัท":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL/edit
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://pos-stg.arincare.com/
+      - listitem: Watcharin
+- article:
+  - list:
+    - listitem:
+      - link "หน้าหลัก":
+        - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+    - listitem:
+      - text: /
+      - link "คลังสินค้า":
+        - /url: https://app-stg.arincare.com/companies/inventories
+    - listitem: / บันทึกอุณหภูมิ (GPP)
+  - heading "บันทึกอุณหภูมิ (GPP)" [level=3]:
+    - strong: บันทึกอุณหภูมิ (GPP)
+  - img
+  - combobox:
+    - option "สำนักงานใหญ่" [selected]
+    - option "Vteg company"
+  - img
+  - text: ธ.ค. 2026
+  - img
+  - button "Export":
+    - img
+    - text: Export
+    - img
+  - img
+  - text: วันที่มีบันทึก กรอกข้อมูลครบทั้งเดือน 0/ 31 วัน
+  - img
+  - text: เกิน GPP วันที่ค่าอุณหภูมิ/ความชื้นผิดปกติ 0 วัน
+  - img
+  - text: ครบ 2 รอบ/วัน % วันที่กรอกทั้งเช้า–เย็นครบ 0% Test TESst TESTT TESSTT TESTT
+  - img
+  - text: ปกติ ชื่อตู้ Test TESst TESTT TESSTT TESTT อุณหภูมิวันนี้ (17 ธ.ค. 2026) ☀️ เช้า — 🌤️ เย็น — RET0003
+  - img
+  - text: ไม่มีข้อมูล ตู้กระจกเย็น อุณหภูมิวันนี้ (17 ธ.ค. 2026) ☀️ เช้า — 🌤️ เย็น — GHL0005
+  - img
+  - text: ไม่มีข้อมูล ห้องเย็น อุณหภูมิวันนี้ (17 ธ.ค. 2026) ☀️ เช้า — 🌤️ เย็น — BBA0004
+  - img
+  - text: ไม่มีข้อมูล ตู้เข็มยา อุณหภูมิวันนี้ (17 ธ.ค. 2026) ☀️ เช้า — 🌤️ เย็น — REF0001
+  - img
+  - text: ไม่มีข้อมูล ตู้เย็นยา A อุณหภูมิวันนี้ (17 ธ.ค. 2026) ☀️ เช้า — 🌤️ เย็น — REF0001
+  - img
+  - text: ไม่มีข้อมูล ตู้เย็นยา A อุณหภูมิวันนี้ (17 ธ.ค. 2026) ☀️ เช้า — 🌤️ เย็น —
+  - button "ปฏิทินบันทึก":
+    - img
+    - text: ปฏิทินบันทึก
+  - button "กราฟ":
+    - img
+    - text: กราฟ
+  - text: 🏠 ชื่อตู้ Test TESst TESTT TESSTT TESTT Test TESst TESTT TESSTT TESTT สำนักงานใหญ่ เกณฑ์ 1–30°C · 1–34% RH
+  - button "XLSX":
+    - img
+    - text: XLSX
+  - button "PDF":
+    - img
+    - text: PDF
+  - text: เช้า เย็น เกินเกณฑ์ 💧 ความชื้น
+  - img
+  - text: ธันวาคม 2026 (คลิกวันเพื่อแก้ไขค่า) จ อ พ พฤ ศ ส อา 1 ☀ — 💧 — 🌤 — 💧 — 2 ☀ — 💧 — 🌤 — 💧 — 3 ☀ — 💧 — 🌤 — 💧 — 4 ☀ — 💧 — 🌤 — 💧 — 5 ☀ — 💧 — 🌤 — 💧 — 6 ☀ — 💧 — 🌤 — 💧 — 7 ☀ — 💧 — 🌤 — 💧 — 8 ☀ — 💧 — 🌤 — 💧 — 9 ☀ — 💧 — 🌤 — 💧 — 10 ☀ — 💧 — 🌤 — 💧 — 11 ☀ — 💧 — 🌤 — 💧 — 12 ☀ — 💧 — 🌤 — 💧 — 13 ☀ — 💧 — 🌤 — 💧 — 14 ☀ — 💧 — 🌤 — 💧 — 15 ☀ — 💧 — 🌤 — 💧 — 16 ☀ — 💧 — 🌤 — 💧 — 17 วันนี้ ☀ — 💧 — 🌤 — 💧 — 18 ☀ — 💧 — 🌤 — 💧 — 19 ☀ — 💧 — 🌤 — 💧 — 20 ☀ — 💧 — 🌤 — 💧 — 21 ☀ — 💧 — 🌤 — 💧 — 22 ☀ — 💧 — 🌤 — 💧 — 23 ☀ — 💧 — 🌤 — 💧 — 24 ☀ — 💧 — 🌤 — 💧 — 25 ☀ — 💧 — 🌤 — 💧 — 26 ☀ — 💧 — 🌤 — 💧 — 27 ☀ — 💧 — 🌤 — 💧 — 28 ☀ — 💧 — 🌤 — 💧 — 29 ☀ — 💧 — 🌤 — 💧 — 30 ☀ — 💧 — 🌤 — 💧 — 31 ☀ — 💧 — 🌤 — 💧 —
+- contentinfo:
+  - text:  คิดเห็นอย่างไรบ้างเกี่ยวกับบริการของเรา © Copyright 2026
+  - link "Terms & Condition":
+    - /url: https://arincare.com/terms.html
+  - text: "| Arincare. All Right Reserved. BETA 1.0.0"
+- text: "// // // // // // Messages Timeline Exceptions Views10 Route Queries17 Mails Auth Gate Session Request  53.87ms  2MB  GET companies/temperature-monitoring  web: WatcharinTest"

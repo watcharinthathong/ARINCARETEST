@@ -1,0 +1,166 @@
+- banner:
+  - navigation:
+    - link:
+      - /url: https://app-stg.arincare.com
+      - img
+    - paragraph:
+      - link "Watcharin TestTest":
+        - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+      - listitem:
+        - link "ข้อมูลสินค้า":
+          - /url: https://app-stg.arincare.com/companies/products
+      - listitem:
+        - link "สมาชิกการค้า":
+          - /url: https://app-stg.arincare.com/companies/suppliers
+      - listitem:
+        - link "คลังสินค้า":
+          - /url: https://app-stg.arincare.com/companies/inventories
+      - listitem:
+        - link "การซื้อ/รับ":
+          - /url: https://app-stg.arincare.com/companies/goods-receipts/list
+      - listitem:
+        - link "การขาย":
+          - /url: https://app-stg.arincare.com/companies/list-bills
+      - listitem:
+        - link "รายงาน":
+          - /url: https://app-stg.arincare.com/companies/reports
+      - listitem:
+        - link "MedEx":
+          - /url: https://app-stg.arincare.com/companies/marketplace
+      - listitem:
+        - link "ตั้งค่าบริษัท":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL/edit
+        - list:
+          - listitem:
+            - link "ทั่วไป":
+              - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL/edit
+          - listitem:
+            - link "จัดการสาขา":
+              - /url: https://app-stg.arincare.com/companies/branches
+          - listitem:
+            - link "จัดการพนักงาน":
+              - /url: https://app-stg.arincare.com/companies/employees
+          - listitem:
+            - link "สมุดบัญชีธนาคาร":
+              - /url: https://app-stg.arincare.com/companies/bank-accounts
+          - listitem:
+            - link "ข้อความท้ายใบเสร็จ":
+              - /url: https://app-stg.arincare.com/companies/sale-receipt-setup
+          - listitem:
+            - link "เครื่องพิมพ์ใบเสร็จ":
+              - /url: https://app-stg.arincare.com/companies/pos-printer
+          - listitem:
+            - link "การเชื่อมต่อภายนอก":
+              - /url: https://app-stg.arincare.com/companies/integrations
+          - listitem:
+            - link "แพ็คเกจเสริม":
+              - /url: https://app-stg.arincare.com/companies/packages
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://pos-stg.arincare.com/
+      - listitem: Watcharin
+- article:
+  - list:
+    - listitem:
+      - link "หน้าหลัก":
+        - /url: /
+    - listitem:
+      - text: /
+      - link "รายการบริษัท":
+        - /url: /companies
+    - listitem:
+      - text: /
+      - link "แก้ไขข้อมูลบริษัท":
+        - /url: /companies/1469/edit
+    - listitem: / ตั้งค่าใบกำกับภาษี
+  - list:
+    - listitem:
+      - link "ข้อมูลทั่วไป":
+        - /url: "#general"
+    - listitem:
+      - link "การขาย":
+        - /url: "#selling"
+    - listitem:
+      - link "ใบกำกับภาษี":
+        - /url: "#tax_invoice"
+    - listitem:
+      - link "เอกสารยืนยัน":
+        - /url: "#documents"
+    - listitem:
+      - link "Dashboard Widgets":
+        - /url: "#dashboard_widgets"
+    - listitem:
+      - link "ฉลากยา":
+        - /url: "#drug_label"
+  - heading "ตั้งค่าใบกำกับภาษี" [level=4]
+  - heading "นิติบุคคลของบริษัท" [level=4]
+  - paragraph: ชื่อและเลขประจำตัวผู้เสียภาษีที่พิมพ์บนใบกำกับภาษีฉบับเต็ม — สาขาที่ไม่ได้กรอกนิติบุคคลของตัวเองจะใช้ข้อมูลนี้
+  - text: ชื่อนิติบุคคล
+  - textbox "ชื่อนิติบุคคล":
+    - /placeholder: เช่น บริษัท ตัวอย่าง จำกัด
+    - text: Watcharin TestTest Co., Ltd.
+  - text: เลขประจำตัวผู้เสียภาษี 13 หลัก
+  - textbox "เลขประจำตัวผู้เสียภาษี 13 หลัก":
+    - /placeholder: "0000000000000"
+    - text: "0999990000010"
+  - heading "สาขาที่ออกใบกำกับภาษี" [level=4]
+  - paragraph: "เลขสาขา 5 หลัก: 00000 = สำนักงานใหญ่ — สาขาที่ไม่มีเลขสาขาออกใบกำกับภาษีไม่ได้ สาขาที่จดทะเบียนเป็นนิติบุคคลแยกให้กรอกชื่อและเลขผู้เสียภาษีของสาขา ไม่กรอก = ใช้ของบริษัท"
+  - table:
+    - rowgroup:
+      - row "สาขา เลขสาขา ชื่อนิติบุคคลของสาขา เลขผู้เสียภาษีของสาขา สถานะ (ตามที่บันทึกแล้ว)":
+        - columnheader "สาขา"
+        - columnheader "เลขสาขา"
+        - columnheader "ชื่อนิติบุคคลของสาขา"
+        - columnheader "เลขผู้เสียภาษีของสาขา"
+        - columnheader "สถานะ (ตามที่บันทึกแล้ว)"
+    - rowgroup:
+      - row "สำนักงานใหญ่ BTCH00001 00000 ออกใบกำกับภาษีได้":
+        - cell "สำนักงานใหญ่ BTCH00001"
+        - cell "00000":
+          - textbox "เลขสาขา สำนักงานใหญ่":
+            - /placeholder: "00000"
+            - text: "00000"
+        - cell:
+          - textbox "ชื่อนิติบุคคลของสาขา สำนักงานใหญ่":
+            - /placeholder: ว่าง = ใช้ของบริษัท
+        - cell:
+          - textbox "เลขผู้เสียภาษีของสาขา สำนักงานใหญ่":
+            - /placeholder: ว่าง = ใช้ของบริษัท
+        - cell "ออกใบกำกับภาษีได้"
+      - row "Vteg company BTCH00002 00001 ออกใบกำกับภาษีได้":
+        - cell "Vteg company BTCH00002"
+        - cell "00001":
+          - textbox "เลขสาขา Vteg company":
+            - /placeholder: "00000"
+            - text: "00001"
+        - cell:
+          - textbox "ชื่อนิติบุคคลของสาขา Vteg company":
+            - /placeholder: ว่าง = ใช้ของบริษัท
+        - cell:
+          - textbox "เลขผู้เสียภาษีของสาขา Vteg company":
+            - /placeholder: ว่าง = ใช้ของบริษัท
+        - cell "ออกใบกำกับภาษีได้"
+  - separator
+  - button "บันทึก"
+  - heading "โลโก้ร้านบนฉลากยา" [level=4]
+  - paragraph: พิมพ์ขนาด 9×9 มม. ทางซ้ายของชื่อร้านบนฉลากยา (เครื่องพิมพ์ฉลากพิมพ์เป็นขาวดำ) ไฟล์ PNG หรือ JPG ขนาดอย่างน้อย 300×300 pixels ไม่เกิน 2 MB · แนะนำพื้นหลังโปร่งใสหรือสีขาว
+  - img "โลโก้ร้านบนฉลากยา"
+  - text: เปลี่ยนโลโก้
+  - button "ลบโลโก้"
+  - separator
+  - heading "วันหมดอายุบนฉลากยา" [level=4]
+  - checkbox "ไม่พิมพ์วันหมดอายุบนฉลากยา"
+  - text: ไม่พิมพ์วันหมดอายุบนฉลากยา
+  - paragraph: ค่าเริ่มต้นคือพิมพ์ · ถ้าพิมพ์ พนักงานยังแก้วันหมดอายุก่อนพิมพ์ใน POS ได้เหมือนเดิม
+  - button "บันทึก" [disabled]
+- contentinfo:
+  - text:  คิดเห็นอย่างไรบ้างเกี่ยวกับบริการของเรา © Copyright 2026
+  - link "Terms & Condition":
+    - /url: https://arincare.com/terms.html
+  - text: "| Arincare. All Right Reserved. BETA 1.0.0"
+- text: "// // // // // // Messages Timeline Exceptions Views9 Route Queries20 Mails Auth Gate Session Request  54.47ms  2MB  GET companies/{companies}/edit  web: WatcharinTest"

@@ -1,0 +1,171 @@
+- banner:
+  - navigation:
+    - link:
+      - /url: https://app-stg.arincare.com
+      - img
+    - paragraph:
+      - link "Watcharin TestTest":
+        - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+      - listitem:
+        - link "ข้อมูลสินค้า":
+          - /url: https://app-stg.arincare.com/companies/products
+      - listitem:
+        - link "สมาชิกการค้า":
+          - /url: https://app-stg.arincare.com/companies/suppliers
+      - listitem:
+        - link "คลังสินค้า":
+          - /url: https://app-stg.arincare.com/companies/inventories
+        - list:
+          - listitem:
+            - link "รายการสินค้าคงคลัง":
+              - /url: https://app-stg.arincare.com/companies/inventories/list
+          - listitem:
+            - link "รายการปรับสต็อคสินค้า":
+              - /url: https://app-stg.arincare.com/companies/inventory-adjustments
+          - listitem:
+            - link "ส่งสินค้าคืนบริษัท":
+              - /url: https://app-stg.arincare.com/companies/supplier-returns
+          - listitem:
+            - link "ย้าย SKU สินค้า":
+              - /url: https://app-stg.arincare.com/companies/change-sku
+          - listitem:
+            - link "บันทึกอุณหภูมิ (GPP)":
+              - /url: https://app-stg.arincare.com/companies/temperature-monitoring
+          - listitem:
+            - link "จัดการตู้ยา":
+              - /url: https://app-stg.arincare.com/companies/temperature-equipments
+      - listitem:
+        - link "การซื้อ/รับ":
+          - /url: https://app-stg.arincare.com/companies/goods-receipts/list
+      - listitem:
+        - link "การขาย":
+          - /url: https://app-stg.arincare.com/companies/list-bills
+      - listitem:
+        - link "รายงาน":
+          - /url: https://app-stg.arincare.com/companies/reports
+      - listitem:
+        - link "MedEx":
+          - /url: https://app-stg.arincare.com/companies/marketplace
+      - listitem:
+        - link "ตั้งค่าบริษัท":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL/edit
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://pos-stg.arincare.com/
+      - listitem: Watcharin
+- article:
+  - list:
+    - listitem:
+      - link "หน้าหลัก":
+        - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+    - listitem:
+      - text: /
+      - link "คลังสินค้า":
+        - /url: https://app-stg.arincare.com/companies/inventories
+    - listitem: / จัดการตู้ยา
+  - heading "จัดการตู้ยา" [level=3]:
+    - strong: จัดการตู้ยา
+  - button " เพิ่มตู้เก็บยาใหม่"
+  - text: ค้นหา
+  - textbox "ค้นหาตามชื่อตู้, รหัส..."
+  - text: สาขา
+  - combobox:
+    - option "ทุกสาขา"
+    - option "สำนักงานใหญ่" [selected]
+    - option "Vteg company"
+  - text: ประเภท Zone
+  - combobox:
+    - option "ทุกประเภท" [selected]
+    - option "ตู้เย็นยา (Refrigerated)"
+    - option "อุณหภูมิห้อง (Room Temperature)"
+    - option "ห้องควบคุมอุณหภูมิ (Air Conditioned)"
+    - option "ที่เย็น (Cool Place)"
+    - option "ช่องแช่แข็ง (Freezer)"
+  - text: สถานะ
+  - combobox:
+    - option "ทั้งหมด" [selected]
+    - option "ใช้งานอยู่"
+    - option "ปิดใช้งาน"
+  - table:
+    - rowgroup:
+      - row "ชื่อตู้ สาขา ประเภท Zone อุณหภูมิ (°C) ความชื้น (%) สถานะ จัดการ":
+        - columnheader "ชื่อตู้"
+        - columnheader "สาขา"
+        - columnheader "ประเภท Zone"
+        - columnheader "อุณหภูมิ (°C)"
+        - columnheader "ความชื้น (%)"
+        - columnheader "สถานะ"
+        - columnheader "จัดการ"
+    - rowgroup:
+      - row "🏠 ชื่อตู้ Test TESst TESTT TESSTT TESTT Test TESst TESTT TESSTT TESTT สำนักงานใหญ่ อุณหภูมิห้อง (Room Temperature) 1–30 1–34  แก้ไข":
+        - cell "🏠 ชื่อตู้ Test TESst TESTT TESSTT TESTT Test TESst TESTT TESSTT TESTT"
+        - cell "สำนักงานใหญ่"
+        - cell "อุณหภูมิห้อง (Room Temperature)"
+        - cell "1–30"
+        - cell "1–34"
+        - cell:
+          - checkbox [checked]
+        - cell " แก้ไข":
+          - button " แก้ไข"
+      - row "🧊 ตู้กระจกเย็น RET0003 สำนักงานใหญ่ ช่องแช่แข็ง (Freezer) -25–-10 N/A  แก้ไข":
+        - cell "🧊 ตู้กระจกเย็น RET0003"
+        - cell "สำนักงานใหญ่"
+        - cell "ช่องแช่แข็ง (Freezer)"
+        - cell "-25–-10"
+        - cell "N/A"
+        - cell:
+          - checkbox [checked]
+        - cell " แก้ไข":
+          - button " แก้ไข"
+      - row "☁️ ห้องเย็น GHL0005 สำนักงานใหญ่ ที่เย็น (Cool Place) 50–70 5–45  แก้ไข":
+        - cell "☁️ ห้องเย็น GHL0005"
+        - cell "สำนักงานใหญ่"
+        - cell "ที่เย็น (Cool Place)"
+        - cell "50–70"
+        - cell "5–45"
+        - cell:
+          - checkbox [checked]
+        - cell " แก้ไข":
+          - button " แก้ไข"
+      - row "🏠 ตู้เข็มยา BBA0004 สำนักงานใหญ่ อุณหภูมิห้อง (Room Temperature) 25–30 1–5  แก้ไข":
+        - cell "🏠 ตู้เข็มยา BBA0004"
+        - cell "สำนักงานใหญ่"
+        - cell "อุณหภูมิห้อง (Room Temperature)"
+        - cell "25–30"
+        - cell "1–5"
+        - cell:
+          - checkbox [checked]
+        - cell " แก้ไข":
+          - button " แก้ไข"
+      - row "❄️ ตู้เย็นยา A REF0001  ริมคลอง สำนักงานใหญ่ ตู้เย็นยา (Refrigerated) 2–10 N/A  แก้ไข":
+        - cell "❄️ ตู้เย็นยา A REF0001  ริมคลอง"
+        - cell "สำนักงานใหญ่"
+        - cell "ตู้เย็นยา (Refrigerated)"
+        - cell "2–10"
+        - cell "N/A"
+        - cell:
+          - checkbox [checked]
+        - cell " แก้ไข":
+          - button " แก้ไข"
+      - row "❄️ ตู้เย็นยา A REF0001  ริมคลอง สำนักงานใหญ่ ตู้เย็นยา (Refrigerated) 2–8 N/A  แก้ไข":
+        - cell "❄️ ตู้เย็นยา A REF0001  ริมคลอง"
+        - cell "สำนักงานใหญ่"
+        - cell "ตู้เย็นยา (Refrigerated)"
+        - cell "2–8"
+        - cell "N/A"
+        - cell:
+          - checkbox [checked]
+        - cell " แก้ไข":
+          - button " แก้ไข"
+  - text: แสดงทั้งหมด 6 รายการ (1–6)
+- contentinfo:
+  - text:  คิดเห็นอย่างไรบ้างเกี่ยวกับบริการของเรา © Copyright 2026
+  - link "Terms & Condition":
+    - /url: https://arincare.com/terms.html
+  - text: "| Arincare. All Right Reserved. BETA 1.0.0"
+- text: "// // // // // // Messages Timeline Exceptions Views10 Route Queries17 Mails Auth Gate Session Request  50.13ms  2MB  GET companies/temperature-equipments  web: WatcharinTest"

@@ -1,0 +1,180 @@
+- banner:
+  - navigation:
+    - link:
+      - /url: https://app-stg.arincare.com
+      - img
+    - paragraph:
+      - link "Watcharin TestTest":
+        - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+      - listitem:
+        - link "ข้อมูลสินค้า":
+          - /url: https://app-stg.arincare.com/companies/products
+      - listitem:
+        - link "สมาชิกการค้า":
+          - /url: https://app-stg.arincare.com/companies/suppliers
+      - listitem:
+        - link "คลังสินค้า":
+          - /url: https://app-stg.arincare.com/companies/inventories
+      - listitem:
+        - link "การซื้อ/รับ":
+          - /url: https://app-stg.arincare.com/companies/goods-receipts/list
+      - listitem:
+        - link "การขาย":
+          - /url: https://app-stg.arincare.com/companies/list-bills
+      - listitem:
+        - link "รายงาน":
+          - /url: https://app-stg.arincare.com/companies/reports
+      - listitem:
+        - link "MedEx":
+          - /url: https://app-stg.arincare.com/companies/marketplace
+      - listitem:
+        - link "ตั้งค่าบริษัท":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL/edit
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://pos-stg.arincare.com/
+      - listitem: Watcharin
+- article:
+  - text: "เลือกสาขาที่ทำงาน ชื่อสาขา: สำนักงานใหญ่ รหัสสาขา: BTCH00001 สถานะ: เจ้าของ ที่อยู่: Teparuk Animal Hospital บางนา เขตบางนา กรุงเทพมหานคร 10140"
+  - link "แก้ไขข้อมูล":
+    - /url: /companies/branches/LO6ri2vcZj/edit
+  - link "เข้าทำงาน":
+    - /url: /branches/LO6ri2vcZj
+  - text: "ชื่อสาขา: Vteg company รหัสสาขา: BTCH00002 สถานะ: เจ้าของ ที่อยู่: 2556 Sukhumvit Rd, Bang Na Nuea, Bang Na, Bangkok 10260 บางนา เขตบางนา กรุงเทพมหานคร 10260"
+  - link "แก้ไขข้อมูล":
+    - /url: /companies/branches/xhItbikYKm/edit
+  - link "เข้าทำงาน":
+    - /url: /branches/xhItbikYKm
+  - link "🚚 ขายส่ง ราคาถูก‼️จัดส่งไว 💯 ซื้อ 1,500 แถมฟรี SMECTA สตรอว์ 1 Bx SMECTA ซื้อคละรสกันได้":
+    - /url: //wiki.arincare.com/click/ads?id=6a2fa1159a3c8c3f1362a55c&view=6b238775c569191c58711529
+    - heading "🚚 ขายส่ง ราคาถูก‼️จัดส่งไว 💯" [level=3]:
+      - strong: 🚚 ขายส่ง ราคาถูก‼️จัดส่งไว 💯
+    - text: ซื้อ 1,500 แถมฟรี SMECTA สตรอว์ 1 Bx SMECTA ซื้อคละรสกันได้
+  - text: Dashboard
+  - heading "ยอดขายประจำวัน" [level=6]:
+    - img
+    - text: ยอดขายประจำวัน
+  - strong: "สาขา:"
+  - combobox:
+    - option "ทั้งหมด" [selected]
+    - option "สำนักงานใหญ่"
+    - option "Vteg company"
+  - table:
+    - rowgroup:
+      - row "ยอดขายวันนี้ 0.00":
+        - cell "ยอดขายวันนี้":
+          - heading "ยอดขายวันนี้" [level=6]
+        - cell "0.00":
+          - heading "0.00" [level=5]
+      - row "ยอดขายสัปดาห์นี้ 0.00":
+        - cell "ยอดขายสัปดาห์นี้":
+          - heading "ยอดขายสัปดาห์นี้" [level=6]
+        - cell "0.00":
+          - heading "0.00" [level=5]
+      - row "ยอดขายรวมเดือนนี้ 0.00":
+        - cell "ยอดขายรวมเดือนนี้":
+          - heading "ยอดขายรวมเดือนนี้" [level=6]
+        - cell "0.00":
+          - heading "0.00" [level=5]
+      - row "ยอดคืนสินค้าเดือนนี้ 0.00":
+        - cell "ยอดคืนสินค้าเดือนนี้":
+          - heading "ยอดคืนสินค้าเดือนนี้" [level=6]
+        - cell "0.00":
+          - heading "0.00" [level=5]
+  - button "กดเพื่อดู"
+  - heading "ลูกค้าประจำวัน" [level=6]:
+    - img
+    - text: ลูกค้าประจำวัน
+  - strong: "สาขา:"
+  - combobox:
+    - option "ทั้งหมด" [selected]
+    - option "สำนักงานใหญ่"
+    - option "Vteg company"
+  - heading "วันนี้" [level=4]
+  - heading "เดือนนี้" [level=4]
+  - button "กดเพื่อดู"
+  - heading "สินค้าใกล้หมด" [level=6]:
+    - img
+    - text: สินค้าใกล้หมด
+  - strong: "สาขา:"
+  - combobox:
+    - option "สำนักงานใหญ่" [selected]
+    - option "Vteg company"
+  - table:
+    - rowgroup:
+      - row "สินค้า Min คงเหลือ หน่วย":
+        - columnheader "สินค้า"
+        - columnheader "Min"
+        - columnheader "คงเหลือ"
+        - columnheader "หน่วย"
+    - rowgroup:
+      - row "ไม่พบสินค้า":
+        - cell "ไม่พบสินค้า"
+  - button "กดเพื่อดู"
+  - heading "สินค้าใกล้หมดอายุ" [level=6]:
+    - img
+    - text: สินค้าใกล้หมดอายุ
+  - strong: "สาขา:"
+  - combobox:
+    - option "ทั้งหมด" [selected]
+    - option "สำนักงานใหญ่"
+    - option "Vteg company"
+  - table:
+    - rowgroup:
+      - row "สินค้า วันหมดอายุ เหลือ หน่วย":
+        - columnheader "สินค้า"
+        - columnheader "วันหมดอายุ"
+        - columnheader "เหลือ"
+        - columnheader "หน่วย"
+    - rowgroup:
+      - row "ไม่พบสินค้า":
+        - cell "ไม่พบสินค้า"
+  - button "กดเพื่อดู"
+  - heading "ยอดขายรวม" [level=6]:
+    - img
+    - text: ยอดขายรวม
+  - strong: "ช่วงเวลา:"
+  - combobox:
+    - option "ปีปัจจุบัน" [selected]
+    - option "30 วัน"
+    - option "90 วัน"
+    - option "ย้อนหลัง 1 ปี"
+  - strong: รายได้รวม
+  - text: "0.00"
+  - strong: บาท
+  - button "กดเพื่อดู"
+  - heading "สินค้าขายดี 5 อันดับ" [level=6]
+  - strong: "ช่วงเวลา:"
+  - combobox:
+    - option "ปีปัจจุบัน" [selected]
+    - option "30 วัน"
+    - option "90 วัน"
+    - option "180 วัน"
+    - option "ย้อนหลัง 1 ปี"
+  - strong: "สาขา:"
+  - combobox:
+    - option "ทั้งหมด" [selected]
+    - option "สำนักงานใหญ่"
+    - option "Vteg company"
+  - table:
+    - rowgroup:
+      - row "สินค้า ขาย เหลือ หน่วย":
+        - columnheader "สินค้า"
+        - columnheader "ขาย"
+        - columnheader "เหลือ"
+        - columnheader "หน่วย"
+    - rowgroup:
+      - row "ไม่พบสินค้า":
+        - cell "ไม่พบสินค้า"
+  - button "กดเพื่อดู"
+- contentinfo:
+  - text:  คิดเห็นอย่างไรบ้างเกี่ยวกับบริการของเรา © Copyright 2026
+  - link "Terms & Condition":
+    - /url: https://arincare.com/terms.html
+  - text: "| Arincare. All Right Reserved. BETA 1.0.0"
+- text: "// // // // // // Messages Timeline Exceptions Views10 Route Queries52 Mails Auth Gate Session Request  94.11ms  2MB  GET companies/{companies}  web: WatcharinTest"

@@ -1,0 +1,156 @@
+- banner:
+  - navigation:
+    - link:
+      - /url: https://app-stg.arincare.com
+      - img
+    - paragraph:
+      - link "Watcharin TestTest":
+        - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+      - listitem:
+        - link "ข้อมูลสินค้า":
+          - /url: https://app-stg.arincare.com/companies/products
+      - listitem:
+        - link "สมาชิกการค้า":
+          - /url: https://app-stg.arincare.com/companies/suppliers
+      - listitem:
+        - link "คลังสินค้า":
+          - /url: https://app-stg.arincare.com/companies/inventories
+      - listitem:
+        - link "การซื้อ/รับ":
+          - /url: https://app-stg.arincare.com/companies/goods-receipts/list
+      - listitem:
+        - link "การขาย":
+          - /url: https://app-stg.arincare.com/companies/list-bills
+      - listitem:
+        - link "รายงาน":
+          - /url: https://app-stg.arincare.com/companies/reports
+      - listitem:
+        - link "MedEx":
+          - /url: https://app-stg.arincare.com/companies/marketplace
+      - listitem:
+        - link "ตั้งค่าบริษัท":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL/edit
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://pos-stg.arincare.com/
+      - listitem: Watcharin
+- article:
+  - list:
+    - listitem:
+      - link "หน้าหลัก":
+        - /url: /
+    - listitem: / เมนูที่ใช้บ่อย
+  - list:
+    - listitem:
+      - link "ข้อมูลทั่วไป":
+        - /url: "#general"
+    - listitem:
+      - link "เมนูที่ใช้บ่อย":
+        - /url: "#shortcuts"
+  - heading "เมนูที่ใช้บ่อย" [level=4]
+  - checkbox "ข้อมูลสินค้า"
+  - text: ข้อมูลสินค้า
+  - checkbox "เพิ่มรายการสินค้า"
+  - text: เพิ่มรายการสินค้า
+  - checkbox "ตั้งราคาสินค้า"
+  - text: ตั้งราคาสินค้า
+  - checkbox "ย้าย SKU สินค้า"
+  - text: ย้าย SKU สินค้า
+  - checkbox "รายการคลังสินค้า"
+  - text: รายการคลังสินค้า
+  - checkbox "ปรับจำนวนสต็อคสินค้า"
+  - text: ปรับจำนวนสต็อคสินค้า
+  - checkbox "ส่งสินค้าคืนบริษัท"
+  - text: ส่งสินค้าคืนบริษัท
+  - checkbox "สร้างใบรับสินค้า"
+  - text: สร้างใบรับสินค้า
+  - checkbox "ดูรายการใบรับสินค้า"
+  - text: ดูรายการใบรับสินค้า
+  - checkbox "สร้างใบสั่งซื้อสินค้า"
+  - text: สร้างใบสั่งซื้อสินค้า
+  - checkbox "ดูรายการใบสั่งซื้อ"
+  - text: ดูรายการใบสั่งซื้อ
+  - checkbox "รายการลูกค้าสมาชิก"
+  - text: รายการลูกค้าสมาชิก
+  - checkbox "รายชื่อเจ้าหนี้การค้า"
+  - text: รายชื่อเจ้าหนี้การค้า
+  - checkbox "สร้างใบกำกับภาษี"
+  - text: สร้างใบกำกับภาษี
+  - checkbox "รายการใบกำกับภาษี"
+  - text: รายการใบกำกับภาษี
+  - checkbox "รายการบิลขาย"
+  - text: รายการบิลขาย รายงานการขาย
+  - checkbox "บทวิเคราะห์สำหรับผู้บริหาร"
+  - text: บทวิเคราะห์สำหรับผู้บริหาร
+  - checkbox "รายงานสรุปยอดขายแต่ละวัน"
+  - text: รายงานสรุปยอดขายแต่ละวัน
+  - checkbox "รายงานกำไร-ขาดทุน/บิล"
+  - text: รายงานกำไร-ขาดทุน/บิล
+  - checkbox "รายชื่อลูกค้าสมาชิกทั้งหมด"
+  - text: รายชื่อลูกค้าสมาชิกทั้งหมด
+  - checkbox "สรุปยอดค่าธรรมเนียมบัตรเครดิต"
+  - text: สรุปยอดค่าธรรมเนียมบัตรเครดิต
+  - checkbox "รายงานการขายสินค้าชุด"
+  - text: รายงานการขายสินค้าชุด
+  - checkbox "รายงานใบกำกับภาษีอย่างย่อ"
+  - text: รายงานใบกำกับภาษีอย่างย่อ
+  - checkbox "รายงานประวัติการขายสินค้าของพนักงาน"
+  - text: รายงานประวัติการขายสินค้าของพนักงาน
+  - checkbox "รายงานสรุปการขายสินค้า"
+  - text: รายงานสรุปการขายสินค้า
+  - checkbox "รายงานกำไร-ขาดทุน/สินค้า"
+  - text: รายงานกำไร-ขาดทุน/สินค้า
+  - checkbox "รายงานสรุปการคืนสินค้า"
+  - text: รายงานสรุปการคืนสินค้า
+  - checkbox "รายงานลูกค้าตามยอดขาย"
+  - text: รายงานลูกค้าตามยอดขาย
+  - checkbox "รายงานการขายสินค้าล็อตจำลอง"
+  - text: รายงานการขายสินค้าล็อตจำลอง
+  - checkbox "รายงานใบกำกับภาษีฉบับเต็ม"
+  - text: รายงานใบกำกับภาษีฉบับเต็ม
+  - checkbox "รายงานประวัติการซื้อสินค้ารายตัวของลูกค้า"
+  - text: รายงานประวัติการซื้อสินค้ารายตัวของลูกค้า
+  - checkbox "รายงานการรับชำระเงินผ่าน Thai QR Payment"
+  - text: รายงานการรับชำระเงินผ่าน Thai QR Payment
+  - checkbox "รายงานการใช้คูปองส่วนลด"
+  - text: รายงานการใช้คูปองส่วนลด รายงานคลังสินค้า
+  - checkbox "รายงานจำนวนสินค้าที่ขายดี"
+  - text: รายงานจำนวนสินค้าที่ขายดี
+  - checkbox "รายงานการปรับสต็อคสินค้า"
+  - text: รายงานการปรับสต็อคสินค้า
+  - checkbox "รายงานสินค้าไม่เคลื่อนไหว"
+  - text: รายงานสินค้าไม่เคลื่อนไหว
+  - checkbox "รายงานสรุปการส่งสินค้าคืนเจ้าหนี้ จำแนกตามรายการสินค้า"
+  - text: รายงานสรุปการส่งสินค้าคืนเจ้าหนี้ จำแนกตามรายการสินค้า
+  - checkbox "รายงานสินค้าใกล้หมด"
+  - text: รายงานสินค้าใกล้หมด
+  - checkbox "รายงานการรับสินค้ารายตัว"
+  - text: รายงานการรับสินค้ารายตัว
+  - checkbox "รายงานการโอนย้ายสินค้าระหว่างสาขา"
+  - text: รายงานการโอนย้ายสินค้าระหว่างสาขา
+  - checkbox "รายงานสินค้าใกล้หมดอายุ"
+  - text: รายงานสินค้าใกล้หมดอายุ
+  - checkbox "รายงานความเคลื่อนไหวสินค้ารายตัว"
+  - text: รายงานความเคลื่อนไหวสินค้ารายตัว
+  - checkbox "รายงานสรุปการส่งสินค้าคืนเจ้าหนี้ จำแนกตามเอกสาร"
+  - text: รายงานสรุปการส่งสินค้าคืนเจ้าหนี้ จำแนกตามเอกสาร
+  - checkbox "รายงานสรุปยอดเงินค้างรับ"
+  - text: รายงานสรุปยอดเงินค้างรับ
+  - checkbox "รายงานสรุปการรับสินค้า/ภาษีซื้อ"
+  - text: รายงานสรุปการรับสินค้า/ภาษีซื้อ
+  - checkbox "รายงานคลังสินค้าตามสาขา จำแนกตามสินค้า"
+  - text: รายงานคลังสินค้าตามสาขา จำแนกตามสินค้า
+  - checkbox "รายงาน ขย."
+  - text: รายงาน ขย.
+  - button "บันทึก"
+- contentinfo:
+  - text:  คิดเห็นอย่างไรบ้างเกี่ยวกับบริการของเรา © Copyright 2026
+  - link "Terms & Condition":
+    - /url: https://arincare.com/terms.html
+  - text: "| Arincare. All Right Reserved. BETA 1.0.0"
+- text: "// // // // // // Messages Timeline Exceptions Views9 Route Queries13 Mails Auth Gate Session Request  43.79ms  2MB  GET profile  web: WatcharinTest"

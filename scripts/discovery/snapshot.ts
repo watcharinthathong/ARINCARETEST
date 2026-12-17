@@ -134,7 +134,7 @@ const page = await browser.newPage({ baseURL: BASE[system] || undefined, locale:
 await page.addInitScript('window.__name = (f) => f'); // tsx ใส่ __name ในฟังก์ชันที่ส่งเข้า browser
 fs.mkdirSync(outDir, { recursive: true });
 // ลิงก์ GET ที่อาจเปลี่ยนข้อมูล/ดาวน์โหลด — ไม่เปิด
-const UNSAFE = /delete|destroy|remove|cancel|void|approve|reject|confirm|logout|export|download|print|pdf|excel|sync|send|duplicate|copy|clone|restore|close|toggle|status|activate|deactivate|reset|import|issue|mark|paid|refund|number/i;
+const UNSAFE = /delete|destroy|remove|cancel|void|approve|reject|confirm|logout|export|download|print|pdf|excel|sync|send|duplicate|copy|clone|restore|close|toggle|status|activate|deactivate|reset|import|issue|mark|paid|refund|number|connect|authorize|oauth|callback|revoke|unlink|subscribe|checkout|upgrade|buy|invite|resend|verify/i;
 const pattern = (u: string) => {
   const { pathname, searchParams } = new URL(u);
   // query ที่เป็น "ชื่อ" (เช่น ?report=bestseller) = คนละหน้า; ตัวเลข/วันที่/page = หน้าเดิม
@@ -144,11 +144,8 @@ const pattern = (u: string) => {
 const done = new Set<string>();
 const index: string[] = [];
 
-async function capture(url: string) {
-  await page.goto(url, { waitUntil: 'networkidle' }).catch(() => {});
-  await page.waitForTimeout(1500);
-  const pat = pattern(page.url());
-  const slug = pat.replace(/^\/|\/$/g, '').replace(/:/g, '').replace(/[^\w-]+/g, '_') || 'home';
+/** เขียนไฟล์ของสถานะหน้าปัจจุบัน + บรรทัดใน README */
+async function writeSnap(slug: string, pat: string) {
   const rows = await fields(page);
   await page.screenshot({ path: path.join(outDir, `${slug}.png`), fullPage: true });
   fs.writeFileSync(path.join(outDir, `${slug}.aria.yml`), await page.locator('body').ariaSnapshot());
@@ -157,10 +154,39 @@ async function capture(url: string) {
     '| element | label/text | selector แนะนำ |', '|---|---|---|',
     ...rows.map((r) => `| ${r.tag} | ${r.label.replace(/\|/g, '/')} | \`${r.sel}\` |`),
   ].join('\n'));
-  if (done.has(pat)) return page.url();
-  done.add(pat);
   index.push(`| \`${pat}\` | ${(await page.title()).replace(/\|/g, '/')} | ${rows.length} | [fields](${slug}.fields.md) · [aria](${slug}.aria.yml) |`);
   console.log(`✅ ${page.url()} → ${slug}.* (${rows.length} element)`);
+}
+
+/** แท็บในหน้า (สลับด้วย JS ไม่เปลี่ยน URL) — คลิกทีละแท็บแล้วเก็บแยก; คลิกแท็บไม่บันทึกข้อมูล */
+const TABS = '[role="tab"], [data-toggle="tab"], [data-bs-toggle="tab"], a[href^="#"]:not([href="#"])';
+/** index ของแท็บที่มองเห็น — ลิงก์ #hash นับเป็นแท็บเมื่อมี element id ปลายทาง หรืออยู่ในกลุ่มเมนู (nav/tablist/aside) */
+const tabIndexes = () => page.locator(TABS).evaluateAll((els) => els.map((e, i) => {
+  const href = e.getAttribute('href') ?? '';
+  const ok = (e as HTMLElement).offsetParent !== null && (!href.startsWith('#') || !!document.getElementById(href.slice(1))
+    || !!e.closest('.nav, [role="tablist"], aside, .menu-modern'));
+  return ok ? { i, name: (e as HTMLElement).innerText.trim().replace(/\s+/g, ' ') } : null;
+}).filter((x): x is { i: number; name: string } => !!x));
+
+async function capture(url: string) {
+  await page.goto(url, { waitUntil: 'networkidle' }).catch(() => {});
+  await page.waitForTimeout(1500);
+  const pat = pattern(page.url());
+  if (done.has(pat)) return page.url();
+  done.add(pat);
+  const slug = pat.replace(/^\/|\/$/g, '').replace(/:/g, '').replace(/[^\w-]+/g, '_') || 'home';
+  await writeSnap(slug, pat);
+  const tabs = await tabIndexes();
+  for (const [n, t] of tabs.entries()) {
+    if (n === 0 || !t.name || UNSAFE.test(t.name)) continue; // แท็บแรก = สถานะที่เก็บไปแล้ว
+    await page.locator(TABS).nth(t.i).click({ timeout: 5000 }).catch(() => {});
+    await page.waitForTimeout(1200);
+    const p2 = pattern(page.url()); // แท็บที่เปลี่ยน ?tab= ใช้ชื่อจาก URL ใหม่
+    if (p2 !== pat && done.has(p2)) continue;
+    done.add(p2);
+    await writeSnap(p2 !== pat ? p2.replace(/^\/|\/$/g, '').replace(/:/g, '').replace(/[^\w-]+/g, '_') : `${slug}__tab${n}`,
+      p2 !== pat ? p2 : `${pat} › แท็บ "${t.name}"`);
+  }
   return page.url();
 }
 

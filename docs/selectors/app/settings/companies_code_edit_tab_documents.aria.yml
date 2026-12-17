@@ -1,0 +1,227 @@
+- banner:
+  - navigation:
+    - link:
+      - /url: https://app-stg.arincare.com
+      - img
+    - paragraph:
+      - link "Watcharin TestTest":
+        - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+      - listitem:
+        - link "ข้อมูลสินค้า":
+          - /url: https://app-stg.arincare.com/companies/products
+      - listitem:
+        - link "สมาชิกการค้า":
+          - /url: https://app-stg.arincare.com/companies/suppliers
+      - listitem:
+        - link "คลังสินค้า":
+          - /url: https://app-stg.arincare.com/companies/inventories
+      - listitem:
+        - link "การซื้อ/รับ":
+          - /url: https://app-stg.arincare.com/companies/goods-receipts/list
+      - listitem:
+        - link "การขาย":
+          - /url: https://app-stg.arincare.com/companies/list-bills
+      - listitem:
+        - link "รายงาน":
+          - /url: https://app-stg.arincare.com/companies/reports
+      - listitem:
+        - link "MedEx":
+          - /url: https://app-stg.arincare.com/companies/marketplace
+      - listitem:
+        - link "ตั้งค่าบริษัท":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL/edit
+        - list:
+          - listitem:
+            - link "ทั่วไป":
+              - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL/edit
+          - listitem:
+            - link "จัดการสาขา":
+              - /url: https://app-stg.arincare.com/companies/branches
+          - listitem:
+            - link "จัดการพนักงาน":
+              - /url: https://app-stg.arincare.com/companies/employees
+          - listitem:
+            - link "สมุดบัญชีธนาคาร":
+              - /url: https://app-stg.arincare.com/companies/bank-accounts
+          - listitem:
+            - link "ข้อความท้ายใบเสร็จ":
+              - /url: https://app-stg.arincare.com/companies/sale-receipt-setup
+          - listitem:
+            - link "เครื่องพิมพ์ใบเสร็จ":
+              - /url: https://app-stg.arincare.com/companies/pos-printer
+          - listitem:
+            - link "การเชื่อมต่อภายนอก":
+              - /url: https://app-stg.arincare.com/companies/integrations
+          - listitem:
+            - link "แพ็คเกจเสริม":
+              - /url: https://app-stg.arincare.com/companies/packages
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://pos-stg.arincare.com/
+      - listitem: Watcharin
+- article:
+  - list:
+    - listitem:
+      - link "หน้าหลัก":
+        - /url: /
+    - listitem:
+      - text: /
+      - link "รายการบริษัท":
+        - /url: /companies
+    - listitem:
+      - text: /
+      - link "แก้ไขข้อมูลบริษัท":
+        - /url: /companies/1469/edit
+    - listitem: / เอกสารยืนยัน
+  - list:
+    - listitem:
+      - link "ข้อมูลทั่วไป":
+        - /url: "#general"
+    - listitem:
+      - link "การขาย":
+        - /url: "#selling"
+    - listitem:
+      - link "ใบกำกับภาษี":
+        - /url: "#tax_invoice"
+    - listitem:
+      - link "เอกสารยืนยัน":
+        - /url: "#documents"
+    - listitem:
+      - link "Dashboard Widgets":
+        - /url: "#dashboard_widgets"
+    - listitem:
+      - link "ฉลากยา":
+        - /url: "#drug_label"
+  - heading "เอกสารยืนยัน" [level=4]
+  - table:
+    - rowgroup:
+      - row "อับโหลดเมื่อ ประเภทเอกสาร วันออกเอกสาร วันหมดอายุ ได้รับการยืนยัน สามารถใช้งานได้ Action":
+        - columnheader "อับโหลดเมื่อ"
+        - columnheader "ประเภทเอกสาร"
+        - columnheader "วันออกเอกสาร"
+        - columnheader "วันหมดอายุ"
+        - columnheader "ได้รับการยืนยัน"
+        - columnheader "สามารถใช้งานได้"
+        - columnheader "Action"
+    - rowgroup:
+      - row "2026-08-19 14:09:33 สำเนาบัตรประชาชน ไม่ระบุ ไม่ระบุ ยังไม่มีการยืนยัน ไม่พร้อมใช้ ดูไฟล์เอกสาร แก้ไข ลบ":
+        - cell "2026-08-19 14:09:33"
+        - cell "สำเนาบัตรประชาชน"
+        - cell "ไม่ระบุ"
+        - cell "ไม่ระบุ"
+        - cell "ยังไม่มีการยืนยัน":
+          - button "ยังไม่มีการยืนยัน"
+        - cell "ไม่พร้อมใช้"
+        - cell "ดูไฟล์เอกสาร แก้ไข ลบ":
+          - link "ดูไฟล์เอกสาร":
+            - /url: https://arincare-2024.s3.ap-southeast-1.amazonaws.com/upload/3cd3213a-f076-4133-bd14-d9e686374daf/traceability_remaining_cells.xlsx?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIATZIEC4CWE3ZRWGEW%2F20261217%2Fap-southeast-1%2Fs3%2Faws4_request&X-Amz-Date=20261217T065557Z&X-Amz-SignedHeaders=host&X-Amz-Expires=600&X-Amz-Signature=9a5a0b69cfa14059d61910c27db29a5f2e272a5551f82d44886aff7dda0a78ea
+            - button "ดูไฟล์เอกสาร"
+          - button "แก้ไข"
+          - button "ลบ"
+      - row "2025-07-04 09:26:10 ใบอนุญาตผู้ประกอบวิชาชีพเภสัชกรรม 2025-07-01 2027-01-09 ยังไม่มีการยืนยัน ไม่พร้อมใช้ ดูไฟล์เอกสาร แก้ไข ลบ":
+        - cell "2025-07-04 09:26:10"
+        - cell "ใบอนุญาตผู้ประกอบวิชาชีพเภสัชกรรม"
+        - cell "2025-07-01"
+        - cell "2027-01-09"
+        - cell "ยังไม่มีการยืนยัน":
+          - button "ยังไม่มีการยืนยัน"
+        - cell "ไม่พร้อมใช้"
+        - cell "ดูไฟล์เอกสาร แก้ไข ลบ":
+          - link "ดูไฟล์เอกสาร":
+            - /url: https://arincare-2024.s3.ap-southeast-1.amazonaws.com/upload/b08e04ff-7d94-488e-aecc-a3e18b87bb7e/istockphoto-1216457802-612x612.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIATZIEC4CWE3ZRWGEW%2F20261217%2Fap-southeast-1%2Fs3%2Faws4_request&X-Amz-Date=20261217T065557Z&X-Amz-SignedHeaders=host&X-Amz-Expires=600&X-Amz-Signature=3832290411828e74f8fe236eff4a07ba3283f358cfdd0029977ad16f2e27bb1b
+            - button "ดูไฟล์เอกสาร"
+          - button "แก้ไข"
+          - button "ลบ"
+      - row "2025-07-04 09:25:37 สมุดบัญชี 2025-07-01 2026-01-10 ยังไม่มีการยืนยัน ไม่พร้อมใช้ ดูไฟล์เอกสาร แก้ไข ลบ":
+        - cell "2025-07-04 09:25:37"
+        - cell "สมุดบัญชี"
+        - cell "2025-07-01"
+        - cell "2026-01-10"
+        - cell "ยังไม่มีการยืนยัน":
+          - button "ยังไม่มีการยืนยัน"
+        - cell "ไม่พร้อมใช้"
+        - cell "ดูไฟล์เอกสาร แก้ไข ลบ":
+          - link "ดูไฟล์เอกสาร":
+            - /url: https://arincare-2024.s3.ap-southeast-1.amazonaws.com/upload/7728cf03-6e6b-42b3-9f68-ee08b0929dd6/%E0%B8%A5%E0%B8%B8%E0%B8%87%E0%B8%95%E0%B8%B9%E0%B9%88_%E0%B9%81%E0%B8%AE%E0%B8%A1%E0%B8%A1%E0%B8%B2%E0%B9%82%E0%B8%A5%E0%B9%88_1200x800-728x485.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIATZIEC4CWE3ZRWGEW%2F20261217%2Fap-southeast-1%2Fs3%2Faws4_request&X-Amz-Date=20261217T065557Z&X-Amz-SignedHeaders=host&X-Amz-Expires=600&X-Amz-Signature=2da02bf09822fbfcb7815184a6dad52f411e3391e1e2df245be8be18712e29b9
+            - button "ดูไฟล์เอกสาร"
+          - button "แก้ไข"
+          - button "ลบ"
+      - row "2024-07-08 14:55:35 ใบอนุญาตขายยาแผนปัจจุบัน (ขย ๕) 2024-07-08 2039-12-17 ยืนยันแล้ว พร้อมใช้งาน ดูไฟล์เอกสาร แก้ไข ลบ":
+        - cell "2024-07-08 14:55:35"
+        - cell "ใบอนุญาตขายยาแผนปัจจุบัน (ขย ๕)"
+        - cell "2024-07-08"
+        - cell "2039-12-17"
+        - cell "ยืนยันแล้ว":
+          - button "ยืนยันแล้ว"
+        - cell "พร้อมใช้งาน"
+        - cell "ดูไฟล์เอกสาร แก้ไข ลบ":
+          - link "ดูไฟล์เอกสาร":
+            - /url: https://arincare-2024.s3.ap-southeast-1.amazonaws.com/upload/fe6a36ee-810c-4638-9e23-f1e5f791247c/Screenshot%202024-07-03%20160837.png?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIATZIEC4CWE3ZRWGEW%2F20261217%2Fap-southeast-1%2Fs3%2Faws4_request&X-Amz-Date=20261217T065557Z&X-Amz-SignedHeaders=host&X-Amz-Expires=600&X-Amz-Signature=1e035b11481148441bb2b8375b9b497ca6b7b019357419a23c4a6fc8a7235715
+            - button "ดูไฟล์เอกสาร"
+          - button "แก้ไข"
+          - button "ลบ"
+      - row "2024-07-08 14:54:26 สำเนาทะเบียนบ้าน 2024-07-01 2039-12-17 ยืนยันแล้ว พร้อมใช้งาน ดูไฟล์เอกสาร แก้ไข ลบ":
+        - cell "2024-07-08 14:54:26"
+        - cell "สำเนาทะเบียนบ้าน"
+        - cell "2024-07-01"
+        - cell "2039-12-17"
+        - cell "ยืนยันแล้ว":
+          - button "ยืนยันแล้ว"
+        - cell "พร้อมใช้งาน"
+        - cell "ดูไฟล์เอกสาร แก้ไข ลบ":
+          - link "ดูไฟล์เอกสาร":
+            - /url: https://arincare-2024.s3.ap-southeast-1.amazonaws.com/upload/90cfbe7b-60f4-45e6-bfe6-f55bcfaab078/Screenshot%202024-07-04%20103543.png?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIATZIEC4CWE3ZRWGEW%2F20261217%2Fap-southeast-1%2Fs3%2Faws4_request&X-Amz-Date=20261217T065557Z&X-Amz-SignedHeaders=host&X-Amz-Expires=600&X-Amz-Signature=7086ab8dad889da573fd885f5248b2ac417aa27d873eeabadec2bc2ec7a696a7
+            - button "ดูไฟล์เอกสาร"
+          - button "แก้ไข"
+          - button "ลบ"
+      - row "2024-07-08 14:54:04 ใบทะเบียนพาณิชย์ 2024-07-08 2039-12-17 ยืนยันแล้ว พร้อมใช้งาน ดูไฟล์เอกสาร แก้ไข ลบ":
+        - cell "2024-07-08 14:54:04"
+        - cell "ใบทะเบียนพาณิชย์"
+        - cell "2024-07-08"
+        - cell "2039-12-17"
+        - cell "ยืนยันแล้ว":
+          - button "ยืนยันแล้ว"
+        - cell "พร้อมใช้งาน"
+        - cell "ดูไฟล์เอกสาร แก้ไข ลบ":
+          - link "ดูไฟล์เอกสาร":
+            - /url: https://arincare-2024.s3.ap-southeast-1.amazonaws.com/upload/86822520-2d67-4dfb-b211-5765639805d8/Screenshot%202024-07-03%20184533.png?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIATZIEC4CWE3ZRWGEW%2F20261217%2Fap-southeast-1%2Fs3%2Faws4_request&X-Amz-Date=20261217T065557Z&X-Amz-SignedHeaders=host&X-Amz-Expires=600&X-Amz-Signature=4d8c0c077d8e6b6aeeb98fd30193e5a5afe216a82d00bf8977aa48635222a4bd
+            - button "ดูไฟล์เอกสาร"
+          - button "แก้ไข"
+          - button "ลบ"
+      - row "2024-07-08 14:52:32 สำเนาบัตรประชาชน 2024-07-08 2024-07-13 ยืนยันแล้ว ไม่พร้อมใช้ ดูไฟล์เอกสาร แก้ไข ลบ":
+        - cell "2024-07-08 14:52:32"
+        - cell "สำเนาบัตรประชาชน"
+        - cell "2024-07-08"
+        - cell "2024-07-13"
+        - cell "ยืนยันแล้ว":
+          - button "ยืนยันแล้ว"
+        - cell "ไม่พร้อมใช้"
+        - cell "ดูไฟล์เอกสาร แก้ไข ลบ":
+          - link "ดูไฟล์เอกสาร":
+            - /url: https://arincare-2024.s3.ap-southeast-1.amazonaws.com/upload/ea815879-8ed8-4dae-bf80-53624db9ac4f/Screenshot%202024-07-03%20183954.png?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIATZIEC4CWE3ZRWGEW%2F20261217%2Fap-southeast-1%2Fs3%2Faws4_request&X-Amz-Date=20261217T065557Z&X-Amz-SignedHeaders=host&X-Amz-Expires=600&X-Amz-Signature=e173611e0ab9092116adf0a165ab86c3ac09ce3c560b10fbec814ee24f1a3380
+            - button "ดูไฟล์เอกสาร"
+          - button "แก้ไข"
+          - button "ลบ"
+  - button "เพิ่มเอกสาร"
+  - heading "โลโก้ร้านบนฉลากยา" [level=4]
+  - paragraph: พิมพ์ขนาด 9×9 มม. ทางซ้ายของชื่อร้านบนฉลากยา (เครื่องพิมพ์ฉลากพิมพ์เป็นขาวดำ) ไฟล์ PNG หรือ JPG ขนาดอย่างน้อย 300×300 pixels ไม่เกิน 2 MB · แนะนำพื้นหลังโปร่งใสหรือสีขาว
+  - img "โลโก้ร้านบนฉลากยา"
+  - text: เปลี่ยนโลโก้
+  - button "ลบโลโก้"
+  - separator
+  - heading "วันหมดอายุบนฉลากยา" [level=4]
+  - checkbox "ไม่พิมพ์วันหมดอายุบนฉลากยา"
+  - text: ไม่พิมพ์วันหมดอายุบนฉลากยา
+  - paragraph: ค่าเริ่มต้นคือพิมพ์ · ถ้าพิมพ์ พนักงานยังแก้วันหมดอายุก่อนพิมพ์ใน POS ได้เหมือนเดิม
+  - button "บันทึก" [disabled]
+- contentinfo:
+  - text:  คิดเห็นอย่างไรบ้างเกี่ยวกับบริการของเรา © Copyright 2026
+  - link "Terms & Condition":
+    - /url: https://arincare.com/terms.html
+  - text: "| Arincare. All Right Reserved. BETA 1.0.0"
+- text: "// // // // // // Messages Timeline Exceptions Views9 Route Queries20 Mails Auth Gate Session Request  54.47ms  2MB  GET companies/{companies}/edit  web: WatcharinTest"

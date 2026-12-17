@@ -1,0 +1,300 @@
+- banner:
+  - navigation:
+    - link:
+      - /url: https://app-stg.arincare.com
+      - img
+    - paragraph:
+      - link "Watcharin TestTest":
+        - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+      - listitem:
+        - link "ข้อมูลสินค้า":
+          - /url: https://app-stg.arincare.com/companies/products
+      - listitem:
+        - link "สมาชิกการค้า":
+          - /url: https://app-stg.arincare.com/companies/suppliers
+      - listitem:
+        - link "คลังสินค้า":
+          - /url: https://app-stg.arincare.com/companies/inventories
+      - listitem:
+        - link "การซื้อ/รับ":
+          - /url: https://app-stg.arincare.com/companies/goods-receipts/list
+      - listitem:
+        - link "การขาย":
+          - /url: https://app-stg.arincare.com/companies/list-bills
+      - listitem:
+        - link "รายงาน":
+          - /url: https://app-stg.arincare.com/companies/reports
+      - listitem:
+        - link "MedEx":
+          - /url: https://app-stg.arincare.com/companies/marketplace
+      - listitem:
+        - link "ตั้งค่าบริษัท":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL/edit
+        - list:
+          - listitem:
+            - link "ทั่วไป":
+              - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL/edit
+          - listitem:
+            - link "จัดการสาขา":
+              - /url: https://app-stg.arincare.com/companies/branches
+          - listitem:
+            - link "จัดการพนักงาน":
+              - /url: https://app-stg.arincare.com/companies/employees
+          - listitem:
+            - link "สมุดบัญชีธนาคาร":
+              - /url: https://app-stg.arincare.com/companies/bank-accounts
+          - listitem:
+            - link "ข้อความท้ายใบเสร็จ":
+              - /url: https://app-stg.arincare.com/companies/sale-receipt-setup
+          - listitem:
+            - link "เครื่องพิมพ์ใบเสร็จ":
+              - /url: https://app-stg.arincare.com/companies/pos-printer
+          - listitem:
+            - link "การเชื่อมต่อภายนอก":
+              - /url: https://app-stg.arincare.com/companies/integrations
+          - listitem:
+            - link "แพ็คเกจเสริม":
+              - /url: https://app-stg.arincare.com/companies/packages
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://pos-stg.arincare.com/
+      - listitem: Watcharin
+- article:
+  - list:
+    - listitem:
+      - link "หน้าหลัก":
+        - /url: /
+    - listitem:
+      - text: /
+      - link "รายการบริษัท":
+        - /url: /companies
+    - listitem:
+      - text: /
+      - link "แก้ไขข้อมูลบริษัท":
+        - /url: /companies/1469/edit
+    - listitem: / ข้อมูลทั่วไป
+  - list:
+    - listitem:
+      - link "ข้อมูลทั่วไป":
+        - /url: "#general"
+    - listitem:
+      - link "การขาย":
+        - /url: "#selling"
+    - listitem:
+      - link "ใบกำกับภาษี":
+        - /url: "#tax_invoice"
+    - listitem:
+      - link "เอกสารยืนยัน":
+        - /url: "#documents"
+    - listitem:
+      - link "Dashboard Widgets":
+        - /url: "#dashboard_widgets"
+    - listitem:
+      - link "ฉลากยา":
+        - /url: "#drug_label"
+  - heading "ข้อมูลทั่วไป" [level=4]
+  - heading "ข้อมูลพื้นฐานบริษัท" [level=4]
+  - text: รูปประจำตัว
+  - button "เปลี่ยนรูปภาพ"
+  - text: ชื่อบริษัท *
+  - textbox "ชื่อบริษัท *":
+    - /placeholder: ชื่อบริษัท
+    - text: Watcharin TestTest
+  - text: เลขประจำตัวผู้เสียภาษี
+  - textbox "เลขประจำตัวผู้เสียภาษี": "0999990000010"
+  - text: แก้ไขได้ที่แท็บ "ใบกำกับภาษี" หมายเลขโทรศัพท์
+  - textbox "หมายเลขโทรศัพท์": "0926193838"
+  - text: หมายเลขอ้างอิง *
+  - textbox "หมายเลขอ้างอิง *":
+    - /placeholder: หมายเลขอ้างอิง
+    - text: COM00003
+  - text: เลขที่ใบอนุญาตขายยาหรือประกอบโรคศิลป์
+  - textbox "เลขที่ใบอนุญาตขายยาหรือประกอบโรคศิลป์": ee xxxxo / oowwwwwwwwww
+  - heading "ที่ตั้งบริษัท" [level=4]
+  - text: "* ชื่อสถานที่:"
+  - textbox "ชื่อสถานที่:":
+    - /placeholder: ชื่อสถานที่
+    - text: arincare
+  - text: "* ที่อยู่ 1: ใส่ตัวอักษรได้ตามที่กำหนด (50/50)"
+  - textbox "ที่อยู่ 1:":
+    - /placeholder: ที่อยู่ 1
+    - text: Established in 1992, the facility has a planetariu
+  - text: "ที่อยู่ 2: ใส่ตัวอักษรได้ตามที่กำหนด (25/25)"
+  - textbox "ที่อยู่ 2:":
+    - /placeholder: ที่อยู่ 2
+    - text: Established in 1992, the
+  - text: "* จังหวัด:"
+  - combobox "จังหวัด:":
+    - option "-- เลือกจังหวัด --"
+    - option "กรุงเทพมหานคร" [selected]
+    - option "สมุทรปราการ"
+    - option "นนทบุรี"
+    - option "ปทุมธานี"
+    - option "พระนครศรีอยุธยา"
+    - option "อ่างทอง"
+    - option "ลพบุรี"
+    - option "สิงห์บุรี"
+    - option "ชัยนาท"
+    - option "สระบุรี"
+    - option "ชลบุรี"
+    - option "ระยอง"
+    - option "จันทบุรี"
+    - option "ตราด"
+    - option "ฉะเชิงเทรา"
+    - option "ปราจีนบุรี"
+    - option "นครนายก"
+    - option "สระแก้ว"
+    - option "นครราชสีมา"
+    - option "บุรีรัมย์"
+    - option "สุรินทร์"
+    - option "ศรีสะเกษ"
+    - option "อุบลราชธานี"
+    - option "ยโสธร"
+    - option "ชัยภูมิ"
+    - option "อำนาจเจริญ"
+    - option "หนองบัวลำภู"
+    - option "ขอนแก่น"
+    - option "อุดรธานี"
+    - option "เลย"
+    - option "หนองคาย"
+    - option "มหาสารคาม"
+    - option "ร้อยเอ็ด"
+    - option "กาฬสินธุ์"
+    - option "สกลนคร"
+    - option "นครพนม"
+    - option "มุกดาหาร"
+    - option "เชียงใหม่"
+    - option "ลำพูน"
+    - option "ลำปาง"
+    - option "อุตรดิตถ์"
+    - option "แพร่"
+    - option "น่าน"
+    - option "พะเยา"
+    - option "เชียงราย"
+    - option "แม่ฮ่องสอน"
+    - option "นครสวรรค์"
+    - option "อุทัยธานี"
+    - option "กำแพงเพชร"
+    - option "ตาก"
+    - option "สุโขทัย"
+    - option "พิษณุโลก"
+    - option "พิจิตร"
+    - option "เพชรบูรณ์"
+    - option "ราชบุรี"
+    - option "กาญจนบุรี"
+    - option "สุพรรณบุรี"
+    - option "นครปฐม"
+    - option "สมุทรสาคร"
+    - option "สมุทรสงคราม"
+    - option "เพชรบุรี"
+    - option "ประจวบคีรีขันธ์"
+    - option "นครศรีธรรมราช"
+    - option "กระบี่"
+    - option "พังงา"
+    - option "ภูเก็ต"
+    - option "สุราษฎร์ธานี"
+    - option "ระนอง"
+    - option "ชุมพร"
+    - option "สงขลา"
+    - option "สตูล"
+    - option "ตรัง"
+    - option "พัทลุง"
+    - option "ปัตตานี"
+    - option "ยะลา"
+    - option "นราธิวาส"
+    - option "บึงกาฬ"
+  - text: "* อำเภอ:"
+  - combobox "อำเภอ:":
+    - option "-- เลือกอำเภอ --"
+    - option "เขตพระนคร" [selected]
+    - option "เขตดุสิต"
+    - option "เขตหนองจอก"
+    - option "เขตบางรัก"
+    - option "เขตบางเขน"
+    - option "เขตบางกะปิ"
+    - option "เขตปทุมวัน"
+    - option "เขตป้อมปราบศัตรูพ่าย"
+    - option "เขตพระโขนง"
+    - option "เขตมีนบุรี"
+    - option "เขตลาดกระบัง"
+    - option "เขตยานนาวา"
+    - option "เขตสัมพันธวงศ์"
+    - option "เขตพญาไท"
+    - option "เขตธนบุรี"
+    - option "เขตบางกอกใหญ่"
+    - option "เขตห้วยขวาง"
+    - option "เขตคลองสาน"
+    - option "เขตตลิ่งชัน"
+    - option "เขตบางกอกน้อย"
+    - option "เขตบางขุนเทียน"
+    - option "เขตภาษีเจริญ"
+    - option "เขตหนองแขม"
+    - option "เขตราษฎร์บูรณะ"
+    - option "เขตบางพลัด"
+    - option "เขตดินแดง"
+    - option "เขตบึงกุ่ม"
+    - option "เขตสาทร"
+    - option "เขตบางซื่อ"
+    - option "เขตจตุจักร"
+    - option "เขตบางคอแหลม"
+    - option "เขตประเวศ"
+    - option "เขตคลองเตย"
+    - option "เขตสวนหลวง"
+    - option "เขตจอมทอง"
+    - option "เขตดอนเมือง"
+    - option "เขตราชเทวี"
+    - option "เขตลาดพร้าว"
+    - option "เขตวัฒนา"
+    - option "เขตบางแค"
+    - option "เขตหลักสี่"
+    - option "เขตสายไหม"
+    - option "เขตคันนายาว"
+    - option "เขตสะพานสูง"
+    - option "เขตวังทองหลาง"
+    - option "เขตคลองสามวา"
+    - option "เขตบางนา"
+    - option "เขตทวีวัฒนา"
+    - option "เขตทุ่งครุ"
+    - option "เขตบางบอน"
+    - option "*บ้านทะวาย"
+  - text: "* ตำบล:"
+  - combobox "ตำบล:":
+    - option "-- เลือกตำบล --"
+    - option "พระบรมมหาราชวัง" [selected]
+    - option "วังบูรพาภิรมย์"
+    - option "วัดราชบพิธ"
+    - option "สำราญราษฎร์"
+    - option "ศาลเจ้าพ่อเสือ"
+    - option "เสาชิงช้า"
+    - option "บวรนิเวศ"
+    - option "ตลาดยอด"
+    - option "ชนะสงคราม"
+    - option "บ้านพานถม"
+    - option "บางขุนพรหม"
+    - option "วัดสามพระยา"
+  - text: "* รหัสไปรษณีย์:"
+  - textbox "รหัสไปรษณีย์:": "10200"
+  - separator
+  - button "บันทึก"
+  - heading "โลโก้ร้านบนฉลากยา" [level=4]
+  - paragraph: พิมพ์ขนาด 9×9 มม. ทางซ้ายของชื่อร้านบนฉลากยา (เครื่องพิมพ์ฉลากพิมพ์เป็นขาวดำ) ไฟล์ PNG หรือ JPG ขนาดอย่างน้อย 300×300 pixels ไม่เกิน 2 MB · แนะนำพื้นหลังโปร่งใสหรือสีขาว
+  - img "โลโก้ร้านบนฉลากยา"
+  - text: เปลี่ยนโลโก้
+  - button "ลบโลโก้"
+  - separator
+  - heading "วันหมดอายุบนฉลากยา" [level=4]
+  - checkbox "ไม่พิมพ์วันหมดอายุบนฉลากยา"
+  - text: ไม่พิมพ์วันหมดอายุบนฉลากยา
+  - paragraph: ค่าเริ่มต้นคือพิมพ์ · ถ้าพิมพ์ พนักงานยังแก้วันหมดอายุก่อนพิมพ์ใน POS ได้เหมือนเดิม
+  - button "บันทึก" [disabled]
+- contentinfo:
+  - text:  คิดเห็นอย่างไรบ้างเกี่ยวกับบริการของเรา © Copyright 2026
+  - link "Terms & Condition":
+    - /url: https://arincare.com/terms.html
+  - text: "| Arincare. All Right Reserved. BETA 1.0.0"
+- text: "// // // // // // Messages Timeline Exceptions Views9 Route Queries20 Mails Auth Gate Session Request  54.47ms  2MB  GET companies/{companies}/edit  web: WatcharinTest"

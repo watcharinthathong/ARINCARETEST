@@ -1,7 +1,7 @@
 """แปะภาพหน้าจอผลเทส POS-CRM ลง Arincare_POSCRM_TestCases.xlsx
 
 - ชีต Test Cases: คอลัมน์ P = path ไฟล์, Q+ = ภาพย่อ (เฉพาะเคสที่รันแล้ว)
-- ชีต Open Issues: คอลัมน์ H = path ไฟล์, I+ = ภาพของ TC ที่เกี่ยวข้อง (สูงสุด 3)
+- ชีต Bugs: คอลัมน์ L = path ไฟล์, M+ = ภาพ (TC ที่ Fail ก่อน); Open Issues: H / I+ (สูงสุด 3)
 
 รูปอ่านจาก results/poscrm-batch*/ (ไม่อยู่ใน git) จับคู่จากชื่อไฟล์ <prefix>-<NNN>… → TC-<PREFIX>-<NNN>
 build-testcases.py สร้างไฟล์ใหม่ทุกครั้ง (รูปหาย) → รันสคริปต์นี้ต่อท้ายทุกครั้งที่ build
@@ -85,15 +85,22 @@ def main():
             if r[0].value in shots and r[10].value not in (None, 'Not Run')]
     embed(ws, rows, 16, 15, 'TC', titles=('ไฟล์ภาพหลักฐาน (results/)', 'ภาพหน้าจอ'))
 
-    oi = wb['Open Issues']
-    rows = []
-    for r in oi.iter_rows(min_row=2):
-        fs = []
-        for tc in re.findall(r'TC-[A-Z]+-\d{3}', str(r[4].value or '')):
-            fs += [p for p in shots.get(tc, []) if p not in fs]
-        if fs:
-            rows.append((r[0].row, [('res', p) for p in fs[:3]]))
-    embed(oi, rows, 8, 7, 'issue', titles=('ไฟล์ภาพหลักฐาน (results/)', 'ภาพหน้าจอ'))
+    # ชีต, คอลัมน์ TC (0-based), คอลัมน์ไฟล์ภาพ, คอลัมน์หัวต้นแบบ — Bugs: TC ที่ Fail ก่อน แล้ว TC ที่เกี่ยวข้อง
+    for name, tc_cols, file_col, hdr_col in (('Bugs', (7, 8), 12, 11), ('Open Issues', (4,), 8, 7)):
+        if name not in wb.sheetnames:
+            continue
+        ws = wb[name]
+        rows = []
+        for r in ws.iter_rows(min_row=2):
+            if not str(r[0].value or '').startswith(('BUG-', 'OI-')):
+                continue
+            fs = []
+            for c in tc_cols:
+                for tc in re.findall(r'TC-[A-Z]+-\d{3}', str(r[c].value or '')):
+                    fs += [p for p in shots.get(tc, []) if p not in fs]
+            if fs:
+                rows.append((r[0].row, [('res', p) for p in fs[:3]]))
+        embed(ws, rows, file_col, hdr_col, name, titles=('ไฟล์ภาพหลักฐาน (results/)', 'ภาพหน้าจอ'))
     wb.save(XLSX)
 
 

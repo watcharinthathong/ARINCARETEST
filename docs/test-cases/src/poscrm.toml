@@ -606,6 +606,9 @@ impact = "ลูกค้าต้องพิมพ์ใหม่"
 tcs = "TC-REG-005"
 action = "เปิด bug"
 
+steps = ["เปิดลิงก์บัตรสมาชิก LIFF ของร้านด้วยบัญชี LINE ที่ยังไม่เป็นสมาชิก", "คัดลอกข้อความ 081-234-5678 (มีขีด) แล้ววางในช่องเบอร์โทร"]
+expected = "ช่องได้ 0812345678 ครบ 10 หลัก (ลบขีดก่อนตัดความยาว)"
+actual = "ช่องได้ 08123456 — maxLength 10 ตัดข้อความก่อนลบขีด ลูกค้าต้องพิมพ์ใหม่"
 [[issue]]
 id = "BUG-B2"
 title = "[Medium] หน้าสร้างแคมเปญขึ้น \"ยังไม่ได้ตั้งค่า LIFF ของร้าน\" ทั้งที่ crm-admin ตั้ง LIFF ID แล้ว"
@@ -614,6 +617,9 @@ impact = "ลิงก์/QR แคมเปญใช้ไม่ได้"
 tcs = "TC-RDM-022"
 action = "เปิด bug"
 
+steps = ["crm-admin: ตั้ง LINE Login Channel ID + LIFF ID ให้ร้านแล้วบันทึก", "Login crm-cms ร้านเดียวกัน → ตั้งค่าบริษัท ▸ ตั้งค่าสะสมแต้ม → แลกพอยท์ → สร้างแคมเปญ", "ดูส่วน QR / ลิงก์แคมเปญ"]
+expected = "แสดงลิงก์ + QR ของแคมเปญ"
+actual = "18/12: ขึ้นข้อความ \"ยังไม่ได้ตั้งค่า LIFF ของร้าน\" — 23/12 หลังเปิดระบบร้าน 1469 หน้าแก้ไขแคมเปญแสดงลิงก์ได้ (RDM-022 Pass) ควรรีเทสก่อนส่ง Dev"
 [[issue]]
 id = "OI-19"
 title = "PDPA: ช่องทางถอนความยินยอม/ลบบัญชี/ขอสำเนาข้อมูล และแยกความยินยอมการตลาดออกจากบริการ"
@@ -776,6 +782,9 @@ impact = "ฟีเจอร์ยอมรับ PDPA consent / widget / log �
 tcs = "TC-UX-005"
 action = "เปิด bug"
 
+steps = ["เปิด crm-cms หน้าใดก็ได้ใน Chrome / Firefox / Safari", "เปิด DevTools → Console และ Network", "ดู request ไป crm-api /v3/me/accept-consent, /v3/companies/{code}/widgets, /v2/logs และ stgwiki /api/ads"]
+expected = "request สำเร็จ ไม่มี CORS error"
+actual = "ทุก request ข้างต้นถูก CORS บล็อกทุก browser — console error ทุกหน้า, ฟีเจอร์ยอมรับ PDPA consent / widget / log ไม่ทำงาน"
 [[issue]]
 id = "BUG-B17"
 title = "[Medium] ตาราง crm_member_otps เก็บ OTP เป็นตัวเลขตรง ๆ (ไม่ hash) พร้อมเบอร์เต็ม"
@@ -784,6 +793,9 @@ impact = "ผู้ที่อ่าน DB/Debugbar ได้ใช้ OTP ย�
 tcs = "TC-RPT-005"
 action = "เปิด bug"
 
+steps = ["เปิดลิงก์บัตรสมาชิก LIFF → กรอกเบอร์ → กดขอ OTP", "query ตาราง crm_member_otps แถวล่าสุดของเบอร์นั้น (DB staging read-only)"]
+expected = "เก็บ OTP แบบ hash และไม่เก็บเบอร์เต็มคู่กัน"
+actual = "คอลัมน์ OTP เป็นตัวเลขตรง ๆ พร้อมเบอร์เต็ม — คนที่อ่าน DB/Debugbar ได้ใช้ OTP ยืนยันแทนลูกค้าได้"
 [[issue]]
 id = "BUG-B18"
 title = "[High] LINE channel access token เก็บใน crm_point_settings แบบไม่เข้ารหัส (พบที่ร้าน 4 และ 1367)"
@@ -834,6 +846,9 @@ req = "req-fc-026"
 impact = "เงื่อนไขพัง/ถูกแก้ API แล้วบรอดแคสต์ไปทุกคนโดยไม่รู้ตัว"
 tcs = "TC-EXT-001"
 action = "แจ้ง Dev validate rules ฝั่ง server"
+steps = ["Login crm-cms → ตั้งค่าบริษัท ▸ ตั้งค่าสะสมแต้ม → Segments → สร้างกลุ่ม", "เปิด DevTools แล้วส่ง POST /companies/crm/segments/preview ด้วย rules ที่มี field ที่ไม่มีจริง (เช่น foo) หรือ operator ที่ไม่มีจริง", "ดูจำนวนสมาชิกที่ตอบกลับ"]
+expected = "HTTP 422 แจ้งว่า field / operator ไม่ถูกต้อง"
+actual = "HTTP 200 — เงื่อนไขที่ไม่รู้จักถูกเพิกเฉย ได้สมาชิกทั้งร้าน (ถ้าเอาไปบรอดแคสต์จะส่งถึงทุกคน)"
 [[issue]]
 id = "OI-34"
 title = "POS staging (pos-stg) ยังไม่ส่งยอดขายเข้า POS-CRM — ขาย SR261221-150324417 (350฿) ให้สมาชิก 1469 แล้วไม่มีแต้ม earn; panel ลูกค้าใน POS แสดงแต้ม/คูปองของ loyalty เดิม (452999 แต้ม, 2 คูปอง) ไม่ใช่ CRM (0)"

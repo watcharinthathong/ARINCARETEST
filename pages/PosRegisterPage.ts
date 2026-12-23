@@ -53,6 +53,11 @@ export class PosRegisterPage {
     // POS มี promotion modal โผล่สุ่มระหว่าง test — ตั้ง handler ให้ dismiss อัตโนมัติ
     this._dismissLocator = this.page.locator('button:has-text("ปิด")').first();
     await this._addPopupDismissHandler().catch(() => {});
+    // Popup Notification ที่แอดมินตั้ง (เช่น Arincare x MIMS) ปิดด้วย × เท่านั้น ไม่มีปุ่ม "ปิด"
+    const notifPopup = this.page.locator('.popup-notification-modal-custom').filter({ visible: true }).first();
+    await this.page.addLocatorHandler(notifPopup, async () => {
+      await notifPopup.locator('.close, .modal-header button').first().click({ timeout: 3_000 }).catch(() => {});
+    }).catch(() => {});
 
     // ── STEP 1: Web login ─────────────────────────────────────────────────────
     const emailInput = this.page.locator('input[name="email"]').first();

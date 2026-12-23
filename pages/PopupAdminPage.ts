@@ -15,6 +15,8 @@ export type PopupCreateInput = {
   scope?: 'global' | 'specific';
   /** ใช้เฉพาะตอน scope='specific' — พิมพ์คำค้นแล้วเลือกรายการแรกที่เจอ */
   scopeSearch?: string;
+  /** label ของสาขาใน dropdown "เลือกสาขา" — ไม่ระบุ = ทุกสาขา (All Branches) */
+  scopeBranch?: string;
   size?: 'SM' | 'MD' | 'LG' | 'XL' | '2XL';
   rawHtml: string;
   buttonText?: string;
@@ -175,10 +177,16 @@ export class PopupAdminPage {
         const search = this.page.getByPlaceholder('พิมพ์ชื่อร้าน หรือรหัสสาขา ARC... เพื่อค้นหา');
         await search.fill(input.scopeSearch);
         await this.page.waitForTimeout(1_500); // debounce ของ autocomplete
-        const firstResult = this.page.locator('.dropdown-menu, .autocomplete-results, [role="listbox"]').locator('li, a, div').first();
-        if (await firstResult.isVisible({ timeout: 5_000 }).catch(() => false)) {
-          await firstResult.click();
+        // เลือกรายการที่ตรงคำค้น (ไม่ใช่รายการแรกเฉย ๆ) แล้วต้องกด "เพิ่มเข้าขอบเขต" ด้วย
+        // ไม่งั้น scopes ที่ส่งไปจะเป็น [] = Global (ยืนยัน 2026-12-17)
+        await this.page.locator('.dropdown-menu li').filter({ hasText: input.scopeSearch }).first().click();
+        await this.page.waitForTimeout(800);
+        if (input.scopeBranch) {
+          const branchSelect = this.page.locator('select').filter({ has: this.page.locator('option', { hasText: 'ทุกสาขา (All Branches)' }) });
+          await branchSelect.selectOption({ label: input.scopeBranch });
         }
+        await this.page.getByRole('button', { name: 'เพิ่มเข้าขอบเขต' }).click();
+        await this.page.waitForTimeout(500);
       }
     }
     // scope='global' คือค่า default (radio ตัวแรก) ไม่ต้องทำอะไรเพิ่ม

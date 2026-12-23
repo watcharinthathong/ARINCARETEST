@@ -1,0 +1,202 @@
+- banner:
+  - navigation:
+    - link:
+      - /url: https://app-stg.arincare.com
+      - img
+    - paragraph:
+      - link "Watcharin TestTest":
+        - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+      - listitem:
+        - link "ข้อมูลสินค้า":
+          - /url: https://app-stg.arincare.com/companies/products
+      - listitem:
+        - link "สมาชิกการค้า":
+          - /url: https://app-stg.arincare.com/companies/suppliers
+        - list:
+          - listitem:
+            - link "จัดการเจ้าหนี้":
+              - /url: https://app-stg.arincare.com/companies/suppliers
+          - listitem:
+            - link "ข้อมูลลูกค้า":
+              - /url: https://app-stg.arincare.com/companies/customers
+          - listitem:
+            - link "SMS":
+              - /url: https://app-stg.arincare.com/companies/sms-bulks
+      - listitem:
+        - link "คลังสินค้า":
+          - /url: https://app-stg.arincare.com/companies/inventories
+      - listitem:
+        - link "การซื้อ/รับ":
+          - /url: https://app-stg.arincare.com/companies/goods-receipts/list
+      - listitem:
+        - link "การขาย":
+          - /url: https://app-stg.arincare.com/companies/list-bills
+      - listitem:
+        - link "รายงาน":
+          - /url: https://app-stg.arincare.com/companies/reports
+      - listitem:
+        - link "MedEx":
+          - /url: https://app-stg.arincare.com/companies/marketplace
+      - listitem:
+        - link "ตั้งค่าบริษัท":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL/edit
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://pos-stg.arincare.com/
+      - listitem: Watcharin
+- article:
+  - list:
+    - listitem:
+      - link "หน้าหลัก":
+        - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+    - listitem: / จัดการเจ้าหนี้
+  - heading "รายการเจ้าหนี้" [level=2]
+  - searchbox "ค้นหาเจ้าหนี้"
+  - button
+  - link:
+    - /url: https://app-stg.arincare.com/companies/suppliers
+  - link "+ เพิ่มเจ้าหนี้":
+    - /url: https://app-stg.arincare.com/companies/suppliers/create
+  - table:
+    - rowgroup:
+      - row "no. รหัสเจ้าหนี้ ชื่อเจ้าหนี้ ผู้ติดต่อ เบอร์มือถือ เบอร์ติดต่อ อีเมล์":
+        - columnheader "no."
+        - columnheader "รหัสเจ้าหนี้"
+        - columnheader "ชื่อเจ้าหนี้"
+        - columnheader "ผู้ติดต่อ"
+        - columnheader "เบอร์มือถือ"
+        - columnheader "เบอร์ติดต่อ"
+        - columnheader "อีเมล์"
+        - columnheader
+    - rowgroup:
+      - row "1 SUP00001 TR company TR 0926193838 0926193838 watcharin.arincare@gmail.com":
+        - cell "1"
+        - cell "SUP00001"
+        - cell "TR company"
+        - cell "TR"
+        - cell "0926193838"
+        - cell "0926193838"
+        - cell "watcharin.arincare@gmail.com"
+        - cell:
+          - link:
+            - /url: https://app-stg.arincare.com/companies/suppliers/14138/edit
+          - button
+      - row "2 SUP00003 Watcharin TestTest - สำนักงานใหญ่ - 0999545236 0926190838 -":
+        - cell "2"
+        - cell "SUP00003"
+        - cell "Watcharin TestTest - สำนักงานใหญ่"
+        - cell "-"
+        - cell "0999545236"
+        - cell "0926190838"
+        - cell "-"
+        - cell:
+          - link:
+            - /url: https://app-stg.arincare.com/companies/suppliers/14557/edit
+          - button
+      - row "3 SUP00004 Watcharin TestTest - Vteg company - - 0926190838 -":
+        - cell "3"
+        - cell "SUP00004"
+        - cell "Watcharin TestTest - Vteg company"
+        - cell "-"
+        - cell "-"
+        - cell "0926190838"
+        - cell "-"
+        - cell:
+          - link:
+            - /url: https://app-stg.arincare.com/companies/suppliers/14562/edit
+          - button
+      - row "4 SUP00006 POOPP Watcharin Thathong watcharin.arincare@gmail.com":
+        - cell "4"
+        - cell "SUP00006"
+        - cell "POOPP"
+        - cell "Watcharin Thathong"
+        - cell
+        - cell
+        - cell "watcharin.arincare@gmail.com"
+        - cell:
+          - link:
+            - /url: https://app-stg.arincare.com/companies/suppliers/14575/edit
+          - button
+      - row "5 SUP00007 YUUUH teera arincare watcharin.arincare@gmail.com":
+        - cell "5"
+        - cell "SUP00007"
+        - cell "YUUUH"
+        - cell "teera arincare"
+        - cell
+        - cell
+        - cell "watcharin.arincare@gmail.com"
+        - cell:
+          - link:
+            - /url: https://app-stg.arincare.com/companies/suppliers/14576/edit
+          - button
+      - row "6 SUP00008 บริษัท ดีเคเอสเอช (ประเทศไทย) จำกัด -":
+        - cell "6"
+        - cell "SUP00008"
+        - cell "บริษัท ดีเคเอสเอช (ประเทศไทย) จำกัด"
+        - cell "-"
+        - cell
+        - cell
+        - cell
+        - cell:
+          - link:
+            - /url: https://app-stg.arincare.com/companies/suppliers/14578/edit
+          - button
+      - row "7 SUP00009 พัฒนาเภสัช บริษัท พี ที เอ็น ฟาร์มาเซ็นเตอร์ จำกัด -":
+        - cell "7"
+        - cell "SUP00009"
+        - cell "พัฒนาเภสัช บริษัท พี ที เอ็น ฟาร์มาเซ็นเตอร์ จำกัด"
+        - cell "-"
+        - cell
+        - cell
+        - cell
+        - cell:
+          - link:
+            - /url: https://app-stg.arincare.com/companies/suppliers/14579/edit
+          - button
+      - row "8 SUP00010 บริษัท ซิลลิค ฟาร์มา จำกัด -":
+        - cell "8"
+        - cell "SUP00010"
+        - cell "บริษัท ซิลลิค ฟาร์มา จำกัด"
+        - cell "-"
+        - cell
+        - cell
+        - cell
+        - cell:
+          - link:
+            - /url: https://app-stg.arincare.com/companies/suppliers/14580/edit
+          - button
+      - row "9 SUP00011 บริษัท วุฒิ อินเตอร์ดรักส์ 2010 จำกัด WOOTHI INTERDRUGS 2010 CO., LTD. (สำนักงานใหญ่) -":
+        - cell "9"
+        - cell "SUP00011"
+        - cell "บริษัท วุฒิ อินเตอร์ดรักส์ 2010 จำกัด WOOTHI INTERDRUGS 2010 CO., LTD. (สำนักงานใหญ่)"
+        - cell "-"
+        - cell
+        - cell
+        - cell
+        - cell:
+          - link:
+            - /url: https://app-stg.arincare.com/companies/suppliers/14581/edit
+          - button
+      - row "10 SUP00012 บริษัท สมศักดิ์เภสัช กรุ๊ป จำกัด (สำนักงานใหญ่) -":
+        - cell "10"
+        - cell "SUP00012"
+        - cell "บริษัท สมศักดิ์เภสัช กรุ๊ป จำกัด (สำนักงานใหญ่)"
+        - cell "-"
+        - cell
+        - cell
+        - cell
+        - cell:
+          - link:
+            - /url: https://app-stg.arincare.com/companies/suppliers/14582/edit
+          - button
+- contentinfo:
+  - text:  คิดเห็นอย่างไรบ้างเกี่ยวกับบริการของเรา © Copyright 2026
+  - link "Terms & Condition":
+    - /url: https://arincare.com/terms.html
+  - text: "| Arincare. All Right Reserved. BETA 1.0.0"
+- text: "// // // // // // Messages Timeline Exceptions Views11 Route Queries17 Mails Auth Gate Session Request  49.86ms  2MB  GET companies/suppliers  web: WatcharinTest"

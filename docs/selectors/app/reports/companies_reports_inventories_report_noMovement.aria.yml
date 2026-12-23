@@ -1,0 +1,244 @@
+- banner:
+  - navigation:
+    - link:
+      - /url: https://app-stg.arincare.com
+      - img
+    - paragraph:
+      - link "Watcharin TestTest":
+        - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+      - listitem:
+        - link "ข้อมูลสินค้า":
+          - /url: https://app-stg.arincare.com/companies/products
+      - listitem:
+        - link "สมาชิกการค้า":
+          - /url: https://app-stg.arincare.com/companies/suppliers
+      - listitem:
+        - link "คลังสินค้า":
+          - /url: https://app-stg.arincare.com/companies/inventories
+      - listitem:
+        - link "การซื้อ/รับ":
+          - /url: https://app-stg.arincare.com/companies/goods-receipts/list
+      - listitem:
+        - link "การขาย":
+          - /url: https://app-stg.arincare.com/companies/list-bills
+      - listitem:
+        - link "รายงาน":
+          - /url: https://app-stg.arincare.com/companies/reports
+        - list:
+          - listitem:
+            - link "รายงานการขาย":
+              - /url: https://app-stg.arincare.com/companies/reports/sales
+          - listitem:
+            - link "รายงานคลังสินค้า":
+              - /url: https://app-stg.arincare.com/companies/reports/inventories
+          - listitem:
+            - link "รายงาน ขย.":
+              - /url: https://app-stg.arincare.com/companies/reports/generate-report
+      - listitem:
+        - link "MedEx":
+          - /url: https://app-stg.arincare.com/companies/marketplace
+      - listitem:
+        - link "ตั้งค่าบริษัท":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL/edit
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://pos-stg.arincare.com/
+      - listitem: Watcharin
+- article:
+  - heading "รายงานคลังสินค้า" [level=6]
+  - text: รายงาน
+  - combobox:
+    - option "รายงานจำนวนสินค้าที่ขายดี"
+    - option "รายงานสรุปสินค้าคงคลังทั้งหมด ณ ปัจจุบัน"
+    - option "รายงานสินค้าใกล้หมดอายุ"
+    - option "รายงานการปรับสต็อคสินค้า"
+    - option "รายงานความเคลื่อนไหวสินค้ารายตัว"
+    - option "รายงานสินค้าไม่เคลื่อนไหว" [selected]
+    - option "รายงานสรุปการส่งสินค้าคืนเจ้าหนี้ จำแนกตามเอกสาร"
+    - option "รายงานสรุปการส่งสินค้าคืนเจ้าหนี้ จำแนกตามรายการสินค้า"
+    - option "รายงานสรุปยอดเงินค้างรับ"
+    - option "รายงานสินค้าใกล้หมด"
+    - option "รายงานสรุปการรับสินค้า / ภาษีซื้อ"
+    - option "รายงานการรับสินค้ารายตัว"
+    - option "รายงานคลังสินค้าตามสาขา จำแนกตามสินค้า"
+    - option "รายงานการโอนย้ายสินค้าระหว่างสาขา"
+    - option "รายงานข้อมูลชั้นวางสินค้า"
+  - text: สาขา
+  - combobox:
+    - option "สำนักงานใหญ่" [selected]
+    - option "Vteg company"
+  - text: ระยะเวลา
+  - combobox:
+    - option "30 วัน" [selected]
+    - option "60 วัน"
+    - option "90 วัน"
+  - button " ดูรายงาน"
+  - heading "รายงานสินค้าไม่เคลื่อนไหว" [level=6]
+  - button "บันทึกเป็น Excel"
+  - button " พิมพ์รายงาน"
+  - heading "Watcharin TestTest สาขา สำนักงานใหญ่" [level=4]
+  - heading "รายงานสินค้าไม่เคลื่อนไหว" [level=4]
+  - table:
+    - rowgroup:
+      - row "จำนวนทั้งหมด 444 รายการ ข้อมูล ณ วันที่ 2026-12-17":
+        - cell "จำนวนทั้งหมด 444 รายการ"
+        - cell "ข้อมูล ณ วันที่ 2026-12-17"
+        - cell
+  - table:
+    - rowgroup:
+      - row "# หมายเลขอ้างอิง ชื่อสินค้า จำนวนคงเหลือ หน่วย ทุนล่าสุด วันที่รับเข้าล่าสุด วันที่ขายล่าสุด (วัน) วันผลิต วันหมดอายุ":
+        - columnheader "#"
+        - columnheader "หมายเลขอ้างอิง"
+        - columnheader "ชื่อสินค้า"
+        - columnheader "จำนวนคงเหลือ"
+        - columnheader "หน่วย"
+        - columnheader "ทุนล่าสุด"
+        - columnheader "วันที่รับเข้าล่าสุด"
+        - columnheader "วันที่ขายล่าสุด (วัน)"
+        - columnheader "วันผลิต"
+        - columnheader "วันหมดอายุ"
+    - rowgroup:
+      - row "1 PCO12320 Banner-6 4,998 ขวด 0.00 2024-07-26 2024-07-26 (874) 2024-07-26 2024-10-26":
+        - cell "1"
+        - cell "PCO12320"
+        - cell "Banner-6"
+        - cell "4,998"
+        - cell "ขวด"
+        - cell "0.00"
+        - cell "2024-07-26"
+        - cell "2024-07-26 (874)"
+        - cell "2024-07-26"
+        - cell "2024-10-26"
+      - row "2 PCO12317 Banner-3 4,994 ขวด 0.00 2024-07-26 2024-07-26 (874) 2024-07-26 2024-10-26":
+        - cell "2"
+        - cell "PCO12317"
+        - cell "Banner-3"
+        - cell "4,994"
+        - cell "ขวด"
+        - cell "0.00"
+        - cell "2024-07-26"
+        - cell "2024-07-26 (874)"
+        - cell "2024-07-26"
+        - cell "2024-10-26"
+      - row "3 PCO12319 Banner-5 4,997 ขวด 0.00 2024-07-26 2024-07-26 (874) 2024-07-26 2024-10-26":
+        - cell "3"
+        - cell "PCO12319"
+        - cell "Banner-5"
+        - cell "4,997"
+        - cell "ขวด"
+        - cell "0.00"
+        - cell "2024-07-26"
+        - cell "2024-07-26 (874)"
+        - cell "2024-07-26"
+        - cell "2024-10-26"
+      - row "4 PCO09420 YOKI POWDER 60G 495 BT 10.25 2025-01-17 2025-01-30 (686) 2025-01-16 2025-04-16":
+        - cell "4"
+        - cell "PCO09420"
+        - cell "YOKI POWDER 60G"
+        - cell "495"
+        - cell "BT"
+        - cell "10.25"
+        - cell "2025-01-17"
+        - cell "2025-01-30 (686)"
+        - cell "2025-01-16"
+        - cell "2025-04-16"
+      - row "5 PCO00050 3M NEXCARE MICROPORE 1นิ้ว x 5.5หลา 34 ม้วนส์ 10.00 2025-10-15 2025-02-26 (659) 2024-10-08 2025-09-30":
+        - cell "5"
+        - cell "PCO00050"
+        - cell "3M NEXCARE MICROPORE 1นิ้ว x 5.5หลา"
+        - cell "34"
+        - cell "ม้วนส์"
+        - cell "10.00"
+        - cell "2025-10-15"
+        - cell "2025-02-26 (659)"
+        - cell "2024-10-08"
+        - cell "2025-09-30"
+      - row "6 PCO01337 DETTOL SHOWER GEL RADIANCE โอรส 220G. 107 ขวด 0.00 2025-10-15 2025-02-27 (658) 2025-02-26 2025-09-30":
+        - cell "6"
+        - cell "PCO01337"
+        - cell "DETTOL SHOWER GEL RADIANCE โอรส 220G."
+        - cell "107"
+        - cell "ขวด"
+        - cell "0.00"
+        - cell "2025-10-15"
+        - cell "2025-02-27 (658)"
+        - cell "2025-02-26"
+        - cell "2025-09-30"
+      - row "7 PCO00460 BANNER+PLUS-ล.30'S. 2 ขวด 133.00 2025-04-17 2025-03-04 (653) 2025-04-16 2025-07-15":
+        - cell "7"
+        - cell "PCO00460"
+        - cell "BANNER+PLUS-ล.30'S."
+        - cell "2"
+        - cell "ขวด"
+        - cell "133.00"
+        - cell "2025-04-17"
+        - cell "2025-03-04 (653)"
+        - cell "2025-04-16"
+        - cell "2025-07-15"
+      - row "8 PCO08799 ARCOXIA 120 MG TABLETS 5'S 5,488 แผง 11.14 2024-09-30 2025-03-21 (636) 2024-09-29 2024-12-28":
+        - cell "8"
+        - cell "PCO08799"
+        - cell "ARCOXIA 120 MG TABLETS 5'S"
+        - cell "5,488"
+        - cell "แผง"
+        - cell "11.14"
+        - cell "2024-09-30"
+        - cell "2025-03-21 (636)"
+        - cell "2024-09-29"
+        - cell "2024-12-28"
+      - row "9 PCO00477 B-COX vitamin B 10'S 992 แผง 0.00 2025-03-06 2025-04-16 (610) 2025-03-06 2025-06-06":
+        - cell "9"
+        - cell "PCO00477"
+        - cell "B-COX vitamin B 10'S"
+        - cell "992"
+        - cell "แผง"
+        - cell "0.00"
+        - cell "2025-03-06"
+        - cell "2025-04-16 (610)"
+        - cell "2025-03-06"
+        - cell "2025-06-06"
+      - row "10 PCO00090 ACCELL WATCH BATTERY 4,977 ก้อน 0.00 2025-12-04 2025-04-16 (610) 2025-02-26 2025-09-30":
+        - cell "10"
+        - cell "PCO00090"
+        - cell "ACCELL WATCH BATTERY"
+        - cell "4,977"
+        - cell "ก้อน"
+        - cell "0.00"
+        - cell "2025-12-04"
+        - cell "2025-04-16 (610)"
+        - cell "2025-02-26"
+        - cell "2025-09-30"
+  - navigation "Page navigation":
+    - list:
+      - listitem:
+        - button "Previous"
+      - listitem:
+        - button "1"
+      - listitem:
+        - button "2"
+      - listitem:
+        - button "3"
+      - listitem:
+        - button "4"
+      - listitem:
+        - button "5"
+      - listitem:
+        - button "Next group"
+      - listitem:
+        - button "Next"
+  - text: จำนวนข้อมูลต่อหน้า
+  - combobox:
+    - option "10" [selected]
+    - option "25"
+    - option "100"
+- contentinfo:
+  - text:  คิดเห็นอย่างไรบ้างเกี่ยวกับบริการของเรา © Copyright 2026
+  - link "Terms & Condition":
+    - /url: https://arincare.com/terms.html
+  - text: "| Arincare. All Right Reserved. BETA 1.0.0"
+- text: "// // // // // // Messages Timeline Exceptions Views9 Route Queries20 Mails Auth Gate Session Request  117.46ms  2MB  GET companies/reports/inventories  web: WatcharinTest"

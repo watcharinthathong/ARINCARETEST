@@ -1,0 +1,10 @@
+- img "Arincare Telepharmacy"
+- heading "Telepharmacy CMS" [level=1]
+- paragraph: Pharmacist Control Center
+- heading "เลือกสาขาที่ทำงาน" [level=2]
+- paragraph: Watcharin TestTest · กรุณาเลือกสาขาที่คุณประจำการอยู่
+- button "สำนักงานใหญ่ BTCH00001"
+- button "Vteg company BTCH00002"
+- button "ย้อนกลับ"
+- button "ถัดไป"
+- contentinfo: © 2026 Telepharmacy. All Rights Reserved.

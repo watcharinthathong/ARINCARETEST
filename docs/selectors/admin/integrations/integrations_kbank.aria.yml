@@ -1,0 +1,375 @@
+- banner:
+  - navigation:
+    - img
+    - paragraph: ผู้ดูแลระบบ
+    - list:
+      - listitem:
+        - link "ผู้ใช้งาน":
+          - /url: https://admin-stg.arincare.com/users
+      - listitem:
+        - link "สินค้า":
+          - /url: https://admin-stg.arincare.com/products
+      - listitem:
+        - link "โรคประจำตัว":
+          - /url: https://admin-stg.arincare.com/diseases
+      - listitem:
+        - link "ข้อมูลจังหวัด":
+          - /url: https://admin-stg.arincare.com/address
+      - listitem:
+        - link "สิทธิ์การเข้าถึง":
+          - /url: https://admin-stg.arincare.com/roles
+      - listitem:
+        - link "รายงาน":
+          - /url: https://admin-stg.arincare.com/reports/sale-report
+      - listitem:
+        - link "Import":
+          - /url: https://admin-stg.arincare.com/data-import
+      - listitem:
+        - link "การเชื่อมต่อภายนอก":
+          - /url: https://admin-stg.arincare.com/integrations/kbank
+        - list:
+          - listitem:
+            - link "K PLUS SHOP":
+              - /url: https://admin-stg.arincare.com/integrations/kbank
+          - listitem:
+            - link "K PLUS SHOP (Bulk)":
+              - /url: https://admin-stg.arincare.com/integrations/kbank/bulk
+          - listitem:
+            - link "K PLUS Merchants":
+              - /url: https://admin-stg.arincare.com/integrations/kbank/merchants
+          - listitem:
+            - link "K PLUS QR Payments":
+              - /url: https://admin-stg.arincare.com/integrations/kbank/payments
+          - listitem:
+            - link "IMS Report":
+              - /url: https://admin-stg.arincare.com/integrations/iqvia
+          - listitem:
+            - link "IMS Setting Code":
+              - /url: https://admin-stg.arincare.com/integrations/iqvia-location-code
+          - listitem:
+            - link "IMS Select Company Manual Report":
+              - /url: https://admin-stg.arincare.com/integrations/iqvia-company-manual
+          - listitem:
+            - link "Service Delivery":
+              - /url: https://admin-stg.arincare.com/integrations/service-delivery
+          - listitem:
+            - link "รายได้เสริมกับ arincare":
+              - /url: https://admin-stg.arincare.com/integrations/supplemental-income-with-banner
+          - listitem:
+            - link "Payment Method":
+              - /url: https://admin-stg.arincare.com/integrations/payment-methods
+          - listitem:
+            - link "Line Notification Types":
+              - /url: https://admin-stg.arincare.com/integrations/line-notification-types
+      - listitem:
+        - link "Bank Settlement":
+          - /url: https://admin-stg.arincare.com/bank-settlement
+      - listitem:
+        - link "MaxMe":
+          - /url: https://admin-stg.arincare.com/maxme/max-card-point-report
+      - listitem:
+        - link "Arinshare":
+          - /url: https://admin-stg.arincare.com/arinshare
+      - listitem:
+        - link "Package":
+          - /url: https://admin-stg.arincare.com/package
+      - listitem:
+        - link "OCR GR":
+          - /url: https://admin-stg.arincare.com/ocr-gr
+      - listitem:
+        - link "Arinlink":
+          - /url: https://admin-stg.arincare.com/arinlink/order-management
+      - listitem:
+        - link "Export Medcare sales data":
+          - /url: https://admin-stg.arincare.com/export-excel
+      - listitem:
+        - link "Avision":
+          - /url: https://admin-stg.arincare.com/avision/post-orders
+    - list:
+      - listitem:
+        - link "Arincare":
+          - /url: "#"
+- article:
+  - list:
+    - listitem:
+      - link "หน้าหลัก":
+        - /url: https://admin-stg.arincare.com
+    - listitem:
+      - text: /
+      - link "การเชื่อมต่อภายนอก":
+        - /url: https://admin-stg.arincare.com/integrations/kbank
+    - listitem: / K PLUS SHOP
+  - heading "การลงทะเบียน K PLUS SHOP" [level=4]
+  - button "ลงทะเบียนบัญชีใหม่"
+  - table:
+    - rowgroup:
+      - row "Company (ID | Name) Type รหัสการลงทะเบียน รหัสร้าน ชื่อร้านค้า รหัส Merchant ประเภทบัญชี สถานะการลงทะเบียน วันที่ลงทะเบียน":
+        - columnheader "Company (ID | Name)"
+        - columnheader "Type"
+        - columnheader "รหัสการลงทะเบียน"
+        - columnheader "รหัสร้าน"
+        - columnheader "ชื่อร้านค้า"
+        - columnheader "รหัส Merchant"
+        - columnheader "ประเภทบัญชี"
+        - columnheader "สถานะการลงทะเบียน"
+        - columnheader "วันที่ลงทะเบียน"
+        - columnheader
+    - rowgroup:
+      - row "1469 | Watcharin TestTest MANUAL RGH5OLKRCRKA0U1 SH01469QW5 test | test - บุคคลธรรมดา AWAITING_APPROVAL (รอการอนุมัติจากอรินแคร์) 2025-04-24 10:18:57 แก้ไข":
+        - cell "1469 | Watcharin TestTest"
+        - cell "MANUAL"
+        - cell "RGH5OLKRCRKA0U1"
+        - cell "SH01469QW5"
+        - cell "test | test"
+        - cell "-"
+        - cell "บุคคลธรรมดา"
+        - cell "AWAITING_APPROVAL (รอการอนุมัติจากอรินแคร์)"
+        - cell "2025-04-24 10:18:57"
+        - cell "แก้ไข":
+          - button "แก้ไข"
+      - row "1 | บริษัทของฉัน MANUAL RGHEEYXJZNW6YAB SH000011WR 1 | 1 - บุคคลธรรมดา AWAITING_APPROVAL (รอการอนุมัติจากอรินแคร์) 2022-06-09 16:21:42 แก้ไข":
+        - cell "1 | บริษัทของฉัน"
+        - cell "MANUAL"
+        - cell "RGHEEYXJZNW6YAB"
+        - cell "SH000011WR"
+        - cell "1 | 1"
+        - cell "-"
+        - cell "บุคคลธรรมดา"
+        - cell "AWAITING_APPROVAL (รอการอนุมัติจากอรินแคร์)"
+        - cell "2022-06-09 16:21:42"
+        - cell "แก้ไข":
+          - button "แก้ไข"
+      - row "ระบบส่วนกลาง Arincare MANUAL RGHHLDQ0WHPOTCN ARINCARE03 1 | 1 - บุคคลธรรมดา AWAITING_APPROVAL (รอการอนุมัติจากอรินแคร์) 2022-06-08 15:46:28 แก้ไข":
+        - cell "ระบบส่วนกลาง Arincare":
+          - strong: ระบบส่วนกลาง Arincare
+        - cell "MANUAL"
+        - cell "RGHHLDQ0WHPOTCN"
+        - cell "ARINCARE03"
+        - cell "1 | 1"
+        - cell "-"
+        - cell "บุคคลธรรมดา"
+        - cell "AWAITING_APPROVAL (รอการอนุมัติจากอรินแคร์)"
+        - cell "2022-06-08 15:46:28"
+        - cell "แก้ไข":
+          - button "แก้ไข"
+      - row "ระบบส่วนกลาง Arincare MANUAL RGHN7H7ATLWCQDB ARINCARE02 1 | 1 - บุคคลธรรมดา AWAITING_APPROVAL (รอการอนุมัติจากอรินแคร์) 2022-06-08 15:26:43 แก้ไข":
+        - cell "ระบบส่วนกลาง Arincare":
+          - strong: ระบบส่วนกลาง Arincare
+        - cell "MANUAL"
+        - cell "RGHN7H7ATLWCQDB"
+        - cell "ARINCARE02"
+        - cell "1 | 1"
+        - cell "-"
+        - cell "บุคคลธรรมดา"
+        - cell "AWAITING_APPROVAL (รอการอนุมัติจากอรินแคร์)"
+        - cell "2022-06-08 15:26:43"
+        - cell "แก้ไข":
+          - button "แก้ไข"
+      - row "1304 | สิบสี่ฟ้าใส ฟามาซี MANUAL RGHOMOKYYDEGUTK SH01304DPQ สิบสี่ฟ้าใส | 14clearsky - บุคคลธรรมดา AWAITING_APPROVAL (รอการอนุมัติจากอรินแคร์) 2022-05-23 11:13:48 แก้ไข":
+        - cell "1304 | สิบสี่ฟ้าใส ฟามาซี"
+        - cell "MANUAL"
+        - cell "RGHOMOKYYDEGUTK"
+        - cell "SH01304DPQ"
+        - cell "สิบสี่ฟ้าใส | 14clearsky"
+        - cell "-"
+        - cell "บุคคลธรรมดา"
+        - cell "AWAITING_APPROVAL (รอการอนุมัติจากอรินแคร์)"
+        - cell "2022-05-23 11:13:48"
+        - cell "แก้ไข":
+          - button "แก้ไข"
+      - row "1304 | สิบสี่ฟ้าใส ฟามาซี MANUAL RGHBPBWSQFLJJBC SH01304OOO สิบสี่ฟ้าใส | 14clearsky - บุคคลธรรมดา AWAITING_APPROVAL (รอการอนุมัติจากอรินแคร์) 2022-05-23 11:11:54 แก้ไข":
+        - cell "1304 | สิบสี่ฟ้าใส ฟามาซี"
+        - cell "MANUAL"
+        - cell "RGHBPBWSQFLJJBC"
+        - cell "SH01304OOO"
+        - cell "สิบสี่ฟ้าใส | 14clearsky"
+        - cell "-"
+        - cell "บุคคลธรรมดา"
+        - cell "AWAITING_APPROVAL (รอการอนุมัติจากอรินแคร์)"
+        - cell "2022-05-23 11:11:54"
+        - cell "แก้ไข":
+          - button "แก้ไข"
+      - row "1005 | ศูนย์ยากะรน 2 MANUAL RGHM3BNSKU10NNB SH01005MFI ศูนย์ยากะรน2 | karon drug center 2 - บุคคลธรรมดา AWAITING_APPROVAL (รอการอนุมัติจากอรินแคร์) 2019-01-19 22:02:02 แก้ไข":
+        - cell "1005 | ศูนย์ยากะรน 2"
+        - cell "MANUAL"
+        - cell "RGHM3BNSKU10NNB"
+        - cell "SH01005MFI"
+        - cell "ศูนย์ยากะรน2 | karon drug center 2"
+        - cell "-"
+        - cell "บุคคลธรรมดา"
+        - cell "AWAITING_APPROVAL (รอการอนุมัติจากอรินแคร์)"
+        - cell "2019-01-19 22:02:02"
+        - cell "แก้ไข":
+          - button "แก้ไข"
+      - row "736 | ร้านยาดีดรักส์ MANUAL RGHMX6ZPUZY1TNB SH00736MRZ ร้านยาดีดรักส์ | D Drugs - บุคคลธรรมดา AWAITING_APPROVAL (รอการอนุมัติจากอรินแคร์) 2018-12-18 13:12:52 แก้ไข":
+        - cell "736 | ร้านยาดีดรักส์"
+        - cell "MANUAL"
+        - cell "RGHMX6ZPUZY1TNB"
+        - cell "SH00736MRZ"
+        - cell "ร้านยาดีดรักส์ | D Drugs"
+        - cell "-"
+        - cell "บุคคลธรรมดา"
+        - cell "AWAITING_APPROVAL (รอการอนุมัติจากอรินแคร์)"
+        - cell "2018-12-18 13:12:52"
+        - cell "แก้ไข":
+          - button "แก้ไข"
+      - row "808 | สถานียา MANUAL RGHBBXZXXN3HTHM SH00808BWB สถานียา | Pharmacy Station - บุคคลธรรมดา AWAITING_APPROVAL (รอการอนุมัติจากอรินแคร์) 2018-08-17 19:50:44 แก้ไข":
+        - cell "808 | สถานียา"
+        - cell "MANUAL"
+        - cell "RGHBBXZXXN3HTHM"
+        - cell "SH00808BWB"
+        - cell "สถานียา | Pharmacy Station"
+        - cell "-"
+        - cell "บุคคลธรรมดา"
+        - cell "AWAITING_APPROVAL (รอการอนุมัติจากอรินแคร์)"
+        - cell "2018-08-17 19:50:44"
+        - cell "แก้ไข":
+          - button "แก้ไข"
+      - row "821 | กันเองเภสัช MANUAL RGHBMR5JCR0AQ0F SH00821BOI กันเองเภสัช | Friendlydrugstore - บุคคลธรรมดา AWAITING_APPROVAL (รอการอนุมัติจากอรินแคร์) 2018-07-31 15:39:34 แก้ไข":
+        - cell "821 | กันเองเภสัช"
+        - cell "MANUAL"
+        - cell "RGHBMR5JCR0AQ0F"
+        - cell "SH00821BOI"
+        - cell "กันเองเภสัช | Friendlydrugstore"
+        - cell "-"
+        - cell "บุคคลธรรมดา"
+        - cell "AWAITING_APPROVAL (รอการอนุมัติจากอรินแคร์)"
+        - cell "2018-07-31 15:39:34"
+        - cell "แก้ไข":
+          - button "แก้ไข"
+      - row "607 | คลังเภสัช MANUAL RGHBVHDAD2O1BXL SH00607BZA คลังเภสัช | Klang Bhasaj - บุคคลธรรมดา AWAITING_APPROVAL (รอการอนุมัติจากอรินแคร์) 2018-07-23 21:03:35 แก้ไข":
+        - cell "607 | คลังเภสัช"
+        - cell "MANUAL"
+        - cell "RGHBVHDAD2O1BXL"
+        - cell "SH00607BZA"
+        - cell "คลังเภสัช | Klang Bhasaj"
+        - cell "-"
+        - cell "บุคคลธรรมดา"
+        - cell "AWAITING_APPROVAL (รอการอนุมัติจากอรินแคร์)"
+        - cell "2018-07-23 21:03:35"
+        - cell "แก้ไข":
+          - button "แก้ไข"
+      - row "1311 | บริษัทของนิค MANUAL RGHKGAHO2LLJLFK SH013114D4 นิก | Nick - บุคคลธรรมดา AWAITING_BANK_APPROVAL (รอการอนุมัติจากธนาคาร) 2022-06-08 15:51:55 แก้ไข":
+        - cell "1311 | บริษัทของนิค"
+        - cell "MANUAL"
+        - cell "RGHKGAHO2LLJLFK"
+        - cell "SH013114D4"
+        - cell "นิก | Nick"
+        - cell "-"
+        - cell "บุคคลธรรมดา"
+        - cell "AWAITING_BANK_APPROVAL (รอการอนุมัติจากธนาคาร)"
+        - cell "2022-06-08 15:51:55"
+        - cell "แก้ไข":
+          - button "แก้ไข"
+      - row "1067 | ร้านณลินเภสัช MANUAL RGHUM5TOHULCASV SH01067DPO ร้านณลินเภสัช | NALIN PHARMACY - บุคคลธรรมดา AWAITING_BANK_APPROVAL (รอการอนุมัติจากธนาคาร) 2019-07-17 10:41:49 แก้ไข":
+        - cell "1067 | ร้านณลินเภสัช"
+        - cell "MANUAL"
+        - cell "RGHUM5TOHULCASV"
+        - cell "SH01067DPO"
+        - cell "ร้านณลินเภสัช | NALIN PHARMACY"
+        - cell "-"
+        - cell "บุคคลธรรมดา"
+        - cell "AWAITING_BANK_APPROVAL (รอการอนุมัติจากธนาคาร)"
+        - cell "2019-07-17 10:41:49"
+        - cell "แก้ไข":
+          - button "แก้ไข"
+      - row "578 | FIT & PHARM MANUAL RGHMSVOCGAIC6Z8 SH00578MKW ร้านยาฟิตแอนด์ฟาร์ม | Fit and Pharm Pharmacy - บุคคลธรรมดา CANCELED (ยกเลิกแล้ว) 2018-08-27 12:07:18 แก้ไข":
+        - cell "578 | FIT & PHARM"
+        - cell "MANUAL"
+        - cell "RGHMSVOCGAIC6Z8"
+        - cell "SH00578MKW"
+        - cell "ร้านยาฟิตแอนด์ฟาร์ม | Fit and Pharm Pharmacy"
+        - cell "-"
+        - cell "บุคคลธรรมดา"
+        - cell "CANCELED (ยกเลิกแล้ว)"
+        - cell "2018-08-27 12:07:18"
+        - cell "แก้ไข":
+          - button "แก้ไข"
+      - row "518 | YA2YOU MANUAL RGHB0YSSXO5EY91 SH00518BKE ร้านยาทูยู | Ya2you - บุคคลธรรมดา AWAITING_BANK_APPROVAL (รอการอนุมัติจากธนาคาร) 2018-07-23 09:37:53 แก้ไข":
+        - cell "518 | YA2YOU"
+        - cell "MANUAL"
+        - cell "RGHB0YSSXO5EY91"
+        - cell "SH00518BKE"
+        - cell "ร้านยาทูยู | Ya2you"
+        - cell "-"
+        - cell "บุคคลธรรมดา"
+        - cell "AWAITING_BANK_APPROVAL (รอการอนุมัติจากธนาคาร)"
+        - cell "2018-07-23 09:37:53"
+        - cell "แก้ไข":
+          - button "แก้ไข"
+      - row "226 | ยาสอง (เพิ่มสิน) MANUAL RGHB8POG5DU0R53 SH00226BYO ยาสอง (เพิ่มสิน) | Ya-song (Poemsin Road) - บุคคลธรรมดา CANCELED (ยกเลิกแล้ว) 2018-07-16 16:49:09 แก้ไข":
+        - cell "226 | ยาสอง (เพิ่มสิน)"
+        - cell "MANUAL"
+        - cell "RGHB8POG5DU0R53"
+        - cell "SH00226BYO"
+        - cell "ยาสอง (เพิ่มสิน) | Ya-song (Poemsin Road)"
+        - cell "-"
+        - cell "บุคคลธรรมดา"
+        - cell "CANCELED (ยกเลิกแล้ว)"
+        - cell "2018-07-16 16:49:09"
+        - cell "แก้ไข":
+          - button "แก้ไข"
+      - row "1055 | 911 DRUG STORE MANUAL RGHD66B7YNZLSYD SH01055R2N 911 ดรัก สโตว์ | 911 Drug Store KB000001557166 บุคคลธรรมดา COMPLETED (เสร็จสิ้น) 2019-06-14 11:01:31 แก้ไข":
+        - cell "1055 | 911 DRUG STORE"
+        - cell "MANUAL"
+        - cell "RGHD66B7YNZLSYD"
+        - cell "SH01055R2N"
+        - cell "911 ดรัก สโตว์ | 911 Drug Store"
+        - cell "KB000001557166"
+        - cell "บุคคลธรรมดา"
+        - cell "COMPLETED (เสร็จสิ้น)"
+        - cell "2019-06-14 11:01:31"
+        - cell "แก้ไข":
+          - button "แก้ไข"
+      - row "ระบบส่วนกลาง Arincare MANUAL RGH18IKPWVJNNSC ARINCARE01 อรินแคร์ | ARINCARE EXT01000250162 นิติบุคคล COMPLETED (เสร็จสิ้น) 2019-04-21 23:01:46 แก้ไข":
+        - cell "ระบบส่วนกลาง Arincare":
+          - strong: ระบบส่วนกลาง Arincare
+        - cell "MANUAL"
+        - cell "RGH18IKPWVJNNSC"
+        - cell "ARINCARE01"
+        - cell "อรินแคร์ | ARINCARE"
+        - cell "EXT01000250162"
+        - cell "นิติบุคคล"
+        - cell "COMPLETED (เสร็จสิ้น)"
+        - cell "2019-04-21 23:01:46"
+        - cell "แก้ไข":
+          - button "แก้ไข"
+      - row "764 | ชัชวาลการยา MANUAL RGHMSIZCSVAFDHC SH00764MBR ร้านยาชัชวาลการยา | Chatchawal Pharmacy KB000001527414 บุคคลธรรมดา COMPLETED (เสร็จสิ้น) 2018-08-30 19:10:57 แก้ไข":
+        - cell "764 | ชัชวาลการยา"
+        - cell "MANUAL"
+        - cell "RGHMSIZCSVAFDHC"
+        - cell "SH00764MBR"
+        - cell "ร้านยาชัชวาลการยา | Chatchawal Pharmacy"
+        - cell "KB000001527414"
+        - cell "บุคคลธรรมดา"
+        - cell "COMPLETED (เสร็จสิ้น)"
+        - cell "2018-08-30 19:10:57"
+        - cell "แก้ไข":
+          - button "แก้ไข"
+      - row "546 | บีพีเมดิกรุ๊ป จำกัด MANUAL RGHBSYSPPZ674FP SH00546BEH บริษัท บีพี เมดิกรุ๊ป จำกัด | BP Medigroup Co.,Ltd. KB000001525094 บุคคลธรรมดา COMPLETED (เสร็จสิ้น) 2018-07-24 18:45:05 แก้ไข":
+        - cell "546 | บีพีเมดิกรุ๊ป จำกัด"
+        - cell "MANUAL"
+        - cell "RGHBSYSPPZ674FP"
+        - cell "SH00546BEH"
+        - cell "บริษัท บีพี เมดิกรุ๊ป จำกัด | BP Medigroup Co.,Ltd."
+        - cell "KB000001525094"
+        - cell "บุคคลธรรมดา"
+        - cell "COMPLETED (เสร็จสิ้น)"
+        - cell "2018-07-24 18:45:05"
+        - cell "แก้ไข":
+          - button "แก้ไข"
+      - row "4 | Arincare Pharmacy BULK RGHBMRIQNNITDQC SH00004BTF อรินแคร์ | ARINCARE HEL04001461737 บุคคลธรรมดา COMPLETED (เสร็จสิ้น) 2018-07-10 14:20:50 แก้ไข":
+        - cell "4 | Arincare Pharmacy"
+        - cell "BULK"
+        - cell "RGHBMRIQNNITDQC"
+        - cell "SH00004BTF"
+        - cell "อรินแคร์ | ARINCARE"
+        - cell "HEL04001461737"
+        - cell "บุคคลธรรมดา"
+        - cell "COMPLETED (เสร็จสิ้น)"
+        - cell "2018-07-10 14:20:50"
+        - cell "แก้ไข":
+          - button "แก้ไข"
+    - rowgroup
+  - text: Copyright © arincare 2026
+- text: "Messages Timeline Exceptions Views13 Route Queries9 Mails Auth Gate Session Request  38.69ms  4MB  GET integrations/kbank  web: patiwat"

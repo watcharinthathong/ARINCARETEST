@@ -1,0 +1,218 @@
+- banner:
+  - navigation:
+    - link:
+      - /url: https://app-stg.arincare.com
+      - img
+    - paragraph:
+      - link "Watcharin TestTest":
+        - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+      - listitem:
+        - link "ข้อมูลสินค้า":
+          - /url: https://app-stg.arincare.com/companies/products
+        - list:
+          - listitem:
+            - link "ข้อมูลสินค้า":
+              - /url: https://app-stg.arincare.com/companies/products/list
+          - listitem:
+            - link "กลุ่มสินค้า":
+              - /url: https://app-stg.arincare.com/companies/product-groups
+          - listitem:
+            - link "ชุดสินค้า":
+              - /url: https://app-stg.arincare.com/companies/products-set
+          - listitem:
+            - link "พิมพ์บาร์โค้ดสินค้า":
+              - /url: https://app-stg.arincare.com/companies/product-barcodes
+          - listitem:
+            - link "จัดการฉลากยา":
+              - /url: https://app-stg.arincare.com/companies/drug-labels
+          - listitem:
+            - link "ตั้งราคาสินค้า":
+              - /url: https://app-stg.arincare.com/companies/bulk-price
+          - listitem:
+            - link "ข้อมูลชั้นวางสินค้า":
+              - /url: https://app-stg.arincare.com/companies/products/locations
+      - listitem:
+        - link "สมาชิกการค้า":
+          - /url: https://app-stg.arincare.com/companies/suppliers
+      - listitem:
+        - link "คลังสินค้า":
+          - /url: https://app-stg.arincare.com/companies/inventories
+      - listitem:
+        - link "การซื้อ/รับ":
+          - /url: https://app-stg.arincare.com/companies/goods-receipts/list
+      - listitem:
+        - link "การขาย":
+          - /url: https://app-stg.arincare.com/companies/list-bills
+      - listitem:
+        - link "รายงาน":
+          - /url: https://app-stg.arincare.com/companies/reports
+      - listitem:
+        - link "MedEx":
+          - /url: https://app-stg.arincare.com/companies/marketplace
+      - listitem:
+        - link "ตั้งค่าบริษัท":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL/edit
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://pos-stg.arincare.com/
+      - listitem: Watcharin
+- article:
+  - list:
+    - listitem:
+      - link "หน้าหลัก":
+        - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+    - listitem:
+      - text: /
+      - link "ข้อมูลสินค้า":
+        - /url: https://app-stg.arincare.com/companies/products
+    - listitem:
+      - text: /
+      - link "รายการสินค้า":
+        - /url: https://app-stg.arincare.com/companies/products/list
+    - listitem: / แก้ไข
+  - heading "แก้ไขข้อมูลสินค้า" [level=1]
+  - heading "ข้อมูลสินค้า" [level=2]
+  - text: ข้อมูลพื้นฐาน รหัสสินค้า *
+  - textbox "รหัสสินค้า *" [disabled]:
+    - /placeholder: ID
+    - text: new
+  - checkbox "เป็นสินค้าประเภทยา" [checked]
+  - text: เป็นสินค้าประเภทยา ชื่อสินค้า *
+  - textbox "ชื่อสินค้า *":
+    - /placeholder: ชื่อสินค้า
+  - checkbox "เปิดใช้งานสินค้า" [checked]
+  - text: เปิดใช้งานสินค้า ชื่อยาสามัญ
+  - textbox "ชื่อยาสามัญ"
+  - checkbox "เปิดใช้งานสินค้าแถม"
+  - text: เปิดใช้งานสินค้าแถม ชื่อย่อ
+  - textbox "ชื่อย่อ"
+  - text: ชื่อเรียกเฉพาะ
+  - textbox "ชื่อเรียกเฉพาะ"
+  - list:
+    - listitem:
+      - link "หน่วย":
+        - /url: "#unit"
+    - listitem:
+      - link "บาร์โค้ด":
+        - /url: "#barcode"
+    - listitem:
+      - link "ราคา":
+        - /url: "#price"
+    - listitem:
+      - link "ข้อมูลคลังสินค้า":
+        - /url: "#storage"
+    - listitem:
+      - link "ข้อมูลทางยา":
+        - /url: "#medical-info"
+    - listitem:
+      - link "ผู้แทนจำหน่าย":
+        - /url: "#supplier"
+    - listitem:
+      - link "สำหรับพิมพ์" [expanded]:
+        - /url: "#print"
+  - heading "สำหรับพิมพ์" [level=1]
+  - table:
+    - rowgroup:
+      - row "ร้านขายยา":
+        - columnheader "ร้านขายยา":
+          - text: ร้านขายยา
+          - textbox "(ชื่อร้าน) (ชื่อสาขา)"
+          - textbox "(ที่อยู่)"
+          - textbox "(ตำบล/อำเภอ/จังหวัด/รหัสไปรษณีย์) (เบอร์โทร)"
+    - rowgroup:
+      - 'row "ชื่อผู้ใช้ยา : วันที่ :"':
+        - cell "ชื่อผู้ใช้ยา :":
+          - text: "ชื่อผู้ใช้ยา :"
+          - textbox "(ชื่อ)"
+        - cell "วันที่ :":
+          - text: "วันที่ :"
+          - textbox "(วันที่ทำรายการ)"
+      - 'row "ชื่อยา : วันหมดอายุ :"':
+        - cell "ชื่อยา :":
+          - text: "ชื่อยา :"
+          - textbox "(ชื่อยา)"
+        - cell "วันหมดอายุ :":
+          - text: "วันหมดอายุ :"
+          - textbox "(วันหมดอายุ)"
+      - 'row "ข้อบ่งใช้ : 0/110 จำนวน : (หน่วย)"':
+        - 'cell "ข้อบ่งใช้ : 0/110"':
+          - text: "ข้อบ่งใช้ :"
+          - textbox
+          - text: 0/110
+        - 'cell "จำนวน : (หน่วย)"':
+          - text: "จำนวน :"
+          - textbox "(-)"
+          - text: (หน่วย)
+      - 'row "รับประทานครั้งละ : หน่วยทาน : ตย. เม็ด/ช้อนชา/cc./หน่วยอื่นๆ วันละ : ครั้ง"':
+        - 'cell "รับประทานครั้งละ : หน่วยทาน : ตย. เม็ด/ช้อนชา/cc./หน่วยอื่นๆ"':
+          - text: "รับประทานครั้งละ :"
+          - textbox
+          - text: "หน่วยทาน :"
+          - textbox
+          - text: ตย. เม็ด/ช้อนชา/cc./หน่วยอื่นๆ
+        - 'cell "วันละ : ครั้ง"':
+          - text: "วันละ :"
+          - textbox
+          - text: ครั้ง
+      - 'row "วิธีใช้ : ไม่ระบุ เช้า กลางวัน เย็น ก่อนนอน"':
+        - 'cell "วิธีใช้ : ไม่ระบุ เช้า กลางวัน เย็น ก่อนนอน"':
+          - text: "วิธีใช้ :"
+          - combobox:
+            - option "ไม่ระบุ" [selected]
+            - option "ทานก่อนอาหาร"
+            - option "ทานหลังอาหาร"
+            - option "ยาใช้ภายนอก"
+            - option "ใช้ภายใน"
+            - option "ก่อนอาหาร 30 นาที"
+            - option "พร้อมอาหาร"
+            - option "ยาใช้เฉพาะที่"
+          - checkbox "เช้า"
+          - text: เช้า
+          - checkbox "กลางวัน"
+          - text: กลางวัน
+          - checkbox "เย็น"
+          - text: เย็น
+          - checkbox "ก่อนนอน"
+          - text: ก่อนนอน
+      - 'row "ทุกๆ : ชั่วโมง เฉพาะเมื่อมีอาการ :"':
+        - 'cell "ทุกๆ : ชั่วโมง เฉพาะเมื่อมีอาการ :"':
+          - checkbox "ทุกๆ :"
+          - text: "ทุกๆ :"
+          - textbox
+          - text: ชั่วโมง
+          - checkbox "เฉพาะเมื่อมีอาการ :"
+          - text: "เฉพาะเมื่อมีอาการ :"
+          - textbox
+      - row "อื่นๆ :":
+        - cell "อื่นๆ :":
+          - checkbox "อื่นๆ :"
+          - text: "อื่นๆ :"
+          - textbox
+      - row "เภสัชกรผู้จ่ายยา :":
+        - cell "เภสัชกรผู้จ่ายยา :":
+          - text: "เภสัชกรผู้จ่ายยา :"
+          - textbox "(ชื่อ)"
+  - text: "ข้อมูลยาเพิ่มเติม :"
+  - textbox
+  - heading "สำหรับฉลากยารูปแบบใหม่" [level=4]
+  - text: "รูปแบบยา :"
+  - textbox "รูปแบบยา :":
+    - /placeholder: เช่น เม็ด, แคปซูล, น้ำ
+  - text: "คำเตือน :"
+  - textbox "คำเตือน :":
+    - /placeholder: เช่น ยานี้อาจทำให้ง่วงซึม
+  - button "ลบฉลากยา"
+  - button "รีเซ็ต"
+  - button "บันทึก"
+  - text: "สร้างเมื่อ: n/a | อัพเดทเมื่อ: n/a"
+- contentinfo:
+  - text:  คิดเห็นอย่างไรบ้างเกี่ยวกับบริการของเรา © Copyright 2026
+  - link "Terms & Condition":
+    - /url: https://arincare.com/terms.html
+  - text: "| Arincare. All Right Reserved. BETA 1.0.0"
+- text: "// // // // // // Messages Timeline Exceptions Views21 Route Queries15 Mails Auth Gate Session Request  56.82ms  2MB  GET companies/products/edit  web: WatcharinTest"

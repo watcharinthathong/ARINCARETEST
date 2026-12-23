@@ -1,0 +1,98 @@
+- complementary:
+  - list:
+    - listitem:
+      - link "แผงควบคุม":
+        - /url: /companies/VNgInLfgga/
+    - listitem: สินค้า
+    - listitem: ออเดอร์
+    - listitem: ลูกค้า
+    - listitem: รายงาน
+    - listitem: การตั้งค่า
+    - listitem:
+      - link "โปรไฟล์บริษัท":
+        - /url: /companies/VNgInLfgga/settings/profile
+    - listitem:
+      - link "การสั่งซื้อ":
+        - /url: /companies/VNgInLfgga/settings/order
+    - listitem:
+      - link "จัดการผู้ใช้งาน":
+        - /url: /companies/VNgInLfgga/settings/user-management
+    - listitem:
+      - link "การเรียกเก็บเงิน":
+        - /url: /companies/VNgInLfgga/settings/billing
+- navigation:
+  - link:
+    - /url: /
+    - img
+  - button
+  - text: ARINCARE SHOP (For Test)
+  - button "th / en"
+  - button "Arincare":
+    - img "Arincare"
+- main:
+  - navigation: การเรียกเก็บเงิน
+  - combobox:
+    - textbox "เดือน"
+  - combobox:
+    - textbox "ปี"
+  - combobox:
+    - textbox "Status"
+  - button "ค้นหา"
+  - table:
+    - rowgroup:
+      - 'row "Date Billed: Sorted ascending. Activate to sort descending. Transaction ID: Not sorted. Activate to sort ascending. Amount Billed: Not sorted. Activate to sort ascending. Payment Status: Not sorted. Activate to sort ascending. Payment Date: Not sorted. Activate to sort ascending. : Not sorted. Activate to sort ascending."':
+        - 'columnheader "Date Billed: Sorted ascending. Activate to sort descending."': Date Billed
+        - 'columnheader "Transaction ID: Not sorted. Activate to sort ascending."': Transaction ID
+        - 'columnheader "Amount Billed: Not sorted. Activate to sort ascending."': Amount Billed
+        - 'columnheader "Payment Status: Not sorted. Activate to sort ascending."': Payment Status
+        - 'columnheader "Payment Date: Not sorted. Activate to sort ascending."': Payment Date
+        - 'columnheader ": Not sorted. Activate to sort ascending."'
+      - row:
+        - columnheader
+    - rowgroup:
+      - row "2020-11-28 IV201100005 160 PENDING - พิมพ์ รายละเอียด":
+        - cell "2020-11-28"
+        - cell "IV201100005":
+          - link "IV201100005":
+            - /url: /companies/VNgInLfgga/settings/billing/IV201100005
+        - cell "160"
+        - cell "PENDING"
+        - cell "-"
+        - cell "พิมพ์ รายละเอียด":
+          - button "พิมพ์"
+          - link "รายละเอียด":
+            - /url: /companies/VNgInLfgga/settings/billing/IV201100005
+            - button "รายละเอียด"
+      - row "2021-05-28 IV210500002 4 PENDING - พิมพ์ รายละเอียด":
+        - cell "2021-05-28"
+        - cell "IV210500002":
+          - link "IV210500002":
+            - /url: /companies/VNgInLfgga/settings/billing/IV210500002
+        - cell "4"
+        - cell "PENDING"
+        - cell "-"
+        - cell "พิมพ์ รายละเอียด":
+          - button "พิมพ์"
+          - link "รายละเอียด":
+            - /url: /companies/VNgInLfgga/settings/billing/IV210500002
+            - button "รายละเอียด"
+      - row "2021-09-28 IV210900001 3.4 PENDING - พิมพ์ รายละเอียด":
+        - cell "2021-09-28"
+        - cell "IV210900001":
+          - link "IV210900001":
+            - /url: /companies/VNgInLfgga/settings/billing/IV210900001
+        - cell "3.4"
+        - cell "PENDING"
+        - cell "-"
+        - cell "พิมพ์ รายละเอียด":
+          - button "พิมพ์"
+          - link "รายละเอียด":
+            - /url: /companies/VNgInLfgga/settings/billing/IV210900001
+            - button "รายละเอียด"
+  - list:
+    - listitem:
+      - button
+    - listitem:
+      - button "1"
+    - listitem:
+      - button

@@ -1,0 +1,165 @@
+- banner:
+  - navigation:
+    - link:
+      - /url: https://app-stg.arincare.com
+      - img
+    - paragraph:
+      - link "Watcharin TestTest":
+        - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+      - listitem:
+        - link "ข้อมูลสินค้า":
+          - /url: https://app-stg.arincare.com/companies/products
+      - listitem:
+        - link "สมาชิกการค้า":
+          - /url: https://app-stg.arincare.com/companies/suppliers
+      - listitem:
+        - link "คลังสินค้า":
+          - /url: https://app-stg.arincare.com/companies/inventories
+      - listitem:
+        - link "การซื้อ/รับ":
+          - /url: https://app-stg.arincare.com/companies/goods-receipts/list
+      - listitem:
+        - link "การขาย":
+          - /url: https://app-stg.arincare.com/companies/list-bills
+      - listitem:
+        - link "รายงาน":
+          - /url: https://app-stg.arincare.com/companies/reports
+      - listitem:
+        - link "MedEx":
+          - /url: https://app-stg.arincare.com/companies/marketplace
+      - listitem:
+        - link "ตั้งค่าบริษัท":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL/edit
+        - list:
+          - listitem:
+            - link "ทั่วไป":
+              - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL/edit
+          - listitem:
+            - link "จัดการสาขา":
+              - /url: https://app-stg.arincare.com/companies/branches
+          - listitem:
+            - link "จัดการพนักงาน":
+              - /url: https://app-stg.arincare.com/companies/employees
+          - listitem:
+            - link "สมุดบัญชีธนาคาร":
+              - /url: https://app-stg.arincare.com/companies/bank-accounts
+          - listitem:
+            - link "ข้อความท้ายใบเสร็จ":
+              - /url: https://app-stg.arincare.com/companies/sale-receipt-setup
+          - listitem:
+            - link "เครื่องพิมพ์ใบเสร็จ":
+              - /url: https://app-stg.arincare.com/companies/pos-printer
+          - listitem:
+            - link "การเชื่อมต่อภายนอก":
+              - /url: https://app-stg.arincare.com/companies/integrations
+          - listitem:
+            - link "แพ็คเกจเสริม":
+              - /url: https://app-stg.arincare.com/companies/packages
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://pos-stg.arincare.com/
+      - listitem: Watcharin
+- article:
+  - list:
+    - listitem:
+      - link "หน้าหลัก":
+        - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+    - listitem: / พนักงาน
+  - heading "รายการพนักงาน" [level=2]
+  - searchbox "ค้นหาพนักงาน"
+  - button
+  - link:
+    - /url: https://app-stg.arincare.com/companies/employees
+  - link "+ เพิ่มพนักงาน":
+    - /url: https://app-stg.arincare.com/companies/employees/create
+  - table:
+    - rowgroup:
+      - row "no. ชื่อ-นามสกุล อีเมลล์ ระดับการใช้งาน":
+        - columnheader "no."
+        - columnheader "ชื่อ-นามสกุล"
+        - columnheader "อีเมลล์"
+        - columnheader "ระดับการใช้งาน"
+        - columnheader
+    - rowgroup:
+      - row "1 WatcharinQ Thathong watcharin.arincare@gmail.com เจ้าของบริษัท1111":
+        - cell "1"
+        - cell "WatcharinQ Thathong"
+        - cell "watcharin.arincare@gmail.com"
+        - cell "เจ้าของบริษัท1111"
+        - cell:
+          - link:
+            - /url: https://app-stg.arincare.com/companies/employees/2835/edit
+      - row "2 Test Env stg stg watcharin.arincare@gmail.com พนักงานคลังสินค้า":
+        - cell "2"
+        - cell "Test Env stg stg"
+        - cell "watcharin.arincare@gmail.com"
+        - cell "พนักงานคลังสินค้า"
+        - cell:
+          - link:
+            - /url: https://app-stg.arincare.com/companies/employees/2842/edit
+          - button
+      - row "3 watcharin+1 thathong+1 testtest.arincare@gmail.com พนักงานคลังสินค้า":
+        - cell "3"
+        - cell "watcharin+1 thathong+1"
+        - cell "testtest.arincare@gmail.com"
+        - cell "พนักงานคลังสินค้า"
+        - cell:
+          - link:
+            - /url: https://app-stg.arincare.com/companies/employees/2844/edit
+          - button
+      - row "4 watcharintest arincare watcharintestarincare@gmail.com พนักงานคลังสินค้า":
+        - cell "4"
+        - cell "watcharintest arincare"
+        - cell "watcharintestarincare@gmail.com"
+        - cell "พนักงานคลังสินค้า"
+        - cell:
+          - link:
+            - /url: https://app-stg.arincare.com/companies/employees/2848/edit
+          - button
+      - row "5 Arincare Patiwat patiwat.arincare@gmail.com เจ้าของบริษัท1111":
+        - cell "5"
+        - cell "Arincare Patiwat"
+        - cell "patiwat.arincare@gmail.com"
+        - cell "เจ้าของบริษัท1111"
+        - cell:
+          - link:
+            - /url: https://app-stg.arincare.com/companies/employees/2849/edit
+          - button
+      - row "6 ARINCARE Demoaa test.arincare@gmail.com เจ้าของบริษัท1111":
+        - cell "6"
+        - cell "ARINCARE Demoaa"
+        - cell "test.arincare@gmail.com"
+        - cell "เจ้าของบริษัท1111"
+        - cell:
+          - link:
+            - /url: https://app-stg.arincare.com/companies/employees/2855/edit
+          - button
+      - row "7 sairungrawee arincare sairungrawee.arincare@gmail.com เจ้าของบริษัท1111":
+        - cell "7"
+        - cell "sairungrawee arincare"
+        - cell "sairungrawee.arincare@gmail.com"
+        - cell "เจ้าของบริษัท1111"
+        - cell:
+          - link:
+            - /url: https://app-stg.arincare.com/companies/employees/2858/edit
+          - button
+      - row "8 ผผ ผผ ผู้ดูแลระบบ":
+        - cell "8"
+        - cell "ผผ ผผ"
+        - cell
+        - cell "ผู้ดูแลระบบ"
+        - cell:
+          - link:
+            - /url: https://app-stg.arincare.com/companies/employees/2885/edit
+          - button
+- contentinfo:
+  - text:  คิดเห็นอย่างไรบ้างเกี่ยวกับบริการของเรา © Copyright 2026
+  - link "Terms & Condition":
+    - /url: https://arincare.com/terms.html
+  - text: "| Arincare. All Right Reserved. BETA 1.0.0"
+- text: "// // // // // // Messages Timeline Exceptions Views10 Route Queries73 Mails Auth Gate Session Request  136.94ms  4MB  GET companies/employees  web: WatcharinTest"

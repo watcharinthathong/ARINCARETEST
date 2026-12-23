@@ -1,0 +1,142 @@
+- banner:
+  - navigation:
+    - link:
+      - /url: https://app-stg.arincare.com
+      - img
+    - paragraph:
+      - link "Watcharin TestTest":
+        - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+      - listitem:
+        - link "ข้อมูลสินค้า":
+          - /url: https://app-stg.arincare.com/companies/products
+      - listitem:
+        - link "สมาชิกการค้า":
+          - /url: https://app-stg.arincare.com/companies/suppliers
+      - listitem:
+        - link "คลังสินค้า":
+          - /url: https://app-stg.arincare.com/companies/inventories
+      - listitem:
+        - link "การซื้อ/รับ":
+          - /url: https://app-stg.arincare.com/companies/goods-receipts/list
+      - listitem:
+        - link "การขาย":
+          - /url: https://app-stg.arincare.com/companies/list-bills
+      - listitem:
+        - link "รายงาน":
+          - /url: https://app-stg.arincare.com/companies/reports
+        - list:
+          - listitem:
+            - link "รายงานการขาย":
+              - /url: https://app-stg.arincare.com/companies/reports/sales
+          - listitem:
+            - link "รายงานคลังสินค้า":
+              - /url: https://app-stg.arincare.com/companies/reports/inventories
+          - listitem:
+            - link "รายงาน ขย.":
+              - /url: https://app-stg.arincare.com/companies/reports/generate-report
+      - listitem:
+        - link "MedEx":
+          - /url: https://app-stg.arincare.com/companies/marketplace
+      - listitem:
+        - link "ตั้งค่าบริษัท":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL/edit
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://pos-stg.arincare.com/
+      - listitem: Watcharin
+- article:
+  - heading "รายการงานขาย" [level=6]
+  - text: รายงาน
+  - combobox:
+    - option "บทวิเคราะห์สำหรับผู้บริหาร"
+    - option "รายงานสรุปการขายสินค้า"
+    - option "รายงานสรุปยอดขายแต่ละวัน"
+    - option "รายงานกำไร-ขาดทุน/สินค้า"
+    - option "รายงานกำไร-ขาดทุน/บิล"
+    - option "รายงานสรุปการคืนสินค้า"
+    - option "รายชื่อลูกค้าสมาชิกทั้งหมด"
+    - option "รายงานลูกค้าตามยอดขาย"
+    - option "สรุปยอดค่าธรรมเนียมบัตรเครดิต"
+    - option "รายงานการขายสินค้าล็อตจำลอง"
+    - option "รายงานการขายสินค้าชุด"
+    - option "รายงานใบกำกับภาษีฉบับเต็ม"
+    - option "รายงานใบกำกับภาษีอย่างย่อ" [selected]
+    - option "รายงานประวัติการซื้อสินค้ารายตัวของลูกค้า"
+    - option "รายงานประวัติการขายสินค้าของพนักงาน"
+    - option "รายงานการรับชำระเงินผ่าน Thai QR Payment"
+    - option "รายงานสรุปการขายสินค้าและส่วนลด"
+    - option "รายงานการขายสินค้ารายตัวและกำไรขั้นต้น"
+    - option "รายงานการใช้คูปองส่วนลด"
+    - option "รายงานการใช้บริการขนส่ง"
+    - option "รายงานการใช้บริการ Max Card Point"
+    - option "รายงานสรุปการขายสินค้าบน E-commerce Platform"
+  - text: สาขา
+  - combobox:
+    - option "สำนักงานใหญ่" [selected]
+    - option "Vteg company"
+  - text: จาก
+  - img
+  - textbox: 2026-12-17
+  - text: ถึง
+  - textbox: 2026-12-17
+  - text: สถานะ
+  - combobox:
+    - option "ทั้งหมด" [selected]
+    - option "ชำระเงินเสร็จสิ้น"
+    - option "ยกเลิก"
+  - button " ดูรายงาน"
+  - heading "รายงานใบกำกับภาษีอย่างย่อ" [level=6]
+  - button "บันทึกเป็น Excel"
+  - button " พิมพ์รายงาน"
+  - heading "Watcharin TestTest สาขา สำนักงานใหญ่" [level=4]
+  - heading "รายงานใบกำกับภาษีอย่างย่อ" [level=4]
+  - table:
+    - rowgroup:
+      - row "ผลลัพธ์ทั้งหมด 0 รายการ รวมเป็นยอดขาย 0.00 บาท รวมภาษี 0.00 บาท ข้อมูล ณ วันที่ 2026-12-17 ข้อมูลจากวันที่ 2026-12-17 ถึงวันที่ 2026-12-17":
+        - cell "ผลลัพธ์ทั้งหมด 0 รายการ รวมเป็นยอดขาย 0.00 บาท รวมภาษี 0.00 บาท"
+        - cell "ข้อมูล ณ วันที่ 2026-12-17"
+        - cell "ข้อมูลจากวันที่ 2026-12-17 ถึงวันที่ 2026-12-17"
+  - table:
+    - rowgroup:
+      - row "# วันที่ เลขที่ใบกำกับภาษีอย่างย่อ เลขที่ใบเสร็จ ใบกำกับภาษี ชื่อลูกค้า มูลค่าสินค้า (บาท) ส่วนลด (บาท) ภาษี (%) ภาษี (บาท) ประเภทภาษี ราคารวมภาษี (บาท) หมายเหตุ สถานะ":
+        - columnheader "#"
+        - columnheader "วันที่"
+        - columnheader "เลขที่ใบกำกับภาษีอย่างย่อ"
+        - columnheader "เลขที่ใบเสร็จ"
+        - columnheader "ใบกำกับภาษี"
+        - columnheader "ชื่อลูกค้า"
+        - columnheader "มูลค่าสินค้า (บาท)"
+        - columnheader "ส่วนลด (บาท)"
+        - columnheader "ภาษี (%)"
+        - columnheader "ภาษี (บาท)"
+        - columnheader "ประเภทภาษี"
+        - columnheader "ราคารวมภาษี (บาท)"
+        - columnheader "หมายเหตุ"
+        - columnheader "สถานะ"
+    - rowgroup:
+      - row "ไม่พบรายการ":
+        - cell "ไม่พบรายการ"
+  - navigation "Page navigation":
+    - list:
+      - listitem:
+        - button "Previous"
+      - listitem:
+        - button "1"
+      - listitem:
+        - button "Next"
+  - text: จำนวนข้อมูลต่อหน้า
+  - combobox:
+    - option "10" [selected]
+    - option "25"
+    - option "100"
+- contentinfo:
+  - text:  คิดเห็นอย่างไรบ้างเกี่ยวกับบริการของเรา © Copyright 2026
+  - link "Terms & Condition":
+    - /url: https://arincare.com/terms.html
+  - text: "| Arincare. All Right Reserved. BETA 1.0.0"
+- text: "// // // // // // Messages Timeline Exceptions Views9 Route Queries19 Mails Auth Gate Session Request  244.63ms  2MB  GET companies/reports/sales  web: WatcharinTest"

@@ -1,0 +1,337 @@
+- banner:
+  - navigation:
+    - img
+    - paragraph: ผู้ดูแลระบบ
+    - list:
+      - listitem:
+        - link "ผู้ใช้งาน":
+          - /url: https://admin-stg.arincare.com/users
+      - listitem:
+        - link "สินค้า":
+          - /url: https://admin-stg.arincare.com/products
+        - list:
+          - listitem:
+            - link "สินค้ากลาง":
+              - /url: https://admin-stg.arincare.com/products
+          - listitem:
+            - link "แก้ไขสินค้ากลาง":
+              - /url: https://admin-stg.arincare.com/products/edit
+          - listitem:
+            - link "แก้ไขสินค้า (TurnKey)":
+              - /url: https://admin-stg.arincare.com/products/turnkey
+          - listitem:
+            - link "Request Product":
+              - /url: https://admin-stg.arincare.com/products/request-product
+          - listitem:
+            - link "ระดับราคา":
+              - /url: https://admin-stg.arincare.com/price-levels
+          - listitem:
+            - link "หน่วยสินค้า":
+              - /url: https://admin-stg.arincare.com/units
+          - listitem:
+            - link "ประเภทสินค้า":
+              - /url: https://admin-stg.arincare.com/categories
+          - listitem:
+            - link "ประเภทยา":
+              - /url: https://admin-stg.arincare.com/treatment-classes
+          - listitem:
+            - link "ผู้ผลิต":
+              - /url: https://admin-stg.arincare.com/manufacturers
+          - listitem:
+            - link "หัวข้อข้อมูลยา":
+              - /url: https://admin-stg.arincare.com/medical-info-categories
+          - listitem:
+            - link "ส่วนผสม":
+              - /url: https://admin-stg.arincare.com/ingredients
+          - listitem:
+            - link "สูตรยา":
+              - /url: https://admin-stg.arincare.com/formulas
+          - listitem:
+            - link "แก้ไขหน่วยที่เล็กที่สุด":
+              - /url: https://admin-stg.arincare.com/list-smallest-units
+          - listitem:
+            - link "ราคากลาง":
+              - /url: https://admin-stg.arincare.com/prices
+          - listitem:
+            - link "เลือกสินค้า":
+              - /url: https://admin-stg.arincare.com/data-sourcing
+          - listitem:
+            - link "จับคู่สินค้า PCO":
+              - /url: https://admin-stg.arincare.com/data-merging
+          - listitem:
+            - link "เทียบราคาสินค้า":
+              - /url: https://admin-stg.arincare.com/merging-dashboard
+      - listitem:
+        - link "โรคประจำตัว":
+          - /url: https://admin-stg.arincare.com/diseases
+      - listitem:
+        - link "ข้อมูลจังหวัด":
+          - /url: https://admin-stg.arincare.com/address
+      - listitem:
+        - link "สิทธิ์การเข้าถึง":
+          - /url: https://admin-stg.arincare.com/roles
+      - listitem:
+        - link "รายงาน":
+          - /url: https://admin-stg.arincare.com/reports/sale-report
+      - listitem:
+        - link "Import":
+          - /url: https://admin-stg.arincare.com/data-import
+      - listitem:
+        - link "การเชื่อมต่อภายนอก":
+          - /url: https://admin-stg.arincare.com/integrations/kbank
+      - listitem:
+        - link "Bank Settlement":
+          - /url: https://admin-stg.arincare.com/bank-settlement
+      - listitem:
+        - link "MaxMe":
+          - /url: https://admin-stg.arincare.com/maxme/max-card-point-report
+      - listitem:
+        - link "Arinshare":
+          - /url: https://admin-stg.arincare.com/arinshare
+      - listitem:
+        - link "Package":
+          - /url: https://admin-stg.arincare.com/package
+      - listitem:
+        - link "OCR GR":
+          - /url: https://admin-stg.arincare.com/ocr-gr
+      - listitem:
+        - link "Arinlink":
+          - /url: https://admin-stg.arincare.com/arinlink/order-management
+      - listitem:
+        - link "Export Medcare sales data":
+          - /url: https://admin-stg.arincare.com/export-excel
+      - listitem:
+        - link "Avision":
+          - /url: https://admin-stg.arincare.com/avision/post-orders
+    - list:
+      - listitem:
+        - link "Arincare":
+          - /url: "#"
+- article:
+  - list:
+    - listitem:
+      - link "หน้าหลัก":
+        - /url: https://admin-stg.arincare.com
+    - listitem: / ข้อมูลตัวยา
+  - heading "หัวข้อข้อมูลยา (Medical Info Categories)" [level=2]
+  - button "+ เพิ่มหัวข้อ"
+  - button "บันทึกการเรียงลำดับ"
+  - table:
+    - rowgroup:
+      - row "เรียงลำดับ Slug หัวข้อข้อมูลยา (ไทย) หัวข้อข้อมูลยา (English)":
+        - columnheader "เรียงลำดับ"
+        - columnheader "Slug"
+        - columnheader "หัวข้อข้อมูลยา (ไทย)"
+        - columnheader "หัวข้อข้อมูลยา (English)"
+        - columnheader
+    - rowgroup:
+      - row "1 TRADE_NAME ชื่อการค้า Trade Name ⇩ Edit Delete":
+        - cell "1"
+        - cell "TRADE_NAME"
+        - cell "ชื่อการค้า"
+        - cell "Trade Name"
+        - cell "⇩ Edit Delete":
+          - button "⇩"
+          - button "Edit"
+          - button "Delete"
+      - row "2 GENERIC_NAME ชื่อสามัญ Generic Name ⇧ ⇩ Edit Delete":
+        - cell "2"
+        - cell "GENERIC_NAME"
+        - cell "ชื่อสามัญ"
+        - cell "Generic Name"
+        - cell "⇧ ⇩ Edit Delete":
+          - button "⇧"
+          - button "⇩"
+          - button "Edit"
+          - button "Delete"
+      - row "3 STRENGTH ขนาดยา Strength ⇧ ⇩ Edit Delete":
+        - cell "3"
+        - cell "STRENGTH"
+        - cell "ขนาดยา"
+        - cell "Strength"
+        - cell "⇧ ⇩ Edit Delete":
+          - button "⇧"
+          - button "⇩"
+          - button "Edit"
+          - button "Delete"
+      - row "4 PACKAGE_SIZE ขนาดบรรจุ Package size ⇧ ⇩ Edit Delete":
+        - cell "4"
+        - cell "PACKAGE_SIZE"
+        - cell "ขนาดบรรจุ"
+        - cell "Package size"
+        - cell "⇧ ⇩ Edit Delete":
+          - button "⇧"
+          - button "⇩"
+          - button "Edit"
+          - button "Delete"
+      - row "5 HOW_TO_USE วิธีรับประทาน / การใช้ยา How to use ⇧ ⇩ Edit Delete":
+        - cell "5"
+        - cell "HOW_TO_USE"
+        - cell "วิธีรับประทาน / การใช้ยา"
+        - cell "How to use"
+        - cell "⇧ ⇩ Edit Delete":
+          - button "⇧"
+          - button "⇩"
+          - button "Edit"
+          - button "Delete"
+      - row "6 INDICATION สรรพคุณ / ข้อบ่งใช้ Indication ⇧ ⇩ Edit Delete":
+        - cell "6"
+        - cell "INDICATION"
+        - cell "สรรพคุณ / ข้อบ่งใช้"
+        - cell "Indication"
+        - cell "⇧ ⇩ Edit Delete":
+          - button "⇧"
+          - button "⇩"
+          - button "Edit"
+          - button "Delete"
+      - row "7 WARNING_AND_PRECAUTIONS คําเตือนและข้อควรระวัง Warning and Precautions ⇧ ⇩ Edit Delete":
+        - cell "7"
+        - cell "WARNING_AND_PRECAUTIONS"
+        - cell "คําเตือนและข้อควรระวัง"
+        - cell "Warning and Precautions"
+        - cell "⇧ ⇩ Edit Delete":
+          - button "⇧"
+          - button "⇩"
+          - button "Edit"
+          - button "Delete"
+      - row "8 UNDESIRABLE_EFFECTS อาการไม่พึงประสงค์ Undesirable Effects ⇧ ⇩ Edit Delete":
+        - cell "8"
+        - cell "UNDESIRABLE_EFFECTS"
+        - cell "อาการไม่พึงประสงค์"
+        - cell "Undesirable Effects"
+        - cell "⇧ ⇩ Edit Delete":
+          - button "⇧"
+          - button "⇩"
+          - button "Edit"
+          - button "Delete"
+      - row "9 CONTRAINDICATION ข้อห้ามใช้ Contraindication ⇧ ⇩ Edit Delete":
+        - cell "9"
+        - cell "CONTRAINDICATION"
+        - cell "ข้อห้ามใช้"
+        - cell "Contraindication"
+        - cell "⇧ ⇩ Edit Delete":
+          - button "⇧"
+          - button "⇩"
+          - button "Edit"
+          - button "Delete"
+      - row "10 INTERACTIONS_WITH_OTHER_MEDICAMENTS อันตรกิริยากับยาอื่นๆ Interactions with Other Medicaments ⇧ ⇩ Edit Delete":
+        - cell "10"
+        - cell "INTERACTIONS_WITH_OTHER_MEDICAMENTS"
+        - cell "อันตรกิริยากับยาอื่นๆ"
+        - cell "Interactions with Other Medicaments"
+        - cell "⇧ ⇩ Edit Delete":
+          - button "⇧"
+          - button "⇩"
+          - button "Edit"
+          - button "Delete"
+      - row "11 PREGNANCY_CATEGORY หมวดยาตามการตั้งครรภ์ Pregnancy Category ⇧ ⇩ Edit Delete":
+        - cell "11"
+        - cell "PREGNANCY_CATEGORY"
+        - cell "หมวดยาตามการตั้งครรภ์"
+        - cell "Pregnancy Category"
+        - cell "⇧ ⇩ Edit Delete":
+          - button "⇧"
+          - button "⇩"
+          - button "Edit"
+          - button "Delete"
+      - row "12 REFERENCE เอกสารอ้างอิง Reference ⇧ ⇩ Edit Delete":
+        - cell "12"
+        - cell "REFERENCE"
+        - cell "เอกสารอ้างอิง"
+        - cell "Reference"
+        - cell "⇧ ⇩ Edit Delete":
+          - button "⇧"
+          - button "⇩"
+          - button "Edit"
+          - button "Delete"
+      - row "13 MARKETING_AUTHORISATION_NUMBERS เลขทะเบียนตำรับ Marketing Authorisation Numbers ⇧ ⇩ Edit Delete":
+        - cell "13"
+        - cell "MARKETING_AUTHORISATION_NUMBERS"
+        - cell "เลขทะเบียนตำรับ"
+        - cell "Marketing Authorisation Numbers"
+        - cell "⇧ ⇩ Edit Delete":
+          - button "⇧"
+          - button "⇩"
+          - button "Edit"
+          - button "Delete"
+      - row "14 TMT_ID หมายเลขรหัสยามาตรฐานไทย (TMT) TMT ID (TPU) ⇧ ⇩ Edit Delete":
+        - cell "14"
+        - cell "TMT_ID"
+        - cell "หมายเลขรหัสยามาตรฐานไทย (TMT)"
+        - cell "TMT ID (TPU)"
+        - cell "⇧ ⇩ Edit Delete":
+          - button "⇧"
+          - button "⇩"
+          - button "Edit"
+          - button "Delete"
+      - row "15 PRODUCT_DESCRIPTION รูปแบบยา Product Description ⇧ ⇩ Edit Delete":
+        - cell "15"
+        - cell "PRODUCT_DESCRIPTION"
+        - cell "รูปแบบยา"
+        - cell "Product Description"
+        - cell "⇧ ⇩ Edit Delete":
+          - button "⇧"
+          - button "⇩"
+          - button "Edit"
+          - button "Delete"
+      - row "16 RECOMMENDED_DOSE ขนาดยาที่แนะนํา Recommended Dose ⇧ ⇩ Edit Delete":
+        - cell "16"
+        - cell "RECOMMENDED_DOSE"
+        - cell "ขนาดยาที่แนะนํา"
+        - cell "Recommended Dose"
+        - cell "⇧ ⇩ Edit Delete":
+          - button "⇧"
+          - button "⇩"
+          - button "Edit"
+          - button "Delete"
+      - row "17 IF_FORGOT ทำอย่างไรหากลืมรับประทานยาหรือใช้ยา What to do if forgot medication ⇧ ⇩ Edit Delete":
+        - cell "17"
+        - cell "IF_FORGOT"
+        - cell "ทำอย่างไรหากลืมรับประทานยาหรือใช้ยา"
+        - cell "What to do if forgot medication"
+        - cell "⇧ ⇩ Edit Delete":
+          - button "⇧"
+          - button "⇩"
+          - button "Edit"
+          - button "Delete"
+      - row "18 STORAGE_CONDITION สภาวะการเก็บรักษา Storage Condition ⇧ ⇩ Edit Delete":
+        - cell "18"
+        - cell "STORAGE_CONDITION"
+        - cell "สภาวะการเก็บรักษา"
+        - cell "Storage Condition"
+        - cell "⇧ ⇩ Edit Delete":
+          - button "⇧"
+          - button "⇩"
+          - button "Edit"
+          - button "Delete"
+      - row "19 OVERDOSE_AND_TREATMENT การได้รับยาเกินขนาดและวิธีการรักษา Overdose and Treatment ⇧ ⇩ Edit Delete":
+        - cell "19"
+        - cell "OVERDOSE_AND_TREATMENT"
+        - cell "การได้รับยาเกินขนาดและวิธีการรักษา"
+        - cell "Overdose and Treatment"
+        - cell "⇧ ⇩ Edit Delete":
+          - button "⇧"
+          - button "⇩"
+          - button "Edit"
+          - button "Delete"
+      - row "20 INT_ARTICLE บทความเกี่ยวกับตัวยา Articles ⇧ ⇩ Edit Delete":
+        - cell "20"
+        - cell "INT_ARTICLE"
+        - cell "บทความเกี่ยวกับตัวยา"
+        - cell "Articles"
+        - cell "⇧ ⇩ Edit Delete":
+          - button "⇧"
+          - button "⇩"
+          - button "Edit"
+          - button "Delete"
+      - row "21 ATC_CLASS ATC Class ATC Class ⇧ Edit Delete":
+        - cell "21"
+        - cell "ATC_CLASS"
+        - cell "ATC Class"
+        - cell "ATC Class"
+        - cell "⇧ Edit Delete":
+          - button "⇧"
+          - button "Edit"
+          - button "Delete"
+  - text: Copyright © arincare 2026
+- text: "Messages Timeline Exceptions Views9 Route Queries8 Mails Auth Gate Session Request  140.46ms  2MB  GET medical-info-categories  web: patiwat"

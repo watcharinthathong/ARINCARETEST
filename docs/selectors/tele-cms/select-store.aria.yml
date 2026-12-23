@@ -1,0 +1,11 @@
+- img "Arincare Telepharmacy"
+- heading "Telepharmacy CMS" [level=1]
+- paragraph: Pharmacist Control Center
+- heading "เลือกร้านค้า" [level=2]
+- paragraph: กรุณาเลือกร้านค้าที่คุณสังกัด
+- button "watcharin pharmary PHARM-1468 · 1 สาขา"
+- button "Watcharin TestTest PHARM-1469 · 2 สาขา"
+- button "ร้านยาอรินแคร์ พลัส PHARM-1470 · 1 สาขา"
+- button "ย้อนกลับ"
+- button "ถัดไป" [disabled]
+- contentinfo: © 2026 Telepharmacy. All Rights Reserved.

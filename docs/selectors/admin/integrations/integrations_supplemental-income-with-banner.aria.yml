@@ -1,0 +1,240 @@
+- banner:
+  - navigation:
+    - img
+    - paragraph: ผู้ดูแลระบบ
+    - list:
+      - listitem:
+        - link "ผู้ใช้งาน":
+          - /url: https://admin-stg.arincare.com/users
+      - listitem:
+        - link "สินค้า":
+          - /url: https://admin-stg.arincare.com/products
+      - listitem:
+        - link "โรคประจำตัว":
+          - /url: https://admin-stg.arincare.com/diseases
+      - listitem:
+        - link "ข้อมูลจังหวัด":
+          - /url: https://admin-stg.arincare.com/address
+      - listitem:
+        - link "สิทธิ์การเข้าถึง":
+          - /url: https://admin-stg.arincare.com/roles
+      - listitem:
+        - link "รายงาน":
+          - /url: https://admin-stg.arincare.com/reports/sale-report
+      - listitem:
+        - link "Import":
+          - /url: https://admin-stg.arincare.com/data-import
+      - listitem:
+        - link "การเชื่อมต่อภายนอก":
+          - /url: https://admin-stg.arincare.com/integrations/kbank
+        - list:
+          - listitem:
+            - link "K PLUS SHOP":
+              - /url: https://admin-stg.arincare.com/integrations/kbank
+          - listitem:
+            - link "K PLUS SHOP (Bulk)":
+              - /url: https://admin-stg.arincare.com/integrations/kbank/bulk
+          - listitem:
+            - link "K PLUS Merchants":
+              - /url: https://admin-stg.arincare.com/integrations/kbank/merchants
+          - listitem:
+            - link "K PLUS QR Payments":
+              - /url: https://admin-stg.arincare.com/integrations/kbank/payments
+          - listitem:
+            - link "IMS Report":
+              - /url: https://admin-stg.arincare.com/integrations/iqvia
+          - listitem:
+            - link "IMS Setting Code":
+              - /url: https://admin-stg.arincare.com/integrations/iqvia-location-code
+          - listitem:
+            - link "IMS Select Company Manual Report":
+              - /url: https://admin-stg.arincare.com/integrations/iqvia-company-manual
+          - listitem:
+            - link "Service Delivery":
+              - /url: https://admin-stg.arincare.com/integrations/service-delivery
+          - listitem:
+            - link "รายได้เสริมกับ arincare":
+              - /url: https://admin-stg.arincare.com/integrations/supplemental-income-with-banner
+          - listitem:
+            - link "Payment Method":
+              - /url: https://admin-stg.arincare.com/integrations/payment-methods
+          - listitem:
+            - link "Line Notification Types":
+              - /url: https://admin-stg.arincare.com/integrations/line-notification-types
+      - listitem:
+        - link "Bank Settlement":
+          - /url: https://admin-stg.arincare.com/bank-settlement
+      - listitem:
+        - link "MaxMe":
+          - /url: https://admin-stg.arincare.com/maxme/max-card-point-report
+      - listitem:
+        - link "Arinshare":
+          - /url: https://admin-stg.arincare.com/arinshare
+      - listitem:
+        - link "Package":
+          - /url: https://admin-stg.arincare.com/package
+      - listitem:
+        - link "OCR GR":
+          - /url: https://admin-stg.arincare.com/ocr-gr
+      - listitem:
+        - link "Arinlink":
+          - /url: https://admin-stg.arincare.com/arinlink/order-management
+      - listitem:
+        - link "Export Medcare sales data":
+          - /url: https://admin-stg.arincare.com/export-excel
+      - listitem:
+        - link "Avision":
+          - /url: https://admin-stg.arincare.com/avision/post-orders
+    - list:
+      - listitem:
+        - link "Arincare":
+          - /url: "#"
+- article:
+  - list:
+    - listitem:
+      - link "หน้าหลัก":
+        - /url: https://admin-stg.arincare.com
+    - listitem:
+      - text: /
+      - link "การเชื่อมต่อภายนอก":
+        - /url: https://admin-stg.arincare.com/integrations/kbank
+    - listitem: / รายได้เสริมกับ arincare
+  - heading "รายงานโครงการรายได้เสริมแบนเนอร์" [level=2]
+  - text: ร้านยาที่เข้าร่วม เลือกร้านยา สถานะ
+  - combobox:
+    - option "ทั้งหมด" [selected]
+    - option "รออนุมัติเข้าร่วมโครงการ"
+    - option "อนุมัติเข้าร่วมโครงการ"
+    - option "ออกจากโครงการ"
+  - text: วันที่สมัคร
+  - textbox "ตั้งแต่วันที่"
+  - button ""
+  - text: วันที่อนุมัติ
+  - textbox "ถึง"
+  - button ""
+  - button "ค้นหา"
+  - button "Export Report"
+  - table:
+    - rowgroup:
+      - row "No. ร้านยาที่เข้าร่วม สถานะ วันที่สมัคร วันที่อนุมัติ วันที่ออกจากโครงการ Action":
+        - columnheader "No."
+        - columnheader "ร้านยาที่เข้าร่วม"
+        - columnheader "สถานะ"
+        - columnheader "วันที่สมัคร"
+        - columnheader "วันที่อนุมัติ"
+        - columnheader "วันที่ออกจากโครงการ"
+        - columnheader "Action"
+    - rowgroup:
+      - row "1 watcharin pharmary รออนุมัติเข้าร่วมโครงการ 2024-07-26  แก้ไข":
+        - cell "1"
+        - cell "watcharin pharmary"
+        - cell "รออนุมัติเข้าร่วมโครงการ"
+        - cell "2024-07-26"
+        - cell
+        - cell
+        - cell " แก้ไข":
+          - button " แก้ไข"
+      - row "2 กระปุกยา ออกจากโครงการ 2024-07-26 2024-07-26 2024-07-26 13:49:58  แก้ไข":
+        - cell "2"
+        - cell "กระปุกยา"
+        - cell "ออกจากโครงการ"
+        - cell "2024-07-26"
+        - cell "2024-07-26"
+        - cell "2024-07-26 13:49:58"
+        - cell " แก้ไข":
+          - button " แก้ไข"
+      - row "3 คลังยา 24 ออกจากโครงการ 2024-07-26 2024-07-26 2024-07-26 16:26:16  แก้ไข":
+        - cell "3"
+        - cell "คลังยา 24"
+        - cell "ออกจากโครงการ"
+        - cell "2024-07-26"
+        - cell "2024-07-26"
+        - cell "2024-07-26 16:26:16"
+        - cell " แก้ไข":
+          - button " แก้ไข"
+      - row "4 Arincare Pharmacy อนุมัติเข้าร่วมโครงการ 2024-07-26 2024-07-26  แก้ไข":
+        - cell "4"
+        - cell "Arincare Pharmacy"
+        - cell "อนุมัติเข้าร่วมโครงการ"
+        - cell "2024-07-26"
+        - cell "2024-07-26"
+        - cell
+        - cell " แก้ไข":
+          - button " แก้ไข"
+      - row "5 Watcharin TestTest อนุมัติเข้าร่วมโครงการ 2024-07-22 2024-07-17  แก้ไข":
+        - cell "5"
+        - cell "Watcharin TestTest"
+        - cell "อนุมัติเข้าร่วมโครงการ"
+        - cell "2024-07-22"
+        - cell "2024-07-17"
+        - cell
+        - cell " แก้ไข":
+          - button " แก้ไข"
+      - row "6 TestExportdata003 อนุมัติเข้าร่วมโครงการ 2024-07-15 2024-07-04  แก้ไข":
+        - cell "6"
+        - cell "TestExportdata003"
+        - cell "อนุมัติเข้าร่วมโครงการ"
+        - cell "2024-07-15"
+        - cell "2024-07-04"
+        - cell
+        - cell " แก้ไข":
+          - button " แก้ไข"
+      - row "7 ปฏิวัติยา อนุมัติเข้าร่วมโครงการ 2024-07-11 2024-07-01  แก้ไข":
+        - cell "7"
+        - cell "ปฏิวัติยา"
+        - cell "อนุมัติเข้าร่วมโครงการ"
+        - cell "2024-07-11"
+        - cell "2024-07-01"
+        - cell
+        - cell " แก้ไข":
+          - button " แก้ไข"
+      - row "8 แล้วแต่ดวงเภสัช อนุมัติเข้าร่วมโครงการ 2024-07-05 2024-07-01  แก้ไข":
+        - cell "8"
+        - cell "แล้วแต่ดวงเภสัช"
+        - cell "อนุมัติเข้าร่วมโครงการ"
+        - cell "2024-07-05"
+        - cell "2024-07-01"
+        - cell
+        - cell " แก้ไข":
+          - button " แก้ไข"
+      - row "9 TestExportdata001 ออกจากโครงการ 2024-07-04 2024-07-25 2024-07-26 11:43:42  แก้ไข":
+        - cell "9"
+        - cell "TestExportdata001"
+        - cell "ออกจากโครงการ"
+        - cell "2024-07-04"
+        - cell "2024-07-25"
+        - cell "2024-07-26 11:43:42"
+        - cell " แก้ไข":
+          - button " แก้ไข"
+      - row "10 เติร์กคลังยา รออนุมัติเข้าร่วมโครงการ 2024-06-20  แก้ไข":
+        - cell "10"
+        - cell "เติร์กคลังยา"
+        - cell "รออนุมัติเข้าร่วมโครงการ"
+        - cell "2024-06-20"
+        - cell
+        - cell
+        - cell " แก้ไข":
+          - button " แก้ไข"
+      - row "11 แล้วแต่ดวงค้ายา สาขาสอง อนุมัติเข้าร่วมโครงการ 2024-06-20 2024-06-01  แก้ไข":
+        - cell "11"
+        - cell "แล้วแต่ดวงค้ายา สาขาสอง"
+        - cell "อนุมัติเข้าร่วมโครงการ"
+        - cell "2024-06-20"
+        - cell "2024-06-01"
+        - cell
+        - cell " แก้ไข":
+          - button " แก้ไข"
+  - navigation "Page navigation":
+    - list:
+      - listitem:
+        - button "First"
+      - listitem:
+        - button "Previous"
+      - listitem:
+        - button "1"
+      - listitem:
+        - button "Next"
+      - listitem:
+        - button "Last"
+  - text: Copyright © arincare 2026
+- text: "Messages Timeline Exceptions Views7 Route Queries8 Mails Auth Gate Session Request  30.49ms  2MB  GET integrations/supplemental-income-with-banner  web: patiwat"

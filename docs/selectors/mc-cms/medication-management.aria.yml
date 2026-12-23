@@ -1,0 +1,194 @@
+- img
+- link "Home":
+  - /url: /
+- link "Encounter New":
+  - /url: /encounter/new
+- link "Encounter Consulting":
+  - /url: /encounter
+- link "Order List":
+  - /url: /orders
+- link "Medication Management":
+  - /url: /medication-management
+- text: Ratthanan
+- img
+- img
+- heading "Medication Management" [level=1]
+- heading "ตารางข้อมูลยา" [level=1]
+- button "refresh Last Updated arrow-down" [expanded]:
+  - img "refresh"
+  - text: Last Updated
+  - img "arrow-down"
+- img "search"
+- textbox "ค้นหารายชื่อยา"
+- button "ค้นหา"
+- table:
+  - rowgroup:
+    - row "รหัสสินค้า ชื่อยา ข้อบ่งใช้ ครั้งละ หน่วยกิน/ใช้ วันละกี่ครั้ง วิธีใช้ยา เวลา":
+      - columnheader "รหัสสินค้า"
+      - columnheader "ชื่อยา"
+      - columnheader "ข้อบ่งใช้"
+      - columnheader "ครั้งละ"
+      - columnheader "หน่วยกิน/ใช้"
+      - columnheader "วันละกี่ครั้ง"
+      - columnheader "วิธีใช้ยา"
+      - columnheader "เวลา"
+      - columnheader
+  - rowgroup:
+    - row "PCO00002-A ศรีจันทร์ แป้ง กล่องม่วง ยังไม่มีข้อมูล 0 ยังไม่มีข้อมูล 0 ไม่ระบุ ยังไม่มีข้อมูล kebab":
+      - cell "PCO00002-A"
+      - cell "ศรีจันทร์ แป้ง กล่องม่วง"
+      - cell "ยังไม่มีข้อมูล":
+        - paragraph: ยังไม่มีข้อมูล
+      - cell "0"
+      - cell "ยังไม่มีข้อมูล":
+        - paragraph: ยังไม่มีข้อมูล
+      - cell "0"
+      - cell "ไม่ระบุ"
+      - cell "ยังไม่มีข้อมูล"
+      - cell "kebab":
+        - button "kebab" [expanded]:
+          - img "kebab"
+  - rowgroup:
+    - row "PCO00020 3278751 BM.ล้างขวดนม300มล.+แป้ง30ก. TESTTT 1 - 0 tESSSSSS 3 - 0 ใช้ภายนอก เช้า กลางวัน เย็น ก่อนนอน kebab":
+      - cell "PCO00020"
+      - cell "3278751 BM.ล้างขวดนม300มล.+แป้ง30ก."
+      - cell "TESTTT":
+        - paragraph: TESTTT
+      - cell "1 - 0"
+      - cell "tESSSSSS":
+        - paragraph: tESSSSSS
+      - cell "3 - 0"
+      - cell "ใช้ภายนอก"
+      - cell "เช้า กลางวัน เย็น ก่อนนอน"
+      - cell "kebab":
+        - button "kebab" [expanded]:
+          - img "kebab"
+  - rowgroup:
+    - row "PCO00621 BISOLVON-EX.60CC. ผู้ป่วยโรค กระเพาะอาหาร, โรคตับ, หรือ หญิงตั้งครรภ์/ให้นมบุตร ควรปรึกษาแพทย์ก่อนใช้ อาจเกิดผลข้างเคียง เช่น คลื่นไส้ ปวดท้อง ผื่นแพ้ หากมีอาการหอบเหนื่อย เสมหะมีเลือด หรือมีไข้สูงนานหลายวัน → ควรพบแพทย์ 0 - 0 ยังไม่มีข้อมูล 0 - 0 ก่อนอาหาร 30 นาที กลางวัน kebab":
+      - cell "PCO00621"
+      - cell "BISOLVON-EX.60CC."
+      - cell "ผู้ป่วยโรค กระเพาะอาหาร, โรคตับ, หรือ หญิงตั้งครรภ์/ให้นมบุตร ควรปรึกษาแพทย์ก่อนใช้ อาจเกิดผลข้างเคียง เช่น คลื่นไส้ ปวดท้อง ผื่นแพ้ หากมีอาการหอบเหนื่อย เสมหะมีเลือด หรือมีไข้สูงนานหลายวัน → ควรพบแพทย์":
+        - paragraph: ผู้ป่วยโรค กระเพาะอาหาร, โรคตับ, หรือ หญิงตั้งครรภ์/ให้นมบุตร ควรปรึกษาแพทย์ก่อนใช้ อาจเกิดผลข้างเคียง เช่น คลื่นไส้ ปวดท้อง ผื่นแพ้ หากมีอาการหอบเหนื่อย เสมหะมีเลือด หรือมีไข้สูงนานหลายวัน → ควรพบแพทย์
+      - cell "0 - 0"
+      - cell "ยังไม่มีข้อมูล":
+        - paragraph: ยังไม่มีข้อมูล
+      - cell "0 - 0"
+      - cell "ก่อนอาหาร 30 นาที"
+      - cell "กลางวัน"
+      - cell "kebab":
+        - button "kebab" [expanded]:
+          - img "kebab"
+  - rowgroup:
+    - row "PCO00045 3M.MASK ก้านกล้วย 2ชิ้น ยังไม่มีข้อมูล 0 ยังไม่มีข้อมูล 0 ไม่ระบุ ยังไม่มีข้อมูล kebab":
+      - cell "PCO00045"
+      - cell "3M.MASK ก้านกล้วย 2ชิ้น"
+      - cell "ยังไม่มีข้อมูล":
+        - paragraph: ยังไม่มีข้อมูล
+      - cell "0"
+      - cell "ยังไม่มีข้อมูล":
+        - paragraph: ยังไม่มีข้อมูล
+      - cell "0"
+      - cell "ไม่ระบุ"
+      - cell "ยังไม่มีข้อมูล"
+      - cell "kebab":
+        - button "kebab" [expanded]:
+          - img "kebab"
+  - rowgroup:
+    - row "PCO04008 PONSTAN 500MG.10'S. tre 11 - 0 d 1 - 0 ใช้ภายใน เช้า kebab":
+      - cell "PCO04008"
+      - cell "PONSTAN 500MG.10'S."
+      - cell "tre":
+        - paragraph: tre
+      - cell "11 - 0"
+      - cell "d":
+        - paragraph: d
+      - cell "1 - 0"
+      - cell "ใช้ภายใน"
+      - cell "เช้า"
+      - cell "kebab":
+        - button "kebab" [expanded]:
+          - img "kebab"
+  - rowgroup:
+    - row "PCO00275 ANGELIQ 28'S. บรรเทาอาการวัยหมดประจำเดือน เช่น ร้อนวูบวาบ เหงื่อออกกลางคืน นอนไม่หลับ ป้องกันภาวะกระดูกพรุนในสตรีวัยหมดประจำเดือน ช่วยปรับสมดุลฮอร์โมนเอสโตรเจนร่วมกับโปรเจสติน 1 - 0 เม็ด 0 - 0 หลังอาหาร ก่อนนอน kebab":
+      - cell "PCO00275"
+      - cell "ANGELIQ 28'S."
+      - cell "บรรเทาอาการวัยหมดประจำเดือน เช่น ร้อนวูบวาบ เหงื่อออกกลางคืน นอนไม่หลับ ป้องกันภาวะกระดูกพรุนในสตรีวัยหมดประจำเดือน ช่วยปรับสมดุลฮอร์โมนเอสโตรเจนร่วมกับโปรเจสติน":
+        - paragraph: บรรเทาอาการวัยหมดประจำเดือน เช่น ร้อนวูบวาบ เหงื่อออกกลางคืน นอนไม่หลับ ป้องกันภาวะกระดูกพรุนในสตรีวัยหมดประจำเดือน ช่วยปรับสมดุลฮอร์โมนเอสโตรเจนร่วมกับโปรเจสติน
+      - cell "1 - 0"
+      - cell "เม็ด":
+        - paragraph: เม็ด
+      - cell "0 - 0"
+      - cell "หลังอาหาร"
+      - cell "ก่อนนอน"
+      - cell "kebab":
+        - button "kebab" [expanded]:
+          - img "kebab"
+  - rowgroup:
+    - row "PCO03186 MYHERBAL MYBACIN WITH MANGOSTEEN EXTRACT 15 ML -บรรเทาอาการเจ็บคอ ระคายเคืองคอ -ลดการสะสมของแบคทีเรียในช่องปากและลำคอ -ช่วยให้ลมหายใจสดชื่น 1 - 2 พัฟ 0 - 0 ใช้ภายใน ทุกๆ 1 ชั่วโมง kebab":
+      - cell "PCO03186"
+      - cell "MYHERBAL MYBACIN WITH MANGOSTEEN EXTRACT 15 ML"
+      - cell "-บรรเทาอาการเจ็บคอ ระคายเคืองคอ -ลดการสะสมของแบคทีเรียในช่องปากและลำคอ -ช่วยให้ลมหายใจสดชื่น":
+        - paragraph: "-บรรเทาอาการเจ็บคอ ระคายเคืองคอ -ลดการสะสมของแบคทีเรียในช่องปากและลำคอ -ช่วยให้ลมหายใจสดชื่น"
+      - cell "1 - 2"
+      - cell "พัฟ":
+        - paragraph: พัฟ
+      - cell "0 - 0"
+      - cell "ใช้ภายใน"
+      - cell "ทุกๆ 1 ชั่วโมง"
+      - cell "kebab":
+        - button "kebab" [expanded]:
+          - img "kebab"
+  - rowgroup:
+    - row "PCO00036 NEXCARE ACNE DRESSING THIN VERSION 18 ชิ้น - ห้ามใช้กับสิวที่ยังไม่มีหัว - ไม่ใช้บนแผลเปิดขนาดใหญ่หรือผิวหนังอักเสบรุนแรง - ถ้าผิวระคายเคือง ให้หยุดใช้ - ใช้หลังล้างหน้า ก่อนใช้สกินแคร์ชนิดครีมหรือออยล์ เพราะจะทำให้แผ่นติดไม่อยู่ 1 - 0 ยังไม่มีข้อมูล 1 - 0 ก่อนอาหาร 30 นาที กลางวัน kebab":
+      - cell "PCO00036"
+      - cell "NEXCARE ACNE DRESSING THIN VERSION 18 ชิ้น"
+      - cell "- ห้ามใช้กับสิวที่ยังไม่มีหัว - ไม่ใช้บนแผลเปิดขนาดใหญ่หรือผิวหนังอักเสบรุนแรง - ถ้าผิวระคายเคือง ให้หยุดใช้ - ใช้หลังล้างหน้า ก่อนใช้สกินแคร์ชนิดครีมหรือออยล์ เพราะจะทำให้แผ่นติดไม่อยู่":
+        - paragraph: "- ห้ามใช้กับสิวที่ยังไม่มีหัว - ไม่ใช้บนแผลเปิดขนาดใหญ่หรือผิวหนังอักเสบรุนแรง - ถ้าผิวระคายเคือง ให้หยุดใช้ - ใช้หลังล้างหน้า ก่อนใช้สกินแคร์ชนิดครีมหรือออยล์ เพราะจะทำให้แผ่นติดไม่อยู่"
+      - cell "1 - 0"
+      - cell "ยังไม่มีข้อมูล":
+        - paragraph: ยังไม่มีข้อมูล
+      - cell "1 - 0"
+      - cell "ก่อนอาหาร 30 นาที"
+      - cell "กลางวัน"
+      - cell "kebab":
+        - button "kebab" [expanded]:
+          - img "kebab"
+  - rowgroup:
+    - row "PCO00013 ยาแก้ไอ L.P. น้ำดำตราเสือดาว 120 มล. Test PCO00013 2 - 4 ยังไม่มีข้อมูล 1 - 1 พร้อมอาหาร เช้า กลางวัน เย็น kebab":
+      - cell "PCO00013"
+      - cell "ยาแก้ไอ L.P. น้ำดำตราเสือดาว 120 มล."
+      - cell "Test PCO00013":
+        - paragraph: Test PCO00013
+      - cell "2 - 4"
+      - cell "ยังไม่มีข้อมูล":
+        - paragraph: ยังไม่มีข้อมูล
+      - cell "1 - 1"
+      - cell "พร้อมอาหาร"
+      - cell "เช้า กลางวัน เย็น"
+      - cell "kebab":
+        - button "kebab" [expanded]:
+          - img "kebab"
+  - rowgroup:
+    - row "PCO00008 *HYDROGEN-LP.60CC. TEST *HYDROGEN-LP.60CC 0 - 0 ยังไม่มีข้อมูล 1 - 0 ใช้ภายนอก เช้า กลางวัน เย็น kebab":
+      - cell "PCO00008"
+      - cell "*HYDROGEN-LP.60CC."
+      - cell "TEST *HYDROGEN-LP.60CC":
+        - paragraph: TEST *HYDROGEN-LP.60CC
+      - cell "0 - 0"
+      - cell "ยังไม่มีข้อมูล":
+        - paragraph: ยังไม่มีข้อมูล
+      - cell "1 - 0"
+      - cell "ใช้ภายนอก"
+      - cell "เช้า กลางวัน เย็น"
+      - cell "kebab":
+        - button "kebab" [expanded]:
+          - img "kebab"
+- paragraph: "Total: 106"
+- navigation "Pagination": หน้าแรก Previous 1 2 3 4 5 ... Next หน้าสุดท้าย
+- button "10 / page arrow-down" [expanded]:
+  - text: 10 / page
+  - img "arrow-down"
+- button "รับเคสช่องทาง Chat" [disabled]:
+  - text: รับเคสช่องทาง Chat
+  - img
+- button "-"

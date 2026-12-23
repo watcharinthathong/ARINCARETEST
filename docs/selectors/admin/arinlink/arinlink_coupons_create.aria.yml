@@ -1,0 +1,132 @@
+- banner:
+  - navigation:
+    - img
+    - paragraph: ผู้ดูแลระบบ
+    - list:
+      - listitem:
+        - link "ผู้ใช้งาน":
+          - /url: https://admin-stg.arincare.com/users
+      - listitem:
+        - link "สินค้า":
+          - /url: https://admin-stg.arincare.com/products
+      - listitem:
+        - link "โรคประจำตัว":
+          - /url: https://admin-stg.arincare.com/diseases
+      - listitem:
+        - link "ข้อมูลจังหวัด":
+          - /url: https://admin-stg.arincare.com/address
+      - listitem:
+        - link "สิทธิ์การเข้าถึง":
+          - /url: https://admin-stg.arincare.com/roles
+      - listitem:
+        - link "รายงาน":
+          - /url: https://admin-stg.arincare.com/reports/sale-report
+      - listitem:
+        - link "Import":
+          - /url: https://admin-stg.arincare.com/data-import
+      - listitem:
+        - link "การเชื่อมต่อภายนอก":
+          - /url: https://admin-stg.arincare.com/integrations/kbank
+      - listitem:
+        - link "Bank Settlement":
+          - /url: https://admin-stg.arincare.com/bank-settlement
+      - listitem:
+        - link "MaxMe":
+          - /url: https://admin-stg.arincare.com/maxme/max-card-point-report
+      - listitem:
+        - link "Arinshare":
+          - /url: https://admin-stg.arincare.com/arinshare
+      - listitem:
+        - link "Package":
+          - /url: https://admin-stg.arincare.com/package
+      - listitem:
+        - link "OCR GR":
+          - /url: https://admin-stg.arincare.com/ocr-gr
+      - listitem:
+        - link "Arinlink":
+          - /url: https://admin-stg.arincare.com/arinlink/order-management
+        - list:
+          - listitem:
+            - link "Billing":
+              - /url: https://admin-stg.arincare.com/arinlink/billing
+          - listitem:
+            - link "Scheduled Jobs":
+              - /url: https://admin-stg.arincare.com/arinlink/scheduled_jobs
+          - listitem:
+            - link "Shipping Methods":
+              - /url: https://admin-stg.arincare.com/arinlink/shipping-method
+          - listitem:
+            - link "Payment Type":
+              - /url: https://admin-stg.arincare.com/arinlink/payment-type
+          - listitem:
+            - link "Order Management":
+              - /url: https://admin-stg.arincare.com/arinlink/order-management
+          - listitem:
+            - link "Catalog items":
+              - /url: https://admin-stg.arincare.com/arinlink/catalog
+          - listitem:
+            - link "Tier Setup":
+              - /url: https://admin-stg.arincare.com/arinlink/tier-setup
+          - listitem:
+            - link "Reward Catalog":
+              - /url: https://admin-stg.arincare.com/arinlink/reward-catalog
+          - listitem:
+            - link "Calculate Rebate":
+              - /url: https://admin-stg.arincare.com/arinlink/calculate-rebate
+          - listitem:
+            - link "Coupons":
+              - /url: https://admin-stg.arincare.com/arinlink/coupons
+          - listitem:
+            - link "Calculate Promotion":
+              - /url: https://admin-stg.arincare.com/arinlink/calculate-promotion
+          - listitem:
+            - link "Express":
+              - /url: https://admin-stg.arincare.com/arinlink/express
+      - listitem:
+        - link "Export Medcare sales data":
+          - /url: https://admin-stg.arincare.com/export-excel
+      - listitem:
+        - link "Avision":
+          - /url: https://admin-stg.arincare.com/avision/post-orders
+    - list:
+      - listitem:
+        - link "Arincare":
+          - /url: "#"
+- article:
+  - list:
+    - listitem:
+      - link "หน้าหลัก":
+        - /url: /
+    - listitem:
+      - text: /
+      - link "Arinlink":
+        - /url: /arinlink/billing
+    - listitem:
+      - text: /
+      - link "Coupon":
+        - /url: /arinlink/coupons
+    - listitem: / Create Coupon
+  - heading "CREATE NEW COUPON" [level=2]
+  - text: STEP 1 Coupon Information STEP 2 Select Items STEP 3 Coupon Conditions STEP 4 Coupon Result STEP 5 Images Upload STEP 6 Summary
+  - 'heading "STEP 1 : Coupon Information" [level=2]':
+    - strong: "STEP 1 : Coupon Information"
+  - text: "Coupon Name * :"
+  - textbox
+  - text: "Coupon Code * :"
+  - textbox
+  - text: "Valid from :"
+  - textbox
+  - text: "Expire at :"
+  - textbox
+  - text: "Coupon Type:"
+  - combobox:
+    - option "ARINLINK" [selected]
+    - option "ARINCARE"
+  - text: "Coupon Owner * :"
+  - textbox [disabled]
+  - checkbox "Arincare" [checked]
+  - text: Arincare
+  - separator
+  - button "NEXT >>"
+  - text: Copyright © arincare 2026
+- text: "Messages Timeline Exceptions Views6 Route Queries8 Mails Auth Gate Session Request  46.01ms  2MB  GET arinlink/coupons/create  web: patiwat"

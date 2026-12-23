@@ -1,0 +1,165 @@
+- navigation:
+  - link:
+    - /url: /
+  - list:
+    - listitem: BETA 2.4.19
+    - text: Watcharin TestTest (สำนักงานใหญ่)
+  - list:
+    - listitem:
+      - img
+      - text: "2"
+    - listitem:
+      - img
+    - button:
+      - img
+      - img
+    - listitem:
+      - img
+      - text: WatcharinQ
+    - listitem:
+      - img
+      - text: ออกจากระบบ
+- text: 
+- textbox "ค้นหาสินค้า (ctrl + Q)"
+- button ""
+- checkbox "ค้นหาจากสินค้าทั้งหมด"
+- text: ค้นหาจากสินค้าทั้งหมด
+- 'heading "รายการ : SRxxxxx-xxxxx" [level=2]'
+- text: ส่งวิธีใช้ยา ชื่อ ราคา จำนวน หน่วย รวม จัดการ ไม่พบรายการสินค้า
+- button " รายการบิล"
+- button "บริการอื่นๆ |"
+- textbox "ค้นหาลูกค้าสมาชิก (ctrl + M)"
+- button " สมัครสมาชิกใหม่"
+- table:
+  - rowgroup:
+    - row "ราคา ฿0.00":
+      - cell "ราคา"
+      - cell "฿0.00"
+    - row "ส่วนลด | Coupon ฿0.00":
+      - cell "ส่วนลด | Coupon":
+        - text: ส่วนลด |
+        - button "Coupon"
+      - cell "฿0.00"
+    - row "ราคา (หลังหักส่วนลด) ฿0.00":
+      - cell "ราคา (หลังหักส่วนลด)"
+      - cell "฿0.00"
+    - row "ภาษี 7% ฿0.00":
+      - cell "ภาษี 7%"
+      - cell "฿0.00"
+- text: ยอดรวม ฿0.00
+- button "ชำระเงิน"
+- dialog:
+  - document:
+    - heading "สมัครสมาชิกใหม่ — ลูกค้านิติบุคคล" [level=5]
+    - button "Close"
+    - text:  เปลี่ยนประเภทลูกค้า
+    - heading "ข้อมูลใบกำกับภาษี" [level=6]
+    - text: "* ชื่อบริษัท:"
+    - textbox "เช่น บริษัท ABC จำกัด"
+    - text: "* เลขประจำตัวผู้เสียภาษี:"
+    - textbox "X-XXXX-XXXXX-XX-X"
+    - text: "* ผู้ติดต่อ:"
+    - textbox "ชื่อผู้ติดต่อประสานงาน"
+    - text: "เบอร์ติดต่อ:"
+    - textbox "08X-XXX-XXXX"
+    - text: "* เบอร์โทรศัพท์มือถือ:"
+    - textbox "08X-XXX-XXXX"
+    - text: "อีเมล:"
+    - textbox "example@email.com"
+    - heading "ที่อยู่สำหรับใบกำกับภาษี" [level=6]
+    - text: "กรอกที่อยู่หรือไม่ก็ได้ — แต่ถ้ากรอก ต้องเลือก จังหวัด/อำเภอ/ตำบล ให้ครบทั้งสามช่อง ชื่อสถานที่:"
+    - textbox "เช่น สำนักงานใหญ่"
+    - text: "* จังหวัด:"
+    - combobox:
+      - option "เลือกจังหวัด" [disabled] [selected]
+      - option "กรุงเทพมหานคร"
+      - option "สมุทรปราการ"
+      - option "นนทบุรี"
+      - option "ปทุมธานี"
+      - option "พระนครศรีอยุธยา"
+      - option "อ่างทอง"
+      - option "ลพบุรี"
+      - option "สิงห์บุรี"
+      - option "ชัยนาท"
+      - option "สระบุรี"
+      - option "ชลบุรี"
+      - option "ระยอง"
+      - option "จันทบุรี"
+      - option "ตราด"
+      - option "ฉะเชิงเทรา"
+      - option "ปราจีนบุรี"
+      - option "นครนายก"
+      - option "สระแก้ว"
+      - option "นครราชสีมา"
+      - option "บุรีรัมย์"
+      - option "สุรินทร์"
+      - option "ศรีสะเกษ"
+      - option "อุบลราชธานี"
+      - option "ยโสธร"
+      - option "ชัยภูมิ"
+      - option "อำนาจเจริญ"
+      - option "หนองบัวลำภู"
+      - option "ขอนแก่น"
+      - option "อุดรธานี"
+      - option "เลย"
+      - option "หนองคาย"
+      - option "มหาสารคาม"
+      - option "ร้อยเอ็ด"
+      - option "กาฬสินธุ์"
+      - option "สกลนคร"
+      - option "นครพนม"
+      - option "มุกดาหาร"
+      - option "เชียงใหม่"
+      - option "ลำพูน"
+      - option "ลำปาง"
+      - option "อุตรดิตถ์"
+      - option "แพร่"
+      - option "น่าน"
+      - option "พะเยา"
+      - option "เชียงราย"
+      - option "แม่ฮ่องสอน"
+      - option "นครสวรรค์"
+      - option "อุทัยธานี"
+      - option "กำแพงเพชร"
+      - option "ตาก"
+      - option "สุโขทัย"
+      - option "พิษณุโลก"
+      - option "พิจิตร"
+      - option "เพชรบูรณ์"
+      - option "ราชบุรี"
+      - option "กาญจนบุรี"
+      - option "สุพรรณบุรี"
+      - option "นครปฐม"
+      - option "สมุทรสาคร"
+      - option "สมุทรสงคราม"
+      - option "เพชรบุรี"
+      - option "ประจวบคีรีขันธ์"
+      - option "นครศรีธรรมราช"
+      - option "กระบี่"
+      - option "พังงา"
+      - option "ภูเก็ต"
+      - option "สุราษฎร์ธานี"
+      - option "ระนอง"
+      - option "ชุมพร"
+      - option "สงขลา"
+      - option "สตูล"
+      - option "ตรัง"
+      - option "พัทลุง"
+      - option "ปัตตานี"
+      - option "ยะลา"
+      - option "นราธิวาส"
+      - option "บึงกาฬ"
+    - text: "* ที่อยู่ 1:"
+    - textbox "บ้านเลขที่ ซอย ถนน"
+    - text: "* อำเภอ/เขต:"
+    - combobox:
+      - option "เลือกอำเภอ/เขต" [disabled] [selected]
+    - text: "ที่อยู่ 2:"
+    - textbox "รายละเอียดเพิ่มเติม (ถ้ามี)"
+    - text: "* ตำบล/แขวง:"
+    - combobox:
+      - option "เลือกตำบล/แขวง" [disabled] [selected]
+    - text: "* รหัสไปรษณีย์:"
+    - textbox "10XXX"
+    - button "ยกเลิก"
+    - button "บันทึก"

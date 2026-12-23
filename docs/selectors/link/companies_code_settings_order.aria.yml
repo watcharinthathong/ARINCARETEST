@@ -1,0 +1,64 @@
+- complementary:
+  - list:
+    - listitem:
+      - link "แผงควบคุม":
+        - /url: /companies/VNgInLfgga/
+    - listitem: สินค้า
+    - listitem: ออเดอร์
+    - listitem: ลูกค้า
+    - listitem: รายงาน
+    - listitem: การตั้งค่า
+    - listitem:
+      - link "โปรไฟล์บริษัท":
+        - /url: /companies/VNgInLfgga/settings/profile
+    - listitem:
+      - link "การสั่งซื้อ":
+        - /url: /companies/VNgInLfgga/settings/order
+    - listitem:
+      - link "จัดการผู้ใช้งาน":
+        - /url: /companies/VNgInLfgga/settings/user-management
+    - listitem:
+      - link "การเรียกเก็บเงิน":
+        - /url: /companies/VNgInLfgga/settings/billing
+- navigation:
+  - link:
+    - /url: /
+    - img
+  - button
+  - text: ARINCARE SHOP (For Test)
+  - button "th / en"
+  - button "Arincare":
+    - img "Arincare"
+- main:
+  - navigation: การสั่งซื้อ
+  - text: ฿
+  - spinbutton "ยอดสั่งซื้อขั้นต่ำต่อหนึ่งออเดอร์": "1"
+  - textbox "หมายเหตุกำกับการสั่งซื้อ":
+    - /placeholder: หมายเหตุที่แสดงให้ร้านขายยาเห็นก่อนยืนยันการสั่งซื้อ
+    - text: xxxx
+  - text: ช่องทางการขนส่งที่ให้บริการ
+  - checkbox "Thai Post" [checked]
+  - checkbox "DHL" [checked]
+  - checkbox "KERRY" [checked]
+  - checkbox "SCG express" [checked]
+  - checkbox "อื่นๆ"
+  - checkbox "EFFCL"
+  - checkbox "INTER EXPR"
+  - checkbox "Inter Express"
+  - checkbox "Inter Exp"
+  - text: ผู้ที่มีสิทธิ์ในการกดรับออเดอร์ ACCEPT ORDER ได้
+  - checkbox "Supplier" [checked]
+  - checkbox "Supplier"
+  - checkbox "Arincare"
+  - checkbox "Arincare"
+  - checkbox "sairungrawee"
+  - checkbox "สายรุ้งรวี"
+  - checkbox "สายรุ้ง แอดมิน"
+  - checkbox "ประภาพร"
+  - checkbox "Kantapong"
+  - checkbox "ประภาพร"
+  - checkbox "ARINCARE"
+  - checkbox "Watcharin"
+  - checkbox "Banyawat"
+  - button "รีเซ็ต"
+  - button "บันทึก"

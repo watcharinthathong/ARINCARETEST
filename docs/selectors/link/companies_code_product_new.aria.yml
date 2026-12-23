@@ -1,0 +1,61 @@
+- complementary:
+  - list:
+    - listitem:
+      - link "แผงควบคุม":
+        - /url: /companies/VNgInLfgga/
+    - listitem: สินค้า
+    - listitem:
+      - link "แคตตาล็อกสินค้า":
+        - /url: /companies/VNgInLfgga/product/catalog
+    - listitem:
+      - link "เพิ่มสินค้าใหม่":
+        - /url: /companies/VNgInLfgga/product/new
+    - listitem:
+      - link "รายการโปรโมชั่น":
+        - /url: /companies/VNgInLfgga/product/promotion/list
+    - listitem:
+      - link "สร้างโปรโมชั่น":
+        - /url: /companies/VNgInLfgga/product/promotion/create
+    - listitem:
+      - link "จัดกลุ่มข้อมูลสินค้า":
+        - /url: /companies/VNgInLfgga/catalog-group/list
+    - listitem: ออเดอร์
+    - listitem: ลูกค้า
+    - listitem: รายงาน
+    - listitem: การตั้งค่า
+- navigation:
+  - link:
+    - /url: /
+    - img
+  - button
+  - text: ARINCARE SHOP (For Test)
+  - button "th / en"
+  - button "Arincare":
+    - img "Arincare"
+- main:
+  - navigation: เพิ่มสินค้าใหม่
+  - text: 1 เลือกสินค้าที่ต้องการ
+  - separator
+  - text: 2 เพิ่มข้อมูลการขาย ค้นหาสินค้า สินค้ารอการตอบรับ
+  - separator
+  - textbox "ชื่อสินค้า, รหัส, บาร์โค้ด, ชื่อยาสามัญ"
+  - button "ค้นหา"
+  - combobox:
+    - text: สินค้าทั้งหมด
+    - textbox
+  - table:
+    - rowgroup:
+      - 'row "#: Not sorted. Reference code: Not sorted. Product name: Not sorted. Status: Not sorted. Action: Not sorted."':
+        - 'columnheader "#: Not sorted."': "#"
+        - 'columnheader "Reference code: Not sorted."': Reference code
+        - 'columnheader "Product name: Not sorted."': Product name
+        - 'columnheader "Status: Not sorted."': Status
+        - 'columnheader "Action: Not sorted."': Action
+      - row:
+        - columnheader
+    - rowgroup:
+      - row "ไม่พบสินค้า กรุณากรอกข้อมูลของสินค้าที่ปุ่มด้านล่างนี้ เพิ่มสินค้า":
+        - cell "ไม่พบสินค้า กรุณากรอกข้อมูลของสินค้าที่ปุ่มด้านล่างนี้ เพิ่มสินค้า":
+          - text: ไม่พบสินค้า กรุณากรอกข้อมูลของสินค้าที่ปุ่มด้านล่างนี้
+          - link "เพิ่มสินค้า":
+            - /url: request

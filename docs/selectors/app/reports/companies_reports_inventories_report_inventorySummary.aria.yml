@@ -1,0 +1,304 @@
+- banner:
+  - navigation:
+    - link:
+      - /url: https://app-stg.arincare.com
+      - img
+    - paragraph:
+      - link "Watcharin TestTest":
+        - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+      - listitem:
+        - link "ข้อมูลสินค้า":
+          - /url: https://app-stg.arincare.com/companies/products
+      - listitem:
+        - link "สมาชิกการค้า":
+          - /url: https://app-stg.arincare.com/companies/suppliers
+      - listitem:
+        - link "คลังสินค้า":
+          - /url: https://app-stg.arincare.com/companies/inventories
+      - listitem:
+        - link "การซื้อ/รับ":
+          - /url: https://app-stg.arincare.com/companies/goods-receipts/list
+      - listitem:
+        - link "การขาย":
+          - /url: https://app-stg.arincare.com/companies/list-bills
+      - listitem:
+        - link "รายงาน":
+          - /url: https://app-stg.arincare.com/companies/reports
+        - list:
+          - listitem:
+            - link "รายงานการขาย":
+              - /url: https://app-stg.arincare.com/companies/reports/sales
+          - listitem:
+            - link "รายงานคลังสินค้า":
+              - /url: https://app-stg.arincare.com/companies/reports/inventories
+          - listitem:
+            - link "รายงาน ขย.":
+              - /url: https://app-stg.arincare.com/companies/reports/generate-report
+      - listitem:
+        - link "MedEx":
+          - /url: https://app-stg.arincare.com/companies/marketplace
+      - listitem:
+        - link "ตั้งค่าบริษัท":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL/edit
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://pos-stg.arincare.com/
+      - listitem: Watcharin
+- article:
+  - heading "รายงานคลังสินค้า" [level=6]
+  - text: รายงาน
+  - combobox:
+    - option "รายงานจำนวนสินค้าที่ขายดี"
+    - option "รายงานสรุปสินค้าคงคลังทั้งหมด ณ ปัจจุบัน" [selected]
+    - option "รายงานสินค้าใกล้หมดอายุ"
+    - option "รายงานการปรับสต็อคสินค้า"
+    - option "รายงานความเคลื่อนไหวสินค้ารายตัว"
+    - option "รายงานสินค้าไม่เคลื่อนไหว"
+    - option "รายงานสรุปการส่งสินค้าคืนเจ้าหนี้ จำแนกตามเอกสาร"
+    - option "รายงานสรุปการส่งสินค้าคืนเจ้าหนี้ จำแนกตามรายการสินค้า"
+    - option "รายงานสรุปยอดเงินค้างรับ"
+    - option "รายงานสินค้าใกล้หมด"
+    - option "รายงานสรุปการรับสินค้า / ภาษีซื้อ"
+    - option "รายงานการรับสินค้ารายตัว"
+    - option "รายงานคลังสินค้าตามสาขา จำแนกตามสินค้า"
+    - option "รายงานการโอนย้ายสินค้าระหว่างสาขา"
+    - option "รายงานข้อมูลชั้นวางสินค้า"
+  - text: สาขา
+  - combobox:
+    - option "สำนักงานใหญ่" [selected]
+    - option "Vteg company"
+  - text: ประเภทสินค้า
+  - combobox:
+    - option "ทั้งหมด" [selected]
+    - option "ยาสามัญประจำบ้าน"
+    - option "ยาบรรจุเสร็จ"
+    - option "ยาอันตราย"
+    - option "ยาควบคุมพิเศษ"
+    - option "วิตามิน / อาหารเสริม / อาหารทางการแพทย์"
+    - option "เวชภัณฑ์ / เครื่องมือแพทย์"
+    - option "เครื่องสำอาง / ผลิตภัณฑ์บำรุงผิว"
+    - option "เบ็ดเตล็ด อื่นๆ"
+    - option "ยาแผนโบราณ"
+  - text: กลุ่มสินค้า 1
+  - combobox:
+    - option "เลือกกลุ่มสินค้า" [selected]
+    - option "FOWLO"
+    - option "newp"
+  - text: กลุ่มสินค้า 2
+  - combobox:
+    - option "เลือกกลุ่มสินค้า" [selected]
+    - option "FOWLO"
+    - option "newp"
+  - text: กลุ่มสินค้า 3
+  - combobox:
+    - option "เลือกกลุ่มสินค้า" [selected]
+    - option "FOWLO"
+    - option "newp"
+  - text: กลุ่มสินค้า 4
+  - combobox:
+    - option "เลือกกลุ่มสินค้า" [selected]
+    - option "FOWLO"
+    - option "newp"
+  - button " ดูรายงาน"
+  - heading "รายงานสรุปสินค้าคงคลังทั้งหมด ณ ปัจจุบัน" [level=6]
+  - button "บันทึกเป็น Excel"
+  - button " พิมพ์รายงาน"
+  - heading "Watcharin TestTest สาขา สำนักงานใหญ่" [level=4]
+  - heading "รายงานสรุปสินค้าคงคลังทั้งหมด ณ ปัจจุบัน" [level=4]
+  - table:
+    - rowgroup:
+      - row "จำนวนทั้งหมด 979 รายการ รวมมูลค่าทั้งสิ้น 11,507,198.04 บาท  ข้อมูล ณ วันที่ 2026-12-17":
+        - cell "จำนวนทั้งหมด 979 รายการ"
+        - cell "รวมมูลค่าทั้งสิ้น 11,507,198.04 บาท "
+        - cell "ข้อมูล ณ วันที่ 2026-12-17"
+  - table:
+    - rowgroup:
+      - row "# รหัสสินค้า ชื่อสินค้า รหัสสต็อค เลขที่ผลิต วันที่ผลิต (MFG) วันหมดอายุ (EXP) ราคาซื้อ หน่วยซื้อ ต้นทุนต่อหน่วยนับสต๊อก จำนวนคงเหลือ หน่วยนับสต๊อก รวมมูลค่าต้นทุน ":
+        - columnheader "#"
+        - columnheader "รหัสสินค้า"
+        - columnheader "ชื่อสินค้า"
+        - columnheader "รหัสสต็อค"
+        - columnheader "เลขที่ผลิต"
+        - columnheader "วันที่ผลิต (MFG)"
+        - columnheader "วันหมดอายุ (EXP)"
+        - columnheader "ราคาซื้อ"
+        - columnheader "หน่วยซื้อ"
+        - columnheader "ต้นทุนต่อหน่วยนับสต๊อก"
+        - columnheader "จำนวนคงเหลือ"
+        - columnheader "หน่วยนับสต๊อก"
+        - columnheader "รวมมูลค่าต้นทุน "
+    - rowgroup:
+      - row "1 PCO00001 SMOOTH E BABYFACE-FOAM 60 G DINV2400019-A 2024-10-08 2025-01-08 0.00 AMP 0.00 4,401 AMP 0.00":
+        - cell "1"
+        - cell "PCO00001"
+        - cell "SMOOTH E BABYFACE-FOAM 60 G"
+        - cell "DINV2400019-A"
+        - cell
+        - cell "2024-10-08"
+        - cell "2025-01-08"
+        - cell "0.00"
+        - cell "AMP"
+        - cell "0.00"
+        - cell "4,401"
+        - cell "AMP"
+        - cell "0.00"
+      - row "2 PCO00001 SMOOTH E BABYFACE-FOAM 60 G INV2500482 132456 2025-09-01 2025-09-30 10.00 AMP 9.70 10 AMP 97.00":
+        - cell "2"
+        - cell "PCO00001"
+        - cell "SMOOTH E BABYFACE-FOAM 60 G"
+        - cell "INV2500482"
+        - cell "132456"
+        - cell "2025-09-01"
+        - cell "2025-09-30"
+        - cell "10.00"
+        - cell "AMP"
+        - cell "9.70"
+        - cell "10"
+        - cell "AMP"
+        - cell "97.00"
+      - row "3 PCO00001 SMOOTH E BABYFACE-FOAM 60 G INV2500182 132456 2025-09-01 2025-09-30 10.00 AMP 9.70 10 AMP 97.00":
+        - cell "3"
+        - cell "PCO00001"
+        - cell "SMOOTH E BABYFACE-FOAM 60 G"
+        - cell "INV2500182"
+        - cell "132456"
+        - cell "2025-09-01"
+        - cell "2025-09-30"
+        - cell "10.00"
+        - cell "AMP"
+        - cell "9.70"
+        - cell "10"
+        - cell "AMP"
+        - cell "97.00"
+      - row "4 PCO00001 SMOOTH E BABYFACE-FOAM 60 G INV2500796 2025-12-15 2026-03-15 0.00 AMP 0.00 100 AMP 0.00":
+        - cell "4"
+        - cell "PCO00001"
+        - cell "SMOOTH E BABYFACE-FOAM 60 G"
+        - cell "INV2500796"
+        - cell
+        - cell "2025-12-15"
+        - cell "2026-03-15"
+        - cell "0.00"
+        - cell "AMP"
+        - cell "0.00"
+        - cell "100"
+        - cell "AMP"
+        - cell "0.00"
+      - row "5 PCO00001 SMOOTH E BABYFACE-FOAM 60 G INV2600802 12128732 2026-01-18 2026-04-18 10.00 AMP 10.00 100 AMP 1,000.00":
+        - cell "5"
+        - cell "PCO00001"
+        - cell "SMOOTH E BABYFACE-FOAM 60 G"
+        - cell "INV2600802"
+        - cell "12128732"
+        - cell "2026-01-18"
+        - cell "2026-04-18"
+        - cell "10.00"
+        - cell "AMP"
+        - cell "10.00"
+        - cell "100"
+        - cell "AMP"
+        - cell "1,000.00"
+      - row "6 PCO00001 SMOOTH E BABYFACE-FOAM 60 G DINV2600069 2026-01-19 2026-04-19 0.00 AMP 0.00 100 AMP 0.00":
+        - cell "6"
+        - cell "PCO00001"
+        - cell "SMOOTH E BABYFACE-FOAM 60 G"
+        - cell "DINV2600069"
+        - cell
+        - cell "2026-01-19"
+        - cell "2026-04-19"
+        - cell "0.00"
+        - cell "AMP"
+        - cell "0.00"
+        - cell "100"
+        - cell "AMP"
+        - cell "0.00"
+      - row "7 PCO00001 SMOOTH E BABYFACE-FOAM 60 G DINV2600080 2026-10-21 2027-01-21 0.00 BT 0.00 10 AMP 0.00":
+        - cell "7"
+        - cell "PCO00001"
+        - cell "SMOOTH E BABYFACE-FOAM 60 G"
+        - cell "DINV2600080"
+        - cell
+        - cell "2026-10-21"
+        - cell "2027-01-21"
+        - cell "0.00"
+        - cell "BT"
+        - cell "0.00"
+        - cell "10"
+        - cell "AMP"
+        - cell "0.00"
+      - row "8 PCO00002 BILAXTEN 20 MG TABLETS 10'S INV2500483 132456 2025-09-01 2025-09-30 10.00 ขวด 9.70 10 แผง 97.00":
+        - cell "8"
+        - cell "PCO00002"
+        - cell "BILAXTEN 20 MG TABLETS 10'S"
+        - cell "INV2500483"
+        - cell "132456"
+        - cell "2025-09-01"
+        - cell "2025-09-30"
+        - cell "10.00"
+        - cell "ขวด"
+        - cell "9.70"
+        - cell "10"
+        - cell "แผง"
+        - cell "97.00"
+      - row "9 PCO00002 BILAXTEN 20 MG TABLETS 10'S INV2500183 C39229 2025-09-01 2025-09-30 10.00 ขวด 9.70 2 แผง 19.40":
+        - cell "9"
+        - cell "PCO00002"
+        - cell "BILAXTEN 20 MG TABLETS 10'S"
+        - cell "INV2500183"
+        - cell "C39229"
+        - cell "2025-09-01"
+        - cell "2025-09-30"
+        - cell "10.00"
+        - cell "ขวด"
+        - cell "9.70"
+        - cell "2"
+        - cell "แผง"
+        - cell "19.40"
+      - row "10 PCO00003 *ALCOHOL-LP.30CC. DINV2500032 2025-03-07 2025-06-07 0.00 ขวด 0.00 1,680 ขวด 0.00":
+        - cell "10"
+        - cell "PCO00003"
+        - cell "*ALCOHOL-LP.30CC."
+        - cell "DINV2500032"
+        - cell
+        - cell "2025-03-07"
+        - cell "2025-06-07"
+        - cell "0.00"
+        - cell "ขวด"
+        - cell "0.00"
+        - cell "1,680"
+        - cell "ขวด"
+        - cell "0.00"
+  - navigation "Page navigation":
+    - list:
+      - listitem:
+        - button "Previous"
+      - listitem:
+        - button "1"
+      - listitem:
+        - button "2"
+      - listitem:
+        - button "3"
+      - listitem:
+        - button "4"
+      - listitem:
+        - button "5"
+      - listitem:
+        - button "Next group"
+      - listitem:
+        - button "Next"
+  - text: จำนวนข้อมูลต่อหน้า
+  - combobox:
+    - option "10" [selected]
+    - option "25"
+    - option "100"
+- contentinfo:
+  - text:  คิดเห็นอย่างไรบ้างเกี่ยวกับบริการของเรา © Copyright 2026
+  - link "Terms & Condition":
+    - /url: https://arincare.com/terms.html
+  - text: "| Arincare. All Right Reserved. BETA 1.0.0"
+- text: "// // // // // // Messages Timeline Exceptions Views9 Route Queries20 Mails Auth Gate Session Request  98.67ms  2MB  GET companies/reports/inventories  web: WatcharinTest"

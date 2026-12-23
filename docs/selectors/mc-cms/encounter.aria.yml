@@ -1,0 +1,33 @@
+- navigation:
+  - img
+  - text: ชื่อผู้ใช้งาน
+- heading "สถานะของข้อมูล" [level=2]
+- text: กรุณาเลือกเคสปรึกษาก่อนค่ะ
+- heading "ข้อมูลลูกค้า" [level=2]
+- text: กรุณาเลือกเคสปรึกษาก่อนค่ะ
+- heading "ข้อมูลจัดส่ง" [level=2]
+- heading "บันทึกเภสัชกร" [level=2]
+- text: กรุณาเลือกเคสปรึกษาก่อนค่ะ
+- heading "รายการยา" [level=2]
+- heading "ลบรายการทั้งหมด" [level=2]:
+  - img
+  - text: ลบรายการทั้งหมด
+- text: "กรุณาเลือกเคสปรึกษาก่อนค่ะ ค้นหาข้อมูลคนไข้* :"
+- textbox "ค้นหาข้อมูลคนไข้* :":
+  - /placeholder: ค้นหาด้วยเบอร์โทรศัพท์
+- button "ค้นหา"
+- button "ปิด"
+- button "เลือก"
+- img
+- list
+- button "กลับไปหน้า HOME":
+  - img
+  - text: กลับไปหน้า HOME
+- button "Preview ข้อความ TH":
+  - text: Preview ข้อความ
+  - img
+  - text: TH
+- button "รับเคสช่องทาง Chat" [disabled]:
+  - text: รับเคสช่องทาง Chat
+  - img
+- button "-"

@@ -1,0 +1,135 @@
+- banner:
+  - navigation:
+    - img
+    - paragraph: ผู้ดูแลระบบ
+    - list:
+      - listitem:
+        - link "ผู้ใช้งาน":
+          - /url: https://admin-stg.arincare.com/users
+        - list:
+          - listitem:
+            - link "ผู้ใช้งาน":
+              - /url: https://admin-stg.arincare.com/users
+          - listitem:
+            - link "บริษัท":
+              - /url: https://admin-stg.arincare.com/companies
+          - listitem:
+            - link "ประเภทเอกสาร":
+              - /url: https://admin-stg.arincare.com/document-type
+          - listitem:
+            - link "Sales Zone":
+              - /url: https://admin-stg.arincare.com/sales-zones
+          - listitem:
+            - link "Supplier Offline":
+              - /url: https://admin-stg.arincare.com/supplier-offlines
+          - listitem:
+            - link "ADS condition setting":
+              - /url: https://admin-stg.arincare.com/ads-conditions
+          - listitem:
+            - link "บล็อกการเข้าถึง (Security / Blocklist)":
+              - /url: https://admin-stg.arincare.com/blocked-access-rules
+          - listitem:
+            - link "การแจ้งเตือนป็อปอัพ":
+              - /url: https://admin-stg.arincare.com/popup-notifications
+      - listitem:
+        - link "สินค้า":
+          - /url: https://admin-stg.arincare.com/products
+      - listitem:
+        - link "โรคประจำตัว":
+          - /url: https://admin-stg.arincare.com/diseases
+      - listitem:
+        - link "ข้อมูลจังหวัด":
+          - /url: https://admin-stg.arincare.com/address
+      - listitem:
+        - link "สิทธิ์การเข้าถึง":
+          - /url: https://admin-stg.arincare.com/roles
+      - listitem:
+        - link "รายงาน":
+          - /url: https://admin-stg.arincare.com/reports/sale-report
+      - listitem:
+        - link "Import":
+          - /url: https://admin-stg.arincare.com/data-import
+      - listitem:
+        - link "การเชื่อมต่อภายนอก":
+          - /url: https://admin-stg.arincare.com/integrations/kbank
+      - listitem:
+        - link "Bank Settlement":
+          - /url: https://admin-stg.arincare.com/bank-settlement
+      - listitem:
+        - link "MaxMe":
+          - /url: https://admin-stg.arincare.com/maxme/max-card-point-report
+      - listitem:
+        - link "Arinshare":
+          - /url: https://admin-stg.arincare.com/arinshare
+      - listitem:
+        - link "Package":
+          - /url: https://admin-stg.arincare.com/package
+      - listitem:
+        - link "OCR GR":
+          - /url: https://admin-stg.arincare.com/ocr-gr
+      - listitem:
+        - link "Arinlink":
+          - /url: https://admin-stg.arincare.com/arinlink/order-management
+      - listitem:
+        - link "Export Medcare sales data":
+          - /url: https://admin-stg.arincare.com/export-excel
+      - listitem:
+        - link "Avision":
+          - /url: https://admin-stg.arincare.com/avision/post-orders
+    - list:
+      - listitem:
+        - link "Arincare":
+          - /url: "#"
+- article:
+  - list:
+    - listitem:
+      - link "หน้าหลัก":
+        - /url: /
+    - listitem:
+      - text: /
+      - link "รายการบริษัท":
+        - /url: /companies
+    - listitem:
+      - text: /
+      - link "แก้ไขข้อมูลบริษัท":
+        - /url: /companies/1/edit
+    - listitem: / ข้อมูล Subscription
+  - heading "แก้ไขข้อมูลบริษัท บริษัทของฉัน" [level=1]
+  - list:
+    - listitem:
+      - link "ข้อมูลทั่วไป":
+        - /url: "#general"
+    - listitem:
+      - link "การขาย":
+        - /url: "#selling"
+    - listitem:
+      - link "เอกสารยืนยัน":
+        - /url: "#documents"
+    - listitem:
+      - link "สาขา":
+        - /url: "#branches"
+    - listitem:
+      - link "ข้อมูล Subscription":
+        - /url: "#subscription"
+    - listitem:
+      - link "Line Account":
+        - /url: "#line-account"
+  - heading "ข้อมูล Subscription" [level=4]
+  - table:
+    - rowgroup:
+      - 'row "Subscription expire date : 2027-12-17 จัดการข้อมูล Subscription"':
+        - 'cell "Subscription expire date : 2027-12-17"'
+        - cell "จัดการข้อมูล Subscription":
+          - button "จัดการข้อมูล Subscription"
+  - table:
+    - rowgroup:
+      - row "ID วันที่ชำระ วันที่หมดอายุ ประเภท Subscription":
+        - columnheader "ID"
+        - columnheader "วันที่ชำระ"
+        - columnheader "วันที่หมดอายุ"
+        - columnheader "ประเภท Subscription"
+    - rowgroup:
+      - row "ไม่มีข้อมูล":
+        - cell "ไม่มีข้อมูล"
+  - text: Copyright © arincare 2026
+- text: "Messages Timeline Exceptions Views6 Route Queries9 Mails Auth Gate Session Request  254.08ms  2MB  GET companies/{companies}/edit  web: patiwat"

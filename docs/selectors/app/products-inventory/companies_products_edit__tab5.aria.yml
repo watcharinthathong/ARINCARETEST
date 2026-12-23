@@ -1,0 +1,151 @@
+- banner:
+  - navigation:
+    - link:
+      - /url: https://app-stg.arincare.com
+      - img
+    - paragraph:
+      - link "Watcharin TestTest":
+        - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+      - listitem:
+        - link "ข้อมูลสินค้า":
+          - /url: https://app-stg.arincare.com/companies/products
+        - list:
+          - listitem:
+            - link "ข้อมูลสินค้า":
+              - /url: https://app-stg.arincare.com/companies/products/list
+          - listitem:
+            - link "กลุ่มสินค้า":
+              - /url: https://app-stg.arincare.com/companies/product-groups
+          - listitem:
+            - link "ชุดสินค้า":
+              - /url: https://app-stg.arincare.com/companies/products-set
+          - listitem:
+            - link "พิมพ์บาร์โค้ดสินค้า":
+              - /url: https://app-stg.arincare.com/companies/product-barcodes
+          - listitem:
+            - link "จัดการฉลากยา":
+              - /url: https://app-stg.arincare.com/companies/drug-labels
+          - listitem:
+            - link "ตั้งราคาสินค้า":
+              - /url: https://app-stg.arincare.com/companies/bulk-price
+          - listitem:
+            - link "ข้อมูลชั้นวางสินค้า":
+              - /url: https://app-stg.arincare.com/companies/products/locations
+      - listitem:
+        - link "สมาชิกการค้า":
+          - /url: https://app-stg.arincare.com/companies/suppliers
+      - listitem:
+        - link "คลังสินค้า":
+          - /url: https://app-stg.arincare.com/companies/inventories
+      - listitem:
+        - link "การซื้อ/รับ":
+          - /url: https://app-stg.arincare.com/companies/goods-receipts/list
+      - listitem:
+        - link "การขาย":
+          - /url: https://app-stg.arincare.com/companies/list-bills
+      - listitem:
+        - link "รายงาน":
+          - /url: https://app-stg.arincare.com/companies/reports
+      - listitem:
+        - link "MedEx":
+          - /url: https://app-stg.arincare.com/companies/marketplace
+      - listitem:
+        - link "ตั้งค่าบริษัท":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL/edit
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://pos-stg.arincare.com/
+      - listitem: Watcharin
+- article:
+  - list:
+    - listitem:
+      - link "หน้าหลัก":
+        - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+    - listitem:
+      - text: /
+      - link "ข้อมูลสินค้า":
+        - /url: https://app-stg.arincare.com/companies/products
+    - listitem:
+      - text: /
+      - link "รายการสินค้า":
+        - /url: https://app-stg.arincare.com/companies/products/list
+    - listitem: / แก้ไข
+  - heading "แก้ไขข้อมูลสินค้า" [level=1]
+  - heading "ข้อมูลสินค้า" [level=2]
+  - text: ข้อมูลพื้นฐาน รหัสสินค้า *
+  - textbox "รหัสสินค้า *" [disabled]:
+    - /placeholder: ID
+    - text: new
+  - checkbox "เป็นสินค้าประเภทยา" [checked]
+  - text: เป็นสินค้าประเภทยา ชื่อสินค้า *
+  - textbox "ชื่อสินค้า *":
+    - /placeholder: ชื่อสินค้า
+  - checkbox "เปิดใช้งานสินค้า" [checked]
+  - text: เปิดใช้งานสินค้า ชื่อยาสามัญ
+  - textbox "ชื่อยาสามัญ"
+  - checkbox "เปิดใช้งานสินค้าแถม"
+  - text: เปิดใช้งานสินค้าแถม ชื่อย่อ
+  - textbox "ชื่อย่อ"
+  - text: ชื่อเรียกเฉพาะ
+  - textbox "ชื่อเรียกเฉพาะ"
+  - list:
+    - listitem:
+      - link "หน่วย":
+        - /url: "#unit"
+    - listitem:
+      - link "บาร์โค้ด":
+        - /url: "#barcode"
+    - listitem:
+      - link "ราคา":
+        - /url: "#price"
+    - listitem:
+      - link "ข้อมูลคลังสินค้า":
+        - /url: "#storage"
+    - listitem:
+      - link "ข้อมูลทางยา":
+        - /url: "#medical-info"
+    - listitem:
+      - link "ผู้แทนจำหน่าย" [expanded]:
+        - /url: "#supplier"
+    - listitem:
+      - link "สำหรับพิมพ์":
+        - /url: "#print"
+  - heading "ผู้แทนจำหน่าย" [level=1]
+  - table:
+    - rowgroup:
+      - row "Name":
+        - columnheader "Name"
+        - columnheader
+        - columnheader
+    - rowgroup:
+      - row "ไม่มีข้อมูล":
+        - cell "ไม่มีข้อมูล"
+        - cell
+  - button "-- เลือกผู้จัดจำหน่าย --"
+  - combobox:
+    - option "-- เลือกผู้จัดจำหน่าย --" [selected]
+    - option "TR company"
+    - option "Watcharin TestTest - สำนักงานใหญ่"
+    - option "Watcharin TestTest - Vteg company"
+    - option "POOPP"
+    - option "YUUUH"
+    - option "บริษัท ดีเคเอสเอช (ประเทศไทย) จำกัด"
+    - option "พัฒนาเภสัช บริษัท พี ที เอ็น ฟาร์มาเซ็นเตอร์ จำกัด"
+    - option "บริษัท ซิลลิค ฟาร์มา จำกัด"
+    - option "บริษัท วุฒิ อินเตอร์ดรักส์ 2010 จำกัด WOOTHI INTERDRUGS 2010 CO., LTD. (สำนักงานใหญ่)"
+    - option "บริษัท สมศักดิ์เภสัช กรุ๊ป จำกัด (สำนักงานใหญ่)"
+  - button "เพิ่ม"
+  - button "รีเซ็ต"
+  - button "บันทึก"
+  - text: "สร้างเมื่อ: n/a | อัพเดทเมื่อ: n/a"
+- contentinfo:
+  - text:  คิดเห็นอย่างไรบ้างเกี่ยวกับบริการของเรา © Copyright 2026
+  - link "Terms & Condition":
+    - /url: https://arincare.com/terms.html
+  - text: "| Arincare. All Right Reserved. BETA 1.0.0"
+- text: "// // // // // // Messages Timeline Exceptions Views21 Route Queries15 Mails Auth Gate Session Request  56.82ms  2MB  GET companies/products/edit  web: WatcharinTest"

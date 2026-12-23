@@ -1,0 +1,169 @@
+- navigation:
+  - link:
+    - /url: /
+  - list:
+    - listitem: BETA 2.4.19
+    - text: Watcharin TestTest (สำนักงานใหญ่)
+  - list:
+    - listitem:
+      - img
+      - text: "2"
+    - listitem:
+      - img
+    - button:
+      - img
+      - img
+    - listitem:
+      - img
+      - text: WatcharinQ
+    - listitem:
+      - img
+      - text: ออกจากระบบ
+- text: 
+- textbox "ค้นหาสินค้า (ctrl + Q)"
+- button ""
+- checkbox "ค้นหาจากสินค้าทั้งหมด"
+- text: ค้นหาจากสินค้าทั้งหมด
+- 'heading "รายการ : SRxxxxx-xxxxx" [level=2]'
+- text: ส่งวิธีใช้ยา ชื่อ ราคา จำนวน หน่วย รวม จัดการ ไม่พบรายการสินค้า
+- button " รายการบิล"
+- button "บริการอื่นๆ |"
+- textbox "ค้นหาลูกค้าสมาชิก (ctrl + M)"
+- button " สมัครสมาชิกใหม่"
+- table:
+  - rowgroup:
+    - row "ราคา ฿0.00":
+      - cell "ราคา"
+      - cell "฿0.00"
+    - row "ส่วนลด | Coupon ฿0.00":
+      - cell "ส่วนลด | Coupon":
+        - text: ส่วนลด |
+        - button "Coupon"
+      - cell "฿0.00"
+    - row "ราคา (หลังหักส่วนลด) ฿0.00":
+      - cell "ราคา (หลังหักส่วนลด)"
+      - cell "฿0.00"
+    - row "ภาษี 7% ฿0.00":
+      - cell "ภาษี 7%"
+      - cell "฿0.00"
+- text: ยอดรวม ฿0.00
+- button "ชำระเงิน"
+- dialog:
+  - document:
+    - heading "รายการบิล" [level=5]
+    - button "Close"
+    - text: 
+    - textbox "ค้นหา"
+    - button ""
+    - table:
+      - rowgroup:
+        - row "ลำดับ หมายเลขอ้างอิง ผู้ทำรายการ ลูกค้า ประเภทการชำระเงิน จำนวนเงินสุทธิ ทำรายการเมื่อ":
+          - columnheader "ลำดับ"
+          - columnheader "หมายเลขอ้างอิง"
+          - columnheader "ผู้ทำรายการ"
+          - columnheader "ลูกค้า"
+          - columnheader "ประเภทการชำระเงิน"
+          - columnheader "จำนวนเงินสุทธิ"
+          - columnheader "ทำรายการเมื่อ"
+          - columnheader
+      - rowgroup:
+        - row "1 SR261216-135026032 WatcharinQ Thathong CASH 10.00 2026-12-16 13:59:05   ":
+          - cell "1"
+          - cell "SR261216-135026032"
+          - cell "WatcharinQ Thathong"
+          - cell
+          - cell "CASH"
+          - cell "10.00"
+          - cell "2026-12-16 13:59:05"
+          - cell "  "
+        - row "2 SR261215-193209923 watcharintest arincare CASH 100.00 2026-12-16 13:58:56   ":
+          - cell "2"
+          - cell "SR261215-193209923"
+          - cell "watcharintest arincare"
+          - cell
+          - cell "CASH"
+          - cell "100.00"
+          - cell "2026-12-16 13:58:56"
+          - cell "  "
+        - row "3 SR261215-191307776 watcharintest arincare CASH 50.00 2026-12-16 15:07:18   ":
+          - cell "3"
+          - cell "SR261215-191307776"
+          - cell "watcharintest arincare"
+          - cell
+          - cell "CASH"
+          - cell "50.00"
+          - cell "2026-12-16 15:07:18"
+          - cell "  "
+        - row "4 SR261211-095250758 WatcharinQ Thathong CASH 110.00 2026-12-12 17:11:39   ":
+          - cell "4"
+          - cell "SR261211-095250758"
+          - cell "WatcharinQ Thathong"
+          - cell
+          - cell "CASH"
+          - cell "110.00"
+          - cell "2026-12-12 17:11:39"
+          - cell "  "
+        - row "5 SR261204-102738396 WatcharinQ Thathong CASH 110.00 2026-12-12 17:11:21   ":
+          - cell "5"
+          - cell "SR261204-102738396"
+          - cell "WatcharinQ Thathong"
+          - cell
+          - cell "CASH"
+          - cell "110.00"
+          - cell "2026-12-12 17:11:21"
+          - cell "  "
+        - row "6 SR261130-155645894 WatcharinQ Thathong CASH 100.00 2026-11-30 15:57:04   ":
+          - cell "6"
+          - cell "SR261130-155645894"
+          - cell "WatcharinQ Thathong"
+          - cell
+          - cell "CASH"
+          - cell "100.00"
+          - cell "2026-11-30 15:57:04"
+          - cell "  "
+        - row "7 SR261130-091824273 WatcharinQ Thathong PLUS 20.00 2026-11-30 09:18:50   ":
+          - cell "7"
+          - cell "SR261130-091824273"
+          - cell "WatcharinQ Thathong"
+          - cell
+          - cell "PLUS"
+          - cell "20.00"
+          - cell "2026-11-30 09:18:50"
+          - cell "  "
+    - list:
+      - listitem:
+        - link "Go to first page":
+          - /url: "#"
+          - text: «
+      - listitem:
+        - link "Go to previous page":
+          - /url: "#"
+          - text: Prev
+      - listitem:
+        - link "Go to page number 1":
+          - /url: "#"
+          - text: "1"
+      - listitem:
+        - link "Go to page number 2":
+          - /url: "#"
+          - text: "2"
+      - listitem:
+        - link "Go to page number 3":
+          - /url: "#"
+          - text: "3"
+      - listitem:
+        - link "Go to page number 4":
+          - /url: "#"
+          - text: "4"
+      - listitem:
+        - link "Go to page number 5":
+          - /url: "#"
+          - text: "5"
+      - listitem:
+        - link "Go to next page":
+          - /url: "#"
+          - text: Next
+      - listitem:
+        - link "Go to last page":
+          - /url: "#"
+          - text: »

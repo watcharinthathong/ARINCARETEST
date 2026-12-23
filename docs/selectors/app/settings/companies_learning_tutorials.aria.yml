@@ -1,0 +1,185 @@
+- banner:
+  - navigation:
+    - link:
+      - /url: https://app-stg.arincare.com
+      - img
+    - paragraph:
+      - link "Watcharin TestTest":
+        - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+      - listitem:
+        - link "ข้อมูลสินค้า":
+          - /url: https://app-stg.arincare.com/companies/products
+      - listitem:
+        - link "สมาชิกการค้า":
+          - /url: https://app-stg.arincare.com/companies/suppliers
+      - listitem:
+        - link "คลังสินค้า":
+          - /url: https://app-stg.arincare.com/companies/inventories
+      - listitem:
+        - link "การซื้อ/รับ":
+          - /url: https://app-stg.arincare.com/companies/goods-receipts/list
+      - listitem:
+        - link "การขาย":
+          - /url: https://app-stg.arincare.com/companies/list-bills
+      - listitem:
+        - link "รายงาน":
+          - /url: https://app-stg.arincare.com/companies/reports
+      - listitem:
+        - link "MedEx":
+          - /url: https://app-stg.arincare.com/companies/marketplace
+      - listitem:
+        - link "ตั้งค่าบริษัท":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL/edit
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://pos-stg.arincare.com/
+      - listitem: Watcharin
+- article:
+  - 'img "TUTORIALS: เรียนรู้วิธีการใช้งาน ARINCARE เพื่อช่วยให้คุณบริหารร้านได้อย่างเต็มประสิทธิภาพ"'
+  - table:
+    - rowgroup:
+      - row "ระบบบริหารจัดการร้านขายยา ARINCARE":
+        - columnheader
+        - columnheader "ระบบบริหารจัดการร้านขายยา ARINCARE"
+    - rowgroup:
+      - 'row "ตอนที่ 1: การ Login เข้าใช้งาน Arincare หน้าบ้านและหลังบ้าน"':
+        - cell "ตอนที่ 1:"
+        - cell "การ Login เข้าใช้งาน Arincare หน้าบ้านและหลังบ้าน"
+      - 'row "ตอนที่ 2: ระบบ Dashboard และการตั้งค่าบริษัท"':
+        - cell "ตอนที่ 2:"
+        - cell "ระบบ Dashboard และการตั้งค่าบริษัท"
+      - 'row "ตอนที่ 3: วิธีการสร้างและเข้าทำงานในแต่ละสาขา"':
+        - cell "ตอนที่ 3:"
+        - cell "วิธีการสร้างและเข้าทำงานในแต่ละสาขา"
+      - 'row "ตอนที่ 4: อธิบายเกี่ยวกับข้อมูลสินค้า"':
+        - cell "ตอนที่ 4:"
+        - cell "อธิบายเกี่ยวกับข้อมูลสินค้า"
+      - 'row "ตอนที่ 5: การสร้างใบรับสินค้า"':
+        - cell "ตอนที่ 5:"
+        - cell "การสร้างใบรับสินค้า"
+      - 'row "ตอนที่ 6: การสร้างล็อตสินค้าจำลอง"':
+        - cell "ตอนที่ 6:"
+        - cell "การสร้างล็อตสินค้าจำลอง"
+      - 'row "ตอนที่ 7: การโอนสินค้าระหว่างคลัง"':
+        - cell "ตอนที่ 7:"
+        - cell "การโอนสินค้าระหว่างคลัง"
+      - 'row "ตอนที่ 8: วิธีการขายสินค้าหน้าร้าน POS"':
+        - cell "ตอนที่ 8:"
+        - cell "วิธีการขายสินค้าหน้าร้าน POS"
+      - 'row "ตอนที่ 9: การพักบิลขายสินค้า"':
+        - cell "ตอนที่ 9:"
+        - cell "การพักบิลขายสินค้า"
+      - 'row "ตอนที่ 10: การเพิ่มและดูข้อมูล พนักงานเพื่อใช้งานระบบ POS"':
+        - cell "ตอนที่ 10:"
+        - cell "การเพิ่มและดูข้อมูล พนักงานเพื่อใช้งานระบบ POS"
+      - 'row "ตอนที่ 11: การเพิ่มจำนวนผู้เข้าใช้งานระบบหลังบ้าน และเรื่องสิทธิ"':
+        - cell "ตอนที่ 11:"
+        - cell "การเพิ่มจำนวนผู้เข้าใช้งานระบบหลังบ้าน และเรื่องสิทธิ"
+      - 'row "ตอนที่ 12: การเพิ่มข้อมูลสมาชิกและการเพิ่มข้อมูลการ Login"':
+        - cell "ตอนที่ 12:"
+        - cell "การเพิ่มข้อมูลสมาชิกและการเพิ่มข้อมูลการ Login"
+      - 'row "ตอนที่ 13: การดูรายงานบทสรุปผู้บริหาร"':
+        - cell "ตอนที่ 13:"
+        - cell "การดูรายงานบทสรุปผู้บริหาร"
+      - 'row "ตอนที่ 14: วิธีการตั้งค่าและปริ้นต์ฉลากยา"':
+        - cell "ตอนที่ 14:"
+        - cell "วิธีการตั้งค่าและปริ้นต์ฉลากยา"
+      - 'row "ตอนที่ 15: การปริ้นฉลากยาจากหน้า POS"':
+        - cell "ตอนที่ 15:"
+        - cell "การปริ้นฉลากยาจากหน้า POS"
+      - 'row "ตอนที่ 16: การพิมพ์ใบเสร็จย้อนหลัง"':
+        - cell "ตอนที่ 16:"
+        - cell "การพิมพ์ใบเสร็จย้อนหลัง"
+      - 'row "ตอนที่ 17: การเปลี่ยนข้อความท้ายใบเสร็จรับเงิน"':
+        - cell "ตอนที่ 17:"
+        - cell "การเปลี่ยนข้อความท้ายใบเสร็จรับเงิน"
+      - 'row "ตอนที่ 18: การตั้งราคาขายสมาชิก"':
+        - cell "ตอนที่ 18:"
+        - cell "การตั้งราคาขายสมาชิก"
+      - 'row "ตอนที่ 19: ระบบการเตือนสมาชิกแพ้ยาในหน้าขาย"':
+        - cell "ตอนที่ 19:"
+        - cell "ระบบการเตือนสมาชิกแพ้ยาในหน้าขาย"
+      - 'row "ตอนที่ 20: การพิมพ์บาร์โค้ดสินค้าสำหรับติดหน้าเชลฟ์"':
+        - cell "ตอนที่ 20:"
+        - cell "การพิมพ์บาร์โค้ดสินค้าสำหรับติดหน้าเชลฟ์"
+      - 'row "ตอนที่ 21: การรับคืนสินค้า"':
+        - cell "ตอนที่ 21:"
+        - cell "การรับคืนสินค้า"
+      - 'row "การจัดสินค้าชุด: การจัดสินค้าชุด"':
+        - cell "การจัดสินค้าชุด:"
+        - cell "การจัดสินค้าชุด"
+      - 'row "การดูรายงานขายสินค้าชุด: การดูรายงานขายสินค้าชุด"':
+        - cell "การดูรายงานขายสินค้าชุด:"
+        - cell "การดูรายงานขายสินค้าชุด"
+      - 'row "วิธีการตั้งค่าเครื่องพิมพ์ฉลากยา: วิธีการตั้งค่าเครื่องพิมพ์ฉลากยา"':
+        - cell "วิธีการตั้งค่าเครื่องพิมพ์ฉลากยา:"
+        - cell "วิธีการตั้งค่าเครื่องพิมพ์ฉลากยา"
+      - 'row "วิธีอัพเดท Google Chrome และล้างข้อมูลการท่องเว็บ: วิธีอัพเดท Google Chrome และล้างข้อมูลการท่องเว็บ"':
+        - cell "วิธีอัพเดท Google Chrome และล้างข้อมูลการท่องเว็บ:"
+        - cell "วิธีอัพเดท Google Chrome และล้างข้อมูลการท่องเว็บ"
+      - 'row "วิธีการตั้งใบเสร็จรับเงิน ที่พิมพ์จากหน้า POS: วิธีการตั้งใบเสร็จรับเงิน ที่พิมพ์จากหน้า POS"':
+        - cell "วิธีการตั้งใบเสร็จรับเงิน ที่พิมพ์จากหน้า POS:"
+        - cell "วิธีการตั้งใบเสร็จรับเงิน ที่พิมพ์จากหน้า POS"
+      - 'row "ตอนที่ 22: ข้อมูลสินค้าแบบใหม่ในเวอร์ชั่น 1.8.9"':
+        - cell "ตอนที่ 22:"
+        - cell "ข้อมูลสินค้าแบบใหม่ในเวอร์ชั่น 1.8.9"
+      - 'row "ตอนที่ 23: การออกใบกำกับภาษีฉบับเต็ม"':
+        - cell "ตอนที่ 23:"
+        - cell "การออกใบกำกับภาษีฉบับเต็ม"
+      - 'row "ตอนที่ 24: การปรับสต็อคสินค้า"':
+        - cell "ตอนที่ 24:"
+        - cell "การปรับสต็อคสินค้า"
+      - 'row "ตอนที่ 25: การแก้ไขต้นทุนสินค้า"':
+        - cell "ตอนที่ 25:"
+        - cell "การแก้ไขต้นทุนสินค้า"
+      - 'row "ตอนที่ 26: การยกเลิกบิลขาย"':
+        - cell "ตอนที่ 26:"
+        - cell "การยกเลิกบิลขาย"
+      - 'row "ตอนที่ 27: การดูประวัติการซื้อสินค้า"':
+        - cell "ตอนที่ 27:"
+        - cell "การดูประวัติการซื้อสินค้า"
+      - 'row "ตอนที่ 28: วิธีการใช้งานfood panda"':
+        - cell "ตอนที่ 28:"
+        - cell "วิธีการใช้งานfood panda"
+      - 'row "ตอนที่ 29: วิธีการใช้งาน getting stared (วิธีการใช้งานระบบเบื้องต้น)"':
+        - cell "ตอนที่ 29:"
+        - cell "วิธีการใช้งาน getting stared (วิธีการใช้งานระบบเบื้องต้น)"
+      - row "ARINSHARE คืออะไร? ARINSHARE คืออะไร?":
+        - cell "ARINSHARE คืออะไร?"
+        - cell "ARINSHARE คืออะไร?"
+      - row "มีอะไรใหม่ๆ ในเวอร์ชั่น 1.8.9 beta มีอะไรใหม่ๆ ในเวอร์ชั่น 1.8.9 beta":
+        - cell "มีอะไรใหม่ๆ ในเวอร์ชั่น 1.8.9 beta"
+        - cell "มีอะไรใหม่ๆ ในเวอร์ชั่น 1.8.9 beta"
+  - text: ผู้สนับสนุน
+  - heading "Telomere โครโมโซมต่อชีวิต by Siam Park" [level=3]
+  - link "Telomere เทโลเมียร์":
+    - /url: https://www.facebook.com/arincarecom/photos/a.1783218962003553.1073741831.1644955382496579/1995584047433709/?type=3&theater
+    - img
+  - link "🚚 ขายส่ง ถูก‼️ จัดส่งไว💯":
+    - /url: //wiki.arincare.com/click/ads?id=6a9ff23dc569191c58c512ea&view=6b2387aec569191c5871169a
+    - heading "🚚 ขายส่ง ถูก‼️ จัดส่งไว💯" [level=3]:
+      - strong: 🚚 ขายส่ง ถูก‼️ จัดส่งไว💯
+  - link "🚚 ขายส่ง ถูก‼️ จัดส่งไว💯":
+    - /url: //wiki.arincare.com/click/ads?id=6a95c640c569191c58b16cb8&view=6b2387aec569191c5871169a
+    - heading "🚚 ขายส่ง ถูก‼️ จัดส่งไว💯" [level=3]:
+      - strong: 🚚 ขายส่ง ถูก‼️ จัดส่งไว💯
+  - link "🚚 ขายส่ง ถูก ‼️ จัดส่งไว 💯":
+    - /url: //wiki.arincare.com/click/ads?id=6a34c4dc9a3c8c3f136fbbcf&view=6b2387aec569191c5871169a
+    - heading "🚚 ขายส่ง ถูก ‼️ จัดส่งไว 💯" [level=3]:
+      - strong: 🚚 ขายส่ง ถูก ‼️ จัดส่งไว 💯
+  - link "💡 MedEx Shopping Tips 💡 เลือกคูปองก่อนจ่าย ทุกครั้ง! 🛒 เข้าช้อปผ่าน MedEx บนระบบ Arincare ได้เลย":
+    - /url: //wiki.arincare.com/click/ads?id=6a3007c19a3c8c3f1363e612&view=6b2387aec569191c5871169a
+    - heading "💡 MedEx Shopping Tips" [level=3]:
+      - strong: 💡 MedEx Shopping Tips
+    - text: 💡 เลือกคูปองก่อนจ่าย ทุกครั้ง! 🛒 เข้าช้อปผ่าน MedEx บนระบบ Arincare ได้เลย
+- contentinfo:
+  - text:  คิดเห็นอย่างไรบ้างเกี่ยวกับบริการของเรา © Copyright 2026
+  - link "Terms & Condition":
+    - /url: https://arincare.com/terms.html
+  - text: "| Arincare. All Right Reserved. BETA 1.0.0"
+- text: "// // // // // // Messages Timeline Exceptions Views10 Route Queries15 Mails Auth Gate Session Request  45.72ms  2MB  GET companies/learning/tutorials  web: WatcharinTest"

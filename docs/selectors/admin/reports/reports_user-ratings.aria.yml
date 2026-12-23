@@ -1,0 +1,173 @@
+- banner:
+  - navigation:
+    - img
+    - paragraph: ผู้ดูแลระบบ
+    - list:
+      - listitem:
+        - link "ผู้ใช้งาน":
+          - /url: https://admin-stg.arincare.com/users
+      - listitem:
+        - link "สินค้า":
+          - /url: https://admin-stg.arincare.com/products
+      - listitem:
+        - link "โรคประจำตัว":
+          - /url: https://admin-stg.arincare.com/diseases
+      - listitem:
+        - link "ข้อมูลจังหวัด":
+          - /url: https://admin-stg.arincare.com/address
+      - listitem:
+        - link "สิทธิ์การเข้าถึง":
+          - /url: https://admin-stg.arincare.com/roles
+      - listitem:
+        - link "รายงาน":
+          - /url: https://admin-stg.arincare.com/reports/sale-report
+        - list:
+          - listitem:
+            - link "ไม่มียอดขายนานเกินปกติ":
+              - /url: https://admin-stg.arincare.com/reports/sellno-active
+          - listitem:
+            - link "สมัครเข้ามาแต่ไม่มียอดขาย":
+              - /url: https://admin-stg.arincare.com/reports/never-use
+          - listitem:
+            - link "รายงานการสมัครล่าสุด":
+              - /url: https://admin-stg.arincare.com/reports/last-register
+          - listitem:
+            - link "รายงานเซลส์":
+              - /url: https://admin-stg.arincare.com/reports/sale-report
+          - listitem:
+            - link "รายงานเการขายแยกตามจังหวัด":
+              - /url: https://admin-stg.arincare.com/reports/sale-report-by-province
+          - listitem:
+            - link "สรุปยอดขายประจำวัน (MedEx)":
+              - /url: https://admin-stg.arincare.com/reports/medex-daily-report
+          - listitem:
+            - link "Marketplace Dashboard":
+              - /url: https://admin-stg.arincare.com/reports/marketplace-dashboard
+          - listitem:
+            - link "Company Analysis":
+              - /url: https://admin-stg.arincare.com/reports/company-analysis
+          - listitem:
+            - link "Product Analysis":
+              - /url: https://admin-stg.arincare.com/reports/product-analysis
+          - listitem:
+            - link "User Rating":
+              - /url: https://admin-stg.arincare.com/reports/user-ratings
+      - listitem:
+        - link "Import":
+          - /url: https://admin-stg.arincare.com/data-import
+      - listitem:
+        - link "การเชื่อมต่อภายนอก":
+          - /url: https://admin-stg.arincare.com/integrations/kbank
+      - listitem:
+        - link "Bank Settlement":
+          - /url: https://admin-stg.arincare.com/bank-settlement
+      - listitem:
+        - link "MaxMe":
+          - /url: https://admin-stg.arincare.com/maxme/max-card-point-report
+      - listitem:
+        - link "Arinshare":
+          - /url: https://admin-stg.arincare.com/arinshare
+      - listitem:
+        - link "Package":
+          - /url: https://admin-stg.arincare.com/package
+      - listitem:
+        - link "OCR GR":
+          - /url: https://admin-stg.arincare.com/ocr-gr
+      - listitem:
+        - link "Arinlink":
+          - /url: https://admin-stg.arincare.com/arinlink/order-management
+      - listitem:
+        - link "Export Medcare sales data":
+          - /url: https://admin-stg.arincare.com/export-excel
+      - listitem:
+        - link "Avision":
+          - /url: https://admin-stg.arincare.com/avision/post-orders
+    - list:
+      - listitem:
+        - link "Arincare":
+          - /url: "#"
+- article:
+  - text: ค้นหา ปี
+  - combobox "ปี":
+    - option "2026" [selected]
+    - option "2025"
+    - option "2024"
+    - option "2023"
+    - option "2022"
+    - option "2021"
+    - option "2020"
+    - option "2019"
+    - option "2018"
+  - text: เดือน
+  - combobox "เดือน":
+    - option "มกราคม"
+    - option "กุมภาพันธ์"
+    - option "มีนาคม"
+    - option "เมษายน"
+    - option "พฤษภาคม"
+    - option "มิถุนายน"
+    - option "กรกฎาคม"
+    - option "สิงหาคม"
+    - option "กันยายน"
+    - option "ตุลาคม"
+    - option "พฤศจิกายน" [selected]
+    - option "ธันวาคม"
+  - checkbox "แสดงเฉพาะลูกค้า" [checked]
+  - text: แสดงเฉพาะลูกค้า
+  - checkbox "แสดงเฉพาะที่มีความคิดเห็น"
+  - text: แสดงเฉพาะที่มีความคิดเห็น
+  - checkbox "1 ดาว" [checked]
+  - text: 1 ดาว
+  - checkbox "2 ดาว" [checked]
+  - text: 2 ดาว
+  - checkbox "3 ดาว" [checked]
+  - text: 3 ดาว
+  - checkbox "4 ดาว" [checked]
+  - text: 4 ดาว
+  - checkbox "5 ดาว" [checked]
+  - text: 5 ดาว
+  - button "ค้นหา"
+  - text: User Rating
+  - button "Export Excel"
+  - text: "ช่วงเวลา: 2026 / 11 จำนวนโหวต: 0 ครั้ง Highest rating: Rated 0 stars out of 5"
+  - img
+  - img
+  - img
+  - img
+  - img
+  - text: "0 Average rating: Rated 0 stars out of 5"
+  - img
+  - img
+  - img
+  - img
+  - img
+  - text: "0 Lowest rating: Rated 0 stars out of 5"
+  - img
+  - img
+  - img
+  - img
+  - img
+  - text: "0"
+  - table:
+    - rowgroup:
+      - row "Email Name Phone No. Rating Comment":
+        - columnheader "Email"
+        - columnheader "Name"
+        - columnheader "Phone No."
+        - columnheader "Rating"
+        - columnheader "Comment"
+    - rowgroup:
+      - row "ไม่มีข้อมูล":
+        - cell "ไม่มีข้อมูล"
+  - navigation "Page navigation":
+    - list:
+      - listitem:
+        - button "First"
+      - listitem:
+        - button "Previous"
+      - listitem:
+        - button "Next"
+      - listitem:
+        - button "Last"
+  - text: ทั้งหมด 0 รายการ Copyright © arincare 2026
+- text: "Messages Timeline Exceptions Views6 Route Queries8 Mails Auth Gate Session Request  115.01ms  2MB  GET reports/user-ratings  web: patiwat"

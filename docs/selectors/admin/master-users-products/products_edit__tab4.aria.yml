@@ -1,0 +1,164 @@
+- banner:
+  - navigation:
+    - img
+    - paragraph: ผู้ดูแลระบบ
+    - list:
+      - listitem:
+        - link "ผู้ใช้งาน":
+          - /url: https://admin-stg.arincare.com/users
+      - listitem:
+        - link "สินค้า":
+          - /url: https://admin-stg.arincare.com/products
+        - list:
+          - listitem:
+            - link "สินค้ากลาง":
+              - /url: https://admin-stg.arincare.com/products
+          - listitem:
+            - link "แก้ไขสินค้ากลาง":
+              - /url: https://admin-stg.arincare.com/products/edit
+          - listitem:
+            - link "แก้ไขสินค้า (TurnKey)":
+              - /url: https://admin-stg.arincare.com/products/turnkey
+          - listitem:
+            - link "Request Product":
+              - /url: https://admin-stg.arincare.com/products/request-product
+          - listitem:
+            - link "ระดับราคา":
+              - /url: https://admin-stg.arincare.com/price-levels
+          - listitem:
+            - link "หน่วยสินค้า":
+              - /url: https://admin-stg.arincare.com/units
+          - listitem:
+            - link "ประเภทสินค้า":
+              - /url: https://admin-stg.arincare.com/categories
+          - listitem:
+            - link "ประเภทยา":
+              - /url: https://admin-stg.arincare.com/treatment-classes
+          - listitem:
+            - link "ผู้ผลิต":
+              - /url: https://admin-stg.arincare.com/manufacturers
+          - listitem:
+            - link "หัวข้อข้อมูลยา":
+              - /url: https://admin-stg.arincare.com/medical-info-categories
+          - listitem:
+            - link "ส่วนผสม":
+              - /url: https://admin-stg.arincare.com/ingredients
+          - listitem:
+            - link "สูตรยา":
+              - /url: https://admin-stg.arincare.com/formulas
+          - listitem:
+            - link "แก้ไขหน่วยที่เล็กที่สุด":
+              - /url: https://admin-stg.arincare.com/list-smallest-units
+          - listitem:
+            - link "ราคากลาง":
+              - /url: https://admin-stg.arincare.com/prices
+          - listitem:
+            - link "เลือกสินค้า":
+              - /url: https://admin-stg.arincare.com/data-sourcing
+          - listitem:
+            - link "จับคู่สินค้า PCO":
+              - /url: https://admin-stg.arincare.com/data-merging
+          - listitem:
+            - link "เทียบราคาสินค้า":
+              - /url: https://admin-stg.arincare.com/merging-dashboard
+      - listitem:
+        - link "โรคประจำตัว":
+          - /url: https://admin-stg.arincare.com/diseases
+      - listitem:
+        - link "ข้อมูลจังหวัด":
+          - /url: https://admin-stg.arincare.com/address
+      - listitem:
+        - link "สิทธิ์การเข้าถึง":
+          - /url: https://admin-stg.arincare.com/roles
+      - listitem:
+        - link "รายงาน":
+          - /url: https://admin-stg.arincare.com/reports/sale-report
+      - listitem:
+        - link "Import":
+          - /url: https://admin-stg.arincare.com/data-import
+      - listitem:
+        - link "การเชื่อมต่อภายนอก":
+          - /url: https://admin-stg.arincare.com/integrations/kbank
+      - listitem:
+        - link "Bank Settlement":
+          - /url: https://admin-stg.arincare.com/bank-settlement
+      - listitem:
+        - link "MaxMe":
+          - /url: https://admin-stg.arincare.com/maxme/max-card-point-report
+      - listitem:
+        - link "Arinshare":
+          - /url: https://admin-stg.arincare.com/arinshare
+      - listitem:
+        - link "Package":
+          - /url: https://admin-stg.arincare.com/package
+      - listitem:
+        - link "OCR GR":
+          - /url: https://admin-stg.arincare.com/ocr-gr
+      - listitem:
+        - link "Arinlink":
+          - /url: https://admin-stg.arincare.com/arinlink/order-management
+      - listitem:
+        - link "Export Medcare sales data":
+          - /url: https://admin-stg.arincare.com/export-excel
+      - listitem:
+        - link "Avision":
+          - /url: https://admin-stg.arincare.com/avision/post-orders
+    - list:
+      - listitem:
+        - link "Arincare":
+          - /url: "#"
+- article:
+  - list:
+    - listitem:
+      - link "หน้าหลัก":
+        - /url: https://admin-stg.arincare.com
+    - listitem:
+      - text: /
+      - link "ข้อมูลสินค้า":
+        - /url: https://admin-stg.arincare.com/products
+    - listitem: / แก้ไข
+  - heading "เครื่องมือแก้ไขข้อมูลสินค้า" [level=1]
+  - heading "ค้นหาสินค้า" [level=2]
+  - searchbox "ค้นหาสินค้า"
+  - button "ค้นหา"
+  - button "เพิ่มสินค้า"
+  - button "รีเฟรชข้อมูล"
+  - heading "ข้อมูลสินค้า" [level=2]
+  - heading "ปิดใช้งาน" [level=1]
+  - text: ข้อมูลพื้นฐาน รหัสสินค้า *
+  - textbox "รหัสสินค้า *" [disabled]:
+    - /placeholder: ID
+    - text: new
+  - checkbox "เป็นสินค้าประเภทยา" [checked]
+  - text: เป็นสินค้าประเภทยา ชื่อสินค้า *
+  - textbox "ชื่อสินค้า *":
+    - /placeholder: ชื่อสินค้า
+  - checkbox "สินค้า Active"
+  - text: สินค้า Active ชื่อย่อ *
+  - textbox "ชื่อย่อ *":
+    - /placeholder: ชื่อเรียกเฉพาะ
+  - text: "สินค้าทดแทน:"
+  - textbox "เลือกสินค้าทดแทนหรือเว้นว่าง"
+  - list:
+    - listitem:
+      - link "ข้อมูลคลังสินค้า":
+        - /url: "#storage"
+    - listitem:
+      - link "หน่วย":
+        - /url: "#unit"
+    - listitem:
+      - link "บาร์โค้ด":
+        - /url: "#barcode"
+    - listitem:
+      - link "ข้อมูลทางยา":
+        - /url: "#medical-info"
+    - listitem:
+      - link "รูปภาพ" [expanded]:
+        - /url: "#image"
+  - heading "รูปภาพสินค้า" [level=1]
+  - text: ไม่มีรูปภาพ
+  - button "เพิ่มรูปภาพ"
+  - button "รีเซ็ต"
+  - button "บันทึกการเรียงลำดับ"
+  - text: "สร้างเมื่อ: n/a | อัพเดทเมื่อ: n/a Copyright © arincare 2026"
+- text: "Messages Timeline Exceptions Views16 Route Queries8 Mails Auth Gate Session Request  115.12ms  2MB  GET products/edit  web: patiwat"

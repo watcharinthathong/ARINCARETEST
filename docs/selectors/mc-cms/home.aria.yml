@@ -1,0 +1,22 @@
+- img
+- link "Home":
+  - /url: /
+- link "Encounter New":
+  - /url: /encounter/new
+- link "Encounter Consulting":
+  - /url: /encounter
+- link "Order List":
+  - /url: /orders
+- link "Medication Management":
+  - /url: /medication-management
+- text: Ratthanan
+- img
+- img
+- link "NEW":
+  - /url: /encounter/new
+  - img
+  - text: NEW
+- button "รับเคสช่องทาง Chat" [disabled]:
+  - text: รับเคสช่องทาง Chat
+  - img
+- button "-"

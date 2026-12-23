@@ -1,0 +1,246 @@
+- banner:
+  - navigation:
+    - img
+    - paragraph: ผู้ดูแลระบบ
+    - list:
+      - listitem:
+        - link "ผู้ใช้งาน":
+          - /url: https://admin-stg.arincare.com/users
+      - listitem:
+        - link "สินค้า":
+          - /url: https://admin-stg.arincare.com/products
+      - listitem:
+        - link "โรคประจำตัว":
+          - /url: https://admin-stg.arincare.com/diseases
+      - listitem:
+        - link "ข้อมูลจังหวัด":
+          - /url: https://admin-stg.arincare.com/address
+      - listitem:
+        - link "สิทธิ์การเข้าถึง":
+          - /url: https://admin-stg.arincare.com/roles
+      - listitem:
+        - link "รายงาน":
+          - /url: https://admin-stg.arincare.com/reports/sale-report
+      - listitem:
+        - link "Import":
+          - /url: https://admin-stg.arincare.com/data-import
+      - listitem:
+        - link "การเชื่อมต่อภายนอก":
+          - /url: https://admin-stg.arincare.com/integrations/kbank
+      - listitem:
+        - link "Bank Settlement":
+          - /url: https://admin-stg.arincare.com/bank-settlement
+      - listitem:
+        - link "MaxMe":
+          - /url: https://admin-stg.arincare.com/maxme/max-card-point-report
+      - listitem:
+        - link "Arinshare":
+          - /url: https://admin-stg.arincare.com/arinshare
+      - listitem:
+        - link "Package":
+          - /url: https://admin-stg.arincare.com/package
+      - listitem:
+        - link "OCR GR":
+          - /url: https://admin-stg.arincare.com/ocr-gr
+      - listitem:
+        - link "Arinlink":
+          - /url: https://admin-stg.arincare.com/arinlink/order-management
+        - list:
+          - listitem:
+            - link "Billing":
+              - /url: https://admin-stg.arincare.com/arinlink/billing
+          - listitem:
+            - link "Scheduled Jobs":
+              - /url: https://admin-stg.arincare.com/arinlink/scheduled_jobs
+          - listitem:
+            - link "Shipping Methods":
+              - /url: https://admin-stg.arincare.com/arinlink/shipping-method
+          - listitem:
+            - link "Payment Type":
+              - /url: https://admin-stg.arincare.com/arinlink/payment-type
+          - listitem:
+            - link "Order Management":
+              - /url: https://admin-stg.arincare.com/arinlink/order-management
+          - listitem:
+            - link "Catalog items":
+              - /url: https://admin-stg.arincare.com/arinlink/catalog
+          - listitem:
+            - link "Tier Setup":
+              - /url: https://admin-stg.arincare.com/arinlink/tier-setup
+          - listitem:
+            - link "Reward Catalog":
+              - /url: https://admin-stg.arincare.com/arinlink/reward-catalog
+          - listitem:
+            - link "Calculate Rebate":
+              - /url: https://admin-stg.arincare.com/arinlink/calculate-rebate
+          - listitem:
+            - link "Coupons":
+              - /url: https://admin-stg.arincare.com/arinlink/coupons
+          - listitem:
+            - link "Calculate Promotion":
+              - /url: https://admin-stg.arincare.com/arinlink/calculate-promotion
+          - listitem:
+            - link "Express":
+              - /url: https://admin-stg.arincare.com/arinlink/express
+      - listitem:
+        - link "Export Medcare sales data":
+          - /url: https://admin-stg.arincare.com/export-excel
+      - listitem:
+        - link "Avision":
+          - /url: https://admin-stg.arincare.com/avision/post-orders
+    - list:
+      - listitem:
+        - link "Arincare":
+          - /url: "#"
+- article:
+  - list:
+    - listitem:
+      - link "หน้าหลัก":
+        - /url: https://admin-stg.arincare.com
+    - listitem:
+      - text: /
+      - link "Arinlink":
+        - /url: https://admin-stg.arincare.com/arinlink/billing
+    - listitem: / Catalog items
+  - tablist: Catalog Items Catalog Groups
+  - text: เลือกบริษัท
+  - combobox:
+    - option "ทั้งหมด" [selected]
+    - option "1169 | NAKORNPATANA PHARM เภสัชกรรมนครพัฒนา"
+    - option "1198 | Pacific Healthcare แปซิฟิค เฮลธ์แคร์ (ประเทศไทย)"
+    - option "1201 | Arincare"
+    - option "1244 | MORYASURIN หมอยาสุรินทร์"
+    - option "1291 | แล้วแต่ดวงค้ายา"
+    - option "1294 | ARINLINK"
+    - option "1298 | MY PHARMA COMPANY"
+    - option "1306 | คลังยาของนัท"
+    - option "1307 | บริษัทของนัท2"
+    - option "1308 | บริษัททดสอบจ่ายเงิน ออนไลน์"
+    - option "1309 | ARINCARE SHOP (For Test)"
+    - option "1353 | บริษัททดสอบการซื้อสินค้า C (MKPv2)"
+    - option "1354 | บริษัททดสอบการซื้อสินค้า B (MKPv2)"
+    - option "1443 | บริษัท พระบิดาโอสถ จำกัด"
+    - option "1445 | บริษัททดสอบระบบการตั้งค่าชื่อบริษัทให้ยาวที่สุดเพื่อเช็คว่าระบบจะแสดงชื่อแบบไหนแสดงเกินช่องที่กำหนดหรือไม่อย่างไร"
+    - option "1446 | บริษัททดสอบระบบการตั้งค่าชื่อบริษัทให้ยาวที่สุดเพื่อเช็คว่าระบบจะแสดงชื่อแบบไหนแสดงเกินช่องที่กำหนดหรือไม่"
+    - option "1465 | ทดสอบบริษัทใหม่"
+    - option "1476 | แหลมเจริญซีฟู้ด"
+  - checkbox "ค้นหาเฉพาะ Arincare Store"
+  - text: ค้นหาเฉพาะ Arincare Store
+  - heading "ทั้งหมด" [level=2]
+  - text: ค้นหาสินค้า
+  - textbox "ชื่อสินค้า, รหัส PCO, รหัส Catalog"
+  - button " ค้นหา"
+  - list:
+    - listitem:
+      - heading "สินค้าทั้งหมด" [level=4]
+    - listitem:
+      - heading "สินค้าแนะนำ" [level=4]
+  - separator
+  - img "AMPI INJ.500MG.(GDH)."
+  - heading "AMPI INJ.500MG.(GDH)." [level=3]
+  - checkbox "สินค้าแนะนำ"
+  - text: สินค้าแนะนำ
+  - link "แก้ไขสินค้า":
+    - /url: /arinlink/catalog/3850
+    - heading "แก้ไขสินค้า" [level=4]
+  - img "ANAFRANIL 25MG.10'S."
+  - heading "ANAFRANIL 25MG.10'S." [level=3]
+  - checkbox "สินค้าแนะนำ"
+  - text: สินค้าแนะนำ
+  - link "แก้ไขสินค้า":
+    - /url: /arinlink/catalog/3851
+    - heading "แก้ไขสินค้า" [level=4]
+  - img "CO-APROVEL 300/12.5MG.14'S."
+  - heading "CO-APROVEL 300/12.5MG.14'S." [level=3]
+  - checkbox "สินค้าแนะนำ"
+  - text: สินค้าแนะนำ
+  - link "แก้ไขสินค้า":
+    - /url: /arinlink/catalog/3852
+    - heading "แก้ไขสินค้า" [level=4]
+  - img "ยาแก้ไอ L.P. น้ำดำตราเสือดาว 120 มล."
+  - heading "ยาแก้ไอ L.P. น้ำดำตราเสือดาว 120 มล." [level=3]
+  - checkbox "สินค้าแนะนำ"
+  - text: สินค้าแนะนำ
+  - link "แก้ไขสินค้า":
+    - /url: /arinlink/catalog/1352
+    - heading "แก้ไขสินค้า" [level=4]
+  - img "PROSCAR 5 MG TABLETS 30'S"
+  - heading "PROSCAR 5 MG TABLETS 30'S" [level=3]
+  - checkbox "สินค้าแนะนำ"
+  - text: สินค้าแนะนำ
+  - link "แก้ไขสินค้า":
+    - /url: /arinlink/catalog/1365
+    - heading "แก้ไขสินค้า" [level=4]
+  - img "BILAXTEN 20 MG TABLETS 10'S"
+  - heading "BILAXTEN 20 MG TABLETS 10'S" [level=3]
+  - checkbox "สินค้าแนะนำ"
+  - text: สินค้าแนะนำ
+  - link "แก้ไขสินค้า":
+    - /url: /arinlink/catalog/1373
+    - heading "แก้ไขสินค้า" [level=4]
+  - img "TANSY ONE 1.5 MG TABLETS 1'S"
+  - heading "TANSY ONE 1.5 MG TABLETS 1'S" [level=3]
+  - checkbox "สินค้าแนะนำ"
+  - text: สินค้าแนะนำ
+  - link "แก้ไขสินค้า":
+    - /url: /arinlink/catalog/2467
+    - heading "แก้ไขสินค้า" [level=4]
+  - img "*ALCOHOL-LP.60CC..."
+  - heading "*ALCOHOL-LP.60CC..." [level=3]
+  - checkbox "สินค้าแนะนำ"
+  - text: สินค้าแนะนำ
+  - link "แก้ไขสินค้า":
+    - /url: /arinlink/catalog/2473
+    - heading "แก้ไขสินค้า" [level=4]
+  - img "BILAXTEN 20 MG TABLETS 10'S"
+  - heading "BILAXTEN 20 MG TABLETS 10'S" [level=3]
+  - checkbox "สินค้าแนะนำ"
+  - text: สินค้าแนะนำ
+  - link "แก้ไขสินค้า":
+    - /url: /arinlink/catalog/976
+    - heading "แก้ไขสินค้า" [level=4]
+  - img "BILAXTEN 20 MG TABLETS 10'S"
+  - heading "BILAXTEN 20 MG TABLETS 10'S" [level=3]
+  - checkbox "สินค้าแนะนำ"
+  - text: สินค้าแนะนำ
+  - link "แก้ไขสินค้า":
+    - /url: /arinlink/catalog/977
+    - heading "แก้ไขสินค้า" [level=4]
+  - img "BILAXTEN KIDS 10 MG TABLETS 10'S"
+  - heading "BILAXTEN KIDS 10 MG TABLETS 10'S" [level=3]
+  - checkbox "สินค้าแนะนำ"
+  - text: สินค้าแนะนำ
+  - link "แก้ไขสินค้า":
+    - /url: /arinlink/catalog/1250
+    - heading "แก้ไขสินค้า" [level=4]
+  - img "BILAXTEN 20 MG TABLETS 10'S"
+  - heading "BILAXTEN 20 MG TABLETS 10'S" [level=3]
+  - checkbox "สินค้าแนะนำ"
+  - text: สินค้าแนะนำ
+  - link "แก้ไขสินค้า":
+    - /url: /arinlink/catalog/1251
+    - heading "แก้ไขสินค้า" [level=4]
+  - navigation "Page navigation":
+    - list:
+      - listitem:
+        - button "First"
+      - listitem:
+        - button "Previous"
+      - listitem:
+        - button "1"
+      - listitem:
+        - button "2"
+      - listitem:
+        - button "3"
+      - listitem:
+        - button "4"
+      - listitem:
+        - button "5"
+      - listitem:
+        - button "Next group"
+      - listitem:
+        - button "Next"
+      - listitem:
+        - button "Last"
+  - text: Copyright © arincare 2026
+- text: "Messages Timeline Exceptions Views7 Route Queries8 Mails Auth Gate Session Request  49.72ms  2MB  GET arinlink/catalog  web: patiwat"

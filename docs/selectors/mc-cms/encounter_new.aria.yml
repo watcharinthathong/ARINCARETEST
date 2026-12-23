@@ -1,0 +1,102 @@
+- navigation:
+  - img
+  - text: ชื่อผู้ใช้งาน
+- heading "สถานะของข้อมูล" [level=2]
+- text: "เลขที่รายการ: EN-20261217-153503-axyFfu สถานะการบันทึกข้อมูล: -"
+- heading "ข้อมูลลูกค้า" [level=2]
+- text: "ชื่อ:"
+- textbox "ชื่อเรียกขณะปรึกษา"
+- button "ค้นหาคนไข้"
+- text: "เพศ:"
+- combobox:
+  - option "ไม่ระบุ"
+  - option "ชาย"
+  - option "หญิง"
+- text: "อายุ:"
+- textbox:
+  - /placeholder: วันเกิด
+- text: "น้ำหนัก:"
+- spinbutton
+- text: "กก. ส่วนสูง:"
+- spinbutton
+- text: "ซม. โรคประจำตัว:"
+- textbox "โรคประจำตัว"
+- text: "ยาที่แพ้:"
+- textbox "ยาที่แพ้"
+- text: "เบอร์โทรศัพท์:"
+- textbox "เบอร์โทรศัพท์"
+- text: "สิทธิประกัน: - วงเงิน: - เลขสมาชิก: - ไฟล์แนบ: -"
+- heading "ข้อมูลจัดส่ง" [level=2]
+- text: "ชื่อ:"
+- textbox "ชื่อผู้รับ"
+- text: "นามสกุล:"
+- textbox "นามสกุลผู้รับ"
+- text: "เบอร์โทรศัพท์:"
+- textbox "เบอร์โทรศัพท์"
+- text: "ที่อยู่: ไม่มีที่อยู่ เพิ่มที่อยู่ หมายเหตุที่อยู่ :"
+- textbox
+- heading "บันทึกเภสัชกร" [level=2]
+- text: อาการเบื้องต้นที่พบ
+- img
+- textbox
+- text: ยาที่ใช้รักษาอาการก่อนพบเภสัช
+- img
+- textbox
+- text: ยา/อาหารเสริม/สมุนไพร
+- img
+- textbox
+- text: วินิจฉัย
+- img
+- textbox
+- text: อื่นๆ
+- img
+- textbox
+- text: Order remark
+- img
+- textbox
+- heading "รายการยา" [level=2]
+- heading "ลบรายการทั้งหมด" [level=2]:
+  - img
+  - text: ลบรายการทั้งหมด
+- text: กรุณาใส่ข้อมูลที่อยู่จัดส่งให้เรียบร้อย
+- button "ค้นหายาและร้านยา" [disabled]
+- button "สร้างชุดยา" [disabled]
+- button "รายละเอียดการใช้ยา"
+- text: "กรุณากรอกเบอร์โทรศัพท์ และ กรุณาระบุ lat, lng และ กรุณาเลือกรายการยา ตัวเลือกการจัดส่ง:"
+- img
+- combobox
+- text: ราคายา 0.00 ระยะติดตามอาการ 3 วัน ค่าปรึกษา
+- spinbutton: "0"
+- text: ค่าจัดส่ง
+- spinbutton [disabled]: "0"
+- text: ส่วนลด |
+- button "- / -"
+- text: "-"
+- spinbutton: "0"
+- text: รวม 0.00
+- button "(เภสัช) ยืนยันการชำระเงิน"
+- text: "ค้นหาข้อมูลคนไข้* :"
+- textbox "ค้นหาข้อมูลคนไข้* :":
+  - /placeholder: ค้นหาด้วยเบอร์โทรศัพท์
+- button "ค้นหา"
+- button "ปิด"
+- button "เลือก"
+- img
+- list:
+  - listitem:
+    - img
+    - text: "-"
+    - button "ลบ":
+      - img
+- button "กลับไปหน้า HOME":
+  - img
+  - text: กลับไปหน้า HOME
+- button "Preview ข้อความ TH":
+  - text: Preview ข้อความ
+  - img
+  - text: TH
+- button "บันทึกข้อมูล"
+- button "รับเคสช่องทาง Chat" [disabled]:
+  - text: รับเคสช่องทาง Chat
+  - img
+- button "-"

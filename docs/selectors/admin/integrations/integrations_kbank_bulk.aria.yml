@@ -1,0 +1,140 @@
+- banner:
+  - navigation:
+    - img
+    - paragraph: ผู้ดูแลระบบ
+    - list:
+      - listitem:
+        - link "ผู้ใช้งาน":
+          - /url: https://admin-stg.arincare.com/users
+      - listitem:
+        - link "สินค้า":
+          - /url: https://admin-stg.arincare.com/products
+      - listitem:
+        - link "โรคประจำตัว":
+          - /url: https://admin-stg.arincare.com/diseases
+      - listitem:
+        - link "ข้อมูลจังหวัด":
+          - /url: https://admin-stg.arincare.com/address
+      - listitem:
+        - link "สิทธิ์การเข้าถึง":
+          - /url: https://admin-stg.arincare.com/roles
+      - listitem:
+        - link "รายงาน":
+          - /url: https://admin-stg.arincare.com/reports/sale-report
+      - listitem:
+        - link "Import":
+          - /url: https://admin-stg.arincare.com/data-import
+      - listitem:
+        - link "การเชื่อมต่อภายนอก":
+          - /url: https://admin-stg.arincare.com/integrations/kbank
+        - list:
+          - listitem:
+            - link "K PLUS SHOP":
+              - /url: https://admin-stg.arincare.com/integrations/kbank
+          - listitem:
+            - link "K PLUS SHOP (Bulk)":
+              - /url: https://admin-stg.arincare.com/integrations/kbank/bulk
+          - listitem:
+            - link "K PLUS Merchants":
+              - /url: https://admin-stg.arincare.com/integrations/kbank/merchants
+          - listitem:
+            - link "K PLUS QR Payments":
+              - /url: https://admin-stg.arincare.com/integrations/kbank/payments
+          - listitem:
+            - link "IMS Report":
+              - /url: https://admin-stg.arincare.com/integrations/iqvia
+          - listitem:
+            - link "IMS Setting Code":
+              - /url: https://admin-stg.arincare.com/integrations/iqvia-location-code
+          - listitem:
+            - link "IMS Select Company Manual Report":
+              - /url: https://admin-stg.arincare.com/integrations/iqvia-company-manual
+          - listitem:
+            - link "Service Delivery":
+              - /url: https://admin-stg.arincare.com/integrations/service-delivery
+          - listitem:
+            - link "รายได้เสริมกับ arincare":
+              - /url: https://admin-stg.arincare.com/integrations/supplemental-income-with-banner
+          - listitem:
+            - link "Payment Method":
+              - /url: https://admin-stg.arincare.com/integrations/payment-methods
+          - listitem:
+            - link "Line Notification Types":
+              - /url: https://admin-stg.arincare.com/integrations/line-notification-types
+      - listitem:
+        - link "Bank Settlement":
+          - /url: https://admin-stg.arincare.com/bank-settlement
+      - listitem:
+        - link "MaxMe":
+          - /url: https://admin-stg.arincare.com/maxme/max-card-point-report
+      - listitem:
+        - link "Arinshare":
+          - /url: https://admin-stg.arincare.com/arinshare
+      - listitem:
+        - link "Package":
+          - /url: https://admin-stg.arincare.com/package
+      - listitem:
+        - link "OCR GR":
+          - /url: https://admin-stg.arincare.com/ocr-gr
+      - listitem:
+        - link "Arinlink":
+          - /url: https://admin-stg.arincare.com/arinlink/order-management
+      - listitem:
+        - link "Export Medcare sales data":
+          - /url: https://admin-stg.arincare.com/export-excel
+      - listitem:
+        - link "Avision":
+          - /url: https://admin-stg.arincare.com/avision/post-orders
+    - list:
+      - listitem:
+        - link "Arincare":
+          - /url: "#"
+- article:
+  - list:
+    - listitem:
+      - link "หน้าหลัก":
+        - /url: https://admin-stg.arincare.com
+    - listitem:
+      - text: /
+      - link "การเชื่อมต่อภายนอก":
+        - /url: https://admin-stg.arincare.com/integrations/kbank
+    - listitem: / Kbank Bulk Registration File
+  - heading "Kbank Bulk Registration File" [level=4]
+  - table:
+    - rowgroup:
+      - row "ID Status Total record Success record Error record Put Time Completed Time Created Time":
+        - columnheader "ID"
+        - columnheader "Status"
+        - columnheader "Total record"
+        - columnheader "Success record"
+        - columnheader "Error record"
+        - columnheader "Put Time"
+        - columnheader "Completed Time"
+        - columnheader "Created Time"
+        - columnheader
+    - rowgroup:
+      - row "2018-07-13 COMPLETED 1 1 - 2018-07-13 18:00:28 2018-07-16 11:29:37 2018-07-13 13:58:51 View":
+        - cell "2018-07-13"
+        - cell "COMPLETED"
+        - cell "1"
+        - cell "1"
+        - cell "-"
+        - cell "2018-07-13 18:00:28"
+        - cell "2018-07-16 11:29:37"
+        - cell "2018-07-13 13:58:51"
+        - cell "View":
+          - button "View"
+      - row "2018-07-12 PUT_ERROR 1 - - 2018-07-12 18:00:28 - 2018-07-12 10:15:24 View":
+        - cell "2018-07-12"
+        - cell "PUT_ERROR"
+        - cell "1"
+        - cell "-"
+        - cell "-"
+        - cell "2018-07-12 18:00:28"
+        - cell "-"
+        - cell "2018-07-12 10:15:24"
+        - cell "View":
+          - button "View"
+    - rowgroup
+  - text: Copyright © arincare 2026
+- text: "Messages Timeline Exceptions Views8 Route Queries8 Mails Auth Gate Session Request  33.21ms  2MB  GET integrations/kbank/bulk  web: patiwat"

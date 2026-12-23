@@ -1,0 +1,86 @@
+- banner:
+  - text: "Queue: 30 Patients Realtime"
+  - heading "Patient Queue (คิวผู้ป่วย)" [level=1]
+  - button "ไม่มีข้อความใหม่" [disabled]
+- textbox "ค้นหา ชื่อ, LINE, เบอร์โทร"
+- combobox:
+  - option "ทั้งหมด" [selected]
+  - option "Active"
+  - option "Waiting"
+  - option "Paused"
+  - option "Closed"
+  - option "Follow up"
+- text: 👨
+- heading "Kirito Maybe" [level=3]
+- text: ACTIVE รอเภสัชกร 2026-12-17 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED ภก.WatcharinQ Thathong 2026-10-02 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED ภก.WatcharinQ Thathong 2026-09-07 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED ภก.WatcharinQ Thathong 2026-08-24 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED รอเภสัชกร 2026-07-30 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED ภก.WatcharinQ Thathong 2026-07-30 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED ภก.WatcharinQ Thathong 2026-07-23 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED ภก.WatcharinQ Thathong 2026-07-23 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED ภก.WatcharinQ Thathong 2026-07-22 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED ภก.WatcharinQ Thathong 2026-07-20 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED ภก.WatcharinQ Thathong 2026-07-14 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED ภก.watcharintest arincare 2026-07-09 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED ภก.WatcharinQ Thathong 2026-07-08 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED ภก.ARINCARE Demoaa 2026-07-08 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED ภก.ARINCARE Demoaa 2026-07-03 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED ภก.WatcharinQ Thathong 2026-07-02 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED ภก.WatcharinQ Thathong 2026-07-01 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED ภก.ARINCARE Demoaa 2026-07-01 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED ภก.ARINCARE Demoaa 2026-06-29 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED ภก.WatcharinQ Thathong 2026-06-29 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED ภก.WatcharinQ Thathong 2026-06-29 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED ภก.WatcharinQ Thathong 2026-06-29 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED กำลังให้นมบุตร ภก.ARINCARE Demoaa 2026-06-29 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED กำลังให้นมบุตร ภก.WatcharinQ Thathong 2026-06-29 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED กำลังให้นมบุตร ภก.ARINCARE Demoaa 2026-06-26 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED ภก.WatcharinQ Thathong 2026-06-26 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED ภก.WatcharinQ Thathong 2026-06-25 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED ภก.WatcharinQ Thathong 2026-06-25 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED ภก.WatcharinQ Thathong 2026-06-24 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED ภก.WatcharinQ Thathong 2026-06-22
+- contentinfo:
+  - text: รวม
+  - strong: "30"
+  - text: Active 1
+  - img "Avatar WatcharinQ Thathong"
+  - text: ภก.WatcharinQ Thathong pharmacist Watcharin TestTest สำนักงานใหญ่
+  - button "สลับร้าน/สาขา"
+  - button "Logout"
+- button "ปิดเสียงแจ้งเตือน"
+- img
+- paragraph: เลือกผู้ป่วยจากคิวเพื่อเริ่มแชท
+- paragraph: เลือกผู้ป่วยเพื่อดูข้อมูล
+- paragraph: เลือกผู้ป่วยเพื่อจัดการใบสั่งยา

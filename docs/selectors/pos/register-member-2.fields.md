@@ -1,0 +1,16 @@
+# https://pos-stg.arincare.com/
+เก็บเมื่อ 17/12/2569 15:22:44 · 11 element
+
+| element | label/text | selector แนะนำ |
+|---|---|---|
+| input:text | ค้นหาสินค้า (ctrl + Q) | `[placeholder="ค้นหาสินค้า (ctrl + Q)"]` |
+| button | [ไอคอน fa-search] | `button:has(i.fa-search)` |
+| input:checkbox | ค้นหาจากสินค้าทั้งหมด | `getByLabel('ค้นหาจากสินค้าทั้งหมด')` |
+| button | รายการบิล | `getByRole('button', { name: 'รายการบิล' })` |
+| button | บริการอื่นๆ / | `getByRole('button', { name: 'บริการอื่นๆ |' })` |
+| input:text | ค้นหาลูกค้าสมาชิก (ctrl + M) | `[placeholder="ค้นหาลูกค้าสมาชิก (ctrl + M)"]` |
+| button | สมัครสมาชิกใหม่ | `getByRole('button', { name: 'สมัครสมาชิกใหม่' })` |
+| button | ชำระเงิน | `getByRole('button', { name: 'ชำระเงิน' })` |
+| button | Close | `getByRole('button', { name: '×' })` |
+| div | ลูกค้าบุคคลธรรมดา ลูกค้าทั่วไป สมัครด้วยข้อมูลส่วน | `div:has(i.fa-user)` |
+| div | ลูกค้านิติบุคคล บริษัท/ห้างร้าน กรอกข้อมูลใบกำกับภ | `div:has(i.fa-building)` |

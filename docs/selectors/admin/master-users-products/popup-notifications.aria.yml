@@ -1,0 +1,412 @@
+- banner:
+  - navigation:
+    - img
+    - paragraph: ผู้ดูแลระบบ
+    - list:
+      - listitem:
+        - link "ผู้ใช้งาน":
+          - /url: https://admin-stg.arincare.com/users
+        - list:
+          - listitem:
+            - link "ผู้ใช้งาน":
+              - /url: https://admin-stg.arincare.com/users
+          - listitem:
+            - link "บริษัท":
+              - /url: https://admin-stg.arincare.com/companies
+          - listitem:
+            - link "ประเภทเอกสาร":
+              - /url: https://admin-stg.arincare.com/document-type
+          - listitem:
+            - link "Sales Zone":
+              - /url: https://admin-stg.arincare.com/sales-zones
+          - listitem:
+            - link "Supplier Offline":
+              - /url: https://admin-stg.arincare.com/supplier-offlines
+          - listitem:
+            - link "ADS condition setting":
+              - /url: https://admin-stg.arincare.com/ads-conditions
+          - listitem:
+            - link "บล็อกการเข้าถึง (Security / Blocklist)":
+              - /url: https://admin-stg.arincare.com/blocked-access-rules
+          - listitem:
+            - link "การแจ้งเตือนป็อปอัพ":
+              - /url: https://admin-stg.arincare.com/popup-notifications
+      - listitem:
+        - link "สินค้า":
+          - /url: https://admin-stg.arincare.com/products
+      - listitem:
+        - link "โรคประจำตัว":
+          - /url: https://admin-stg.arincare.com/diseases
+      - listitem:
+        - link "ข้อมูลจังหวัด":
+          - /url: https://admin-stg.arincare.com/address
+      - listitem:
+        - link "สิทธิ์การเข้าถึง":
+          - /url: https://admin-stg.arincare.com/roles
+      - listitem:
+        - link "รายงาน":
+          - /url: https://admin-stg.arincare.com/reports/sale-report
+      - listitem:
+        - link "Import":
+          - /url: https://admin-stg.arincare.com/data-import
+      - listitem:
+        - link "การเชื่อมต่อภายนอก":
+          - /url: https://admin-stg.arincare.com/integrations/kbank
+      - listitem:
+        - link "Bank Settlement":
+          - /url: https://admin-stg.arincare.com/bank-settlement
+      - listitem:
+        - link "MaxMe":
+          - /url: https://admin-stg.arincare.com/maxme/max-card-point-report
+      - listitem:
+        - link "Arinshare":
+          - /url: https://admin-stg.arincare.com/arinshare
+      - listitem:
+        - link "Package":
+          - /url: https://admin-stg.arincare.com/package
+      - listitem:
+        - link "OCR GR":
+          - /url: https://admin-stg.arincare.com/ocr-gr
+      - listitem:
+        - link "Arinlink":
+          - /url: https://admin-stg.arincare.com/arinlink/order-management
+      - listitem:
+        - link "Export Medcare sales data":
+          - /url: https://admin-stg.arincare.com/export-excel
+      - listitem:
+        - link "Avision":
+          - /url: https://admin-stg.arincare.com/avision/post-orders
+    - list:
+      - listitem:
+        - link "Arincare":
+          - /url: "#"
+- article:
+  - list:
+    - listitem:
+      - link "หน้าหลัก":
+        - /url: https://admin-stg.arincare.com
+    - listitem: / การแจ้งเตือนป็อปอัพ
+  - heading " ค้นหารายการ" [level=3]
+  - text: ค้นหาชื่อ / รหัสป็อปอัพ
+  - textbox "ค้นหาชื่อหรือรหัส..."
+  - button ""
+  - text: สถานะ
+  - combobox:
+    - option "ทั้งหมด" [selected]
+    - option "Active (เปิดใช้งาน)"
+    - option "Inactive (ปิดใช้งาน)"
+  - text: แพลตฟอร์ม
+  - combobox:
+    - option "ทั้งหมด" [selected]
+    - option "Web-App (ERP)"
+    - option "POS-v2 (หน้าร้าน)"
+    - option "Med-Ex (สั่งซื้อยา)"
+  - button " ค้นหา"
+  - button " ล้างตัวกรอง"
+  - heading " รายการการแจ้งเตือนป็อปอัพ (Popup Notifications)" [level=3]
+  - link "+ สร้างป็อปอัพใหม่":
+    - /url: /popup-notifications/create
+  - table:
+    - rowgroup:
+      - row "ID Code ชื่อป็อปอัพ แพลตฟอร์ม ความถี่ ระยะเวลาแสดงผล สถิติ (View / Click) สถานะ จัดการ":
+        - columnheader "ID"
+        - columnheader "Code"
+        - columnheader "ชื่อป็อปอัพ"
+        - columnheader "แพลตฟอร์ม"
+        - columnheader "ความถี่"
+        - columnheader "ระยะเวลาแสดงผล"
+        - columnheader "สถิติ (View / Click)"
+        - columnheader "สถานะ"
+        - columnheader "จัดการ"
+    - rowgroup:
+      - row "#159 QA_MIMS_1797478036646 💊 Arincare x MIMS ยกระดับมาตรฐานข้อมูลยา เพื่อเภสัชกรไทย POS-v2, Web-App ครั้งเดียว (Once)  2026-12-17 10:22  2027-01-16 10:27  9 /  0 เปิดใช้งาน   ":
+        - cell "#159"
+        - cell "QA_MIMS_1797478036646":
+          - code: QA_MIMS_1797478036646
+        - cell "💊 Arincare x MIMS ยกระดับมาตรฐานข้อมูลยา เพื่อเภสัชกรไทย":
+          - link "💊 Arincare x MIMS ยกระดับมาตรฐานข้อมูลยา เพื่อเภสัชกรไทย":
+            - /url: /popup-notifications/159
+        - cell "POS-v2, Web-App"
+        - cell "ครั้งเดียว (Once)"
+        - cell " 2026-12-17 10:22  2027-01-16 10:27"
+        - cell " 9 /  0"
+        - cell "เปิดใช้งาน"
+        - cell "  ":
+          - link "":
+            - /url: /popup-notifications/159
+          - link "":
+            - /url: /popup-notifications/159/edit
+          - button ""
+      - row "#152 QA_POS_SECURITY_1794371960981 🔒 [POS-v2/XL/Once/Global/IMG] เสริมความปลอดภัยในการใช้งานระบบ POS-v2, Web-App, Med-Ex ครั้งเดียว (Once)  2026-11-11 11:34  2026-11-11 11:39  15 /  5 ปิดใช้งาน   ":
+        - cell "#152"
+        - cell "QA_POS_SECURITY_1794371960981":
+          - code: QA_POS_SECURITY_1794371960981
+        - cell "🔒 [POS-v2/XL/Once/Global/IMG] เสริมความปลอดภัยในการใช้งานระบบ":
+          - link "🔒 [POS-v2/XL/Once/Global/IMG] เสริมความปลอดภัยในการใช้งานระบบ":
+            - /url: /popup-notifications/152
+        - cell "POS-v2, Web-App, Med-Ex"
+        - cell "ครั้งเดียว (Once)"
+        - cell " 2026-11-11 11:34  2026-11-11 11:39"
+        - cell " 15 /  5"
+        - cell "ปิดใช้งาน"
+        - cell "  ":
+          - link "":
+            - /url: /popup-notifications/152
+          - link "":
+            - /url: /popup-notifications/152/edit
+          - button ""
+      - row "#148 QA_F1B_1788348399269 QA Once No-Close Test POS-v2 ครั้งเดียว (Once)  2026-09-02 18:25  2026-09-02 19:26  1 /  0 ปิดใช้งาน   ":
+        - cell "#148"
+        - cell "QA_F1B_1788348399269":
+          - code: QA_F1B_1788348399269
+        - cell "QA Once No-Close Test":
+          - link "QA Once No-Close Test":
+            - /url: /popup-notifications/148
+        - cell "POS-v2"
+        - cell "ครั้งเดียว (Once)"
+        - cell " 2026-09-02 18:25  2026-09-02 19:26"
+        - cell " 1 /  0"
+        - cell "ปิดใช้งาน"
+        - cell "  ":
+          - link "":
+            - /url: /popup-notifications/148
+          - link "":
+            - /url: /popup-notifications/148/edit
+          - button ""
+      - row "#147 QA_F1B_1788348106457 QA Once No-Close Test POS-v2 ครั้งเดียว (Once)  2026-09-02 18:20  2026-09-02 19:21  1 /  0 ปิดใช้งาน   ":
+        - cell "#147"
+        - cell "QA_F1B_1788348106457":
+          - code: QA_F1B_1788348106457
+        - cell "QA Once No-Close Test":
+          - link "QA Once No-Close Test":
+            - /url: /popup-notifications/147
+        - cell "POS-v2"
+        - cell "ครั้งเดียว (Once)"
+        - cell " 2026-09-02 18:20  2026-09-02 19:21"
+        - cell " 1 /  0"
+        - cell "ปิดใช้งาน"
+        - cell "  ":
+          - link "":
+            - /url: /popup-notifications/147
+          - link "":
+            - /url: /popup-notifications/147/edit
+          - button ""
+      - row "#146 QA_SC001_1788347971002 QA Global Scope Test POS-v2 ครั้งเดียว (Once)  2026-09-02 18:18  2026-09-02 19:19  1 /  0 ปิดใช้งาน   ":
+        - cell "#146"
+        - cell "QA_SC001_1788347971002":
+          - code: QA_SC001_1788347971002
+        - cell "QA Global Scope Test":
+          - link "QA Global Scope Test":
+            - /url: /popup-notifications/146
+        - cell "POS-v2"
+        - cell "ครั้งเดียว (Once)"
+        - cell " 2026-09-02 18:18  2026-09-02 19:19"
+        - cell " 1 /  0"
+        - cell "ปิดใช้งาน"
+        - cell "  ":
+          - link "":
+            - /url: /popup-notifications/146
+          - link "":
+            - /url: /popup-notifications/146/edit
+          - button ""
+      - row "#145 QA_PLAT02_1788347823325 QA WebAppOnly Test Web-App ครั้งเดียว (Once)  2026-09-02 18:16  2026-09-02 19:17  0 /  0 ปิดใช้งาน   ":
+        - cell "#145"
+        - cell "QA_PLAT02_1788347823325":
+          - code: QA_PLAT02_1788347823325
+        - cell "QA WebAppOnly Test":
+          - link "QA WebAppOnly Test":
+            - /url: /popup-notifications/145
+        - cell "Web-App"
+        - cell "ครั้งเดียว (Once)"
+        - cell " 2026-09-02 18:16  2026-09-02 19:17"
+        - cell " 0 /  0"
+        - cell "ปิดใช้งาน"
+        - cell "  ":
+          - link "":
+            - /url: /popup-notifications/145
+          - link "":
+            - /url: /popup-notifications/145/edit
+          - button ""
+      - row "#144 QA_PLAT01_1788347686217 QA PosOnly Test POS-v2 ครั้งเดียว (Once)  2026-09-02 18:13  2026-09-02 19:14  1 /  0 ปิดใช้งาน   ":
+        - cell "#144"
+        - cell "QA_PLAT01_1788347686217":
+          - code: QA_PLAT01_1788347686217
+        - cell "QA PosOnly Test":
+          - link "QA PosOnly Test":
+            - /url: /popup-notifications/144
+        - cell "POS-v2"
+        - cell "ครั้งเดียว (Once)"
+        - cell " 2026-09-02 18:13  2026-09-02 19:14"
+        - cell " 1 /  0"
+        - cell "ปิดใช้งาน"
+        - cell "  ":
+          - link "":
+            - /url: /popup-notifications/144
+          - link "":
+            - /url: /popup-notifications/144/edit
+          - button ""
+      - row "#142 QA_DT004_1788347557046 QA Past End Test POS-v2 ครั้งเดียว (Once)  2026-08-31 18:12  2026-09-02 18:11  0 /  0 ปิดใช้งาน   ":
+        - cell "#142"
+        - cell "QA_DT004_1788347557046":
+          - code: QA_DT004_1788347557046
+        - cell "QA Past End Test":
+          - link "QA Past End Test":
+            - /url: /popup-notifications/142
+        - cell "POS-v2"
+        - cell "ครั้งเดียว (Once)"
+        - cell " 2026-08-31 18:12  2026-09-02 18:11"
+        - cell " 0 /  0"
+        - cell "ปิดใช้งาน"
+        - cell "  ":
+          - link "":
+            - /url: /popup-notifications/142
+          - link "":
+            - /url: /popup-notifications/142/edit
+          - button ""
+      - row "#140 QA_DT003_1788347411588 QA Future Start Test POS-v2 ครั้งเดียว (Once)  2026-09-03 18:10  2026-09-04 18:10  0 /  0 ปิดใช้งาน   ":
+        - cell "#140"
+        - cell "QA_DT003_1788347411588":
+          - code: QA_DT003_1788347411588
+        - cell "QA Future Start Test":
+          - link "QA Future Start Test":
+            - /url: /popup-notifications/140
+        - cell "POS-v2"
+        - cell "ครั้งเดียว (Once)"
+        - cell " 2026-09-03 18:10  2026-09-04 18:10"
+        - cell " 0 /  0"
+        - cell "ปิดใช้งาน"
+        - cell "  ":
+          - link "":
+            - /url: /popup-notifications/140
+          - link "":
+            - /url: /popup-notifications/140/edit
+          - button ""
+      - row "#138 QA_DT001_1788347279056 QA Start=Now Test POS-v2 ครั้งเดียว (Once)  2026-09-02 18:07  2026-09-02 19:08  1 /  0 ปิดใช้งาน   ":
+        - cell "#138"
+        - cell "QA_DT001_1788347279056":
+          - code: QA_DT001_1788347279056
+        - cell "QA Start=Now Test":
+          - link "QA Start=Now Test":
+            - /url: /popup-notifications/138
+        - cell "POS-v2"
+        - cell "ครั้งเดียว (Once)"
+        - cell " 2026-09-02 18:07  2026-09-02 19:08"
+        - cell " 1 /  0"
+        - cell "ปิดใช้งาน"
+        - cell "  ":
+          - link "":
+            - /url: /popup-notifications/138
+          - link "":
+            - /url: /popup-notifications/138/edit
+          - button ""
+      - row "#136 QA_D002_1788347133526 QA Inactive Test POS-v2 ครั้งเดียว (Once)  2026-09-02 18:00  2026-09-02 19:05  0 /  0 ปิดใช้งาน   ":
+        - cell "#136"
+        - cell "QA_D002_1788347133526":
+          - code: QA_D002_1788347133526
+        - cell "QA Inactive Test":
+          - link "QA Inactive Test":
+            - /url: /popup-notifications/136
+        - cell "POS-v2"
+        - cell "ครั้งเดียว (Once)"
+        - cell " 2026-09-02 18:00  2026-09-02 19:05"
+        - cell " 0 /  0"
+        - cell "ปิดใช้งาน"
+        - cell "  ":
+          - link "":
+            - /url: /popup-notifications/136
+          - link "":
+            - /url: /popup-notifications/136/edit
+          - button ""
+      - row "#118 QA_BTN004_1788344888606 QA Data URL Test POS-v2, Web-App ครั้งเดียว (Once)  2026-09-02 17:23  2026-09-02 18:28  1 /  0 ปิดใช้งาน   ":
+        - cell "#118"
+        - cell "QA_BTN004_1788344888606":
+          - code: QA_BTN004_1788344888606
+        - cell "QA Data URL Test":
+          - link "QA Data URL Test":
+            - /url: /popup-notifications/118
+        - cell "POS-v2, Web-App"
+        - cell "ครั้งเดียว (Once)"
+        - cell " 2026-09-02 17:23  2026-09-02 18:28"
+        - cell " 1 /  0"
+        - cell "ปิดใช้งาน"
+        - cell "  ":
+          - link "":
+            - /url: /popup-notifications/118
+          - link "":
+            - /url: /popup-notifications/118/edit
+          - button ""
+      - row "#113 QA_BTN004_1788344649987 QA Data URL Test POS-v2, Web-App ครั้งเดียว (Once)  2026-09-02 17:19  2026-09-02 18:24  1 /  0 ปิดใช้งาน   ":
+        - cell "#113"
+        - cell "QA_BTN004_1788344649987":
+          - code: QA_BTN004_1788344649987
+        - cell "QA Data URL Test":
+          - link "QA Data URL Test":
+            - /url: /popup-notifications/113
+        - cell "POS-v2, Web-App"
+        - cell "ครั้งเดียว (Once)"
+        - cell " 2026-09-02 17:19  2026-09-02 18:24"
+        - cell " 1 /  0"
+        - cell "ปิดใช้งาน"
+        - cell "  ":
+          - link "":
+            - /url: /popup-notifications/113
+          - link "":
+            - /url: /popup-notifications/113/edit
+          - button ""
+      - row "#111 QA_F1B_1788344409692 QA Once No-Close Test POS-v2 ครั้งเดียว (Once)  2026-09-02 17:19  2026-09-02 18:20  1 /  0 ปิดใช้งาน   ":
+        - cell "#111"
+        - cell "QA_F1B_1788344409692":
+          - code: QA_F1B_1788344409692
+        - cell "QA Once No-Close Test":
+          - link "QA Once No-Close Test":
+            - /url: /popup-notifications/111
+        - cell "POS-v2"
+        - cell "ครั้งเดียว (Once)"
+        - cell " 2026-09-02 17:19  2026-09-02 18:20"
+        - cell " 1 /  0"
+        - cell "ปิดใช้งาน"
+        - cell "  ":
+          - link "":
+            - /url: /popup-notifications/111
+          - link "":
+            - /url: /popup-notifications/111/edit
+          - button ""
+      - row "#110 QA_SC001_1788344274190 QA Global Scope Test POS-v2 ครั้งเดียว (Once)  2026-09-02 17:16  2026-09-02 18:17  1 /  0 ปิดใช้งาน   ":
+        - cell "#110"
+        - cell "QA_SC001_1788344274190":
+          - code: QA_SC001_1788344274190
+        - cell "QA Global Scope Test":
+          - link "QA Global Scope Test":
+            - /url: /popup-notifications/110
+        - cell "POS-v2"
+        - cell "ครั้งเดียว (Once)"
+        - cell " 2026-09-02 17:16  2026-09-02 18:17"
+        - cell " 1 /  0"
+        - cell "ปิดใช้งาน"
+        - cell "  ":
+          - link "":
+            - /url: /popup-notifications/110
+          - link "":
+            - /url: /popup-notifications/110/edit
+          - button ""
+  - text: หน้า 1 จาก 4 (ทั้งหมด 60 รายการ)
+  - navigation "Page navigation":
+    - list:
+      - listitem:
+        - button "First"
+      - listitem:
+        - button "Previous"
+      - listitem:
+        - button "1"
+      - listitem:
+        - button "2"
+      - listitem:
+        - button "3"
+      - listitem:
+        - button "4"
+      - listitem:
+        - button "Next"
+      - listitem:
+        - button "Last"
+  - text: Copyright © arincare 2026
+- text: "Messages Timeline Exceptions Views7 Route Queries8 Mails Auth Gate Session Request  288.8ms  2MB  GET popup-notifications  web: patiwat"

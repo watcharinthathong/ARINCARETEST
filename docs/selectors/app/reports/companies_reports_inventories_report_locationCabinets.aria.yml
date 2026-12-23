@@ -1,0 +1,201 @@
+- banner:
+  - navigation:
+    - link:
+      - /url: https://app-stg.arincare.com
+      - img
+    - paragraph:
+      - link "Watcharin TestTest":
+        - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+      - listitem:
+        - link "ข้อมูลสินค้า":
+          - /url: https://app-stg.arincare.com/companies/products
+      - listitem:
+        - link "สมาชิกการค้า":
+          - /url: https://app-stg.arincare.com/companies/suppliers
+      - listitem:
+        - link "คลังสินค้า":
+          - /url: https://app-stg.arincare.com/companies/inventories
+      - listitem:
+        - link "การซื้อ/รับ":
+          - /url: https://app-stg.arincare.com/companies/goods-receipts/list
+      - listitem:
+        - link "การขาย":
+          - /url: https://app-stg.arincare.com/companies/list-bills
+      - listitem:
+        - link "รายงาน":
+          - /url: https://app-stg.arincare.com/companies/reports
+        - list:
+          - listitem:
+            - link "รายงานการขาย":
+              - /url: https://app-stg.arincare.com/companies/reports/sales
+          - listitem:
+            - link "รายงานคลังสินค้า":
+              - /url: https://app-stg.arincare.com/companies/reports/inventories
+          - listitem:
+            - link "รายงาน ขย.":
+              - /url: https://app-stg.arincare.com/companies/reports/generate-report
+      - listitem:
+        - link "MedEx":
+          - /url: https://app-stg.arincare.com/companies/marketplace
+      - listitem:
+        - link "ตั้งค่าบริษัท":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL/edit
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://pos-stg.arincare.com/
+      - listitem: Watcharin
+- article:
+  - heading "รายงานคลังสินค้า" [level=6]
+  - text: รายงาน
+  - combobox:
+    - option "รายงานจำนวนสินค้าที่ขายดี"
+    - option "รายงานสรุปสินค้าคงคลังทั้งหมด ณ ปัจจุบัน"
+    - option "รายงานสินค้าใกล้หมดอายุ"
+    - option "รายงานการปรับสต็อคสินค้า"
+    - option "รายงานความเคลื่อนไหวสินค้ารายตัว"
+    - option "รายงานสินค้าไม่เคลื่อนไหว"
+    - option "รายงานสรุปการส่งสินค้าคืนเจ้าหนี้ จำแนกตามเอกสาร"
+    - option "รายงานสรุปการส่งสินค้าคืนเจ้าหนี้ จำแนกตามรายการสินค้า"
+    - option "รายงานสรุปยอดเงินค้างรับ"
+    - option "รายงานสินค้าใกล้หมด"
+    - option "รายงานสรุปการรับสินค้า / ภาษีซื้อ"
+    - option "รายงานการรับสินค้ารายตัว"
+    - option "รายงานคลังสินค้าตามสาขา จำแนกตามสินค้า"
+    - option "รายงานการโอนย้ายสินค้าระหว่างสาขา"
+    - option "รายงานข้อมูลชั้นวางสินค้า" [selected]
+  - text: สาขา
+  - combobox:
+    - option "สำนักงานใหญ่" [selected]
+    - option "Vteg company"
+  - button " ดูรายงาน"
+  - heading "รายงานข้อมูลชั้นวางสินค้า" [level=6]
+  - text: ขนาดตัวอักษร
+  - combobox:
+    - option "เล็กสุด"
+    - option "เล็ก"
+    - option "ปกติ" [selected]
+    - option "ใหญ่"
+    - option "ใหญ่สุด"
+  - button "บันทึกเป็น Excel"
+  - button " พิมพ์รายงาน"
+  - heading "Watcharin TestTest สาขา สำนักงานใหญ่" [level=4]
+  - heading "รายงานข้อมูลชั้นวางสินค้า" [level=4]
+  - table:
+    - rowgroup:
+      - row "จำนวนทั้งหมด 9 รายการ ข้อมูล ณ วันที่ 17/12/2569":
+        - cell "จำนวนทั้งหมด 9 รายการ"
+        - cell "ข้อมูล ณ วันที่ 17/12/2569"
+        - cell
+      - row "รวมมูลค่า 0.00 บาท":
+        - cell "รวมมูลค่า 0.00 บาท"
+  - table:
+    - rowgroup:
+      - row "# สาขา รหัสชั้น (Code) ชื่อชั้นวางสินค้า จำนวนชั้น ตำแหน่งที่ตั้ง จำนวนรายการสินค้า":
+        - columnheader "#"
+        - columnheader "สาขา"
+        - columnheader "รหัสชั้น (Code)"
+        - columnheader "ชื่อชั้นวางสินค้า"
+        - columnheader "จำนวนชั้น"
+        - columnheader "ตำแหน่งที่ตั้ง"
+        - columnheader "จำนวนรายการสินค้า"
+    - rowgroup:
+      - row "1 สำนักงานใหญ่ B FLOW 1 🏪 หน้าร้าน 30":
+        - cell "1"
+        - cell "สำนักงานใหญ่"
+        - cell "B"
+        - cell "FLOW"
+        - cell "1"
+        - cell "🏪 หน้าร้าน"
+        - cell "30"
+      - row "2 สำนักงานใหญ่ B1 LOW 5 🏪 หน้าร้าน 7":
+        - cell "2"
+        - cell "สำนักงานใหญ่"
+        - cell "B1"
+        - cell "LOW"
+        - cell "5"
+        - cell "🏪 หน้าร้าน"
+        - cell "7"
+      - row "3 สำนักงานใหญ่ D ตู้วิตามิน 5 🏪 หน้าร้าน 2":
+        - cell "3"
+        - cell "สำนักงานใหญ่"
+        - cell "D"
+        - cell "ตู้วิตามิน"
+        - cell "5"
+        - cell "🏪 หน้าร้าน"
+        - cell "2"
+      - row "4 สำนักงานใหญ่ K1 ตู้ยาอันตราย 4 🏪 หน้าร้าน 3":
+        - cell "4"
+        - cell "สำนักงานใหญ่"
+        - cell "K1"
+        - cell "ตู้ยาอันตราย"
+        - cell "4"
+        - cell "🏪 หน้าร้าน"
+        - cell "3"
+      - row "5 สำนักงานใหญ่ G <script>alert(1)</script> 3 🏪 หน้าร้าน 16":
+        - cell "5"
+        - cell "สำนักงานใหญ่"
+        - cell "G"
+        - cell "<script>alert(1)</script>"
+        - cell "3"
+        - cell "🏪 หน้าร้าน"
+        - cell "16"
+      - row "6 สำนักงานใหญ่ H1 Mama 8 🏪 หน้าร้าน 113":
+        - cell "6"
+        - cell "สำนักงานใหญ่"
+        - cell "H1"
+        - cell "Mama"
+        - cell "8"
+        - cell "🏪 หน้าร้าน"
+        - cell "113"
+      - row "7 สำนักงานใหญ่ HO Mama 3 📦 คลังสินค้า 110":
+        - cell "7"
+        - cell "สำนักงานใหญ่"
+        - cell "HO"
+        - cell "Mama"
+        - cell "3"
+        - cell "📦 คลังสินค้า"
+        - cell "110"
+      - row "8 สำนักงานใหญ่ KKK ge 1 📦 คลังสินค้า 112":
+        - cell "8"
+        - cell "สำนักงานใหญ่"
+        - cell "KKK"
+        - cell "ge"
+        - cell "1"
+        - cell "📦 คลังสินค้า"
+        - cell "112"
+      - row "9 สำนักงานใหญ่ PIIT TFd5443 1 📦 คลังสินค้า 119":
+        - cell "9"
+        - cell "สำนักงานใหญ่"
+        - cell "PIIT"
+        - cell "TFd5443"
+        - cell "1"
+        - cell "📦 คลังสินค้า"
+        - cell "119"
+  - navigation "Page navigation":
+    - list:
+      - listitem:
+        - button "First"
+      - listitem:
+        - button "Previous"
+      - listitem:
+        - button "1"
+      - listitem:
+        - button "Next"
+      - listitem:
+        - button "Last"
+  - text: จำนวนข้อมูลต่อหน้า
+  - combobox:
+    - option "10" [selected]
+    - option "25"
+    - option "100"
+- contentinfo:
+  - text:  คิดเห็นอย่างไรบ้างเกี่ยวกับบริการของเรา © Copyright 2026
+  - link "Terms & Condition":
+    - /url: https://arincare.com/terms.html
+  - text: "| Arincare. All Right Reserved. BETA 1.0.0"
+- text: "// // // // // // Messages Timeline Exceptions Views9 Route Queries20 Mails Auth Gate Session Request  93.87ms  2MB  GET companies/reports/inventories  web: WatcharinTest"

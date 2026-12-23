@@ -1,0 +1,46 @@
+# Selector จากระบบจริง
+
+เก็บด้วย `scripts/discovery/snapshot.ts --follow` แบบอ่านอย่างเดียว คือเปิดหน้าอย่างเดียว ไม่กดปุ่มใด ๆ ตรวจ DB ร้าน 1469 (122 รายการ: ตารางฝั่งสินค้า คลัง จัดซื้อ ขาย ใบกำกับ รายงาน ตั้งค่า + แถวบริษัท 1469) ก่อนและหลังรันแล้วไม่เปลี่ยน
+ตารางที่มีหลายแถว เก็บเฉพาะแถวแรกเป็นตัวอย่าง (selector แบบ `tbody tr:nth-child(1) …`)
+ต่อหน้ามี `.fields.md` (element + selector แนะนำ) และ `.aria.yml` (accessibility tree เต็ม) ส่วน `.png` อยู่เฉพาะในเครื่อง
+
+| ระบบ | กลุ่ม | หน้า | เก็บเมื่อ |
+|---|---|---|---|
+| app-stg | [สินค้า/คลัง](app/products-inventory/README.md) | 21 (รวมแท็บ) | 17/12/2026 |
+| app-stg | [จัดซื้อ](app/purchasing/README.md) | 15 (รวมแท็บ) | 17/12/2026 |
+| app-stg | [ขาย/ลูกค้า](app/sales-customers/README.md) | 14 (รวมแท็บ) | 17/12/2026 |
+| app-stg | [รายงาน](app/reports/README.md) | 40 | 17/12/2026 |
+| app-stg | [ตั้งค่า](app/settings/README.md) | 29 (รวมแท็บ) | 17/12/2026 |
+| admin-stg | [ArinLink](admin/arinlink/README.md) | 22 | 17/12/2026 |
+| admin-stg | [Integrations](admin/integrations/README.md) | 11 | 17/12/2026 |
+| admin-stg | [รายงาน](admin/reports/README.md) | 9 | 17/12/2026 |
+| admin-stg | [ผู้ใช้/สิทธิ์/บริษัท/สินค้า/popup/package/OCR](admin/master-users-products/README.md) | 46 (รวมแท็บ) | 17/12/2026 |
+| admin-stg | [ข้อมูลหลัก/import/อื่น ๆ](admin/master-data/README.md) | 42 (รวมแท็บ) | 17/12/2026 |
+| pos-stg | [หน้าขาย + modal](pos/README.md) | 11 หน้าจอ (หน้าหลัก, บิล, สมัครสมาชิก 2 แบบ, คูปอง, บริการอื่นๆ, จัดส่ง, ประวัติ) | 17/12/2026 |
+| pos-stg | [e-Prescription ร้านยาเครือข่าย](pos/e-prescription/README.md) | 10 หน้าจอ (รับใบสั่ง → จ่ายยา/ออกบิล) | 23/12/2026 |
+| link-stg (ArinLink/MedEx ผู้ขาย) | [สินค้า/ออเดอร์/ลูกค้า/รายงาน/ตั้งค่า](link/README.md) | 19 (รวมหน้าแก้ไขสินค้า) | 17/12/2026 |
+| mc-cms-demo | [encounter/orders/ยา](mc-cms/README.md) | 5 | 17/12/2026 |
+| tele-cms | [คิว/เคส/บันทึกเภสัช/ใบสั่งยา](tele-cms/README.md) | 7 หน้าจอ (เคส CLOSED) + 10 หน้าจอส่งใบสั่งยา (23/12) | 17/12/2026, 23/12/2026 |
+| LIFF (ผู้ป่วย) | — | ยังเก็บไม่ได้: LIFF SDK 2.28 เปิดนอกแอป LINE ไม่ได้ (LINE ตอบ 400 ให้อัป ≥2.31.1) และ LIFF ID เปลี่ยนเป็น `2013238687-h5aHSCrg` | 17/12/2026 |
+
+admin-stg ตรวจ DB ระดับทั้งระบบ 161 ตาราง (arinlink, คูปอง, popup, role, ข้อมูลหลัก, integrations ฯลฯ) — การเปิดหน้าไม่ได้สร้าง/แก้ข้อมูล (แถวที่เพิ่มระหว่างรันเป็นออเดอร์ MedEx ของคนอื่นที่สร้างทั้งวัน)
+
+pos-stg เก็บแบบกดตามลำดับ (ไม่ได้กดชำระเงิน/ลบ/คืนบิล) ตรวจ DB ร้าน 1469 แล้วไม่เปลี่ยน รายละเอียดอยู่ใน [pos/README](pos/README.md)
+
+link-stg ใช้บริษัท ARINCARE SHOP (For Test) ตรวจ DB ทั้งระบบ 161 ตาราง (รวม link_catalogs/promotions/link_orders) + ร้าน 1469 ก่อน/หลังไม่เปลี่ยน
+
+## สังเกตจากการเก็บ admin-stg
+- `/reports/sellno-active` เด้งไป `/products` เองทุกครั้ง — ไม่ได้เก็บ
+- ปุ่ม "ล้าง Redis Cache" (`/blocked-access-rules/clear-cache`) เป็นลิงก์ GET แต่ GET ไป path นี้ได้ error `BlockedAccessRuleController::show() does not exist` (ไม่ได้ล้าง cache จริง) — ควรให้ Dev ตรวจว่าปุ่มใช้งานได้ไหม
+- มีลิงก์ `/companies/null/edit?tab=documents` ในหน้าแก้ไขบริษัท (id เป็น null)
+- หน้า error ของ admin แสดง stack trace (debug mode เปิดอยู่)
+- 0 element: `/integrations/payment-methods`, `/reports/never-use`, `/users/:id` (น่าจะโหลดช้า/ว่าง)
+
+## ยังไม่ครอบคลุม (ต้องใช้ flow คลิก เพราะ URL ไปไม่ถึง)
+- หน้า detail/edit ของสินค้า, PO, ลูกค้า และบิลขายที่มีอยู่แล้ว (แถวในตารางเปิดด้วย JS ไม่ใช่ลิงก์)
+- ฟอร์มเพิ่มลูกค้า (เปิดเป็น modal)
+- integrations แท็บ medadherence ได้ 0 element (เนื้อหาน่าจะโหลดช้าหรืออยู่ใน iframe)
+- modal และแท็บในหน้า เช่น แท็บในฟอร์มสินค้า, modal เลือกสินค้าใน PO และ GR
+
+## เก็บใหม่
+รันคำสั่งที่อยู่ใน README ของแต่ละกลุ่มซ้ำ แล้วใช้ `git diff docs/selectors` ดูว่า UI ตรงไหนเปลี่ยน

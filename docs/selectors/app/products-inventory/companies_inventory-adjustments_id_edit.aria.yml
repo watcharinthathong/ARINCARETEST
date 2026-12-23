@@ -1,0 +1,146 @@
+- banner:
+  - navigation:
+    - link:
+      - /url: https://app-stg.arincare.com
+      - img
+    - paragraph:
+      - link "Watcharin TestTest":
+        - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+      - listitem:
+        - link "ข้อมูลสินค้า":
+          - /url: https://app-stg.arincare.com/companies/products
+      - listitem:
+        - link "สมาชิกการค้า":
+          - /url: https://app-stg.arincare.com/companies/suppliers
+      - listitem:
+        - link "คลังสินค้า":
+          - /url: https://app-stg.arincare.com/companies/inventories
+        - list:
+          - listitem:
+            - link "รายการสินค้าคงคลัง":
+              - /url: https://app-stg.arincare.com/companies/inventories/list
+          - listitem:
+            - link "รายการปรับสต็อคสินค้า":
+              - /url: https://app-stg.arincare.com/companies/inventory-adjustments
+          - listitem:
+            - link "ส่งสินค้าคืนบริษัท":
+              - /url: https://app-stg.arincare.com/companies/supplier-returns
+          - listitem:
+            - link "ย้าย SKU สินค้า":
+              - /url: https://app-stg.arincare.com/companies/change-sku
+          - listitem:
+            - link "บันทึกอุณหภูมิ (GPP)":
+              - /url: https://app-stg.arincare.com/companies/temperature-monitoring
+          - listitem:
+            - link "จัดการตู้ยา":
+              - /url: https://app-stg.arincare.com/companies/temperature-equipments
+      - listitem:
+        - link "การซื้อ/รับ":
+          - /url: https://app-stg.arincare.com/companies/goods-receipts/list
+      - listitem:
+        - link "การขาย":
+          - /url: https://app-stg.arincare.com/companies/list-bills
+      - listitem:
+        - link "รายงาน":
+          - /url: https://app-stg.arincare.com/companies/reports
+      - listitem:
+        - link "MedEx":
+          - /url: https://app-stg.arincare.com/companies/marketplace
+      - listitem:
+        - link "ตั้งค่าบริษัท":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL/edit
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://pos-stg.arincare.com/
+      - listitem: Watcharin
+- article:
+  - list:
+    - listitem:
+      - link "หน้าหลัก":
+        - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+    - listitem:
+      - text: /
+      - link "คลังสินค้า":
+        - /url: https://app-stg.arincare.com/companies/inventories
+    - listitem:
+      - text: /
+      - link "รายการปรับสต็อคสินค้า":
+        - /url: https://app-stg.arincare.com/companies/inventory-adjustments
+    - listitem: / สร้าง
+  - heading "สร้างรายการปรับสต็อคสินค้า" [level=3]
+  - heading "000000" [level=2]
+  - text: ข้อมูลรายการปรับสต็อค
+  - 'heading "วันที่ : 2026-12-17" [level=3]'
+  - 'heading "ผู้ทำรายการ : Watcharin Thathong" [level=3]'
+  - 'heading "สถานะ : เตรียมการ" [level=3]'
+  - table:
+    - rowgroup:
+      - row "สินค้า Stock Number สาขา จำนวนปัจจุบัน ปรับเป็นจำนวน หน่วย":
+        - columnheader "สินค้า"
+        - columnheader "Stock Number"
+        - columnheader "สาขา"
+        - columnheader "จำนวนปัจจุบัน"
+        - columnheader "ปรับเป็นจำนวน"
+        - columnheader "หน่วย"
+        - columnheader
+    - rowgroup
+    - rowgroup:
+      - row "-- เลือก Stock สินค้า -- -":
+        - cell:
+          - textbox "เลือกสินค้า"
+        - cell "-- เลือก Stock สินค้า --":
+          - button "-- เลือก Stock สินค้า --"
+        - cell "-"
+        - cell:
+          - spinbutton [disabled]
+        - cell:
+          - spinbutton [disabled]
+        - cell
+        - cell:
+          - button
+      - row "-- เลือก Stock สินค้า -- -":
+        - cell:
+          - textbox "เลือกสินค้า"
+        - cell "-- เลือก Stock สินค้า --":
+          - button "-- เลือก Stock สินค้า --"
+        - cell "-"
+        - cell:
+          - spinbutton [disabled]
+        - cell:
+          - spinbutton [disabled]
+        - cell
+        - cell:
+          - button
+      - row "-- เลือก Stock สินค้า -- -":
+        - cell:
+          - textbox "เลือกสินค้า"
+        - cell "-- เลือก Stock สินค้า --":
+          - button "-- เลือก Stock สินค้า --"
+        - cell "-"
+        - cell:
+          - spinbutton [disabled]
+        - cell:
+          - spinbutton [disabled]
+        - cell
+        - cell:
+          - button
+    - rowgroup:
+      - row "เพิ่มรายการ":
+        - cell "เพิ่มรายการ"
+  - text: "หมายเหตุ :"
+  - textbox "หมายเหตุ"
+  - link "กลับไปหน้าหลัก":
+    - /url: https://app-stg.arincare.com/companies/inventory-adjustments
+  - button "บันทึก"
+  - button "บันทึกและดำเนินการปรับสต็อค"
+- contentinfo:
+  - text:  คิดเห็นอย่างไรบ้างเกี่ยวกับบริการของเรา © Copyright 2026
+  - link "Terms & Condition":
+    - /url: https://arincare.com/terms.html
+  - text: "| Arincare. All Right Reserved. BETA 1.0.0"
+- text: "// // // // // //     10   18       53.43ms  2MB  GET companies/inventory-adjustments/{inventory_adjustments}/edit  web: WatcharinTest"

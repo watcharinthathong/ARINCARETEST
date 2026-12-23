@@ -1,0 +1,252 @@
+- banner:
+  - navigation:
+    - link:
+      - /url: https://app-stg.arincare.com
+      - img
+    - paragraph:
+      - link "Watcharin TestTest":
+        - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+      - listitem:
+        - link "ข้อมูลสินค้า":
+          - /url: https://app-stg.arincare.com/companies/products
+      - listitem:
+        - link "สมาชิกการค้า":
+          - /url: https://app-stg.arincare.com/companies/suppliers
+      - listitem:
+        - link "คลังสินค้า":
+          - /url: https://app-stg.arincare.com/companies/inventories
+      - listitem:
+        - link "การซื้อ/รับ":
+          - /url: https://app-stg.arincare.com/companies/goods-receipts/list
+        - list:
+          - listitem:
+            - link "รายการใบรับสินค้า":
+              - /url: https://app-stg.arincare.com/companies/goods-receipts
+          - listitem:
+            - link "รายการใบสั่งซื้อสินค้า":
+              - /url: https://app-stg.arincare.com/companies/purchase-orders
+          - listitem:
+            - link "รายการใบรับสินค้า (OCR)":
+              - /url: https://app-stg.arincare.com/companies/goods-receipts/ocr
+      - listitem:
+        - link "การขาย":
+          - /url: https://app-stg.arincare.com/companies/list-bills
+      - listitem:
+        - link "รายงาน":
+          - /url: https://app-stg.arincare.com/companies/reports
+      - listitem:
+        - link "MedEx":
+          - /url: https://app-stg.arincare.com/companies/marketplace
+      - listitem:
+        - link "ตั้งค่าบริษัท":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL/edit
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://pos-stg.arincare.com/
+      - listitem: Watcharin
+- article:
+  - list:
+    - listitem:
+      - link "หน้าหลัก":
+        - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+    - listitem:
+      - text: /
+      - link "การซื้อ/รับ":
+        - /url: https://app-stg.arincare.com/companies/goods-receipts/list
+    - listitem: / รายการใบรับสินค้า (OCR)
+  - heading "ค้นหาใบรับสินค้า" [level=2]
+  - text: ค้นหา
+  - searchbox "ค้นหา"
+  - button ""
+  - text: ผู้จัดจำหน่าย
+  - combobox "ผู้จัดจำหน่าย":
+    - option "ทั้งหมด" [selected]
+    - option "TR company"
+    - option "Watcharin TestTest - สำนักงานใหญ่"
+    - option "Watcharin TestTest - Vteg company"
+    - option "POOPP"
+    - option "YUUUH"
+    - option "บริษัท ดีเคเอสเอช (ประเทศไทย) จำกัด"
+    - option "พัฒนาเภสัช บริษัท พี ที เอ็น ฟาร์มาเซ็นเตอร์ จำกัด"
+    - option "บริษัท ซิลลิค ฟาร์มา จำกัด"
+    - option "บริษัท วุฒิ อินเตอร์ดรักส์ 2010 จำกัด WOOTHI INTERDRUGS 2010 CO., LTD. (สำนักงานใหญ่)"
+    - option "บริษัท สมศักดิ์เภสัช กรุ๊ป จำกัด (สำนักงานใหญ่)"
+  - text: วันที่ทำรายการ จาก
+  - textbox "วันที่ทำรายการ จาก":
+    - /placeholder: จาก
+  - text: ถึง
+  - textbox "ถึง"
+  - text: สถานะ ทั้งหมด
+  - checkbox "รอตรวจสอบ"
+  - text: รอตรวจสอบ
+  - checkbox "กำลังประมวลผล"
+  - text: กำลังประมวลผล
+  - checkbox "เสร็จสมบูรณ์"
+  - text: เสร็จสมบูรณ์
+  - checkbox "ไม่สำเร็จ"
+  - text: ไม่สำเร็จ
+  - button "ค้นหา"
+  - button "รีเซ็ต"
+  - heading "รายการใบรับสินค้า (OCR)" [level=3]
+  - paragraph:
+    - text: เครดิตคงเหลือ
+    - strong: "245"
+    - text: เครดิต (ฟรีรายเดือน
+    - strong: 4/5
+    - text: · ซื้อเพิ่ม
+    - strong: "241"
+    - text: ) 466 · เอกสาร 137 รายการ
+  - button " อัปโหลดใบรับสินค้า"
+  - table:
+    - rowgroup:
+      - row "วันที่ทำรายการ ช่องทาง เลขที่เอกสาร ผู้จัดจำหน่าย เครดิตที่ใช้ สถานะ เลขที่ใบรับสินค้า การกระทำ":
+        - columnheader "วันที่ทำรายการ"
+        - columnheader "ช่องทาง"
+        - columnheader "เลขที่เอกสาร"
+        - columnheader "ผู้จัดจำหน่าย"
+        - columnheader "เครดิตที่ใช้"
+        - columnheader "สถานะ"
+        - columnheader "เลขที่ใบรับสินค้า"
+        - columnheader "การกระทำ"
+    - rowgroup:
+      - row "17/12/2026 14:21 เว็บ DOC-20261217-001 เลขที่ 5344385081 · 1 หน้า Watcharin TestTest - Vteg company 1 (FREE)  รอตรวจสอบ -  ตรวจสอบ":
+        - cell "17/12/2026 14:21"
+        - cell "เว็บ"
+        - cell "DOC-20261217-001 เลขที่ 5344385081 · 1 หน้า"
+        - cell "Watcharin TestTest - Vteg company"
+        - cell "1 (FREE)"
+        - cell " รอตรวจสอบ"
+        - cell "-"
+        - cell " ตรวจสอบ":
+          - button " ตรวจสอบ"
+      - row "16/12/2026 15:12 เว็บ DOC-20261216-002 1 หน้า TR company 0 (คืนเครดิตแล้ว)  ไม่สำเร็จ หมดเวลาการประมวลผล (Timeout) ระบบได้คืนเครดิตให้เรียบร้อยแล้ว - ":
+        - cell "16/12/2026 15:12"
+        - cell "เว็บ"
+        - cell "DOC-20261216-002 1 หน้า"
+        - cell "TR company"
+        - cell "0 (คืนเครดิตแล้ว)"
+        - cell " ไม่สำเร็จ หมดเวลาการประมวลผล (Timeout) ระบบได้คืนเครดิตให้เรียบร้อยแล้ว"
+        - cell "-"
+        - cell "":
+          - button ""
+      - row "16/12/2026 14:57 เว็บ DOC-20261216-001 1 หน้า TR company 0 (คืนเครดิตแล้ว)  ไม่สำเร็จ หมดเวลาการประมวลผล (Timeout) ระบบได้คืนเครดิตให้เรียบร้อยแล้ว - ":
+        - cell "16/12/2026 14:57"
+        - cell "เว็บ"
+        - cell "DOC-20261216-001 1 หน้า"
+        - cell "TR company"
+        - cell "0 (คืนเครดิตแล้ว)"
+        - cell " ไม่สำเร็จ หมดเวลาการประมวลผล (Timeout) ระบบได้คืนเครดิตให้เรียบร้อยแล้ว"
+        - cell "-"
+        - cell "":
+          - button ""
+      - row "01/12/2026 08:49 เว็บ DOC-20261201-002 1 หน้า บริษัท สมศักดิ์เภสัช กรุ๊ป จำกัด (สำนักงานใหญ่) 0 (คืนเครดิตแล้ว)  ไม่สำเร็จ ไม่สามารถประมวลผลเอกสารได้ กรุณาตรวจสอบความชัดเจนของไฟล์หรือทดลองอัปโหลดใหม่อีกครั้ง - ":
+        - cell "01/12/2026 08:49"
+        - cell "เว็บ"
+        - cell "DOC-20261201-002 1 หน้า"
+        - cell "บริษัท สมศักดิ์เภสัช กรุ๊ป จำกัด (สำนักงานใหญ่)"
+        - cell "0 (คืนเครดิตแล้ว)"
+        - cell " ไม่สำเร็จ ไม่สามารถประมวลผลเอกสารได้ กรุณาตรวจสอบความชัดเจนของไฟล์หรือทดลองอัปโหลดใหม่อีกครั้ง"
+        - cell "-"
+        - cell "":
+          - button ""
+      - row "01/12/2026 00:01 เว็บ DOC-20261201-001 1 หน้า TR company 0 (คืนเครดิตแล้ว)  ไม่สำเร็จ ไม่สามารถประมวลผลเอกสารได้ กรุณาตรวจสอบความชัดเจนของไฟล์หรือทดลองอัปโหลดใหม่อีกครั้ง - ":
+        - cell "01/12/2026 00:01"
+        - cell "เว็บ"
+        - cell "DOC-20261201-001 1 หน้า"
+        - cell "TR company"
+        - cell "0 (คืนเครดิตแล้ว)"
+        - cell " ไม่สำเร็จ ไม่สามารถประมวลผลเอกสารได้ กรุณาตรวจสอบความชัดเจนของไฟล์หรือทดลองอัปโหลดใหม่อีกครั้ง"
+        - cell "-"
+        - cell "":
+          - button ""
+      - row "30/11/2026 23:59 เว็บ DOC-20261130-008 1 หน้า TR company 0 (คืนเครดิตแล้ว)  ไม่สำเร็จ ไม่สามารถประมวลผลเอกสารได้ กรุณาตรวจสอบความชัดเจนของไฟล์หรือทดลองอัปโหลดใหม่อีกครั้ง - ":
+        - cell "30/11/2026 23:59"
+        - cell "เว็บ"
+        - cell "DOC-20261130-008 1 หน้า"
+        - cell "TR company"
+        - cell "0 (คืนเครดิตแล้ว)"
+        - cell " ไม่สำเร็จ ไม่สามารถประมวลผลเอกสารได้ กรุณาตรวจสอบความชัดเจนของไฟล์หรือทดลองอัปโหลดใหม่อีกครั้ง"
+        - cell "-"
+        - cell "":
+          - button ""
+      - row "30/11/2026 23:59 เว็บ DOC-20261130-007 1 หน้า TR company 0 (คืนเครดิตแล้ว)  ไม่สำเร็จ ไม่สามารถประมวลผลเอกสารได้ กรุณาตรวจสอบความชัดเจนของไฟล์หรือทดลองอัปโหลดใหม่อีกครั้ง - ":
+        - cell "30/11/2026 23:59"
+        - cell "เว็บ"
+        - cell "DOC-20261130-007 1 หน้า"
+        - cell "TR company"
+        - cell "0 (คืนเครดิตแล้ว)"
+        - cell " ไม่สำเร็จ ไม่สามารถประมวลผลเอกสารได้ กรุณาตรวจสอบความชัดเจนของไฟล์หรือทดลองอัปโหลดใหม่อีกครั้ง"
+        - cell "-"
+        - cell "":
+          - button ""
+      - row "30/11/2026 09:36 เว็บ DOC-20261130-006 เลขที่ INV251101893 · 1 หน้า TR company 1 (PAID)  รอตรวจสอบ -  ตรวจสอบ":
+        - cell "30/11/2026 09:36"
+        - cell "เว็บ"
+        - cell "DOC-20261130-006 เลขที่ INV251101893 · 1 หน้า"
+        - cell "TR company"
+        - cell "1 (PAID)"
+        - cell " รอตรวจสอบ"
+        - cell "-"
+        - cell " ตรวจสอบ":
+          - button " ตรวจสอบ"
+      - row "30/11/2026 09:35 เว็บ DOC-20261130-005 เลขที่ INV251102476 · 1 หน้า บริษัท วุฒิ อินเตอร์ดรักส์ 2010 จำกัด WOOTHI INTERDRUGS 2010 CO., LTD. (สำนักงานใหญ่) 1 (PAID)  เสร็จสมบูรณ์ GR2600164   ตรวจสอบแล้ว":
+        - cell "30/11/2026 09:35"
+        - cell "เว็บ"
+        - cell "DOC-20261130-005 เลขที่ INV251102476 · 1 หน้า"
+        - cell "บริษัท วุฒิ อินเตอร์ดรักส์ 2010 จำกัด WOOTHI INTERDRUGS 2010 CO., LTD. (สำนักงานใหญ่)"
+        - cell "1 (PAID)"
+        - cell " เสร็จสมบูรณ์"
+        - cell "GR2600164 ":
+          - link "GR2600164 ":
+            - /url: /companies/goods-receipts/582039
+        - cell " ตรวจสอบแล้ว":
+          - button " ตรวจสอบแล้ว"
+      - row "30/11/2026 09:34 เว็บ DOC-20261130-004 เลขที่ INV251200356 · 1 หน้า TR company 1 (PAID)  รอตรวจสอบ -  ตรวจสอบ":
+        - cell "30/11/2026 09:34"
+        - cell "เว็บ"
+        - cell "DOC-20261130-004 เลขที่ INV251200356 · 1 หน้า"
+        - cell "TR company"
+        - cell "1 (PAID)"
+        - cell " รอตรวจสอบ"
+        - cell "-"
+        - cell " ตรวจสอบ":
+          - button " ตรวจสอบ"
+  - text: แสดง
+  - strong: "1"
+  - text: ถึง
+  - strong: "10"
+  - text: จากทั้งหมด
+  - strong: "137"
+  - text: รายการ แสดงหน้าละ
+  - combobox "แสดงหน้าละ":
+    - option "10 รายการ" [selected]
+    - option "20 รายการ"
+    - option "50 รายการ"
+    - option "100 รายการ"
+  - button "" [disabled]
+  - button "1"
+  - button "2"
+  - button "3"
+  - button "4"
+  - button "5"
+  - button "6"
+  - button "7"
+  - button "8"
+  - button "9"
+  - button "10"
+  - button "11"
+  - button "12"
+  - button "13"
+  - button "14"
+  - button ""
+- contentinfo:
+  - text:  คิดเห็นอย่างไรบ้างเกี่ยวกับบริการของเรา © Copyright 2026
+  - link "Terms & Condition":
+    - /url: https://arincare.com/terms.html
+  - text: "| Arincare. All Right Reserved. BETA 1.0.0"
+- text: "// // // // // //     10   16       58.36ms  2MB  GET companies/goods-receipts/ocr/{document_id?}  web: WatcharinTest"

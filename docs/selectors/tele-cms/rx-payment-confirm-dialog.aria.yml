@@ -1,0 +1,231 @@
+- banner:
+  - text: "Queue: 37 Patients Realtime"
+  - heading "Patient Queue (คิวผู้ป่วย)" [level=1]
+  - button "ไม่มีข้อความใหม่" [disabled]
+- textbox "ค้นหา ชื่อ, LINE, เบอร์โทร"
+- combobox:
+  - option "ทั้งหมด" [selected]
+  - option "Active"
+  - option "Waiting"
+  - option "Paused"
+  - option "Closed"
+  - option "Follow up"
+- text: 👨
+- heading "Kirito Maybe" [level=3]
+- text: ACTIVE ภก.WatcharinQ Thathong 2026-12-22 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED ภก.WatcharinQ Thathong 2026-12-18 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED ภก.WatcharinQ Thathong 2026-12-18 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED ภก.WatcharinQ Thathong 2026-12-18 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED รอเภสัชกร 2026-12-18 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED ภก.WatcharinQ Thathong 2026-12-18 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED ภก.WatcharinQ Thathong 2026-12-18 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED ภก.WatcharinQ Thathong 2026-12-17 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED ภก.WatcharinQ Thathong 2026-10-02 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED ภก.WatcharinQ Thathong 2026-09-07 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED ภก.WatcharinQ Thathong 2026-08-24 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED รอเภสัชกร 2026-07-30 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED ภก.WatcharinQ Thathong 2026-07-30 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED ภก.WatcharinQ Thathong 2026-07-23 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED ภก.WatcharinQ Thathong 2026-07-23 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED ภก.WatcharinQ Thathong 2026-07-22 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED ภก.WatcharinQ Thathong 2026-07-20 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED ภก.WatcharinQ Thathong 2026-07-14 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED ภก.watcharintest arincare 2026-07-09 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED ภก.WatcharinQ Thathong 2026-07-08 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED ภก.ARINCARE Demoaa 2026-07-08 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED ภก.ARINCARE Demoaa 2026-07-03 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED ภก.WatcharinQ Thathong 2026-07-02 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED ภก.WatcharinQ Thathong 2026-07-01 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED ภก.ARINCARE Demoaa 2026-07-01 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED ภก.ARINCARE Demoaa 2026-06-29 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED ภก.WatcharinQ Thathong 2026-06-29 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED ภก.WatcharinQ Thathong 2026-06-29 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED ภก.WatcharinQ Thathong 2026-06-29 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED กำลังให้นมบุตร ภก.ARINCARE Demoaa 2026-06-29 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED กำลังให้นมบุตร ภก.WatcharinQ Thathong 2026-06-29 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED กำลังให้นมบุตร ภก.ARINCARE Demoaa 2026-06-26 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED ภก.WatcharinQ Thathong 2026-06-26 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED ภก.WatcharinQ Thathong 2026-06-25 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED ภก.WatcharinQ Thathong 2026-06-25 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED ภก.WatcharinQ Thathong 2026-06-24 👨
+- heading "Kirito Maybe" [level=3]
+- text: CLOSED ภก.WatcharinQ Thathong 2026-06-22
+- contentinfo:
+  - text: รวม
+  - strong: "37"
+  - text: Active 1
+  - img "Avatar WatcharinQ Thathong"
+  - text: ภก.WatcharinQ Thathong pharmacist Watcharin TestTest สำนักงานใหญ่
+  - button "สลับร้าน/สาขา"
+  - button "Logout"
+- banner:
+  - text: "Encounter #214"
+  - button "ปิดเสียงแจ้งเตือน"
+  - heading "Kirito Maybe" [level=2]
+- text: 23 ธ.ค. 2569 เริ่ม Session การปรึกษาเภสัชกร · 09:46 น. ใบประกอบวิชาชีพเภสัชกรรม
+- img "WatcharinQ Thathong"
+- paragraph: ภก.WatcharinQ Thathong
+- paragraph: เภสัชกรรมชุมชน
+- paragraph: ใบประกอบวิชาชีพเภสัชกรรม 79246185032764915820
+- text: ร้านยา Watcharin TestTest สาขา สำนักงานใหญ่ ใบอนุญาตขายยา 123456789 ที่อยู่สาขา Teparuk Animal Hospital เขตบางนา กรุงเทพมหานคร 10140 สภาเภสัชกรรม ตรวจสอบแล้ว ✓ 09:46 น. สวัสดีครับ ผม ภก.WatcharinQ Thathong เภสัชกรผู้ให้บริการวันนี้ครับ มีอาการอย่างไรบ้างครับ? 09:46 น. ยืนยันรูปแบบการรับยา
+- paragraph: กรุณาเลือกช่องทางการรับยาที่ท่านสะดวก เพื่อดำเนินการในขั้นตอนถัดไปค่ะ
+- text: รับที่ร้าน จัดส่งที่บ้าน 09:52 น. ฉันต้องการรับยาที่ร้าน 09:52 น. 🏪 การยินยอมรับยาที่ร้าน ผู้ป่วยยืนยันความยินยอมเรียบร้อยแล้ว · 09:52 น.
+- textbox "พิมพ์ข้อความ…"
+- button [disabled]
+- button "Follow up"
+- button "Pause"
+- button "Close Encounter"
+- banner:
+  - text: "Patient ID #32 บันทึกแล้ว"
+  - heading "Patient Info & Pharmacy Note" [level=2]
+- text: "เภสัชกรผู้ดูแล ภก.WatcharinQ Thathong License: 79246185032764915820"
+- button "ถอนตัวออก"
+- heading "ข้อมูลผู้ป่วย" [level=3]
+- text: KYC (แก้ไขไม่ได้) ยืนยันตัวตนแล้ว
+- term: ชื่อ-นามสกุล
+- definition: Kirito Maybe
+- term: เพศ
+- definition: ชาย
+- term: อายุ
+- definition: 0 ปี
+- term: เบอร์โทร
+- definition: "0926190838"
+- text: ข้อมูลสุขภาพ
+- button "แก้ไข"
+- text: น้ำหนัก (กก.)
+- spinbutton [disabled]: "120"
+- text: ส่วนสูง (ซม.)
+- spinbutton [disabled]: "178"
+- text: การตั้งครรภ์ ไม่ได้ตั้งครรภ์ โรคประจำตัว
+- textbox [disabled]
+- text: ประวัติแพ้ยา
+- textbox [disabled]
+- text: ยาที่ใช้ประจำ
+- textbox [disabled]
+- button "ดูรายการสั่งซื้อก่อนหน้าของคนไข้นี้"
+- heading "บันทึกเภสัชกร" [level=3]
+- text: บันทึกอัตโนมัติ
+- button "อาการเบื้องต้นที่พบ (Chief Complaint)*"
+- button "ยาที่ใช้รักษาอาการก่อนพบเภสัช"
+- button "ยา/อาหารเสริม/สมุนไพรที่ใช้ประจำ"
+- button "ผลการวินิจฉัย (Diagnosis)*"
+- button "คำแนะนำและแผนติดตามผล (Advice & Follow-up)*"
+- button "ข้อมูลการส่งต่อสถานพยาบาล (Referral)"
+- button "ประวัติการรับบริการ ดูเคสย้อนหลังของผู้ป่วยรายนี้ ดูประวัติทั้งหมด"
+- banner:
+  - text: "Order #214 Active"
+  - heading "Prescription & Delivery" [level=2]
+  - text: EP Mode
+- heading "การจัดส่ง" [level=3]
+- text: ที่อยู่จัดส่ง ที่อยู่
+- textbox "บ้านเลขที่ ถนน ซอย…"
+- text: จังหวัด
+- textbox
+- text: อำเภอ/เขต
+- textbox
+- text: ตำบล/แขวง
+- textbox
+- text: รหัสไปรษณีย์
+- textbox
+- text: Latitude
+- textbox "เช่น 13.7563 (เว้นว่าง = หาให้อัตโนมัติ)"
+- text: Longitude
+- textbox "เช่น 100.5018"
+- text: หมายเหตุ
+- textbox "รายละเอียดเพิ่มเติมสำหรับการจัดส่ง…"
+- button "บันทึกที่อยู่จัดส่ง (แทนผู้ป่วย)"
+- button "ส่งแจ้งอีกครั้ง"
+- heading "ใบสั่งยา" [level=3]
+- text: ร้านยาที่เลือก
+- heading "watcharin pharmary" [level=4]
+- text: OFFLINE นอกเวลาทำการ สำนักงานใหญ่ Market Bang Muang วังทองหลาง เขตบางกะปิ กรุงเทพมหานคร 82190
+- button "แก้ไขรายการ"
+- text: ยาแก้ไอ L.P. น้ำดำตราเสือดาว 120 มล. 1 ขวด
+- button "พิมพ์ฉลากยา"
+- text: watcharin pharmary สำนักงานใหญ่ วิธีใช้
+- button "แก้ไข"
+- text: รับประทานครั้งละ 2-4 วันละ 1 ครั้ง เช้า กลางวัน เย็น พร้อมอาหาร สรรพคุณ / ข้อบ่งใช้
+- button "แก้ไข"
+- text: Test PCO00013
+- button "รายละเอียดการใช้ยา รับประทานครั้งละ 2-4 วันละ 1 ครั้ง เช้า กลางวัน เย็น พร้อมอาหาร"
+- text: คำแนะนำติดตามอาการ
+- button "แก้ไข"
+- text: ยังไม่ระบุคำแนะนำ Lot Management (FEFO)
+- button "เปลี่ยน Lot"
+- text: Lot Number — วันหมดอายุ — ยังไม่เลือก Lot — กดปุ่ม "เปลี่ยน Lot" เพื่อจัดสรร
+- heading "สรุปรายการและราคา" [level=4]
+- text: รวมรายการ 1 รายการ ราคายา 140.00 ฿ ค่าปรึกษา
+- spinbutton: "200"
+- text: ค่าจัดส่ง
+- button "เลือกขนส่ง"
+- spinbutton: "0"
+- text: ส่วนลด
+- button "ใช้คูปอง Hato"
+- text: "-0.00 ฿ รวมทั้งสิ้น 340.00 ฿"
+- button "ยืนยันการชำระเงิน"
+- dialog:
+  - heading "ยืนยันรายการชำระเงิน" [level=2]
+  - paragraph: กรุณาตรวจสอบความถูกต้องของข้อมูลก่อนยืนยัน
+  - paragraph: รายการยา (EP MODE)
+  - table:
+    - rowgroup:
+      - row "รายการ จำนวน ราคา":
+        - columnheader "รายการ"
+        - columnheader "จำนวน"
+        - columnheader "ราคา"
+    - rowgroup:
+      - row "ยาแก้ไอ L.P. น้ำดำตราเสือดาว 120 มล. 1 ขวด 140.00 ฿":
+        - cell "ยาแก้ไอ L.P. น้ำดำตราเสือดาว 120 มล."
+        - cell "1 ขวด"
+        - cell "140.00 ฿"
+  - paragraph: การจัดส่ง
+  - paragraph: รับที่ร้าน Pickup
+  - text: รับสินค้าด้วยตนเองที่ร้าน
+  - paragraph: บันทึกเภสัชกร
+  - paragraph: "ภก.WatcharinQ Thathong ใบอนุญาต: 79246185032764915820"
+  - list:
+    - listitem: "อาการเบื้องต้น: QA test 23/12: ไอมีเสมหะ 2 วัน"
+    - listitem: "ผลการวินิจฉัย: QA test: Common cold"
+    - listitem: "คำแนะนำ: QA test: ดื่มน้ำมาก ๆ ถ้าไม่ดีขึ้นใน 3 วันให้พบแพทย์"
+  - text: ราคาสินค้าทั้งหมด 140.00 ฿ ค่าปรึกษา 200.00 ฿ ค่าจัดส่ง 0.00 ฿
+  - paragraph: ยอดสุทธิ
+  - paragraph: 340.00 ฿
+  - text: รวมภาษีมูลค่าเพิ่มแล้ว
+  - button "สรุปส่งรายการยาให้ลูกค้า (ส่งเข้า Chat)"
+  - button "ยกเลิก"
+  - button "ยืนยันการชำระเงิน"

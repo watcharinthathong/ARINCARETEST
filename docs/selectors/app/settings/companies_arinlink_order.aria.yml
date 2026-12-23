@@ -1,0 +1,131 @@
+- banner:
+  - navigation:
+    - link:
+      - /url: https://app-stg.arincare.com
+      - img
+    - paragraph:
+      - link "Watcharin TestTest":
+        - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+      - listitem:
+        - link "ข้อมูลสินค้า":
+          - /url: https://app-stg.arincare.com/companies/products
+      - listitem:
+        - link "สมาชิกการค้า":
+          - /url: https://app-stg.arincare.com/companies/suppliers
+      - listitem:
+        - link "คลังสินค้า":
+          - /url: https://app-stg.arincare.com/companies/inventories
+      - listitem:
+        - link "การซื้อ/รับ":
+          - /url: https://app-stg.arincare.com/companies/goods-receipts/list
+      - listitem:
+        - link "การขาย":
+          - /url: https://app-stg.arincare.com/companies/list-bills
+      - listitem:
+        - link "รายงาน":
+          - /url: https://app-stg.arincare.com/companies/reports
+      - listitem:
+        - link "MedEx":
+          - /url: https://app-stg.arincare.com/companies/marketplace
+      - listitem:
+        - link "ตั้งค่าบริษัท":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL/edit
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://pos-stg.arincare.com/
+      - listitem: Watcharin
+- article:
+  - img
+  - 'textbox "ค้นหาจาก: ชื่อสินค้า / ชื่อสามัญทางยา / ชื่อบริษัท / หรือรหัสสินค้า"'
+  - button "ค้นหา":
+    - img
+    - text: ค้นหา
+  - button "ตะกร้าสินค้าของฉัน":
+    - img
+    - text: ตะกร้าสินค้าของฉัน
+  - link "รายการสินค้า":
+    - /url: /companies/marketplace
+  - link "การซื้อของฉัน":
+    - /url: /companies/marketplace/order-management
+  - link "คูปองส่วนลด":
+    - /url: /companies/marketplace/coupons
+  - link "ที่อยู่จัดส่งสินค้า":
+    - /url: /companies/marketplace/address
+  - link "รายการโปรด":
+    - /url: /companies/marketplace/favorite-product-list
+  - link "MedEx Rewards":
+    - /url: /companies/marketplace/rewards
+  - link "วิธีการใช้งาน MKP v.2":
+    - /url: https://blog.arincare.com/2021/12/16/tutorials-marketplace-v-2
+    - img
+    - text: วิธีการใช้งาน MKP v.2
+  - list:
+    - listitem:
+      - link "หน้าหลัก":
+        - /url: /
+    - listitem:
+      - text: /
+      - link "MedEx":
+        - /url: /companies/marketplace
+    - listitem: / การซื้อของฉัน
+  - heading " ค้นหา" [level=2]
+  - searchbox "เลขที่ออเดอร์ ชื่อบริษัทผู้ขาย และอื่นๆ"
+  - button " ค้นหา"
+  - text: สถานะ
+  - checkbox "ใหม่"
+  - text: ใหม่
+  - checkbox "ส่งใบสั่งซื้อแล้ว"
+  - text: ส่งใบสั่งซื้อแล้ว
+  - checkbox "รับออเดอร์แล้ว"
+  - text: รับออเดอร์แล้ว
+  - checkbox "ส่งสินค้าแล้ว"
+  - text: ส่งสินค้าแล้ว
+  - checkbox "เรียบร้อยแล้ว"
+  - text: เรียบร้อยแล้ว
+  - checkbox "ถูกยกเลิก"
+  - text: ถูกยกเลิก
+  - checkbox "ถูกปฏิเสธ"
+  - text: ถูกปฏิเสธ
+  - checkbox "หมดอายุ"
+  - text: หมดอายุ
+  - checkbox
+  - checkbox "รับออเดอร์แล้ว"
+  - text: รับออเดอร์แล้ว
+  - checkbox
+  - heading " รายการออเดอร์" [level=2]
+  - table:
+    - rowgroup:
+      - row "Seller Order reference Contact Total Order date Current status Payment status Last update":
+        - columnheader "Seller"
+        - columnheader "Order reference"
+        - columnheader "Contact"
+        - columnheader "Total"
+        - columnheader "Order date"
+        - columnheader "Current status"
+        - columnheader "Payment status"
+        - columnheader "Last update"
+        - columnheader
+    - rowgroup:
+      - row "ไม่มีรายการ":
+        - cell "ไม่มีรายการ"
+  - navigation "Page navigation":
+    - list:
+      - listitem:
+        - button "First"
+      - listitem:
+        - button "Previous"
+      - listitem:
+        - button "Next"
+      - listitem:
+        - button "Last"
+- contentinfo:
+  - text:  คิดเห็นอย่างไรบ้างเกี่ยวกับบริการของเรา © Copyright 2026
+  - link "Terms & Condition":
+    - /url: https://arincare.com/terms.html
+  - text: "| Arincare. All Right Reserved. BETA 1.0.0"
+- text: "// // // // // // Messages Timeline Exceptions Views9 Route Queries15 Mails Auth Gate Session Request  49.48ms  2MB  GET companies/arinlink/order  web: WatcharinTest"

@@ -1,0 +1,108 @@
+- banner:
+  - navigation:
+    - link:
+      - /url: https://app-stg.arincare.com
+      - img
+    - paragraph:
+      - link "Watcharin TestTest":
+        - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+      - listitem:
+        - link "ข้อมูลสินค้า":
+          - /url: https://app-stg.arincare.com/companies/products
+      - listitem:
+        - link "สมาชิกการค้า":
+          - /url: https://app-stg.arincare.com/companies/suppliers
+      - listitem:
+        - link "คลังสินค้า":
+          - /url: https://app-stg.arincare.com/companies/inventories
+      - listitem:
+        - link "การซื้อ/รับ":
+          - /url: https://app-stg.arincare.com/companies/goods-receipts/list
+      - listitem:
+        - link "การขาย":
+          - /url: https://app-stg.arincare.com/companies/list-bills
+      - listitem:
+        - link "รายงาน":
+          - /url: https://app-stg.arincare.com/companies/reports
+      - listitem:
+        - link "MedEx":
+          - /url: https://app-stg.arincare.com/companies/marketplace
+      - listitem:
+        - link "ตั้งค่าบริษัท":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL/edit
+        - list:
+          - listitem:
+            - link "ทั่วไป":
+              - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL/edit
+          - listitem:
+            - link "จัดการสาขา":
+              - /url: https://app-stg.arincare.com/companies/branches
+          - listitem:
+            - link "จัดการพนักงาน":
+              - /url: https://app-stg.arincare.com/companies/employees
+          - listitem:
+            - link "สมุดบัญชีธนาคาร":
+              - /url: https://app-stg.arincare.com/companies/bank-accounts
+          - listitem:
+            - link "ข้อความท้ายใบเสร็จ":
+              - /url: https://app-stg.arincare.com/companies/sale-receipt-setup
+          - listitem:
+            - link "เครื่องพิมพ์ใบเสร็จ":
+              - /url: https://app-stg.arincare.com/companies/pos-printer
+          - listitem:
+            - link "การเชื่อมต่อภายนอก":
+              - /url: https://app-stg.arincare.com/companies/integrations
+          - listitem:
+            - link "แพ็คเกจเสริม":
+              - /url: https://app-stg.arincare.com/companies/packages
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://pos-stg.arincare.com/
+      - listitem: Watcharin
+- article:
+  - list:
+    - listitem:
+      - link "หน้าหลัก":
+        - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+    - listitem: / เครื่องพิมพ์ใบเสร็จ
+  - heading "เลือกสาขา" [level=4]
+  - combobox:
+    - option "ทั้งหมด" [selected]
+    - option "สำนักงานใหญ่"
+    - option "Vteg company"
+  - button "แสดง"
+  - heading "เครื่องพิมพ์ใบเสร็จรับเงิน" [level=4]
+  - button "เพิ่มเครื่องพิมพ์ใบเสร็จ"
+  - table:
+    - rowgroup:
+      - row "# สาขา ชื่อเครื่องพิมพ์ ยี่ห้อ / รุ่น เลขที่ขออนุญาต ดำเนินการ":
+        - columnheader "#"
+        - columnheader "สาขา"
+        - columnheader "ชื่อเครื่องพิมพ์"
+        - columnheader "ยี่ห้อ / รุ่น"
+        - columnheader "เลขที่ขออนุญาต"
+        - columnheader "ดำเนินการ"
+    - rowgroup:
+      - row "1 สำนักงานใหญ่ TErss BO 58654566":
+        - cell "1"
+        - cell "สำนักงานใหญ่"
+        - cell "TErss":
+          - strong: TErss
+        - cell "BO"
+        - cell "58654566"
+        - cell:
+          - link:
+            - /url: ""
+          - link:
+            - /url: ""
+- contentinfo:
+  - text:  คิดเห็นอย่างไรบ้างเกี่ยวกับบริการของเรา © Copyright 2026
+  - link "Terms & Condition":
+    - /url: https://arincare.com/terms.html
+  - text: "| Arincare. All Right Reserved. BETA 1.0.0"
+- text: "// // // // // // Messages Timeline Exceptions Views10 Route Queries16 Mails Auth Gate Session Request  52.92ms  2MB  GET companies/pos-printer  web: WatcharinTest"

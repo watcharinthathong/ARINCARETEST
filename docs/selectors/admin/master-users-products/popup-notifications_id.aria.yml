@@ -1,0 +1,273 @@
+- banner:
+  - navigation:
+    - img
+    - paragraph: ผู้ดูแลระบบ
+    - list:
+      - listitem:
+        - link "ผู้ใช้งาน":
+          - /url: https://admin-stg.arincare.com/users
+        - list:
+          - listitem:
+            - link "ผู้ใช้งาน":
+              - /url: https://admin-stg.arincare.com/users
+          - listitem:
+            - link "บริษัท":
+              - /url: https://admin-stg.arincare.com/companies
+          - listitem:
+            - link "ประเภทเอกสาร":
+              - /url: https://admin-stg.arincare.com/document-type
+          - listitem:
+            - link "Sales Zone":
+              - /url: https://admin-stg.arincare.com/sales-zones
+          - listitem:
+            - link "Supplier Offline":
+              - /url: https://admin-stg.arincare.com/supplier-offlines
+          - listitem:
+            - link "ADS condition setting":
+              - /url: https://admin-stg.arincare.com/ads-conditions
+          - listitem:
+            - link "บล็อกการเข้าถึง (Security / Blocklist)":
+              - /url: https://admin-stg.arincare.com/blocked-access-rules
+          - listitem:
+            - link "การแจ้งเตือนป็อปอัพ":
+              - /url: https://admin-stg.arincare.com/popup-notifications
+      - listitem:
+        - link "สินค้า":
+          - /url: https://admin-stg.arincare.com/products
+      - listitem:
+        - link "โรคประจำตัว":
+          - /url: https://admin-stg.arincare.com/diseases
+      - listitem:
+        - link "ข้อมูลจังหวัด":
+          - /url: https://admin-stg.arincare.com/address
+      - listitem:
+        - link "สิทธิ์การเข้าถึง":
+          - /url: https://admin-stg.arincare.com/roles
+      - listitem:
+        - link "รายงาน":
+          - /url: https://admin-stg.arincare.com/reports/sale-report
+      - listitem:
+        - link "Import":
+          - /url: https://admin-stg.arincare.com/data-import
+      - listitem:
+        - link "การเชื่อมต่อภายนอก":
+          - /url: https://admin-stg.arincare.com/integrations/kbank
+      - listitem:
+        - link "Bank Settlement":
+          - /url: https://admin-stg.arincare.com/bank-settlement
+      - listitem:
+        - link "MaxMe":
+          - /url: https://admin-stg.arincare.com/maxme/max-card-point-report
+      - listitem:
+        - link "Arinshare":
+          - /url: https://admin-stg.arincare.com/arinshare
+      - listitem:
+        - link "Package":
+          - /url: https://admin-stg.arincare.com/package
+      - listitem:
+        - link "OCR GR":
+          - /url: https://admin-stg.arincare.com/ocr-gr
+      - listitem:
+        - link "Arinlink":
+          - /url: https://admin-stg.arincare.com/arinlink/order-management
+      - listitem:
+        - link "Export Medcare sales data":
+          - /url: https://admin-stg.arincare.com/export-excel
+      - listitem:
+        - link "Avision":
+          - /url: https://admin-stg.arincare.com/avision/post-orders
+    - list:
+      - listitem:
+        - link "Arincare":
+          - /url: "#"
+- article:
+  - list:
+    - listitem:
+      - link "หน้าหลัก":
+        - /url: https://admin-stg.arincare.com
+    - listitem:
+      - text: /
+      - link "การแจ้งเตือนป็อปอัพ":
+        - /url: https://admin-stg.arincare.com/popup-notifications
+    - listitem: / รายละเอียดแคมเปญ
+  - link " กลับหน้ารายการ":
+    - /url: /popup-notifications
+  - link "✏ แก้ไขข้อมูลป็อปอัพ":
+    - /url: /popup-notifications/159/edit
+  - 'heading " ข้อมูลป็อปอัพ: 💊 Arincare x MIMS ยกระดับมาตรฐานข้อมูลยา เพื่อเภสัชกรไทย" [level=3]':
+    - text: " ข้อมูลป็อปอัพ:"
+    - strong: 💊 Arincare x MIMS ยกระดับมาตรฐานข้อมูลยา เพื่อเภสัชกรไทย
+  - text: เปิดใช้งาน
+  - table:
+    - rowgroup:
+      - row "รหัส (Code) QA_MIMS_1797478036646":
+        - rowheader "รหัส (Code)"
+        - cell "QA_MIMS_1797478036646":
+          - code: QA_MIMS_1797478036646
+      - row "แพลตฟอร์ม POS-v2, Web-App":
+        - rowheader "แพลตฟอร์ม"
+        - cell "POS-v2, Web-App"
+      - row "ความถี่การแสดงผล ครั้งเดียว (Once)":
+        - rowheader "ความถี่การแสดงผล"
+        - cell "ครั้งเดียว (Once)":
+          - strong: ครั้งเดียว (Once)
+      - row "ขนาดป็อปอัพ XL":
+        - rowheader "ขนาดป็อปอัพ"
+        - cell "XL"
+      - row "ระยะเวลาแสดงผล  2026-12-17 10:22:00  2027-01-16 10:27:00":
+        - rowheader "ระยะเวลาแสดงผล"
+        - cell " 2026-12-17 10:22:00  2027-01-16 10:27:00"
+      - row "ขอบเขต (Scope)  แสดงผลทุกร้านค้าและทุกสาขา (Global)":
+        - rowheader "ขอบเขต (Scope)"
+        - cell " แสดงผลทุกร้านค้าและทุกสาขา (Global)"
+      - 'row "สถิติตอบรับ  แสดงผล: 9 ครั้ง  คลิก: 0 ครั้ง  CTR: 0.00%"':
+        - rowheader "สถิติตอบรับ"
+        - 'cell " แสดงผล: 9 ครั้ง  คลิก: 0 ครั้ง  CTR: 0.00%"':
+          - text: " แสดงผล:"
+          - strong: "9"
+          - text: "ครั้ง  คลิก:"
+          - strong: "0"
+          - text: "ครั้ง  CTR:"
+          - strong: 0.00%
+  - heading " ตัวอย่างการแสดงผลจริง (Live Preview)" [level=3]
+  - text: "ขนาด:"
+  - strong: XL
+  - button " จำลองเปิด Modal จริง"
+  - paragraph:
+    - text: 💊 Arincare x MIMS ยกระดับมาตรฐานข้อมูลยา เพื่อเภสัชกรไทย
+    - img "Arincare x MIMS"
+  - paragraph: อีกก้าวสำคัญของวงการ Digital Pharmacy! Arincare ผนึกกำลัง MIMS ผู้เชี่ยวชาญด้านข้อมูลยาและข้อมูลทางการแพทย์ระดับโลกกว่า 60 ปี มุ่งพัฒนาระบบบริหารจัดการร้านยา พร้อมยกระดับการเข้าถึงข้อมูลยาที่ถูกต้อง ครบถ้วน และเชื่อถือได้
+  - paragraph: 📖 อ่านเรื่องราวความร่วมมือครั้งสำคัญได้ที่นี่ XXXXXXX
+  - button "รับทราบ"
+  - heading " ประวัติการตอบรับ (Interactions Log)" [level=3]
+  - text: กรองตาม Action
+  - combobox:
+    - option "ทั้งหมด (All Actions)" [selected]
+    - option "viewed (แสดงผล)"
+    - option "clicked_button_0"
+    - option "clicked_button_1"
+    - option "dismissed (ปิด)"
+  - text: กรองตาม แพลตฟอร์ม
+  - combobox:
+    - option "ทั้งหมด (All Platforms)" [selected]
+    - option "Web-App (ERP)"
+    - option "POS-v2 (หน้าร้าน)"
+    - option "Med-Ex (สั่งซื้อยา)"
+  - button " ล้างตัวกรอง"
+  - table:
+    - rowgroup:
+      - row "# พนักงาน (Employee) ร้านค้า / สาขา แพลตฟอร์ม Action ที่ทำ วันเวลาที่ตอบรับ":
+        - columnheader "#"
+        - columnheader "พนักงาน (Employee)"
+        - columnheader "ร้านค้า / สาขา"
+        - columnheader "แพลตฟอร์ม"
+        - columnheader "Action ที่ทำ"
+        - columnheader "วันเวลาที่ตอบรับ"
+    - rowgroup:
+      - 'row "1 sairungrawee arincare (ID: 2673)  นางฟ้าเภสัช Web-App dismiss_close_button 2026-12-17 14:23:34"':
+        - cell "1"
+        - 'cell "sairungrawee arincare (ID: 2673)"':
+          - strong: sairungrawee arincare
+          - text: "(ID: 2673)"
+        - cell " นางฟ้าเภสัช"
+        - cell "Web-App"
+        - cell "dismiss_close_button"
+        - cell "2026-12-17 14:23:34"
+      - 'row "2 sairungrawee arincare (ID: 2673)  นางฟ้าเภสัช Web-App viewed 2026-12-17 14:21:04"':
+        - cell "2"
+        - 'cell "sairungrawee arincare (ID: 2673)"':
+          - strong: sairungrawee arincare
+          - text: "(ID: 2673)"
+        - cell " นางฟ้าเภสัช"
+        - cell "Web-App"
+        - cell "viewed"
+        - cell "2026-12-17 14:21:04"
+      - 'row "3 Arincare ตันธนพลาภรณ์ (ID: 2830)  watcharin pharmary Web-App dismiss_close_button 2026-12-17 13:55:57"':
+        - cell "3"
+        - 'cell "Arincare ตันธนพลาภรณ์ (ID: 2830)"':
+          - strong: Arincare ตันธนพลาภรณ์
+          - text: "(ID: 2830)"
+        - cell " watcharin pharmary"
+        - cell "Web-App"
+        - cell "dismiss_close_button"
+        - cell "2026-12-17 13:55:57"
+      - 'row "4 Arincare ตันธนพลาภรณ์ (ID: 2830)  watcharin pharmary Web-App viewed 2026-12-17 13:55:56"':
+        - cell "4"
+        - 'cell "Arincare ตันธนพลาภรณ์ (ID: 2830)"':
+          - strong: Arincare ตันธนพลาภรณ์
+          - text: "(ID: 2830)"
+        - cell " watcharin pharmary"
+        - cell "Web-App"
+        - cell "viewed"
+        - cell "2026-12-17 13:55:56"
+      - 'row "5 Arincare ตันธนพลาภรณ์ (ID: 2628)  Akkaranat Pharmacy (STG) Web-App dismiss_close_button 2026-12-17 13:55:37"':
+        - cell "5"
+        - 'cell "Arincare ตันธนพลาภรณ์ (ID: 2628)"':
+          - strong: Arincare ตันธนพลาภรณ์
+          - text: "(ID: 2628)"
+        - cell " Akkaranat Pharmacy (STG)"
+        - cell "Web-App"
+        - cell "dismiss_close_button"
+        - cell "2026-12-17 13:55:37"
+      - 'row "6 Arincare ตันธนพลาภรณ์ (ID: 2628)  Akkaranat Pharmacy (STG) Web-App viewed 2026-12-17 13:55:32"':
+        - cell "6"
+        - 'cell "Arincare ตันธนพลาภรณ์ (ID: 2628)"':
+          - strong: Arincare ตันธนพลาภรณ์
+          - text: "(ID: 2628)"
+        - cell " Akkaranat Pharmacy (STG)"
+        - cell "Web-App"
+        - cell "viewed"
+        - cell "2026-12-17 13:55:32"
+      - 'row "7 นรินทร์ฤทธิ์ จิตคติ (ID: 2778)  บริษัทของฉัน Web-App dismiss_close_button 2026-12-17 13:41:41"':
+        - cell "7"
+        - 'cell "นรินทร์ฤทธิ์ จิตคติ (ID: 2778)"':
+          - strong: นรินทร์ฤทธิ์ จิตคติ
+          - text: "(ID: 2778)"
+        - cell " บริษัทของฉัน"
+        - cell "Web-App"
+        - cell "dismiss_close_button"
+        - cell "2026-12-17 13:41:41"
+      - 'row "8 นรินทร์ฤทธิ์ จิตคติ (ID: 2778)  บริษัทของฉัน Web-App viewed 2026-12-17 13:41:39"':
+        - cell "8"
+        - 'cell "นรินทร์ฤทธิ์ จิตคติ (ID: 2778)"':
+          - strong: นรินทร์ฤทธิ์ จิตคติ
+          - text: "(ID: 2778)"
+        - cell " บริษัทของฉัน"
+        - cell "Web-App"
+        - cell "viewed"
+        - cell "2026-12-17 13:41:39"
+      - 'row "9 Watcharin Thathong (ID: 2829)  Arincare Pharmacy สาขา: arincare Web-App viewed 2026-12-17 13:13:19"':
+        - cell "9"
+        - 'cell "Watcharin Thathong (ID: 2829)"':
+          - strong: Watcharin Thathong
+          - text: "(ID: 2829)"
+        - 'cell " Arincare Pharmacy สาขา: arincare"'
+        - cell "Web-App"
+        - cell "viewed"
+        - cell "2026-12-17 13:13:19"
+      - 'row "10 WatcharinQ Thathong (ID: 2835)  Watcharin TestTest Web-App viewed 2026-12-17 13:12:31"':
+        - cell "10"
+        - 'cell "WatcharinQ Thathong (ID: 2835)"':
+          - strong: WatcharinQ Thathong
+          - text: "(ID: 2835)"
+        - cell " Watcharin TestTest"
+        - cell "Web-App"
+        - cell "viewed"
+        - cell "2026-12-17 13:12:31"
+  - text: หน้า 1 จาก 2 (ทั้งหมด 14 รายการ)
+  - navigation "Page navigation":
+    - list:
+      - listitem:
+        - button "First"
+      - listitem:
+        - button "Previous"
+      - listitem:
+        - button "1"
+      - listitem:
+        - button "2"
+      - listitem:
+        - button "Next"
+      - listitem:
+        - button "Last"
+  - text: Copyright © arincare 2026
+- text: "Messages Timeline Exceptions Views7 Route Queries8 Mails Auth Gate Session Request  204.76ms  2MB  GET popup-notifications/{id}  web: patiwat"

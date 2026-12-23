@@ -1,0 +1,196 @@
+- banner:
+  - navigation:
+    - img
+    - paragraph: ผู้ดูแลระบบ
+    - list:
+      - listitem:
+        - link "ผู้ใช้งาน":
+          - /url: https://admin-stg.arincare.com/users
+      - listitem:
+        - link "สินค้า":
+          - /url: https://admin-stg.arincare.com/products
+      - listitem:
+        - link "โรคประจำตัว":
+          - /url: https://admin-stg.arincare.com/diseases
+      - listitem:
+        - link "ข้อมูลจังหวัด":
+          - /url: https://admin-stg.arincare.com/address
+      - listitem:
+        - link "สิทธิ์การเข้าถึง":
+          - /url: https://admin-stg.arincare.com/roles
+      - listitem:
+        - link "รายงาน":
+          - /url: https://admin-stg.arincare.com/reports/sale-report
+      - listitem:
+        - link "Import":
+          - /url: https://admin-stg.arincare.com/data-import
+      - listitem:
+        - link "การเชื่อมต่อภายนอก":
+          - /url: https://admin-stg.arincare.com/integrations/kbank
+      - listitem:
+        - link "Bank Settlement":
+          - /url: https://admin-stg.arincare.com/bank-settlement
+      - listitem:
+        - link "MaxMe":
+          - /url: https://admin-stg.arincare.com/maxme/max-card-point-report
+      - listitem:
+        - link "Arinshare":
+          - /url: https://admin-stg.arincare.com/arinshare
+      - listitem:
+        - link "Package":
+          - /url: https://admin-stg.arincare.com/package
+      - listitem:
+        - link "OCR GR":
+          - /url: https://admin-stg.arincare.com/ocr-gr
+      - listitem:
+        - link "Arinlink":
+          - /url: https://admin-stg.arincare.com/arinlink/order-management
+      - listitem:
+        - link "Export Medcare sales data":
+          - /url: https://admin-stg.arincare.com/export-excel
+      - listitem:
+        - link "Avision":
+          - /url: https://admin-stg.arincare.com/avision/post-orders
+    - list:
+      - listitem:
+        - link "Arincare":
+          - /url: "#"
+- article:
+  - list:
+    - listitem:
+      - link "หน้าหลัก":
+        - /url: https://admin-stg.arincare.com
+    - listitem: / โรคประจำตัว
+  - heading "รายการโรคประจำตัว" [level=2]
+  - text: + เพิ่มข้อมูลโรคประจำตัว
+  - searchbox "ค้นหาสินค้า"
+  - button "ค้นหา"
+  - link "ลบคำค้นหา":
+    - /url: https://admin-stg.arincare.com/diseases
+  - separator
+  - table:
+    - rowgroup:
+      - row "# รหัสอ้างอิง ชื่อ(Th) ชื่อ(En) จำนวนผู้ป่วย Actions":
+        - columnheader "#"
+        - columnheader "รหัสอ้างอิง"
+        - columnheader "ชื่อ(Th)"
+        - columnheader "ชื่อ(En)"
+        - columnheader "จำนวนผู้ป่วย"
+        - columnheader "Actions"
+    - rowgroup:
+      - row "1 ภาวะที่เกี่ยวกับวิถีดำเนินชีวิต 0 แก้ไขข้อมูล":
+        - cell "1"
+        - cell
+        - cell "ภาวะที่เกี่ยวกับวิถีดำเนินชีวิต"
+        - cell
+        - cell "0"
+        - cell "แก้ไขข้อมูล":
+          - button "แก้ไขข้อมูล"
+      - row "2 0 แก้ไขข้อมูล":
+        - cell "2"
+        - cell
+        - cell
+        - cell
+        - cell "0"
+        - cell "แก้ไขข้อมูล":
+          - button "แก้ไขข้อมูล"
+      - row "3 A00 อหิวาตกโรค Cholera 0 แก้ไขข้อมูล":
+        - cell "3"
+        - cell "A00"
+        - cell "อหิวาตกโรค"
+        - cell "Cholera"
+        - cell "0"
+        - cell "แก้ไขข้อมูล":
+          - button "แก้ไขข้อมูล"
+      - row "4 A01 ไข้รากสาดน้อยและไข้รากสาดเทียม Typhoid and paratyphoid fevers 0 แก้ไขข้อมูล":
+        - cell "4"
+        - cell "A01"
+        - cell "ไข้รากสาดน้อยและไข้รากสาดเทียม"
+        - cell "Typhoid and paratyphoid fevers"
+        - cell "0"
+        - cell "แก้ไขข้อมูล":
+          - button "แก้ไขข้อมูล"
+      - row "5 A02 การติดเชื้อซัลโมเนลลาอื่น Other salmonella infections 0 แก้ไขข้อมูล":
+        - cell "5"
+        - cell "A02"
+        - cell "การติดเชื้อซัลโมเนลลาอื่น"
+        - cell "Other salmonella infections"
+        - cell "0"
+        - cell "แก้ไขข้อมูล":
+          - button "แก้ไขข้อมูล"
+      - row "6 A03 โรคบิดจากเชื้อชิเกลลา Shigellosis 0 แก้ไขข้อมูล":
+        - cell "6"
+        - cell "A03"
+        - cell "โรคบิดจากเชื้อชิเกลลา"
+        - cell "Shigellosis"
+        - cell "0"
+        - cell "แก้ไขข้อมูล":
+          - button "แก้ไขข้อมูล"
+      - row "7 A04 โรคติดเชื้อแบคทีเรียอื่นที่ลำไส้ Other bacterial intestinal infections 0 แก้ไขข้อมูล":
+        - cell "7"
+        - cell "A04"
+        - cell "โรคติดเชื้อแบคทีเรียอื่นที่ลำไส้"
+        - cell "Other bacterial intestinal infections"
+        - cell "0"
+        - cell "แก้ไขข้อมูล":
+          - button "แก้ไขข้อมูล"
+      - row "8 A05 อาหารเป็นพิษจากเชื้อแบคทีเรียอื่น มิได้จำแนกไว้ที่ใด Other bacterial foodbome intoxications, not elsewhere classified 0 แก้ไขข้อมูล":
+        - cell "8"
+        - cell "A05"
+        - cell "อาหารเป็นพิษจากเชื้อแบคทีเรียอื่น มิได้จำแนกไว้ที่ใด"
+        - cell "Other bacterial foodbome intoxications, not elsewhere classified"
+        - cell "0"
+        - cell "แก้ไขข้อมูล":
+          - button "แก้ไขข้อมูล"
+      - row "9 A06 โรคติดเชื้ออะมีบา Amoeblasis 0 แก้ไขข้อมูล":
+        - cell "9"
+        - cell "A06"
+        - cell "โรคติดเชื้ออะมีบา"
+        - cell "Amoeblasis"
+        - cell "0"
+        - cell "แก้ไขข้อมูล":
+          - button "แก้ไขข้อมูล"
+      - row "10 A07 โรคติดเชื้อที่ลำไส้จากโปรโตซัวอื่น Other protozoal intestinal diseases 0 แก้ไขข้อมูล":
+        - cell "10"
+        - cell "A07"
+        - cell "โรคติดเชื้อที่ลำไส้จากโปรโตซัวอื่น"
+        - cell "Other protozoal intestinal diseases"
+        - cell "0"
+        - cell "แก้ไขข้อมูล":
+          - button "แก้ไขข้อมูล"
+  - list:
+    - listitem: «
+    - listitem: "1"
+    - listitem:
+      - link "2":
+        - /url: https://admin-stg.arincare.com/diseases?page=2
+    - listitem:
+      - link "3":
+        - /url: https://admin-stg.arincare.com/diseases?page=3
+    - listitem:
+      - link "4":
+        - /url: https://admin-stg.arincare.com/diseases?page=4
+    - listitem:
+      - link "5":
+        - /url: https://admin-stg.arincare.com/diseases?page=5
+    - listitem:
+      - link "6":
+        - /url: https://admin-stg.arincare.com/diseases?page=6
+    - listitem:
+      - link "7":
+        - /url: https://admin-stg.arincare.com/diseases?page=7
+    - listitem:
+      - link "8":
+        - /url: https://admin-stg.arincare.com/diseases?page=8
+    - listitem: ...
+    - listitem:
+      - link "203":
+        - /url: https://admin-stg.arincare.com/diseases?page=203
+    - listitem:
+      - link "204":
+        - /url: https://admin-stg.arincare.com/diseases?page=204
+    - listitem:
+      - link "»":
+        - /url: https://admin-stg.arincare.com/diseases?page=2
+  - text: Copyright © arincare 2026
+- text: "Messages Timeline Exceptions Views9 Route Queries10 Mails Auth Gate Session Request  123.71ms  2MB  GET diseases  web: patiwat"

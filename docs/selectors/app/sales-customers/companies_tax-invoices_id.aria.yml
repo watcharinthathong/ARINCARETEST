@@ -1,0 +1,181 @@
+- banner:
+  - navigation:
+    - link:
+      - /url: https://app-stg.arincare.com
+      - img
+    - paragraph:
+      - link "Watcharin TestTest":
+        - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+      - listitem:
+        - link "ข้อมูลสินค้า":
+          - /url: https://app-stg.arincare.com/companies/products
+      - listitem:
+        - link "สมาชิกการค้า":
+          - /url: https://app-stg.arincare.com/companies/suppliers
+      - listitem:
+        - link "คลังสินค้า":
+          - /url: https://app-stg.arincare.com/companies/inventories
+      - listitem:
+        - link "การซื้อ/รับ":
+          - /url: https://app-stg.arincare.com/companies/goods-receipts/list
+      - listitem:
+        - link "การขาย":
+          - /url: https://app-stg.arincare.com/companies/list-bills
+        - list:
+          - listitem:
+            - link "รายการบิลขาย":
+              - /url: https://app-stg.arincare.com/companies/list-bills
+          - listitem:
+            - link "ใบกำกับภาษี":
+              - /url: https://app-stg.arincare.com/companies/tax-invoices
+      - listitem:
+        - link "รายงาน":
+          - /url: https://app-stg.arincare.com/companies/reports
+      - listitem:
+        - link "MedEx":
+          - /url: https://app-stg.arincare.com/companies/marketplace
+      - listitem:
+        - link "ตั้งค่าบริษัท":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL/edit
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://pos-stg.arincare.com/
+      - listitem: Watcharin
+- article:
+  - list:
+    - listitem:
+      - link "หน้าหลัก":
+        - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+    - listitem:
+      - text: /
+      - link "รายการใบกำกับภาษี":
+        - /url: https://app-stg.arincare.com/companies/tax-invoices
+    - listitem: / ข้อมูลใบกำกับภาษี
+  - heading "ข้อมูลใบกำกับภาษี" [level=4]
+  - heading "IV26120017" [level=4]
+  - heading " ข้อมูลใบกำกับภาษี" [level=6]
+  - link "+ สร้างใบกำกับภาษี":
+    - /url: /companies/tax-invoices/create
+  - text: "สาขาที่ขาย:"
+  - combobox [disabled]:
+    - option "สำนักงานใหญ่" [selected]
+    - option "Vteg company"
+  - text: "สาขาผู้ออกใบกำกับภาษี:"
+  - combobox [disabled]:
+    - option "สำนักงานใหญ่ (สำนักงานใหญ่)" [selected]
+    - option "Vteg company (สาขาที่ 00001)"
+  - text: "ลูกค้า / ผู้ซื้อ:"
+  - textbox "ลูกค้า / ผู้ซื้อ": QA FIX-2 2026-12-09 lifecycle r2
+  - heading "ยกเลิก" [level=3]
+  - heading "จำนวนเงิน" [level=6]
+  - heading "รวมทั้งสิ้น" [level=6]
+  - heading "55.00" [level=5]
+  - separator
+  - text: "ที่อยู่ลูกค้า:"
+  - textbox "ที่อยู่ลูกค้า"
+  - text: "เลขประจำตัวผู้เสียภาษี:"
+  - textbox "เลขประจำตัวผู้เสียภาษี": "0999990000036"
+  - text: "สำนักงาน / สาขา:"
+  - textbox "สำนักงาน / สาขา"
+  - text: "ผู้ติดต่อ:"
+  - textbox "ผู้ติดต่อ"
+  - text: "เบอร์โทรติดต่อ:"
+  - textbox "เบอร์โทรติดต่อ"
+  - text: "อีเมล:"
+  - textbox "อีเมล"
+  - text: "ชื่อโปรเจ็ค:"
+  - textbox "ชื่อโปรเจ็ค"
+  - text: "หมายเลขใบเสร็จรับเงิน:"
+  - textbox "หมายเลขใบเสร็จรับเงิน"
+  - text: "วันที่:"
+  - textbox "วันที่": 2026-12-09
+  - text: "ครบกำหนด:"
+  - textbox "ครบกำหนด": 0000-00-00
+  - text: "ผู้ทำรายการ:"
+  - textbox "ผู้ทำรายการ": WatcharinQ Thathong
+  - text: "ภาษี:"
+  - combobox:
+    - option "ไม่มีภาษี"
+    - option "ราคารวมภาษีแล้ว" [selected]
+    - option "ราคายังไม่รวมภาษี"
+  - text: "ราคารวม:"
+  - textbox "ราคารวม": "55"
+  - separator
+  - table:
+    - rowgroup:
+      - row "รหัสสินค้า สินค้า จำนวน หน่วย ราคาต่อหน่วย ราคารวม":
+        - columnheader "รหัสสินค้า"
+        - columnheader "สินค้า"
+        - columnheader "จำนวน"
+        - columnheader "หน่วย"
+        - columnheader "ราคาต่อหน่วย"
+        - columnheader "ราคารวม"
+        - columnheader
+    - rowgroup:
+      - row "PCO00001 SMOOTH E BABYFACE-FOAM 60 G AMP 18.00":
+        - cell "PCO00001":
+          - textbox: PCO00001
+        - cell "SMOOTH E BABYFACE-FOAM 60 G":
+          - textbox: SMOOTH E BABYFACE-FOAM 60 G
+        - cell:
+          - spinbutton: "1"
+        - cell "AMP":
+          - combobox:
+            - option "BT"
+            - option "AMP" [selected]
+            - option "BT"
+        - cell:
+          - spinbutton: "18"
+        - cell "18.00"
+        - cell
+      - row "PCO00002 BILAXTEN 20 MG TABLETS 10'S ขวด 37.00":
+        - cell "PCO00002":
+          - textbox: PCO00002
+        - cell "BILAXTEN 20 MG TABLETS 10'S":
+          - textbox: BILAXTEN 20 MG TABLETS 10'S
+        - cell:
+          - spinbutton: "1"
+        - cell "ขวด":
+          - combobox:
+            - option "แผง"
+            - option "ขวด" [selected]
+        - cell:
+          - spinbutton: "37"
+        - cell "37.00"
+        - cell
+  - text: รวมเป็นเงิน 55.00 ส่วนลด
+  - spinbutton: "0"
+  - text: ราคารวมก่อนหักภาษี 51.40 ภาษีมูลค่าเพิ่ม 7% 3.60 จำนวนเงินรวมทั้งสิ้น
+  - strong: "55.00"
+  - separator
+  - checkbox "หัก ณ ที่จ่าย"
+  - text: หัก ณ ที่จ่าย
+  - combobox:
+    - option "1%"
+    - option "3%" [selected]
+    - option "4%"
+    - option "5%"
+    - option "6%"
+    - option "7%"
+  - text: หัก ณ ที่จ่าย 0.00 ยอดชำระ
+  - heading "55.00" [level=5]:
+    - strong: "55.00"
+  - text: หมายเหตุใบกำกับภาษี
+  - textbox: QA FIX-2 แก้ใบร่าง
+  - text: ข้อจดบันทึก (สำหรับใช้ภายในบริษัท)
+  - textbox
+  - separator
+  - link "ย้อนกลับ":
+    - /url: /companies/tax-invoices
+  - button "พิมพ์"
+- contentinfo:
+  - text:  คิดเห็นอย่างไรบ้างเกี่ยวกับบริการของเรา © Copyright 2026
+  - link "Terms & Condition":
+    - /url: https://arincare.com/terms.html
+  - text: "| Arincare. All Right Reserved. BETA 1.0.0"
+- text: "// // // // // // Messages Timeline Exceptions Views10 Route Queries24 Mails Auth Gate Session Request  70.23ms  2MB  GET companies/tax-invoices/{tax_invoices}  web: WatcharinTest"

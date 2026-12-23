@@ -1,0 +1,278 @@
+- banner:
+  - navigation:
+    - img
+    - paragraph: ผู้ดูแลระบบ
+    - list:
+      - listitem:
+        - link "ผู้ใช้งาน":
+          - /url: https://admin-stg.arincare.com/users
+      - listitem:
+        - link "สินค้า":
+          - /url: https://admin-stg.arincare.com/products
+      - listitem:
+        - link "โรคประจำตัว":
+          - /url: https://admin-stg.arincare.com/diseases
+      - listitem:
+        - link "ข้อมูลจังหวัด":
+          - /url: https://admin-stg.arincare.com/address
+      - listitem:
+        - link "สิทธิ์การเข้าถึง":
+          - /url: https://admin-stg.arincare.com/roles
+      - listitem:
+        - link "รายงาน":
+          - /url: https://admin-stg.arincare.com/reports/sale-report
+      - listitem:
+        - link "Import":
+          - /url: https://admin-stg.arincare.com/data-import
+      - listitem:
+        - link "การเชื่อมต่อภายนอก":
+          - /url: https://admin-stg.arincare.com/integrations/kbank
+      - listitem:
+        - link "Bank Settlement":
+          - /url: https://admin-stg.arincare.com/bank-settlement
+      - listitem:
+        - link "MaxMe":
+          - /url: https://admin-stg.arincare.com/maxme/max-card-point-report
+      - listitem:
+        - link "Arinshare":
+          - /url: https://admin-stg.arincare.com/arinshare
+      - listitem:
+        - link "Package":
+          - /url: https://admin-stg.arincare.com/package
+        - list:
+          - listitem:
+            - link "Company":
+              - /url: https://admin-stg.arincare.com/package?tab=company
+          - listitem:
+            - link "Packages":
+              - /url: https://admin-stg.arincare.com/package?tab=packages
+          - listitem:
+            - link "Permissions":
+              - /url: https://admin-stg.arincare.com/package?tab=permissions
+          - listitem:
+            - link "SMS Order":
+              - /url: https://admin-stg.arincare.com/package?tab=sms-orders
+          - listitem:
+            - link "SMS Package":
+              - /url: https://admin-stg.arincare.com/package?tab=sms-packages
+          - listitem:
+            - link "Telepharmacy Packages":
+              - /url: https://admin-stg.arincare.com/package?tab=telepharmacy-packages
+      - listitem:
+        - link "OCR GR":
+          - /url: https://admin-stg.arincare.com/ocr-gr
+      - listitem:
+        - link "Arinlink":
+          - /url: https://admin-stg.arincare.com/arinlink/order-management
+      - listitem:
+        - link "Export Medcare sales data":
+          - /url: https://admin-stg.arincare.com/export-excel
+      - listitem:
+        - link "Avision":
+          - /url: https://admin-stg.arincare.com/avision/post-orders
+    - list:
+      - listitem:
+        - link "Arincare":
+          - /url: "#"
+- article:
+  - list:
+    - listitem:
+      - link "หน้าหลัก":
+        - /url: /
+    - listitem:
+      - text: /
+      - link "Packages":
+        - /url: /package
+    - listitem: / คำสั่งซื้อเครดิต SMS
+  - heading "ค้นหา" [level=2]
+  - text: ค้นหา
+  - textbox "ค้นหา ค้นหา ค้นหา":
+    - /placeholder: ค้นหา
+  - text: บริษัท Select... จากวันที่
+  - textbox "จากวันที่"
+  - button ""
+  - text: ถึงวันที่
+  - textbox "ถึงวันที่"
+  - button ""
+  - text: สถานะ
+  - combobox "สถานะ สถานะ":
+    - option "ทั้งหมด" [selected]
+    - option "ถูกสร้างขึ้น"
+    - option "รอการชำระ/โอนเงิน"
+    - option "กำลังตรวจสอบการโอนเงิน"
+    - option "เสร็จสิ้น"
+    - option "ยกเลิกแล้ว"
+  - text: จำนวนต่อหน้า
+  - combobox "จำนวนต่อหน้า":
+    - option "12" [selected]
+    - option "25"
+    - option "50"
+    - option "100"
+  - button "ค้นหา"
+  - heading "รายการสั่งซื้อเครดิต SMS" [level=2]
+  - button "เติมเครดิตให้ลูกค้า"
+  - table:
+    - rowgroup:
+      - row "สร้างขึ้นเมื่อ หมายเลขคำสั่งซื้อ บริษัท แพคเก็จ เครดิต ยอดรวม (บาท) ประเภทการชำระ สถานะ การกระทำ":
+        - columnheader "สร้างขึ้นเมื่อ"
+        - columnheader "หมายเลขคำสั่งซื้อ"
+        - columnheader "บริษัท"
+        - columnheader "แพคเก็จ"
+        - columnheader "เครดิต"
+        - columnheader "ยอดรวม (บาท)"
+        - columnheader "ประเภทการชำระ"
+        - columnheader "สถานะ"
+        - columnheader "การกระทำ"
+    - rowgroup:
+      - row "2026-11-24 20:07:45 SMS-ODR2611240003 1453 | บริษัทของฉัน STARTER PACKAGE 500 x 500 500 535.00 โอนเงิน รอการชำระ/โอนเงิน ดูรายละเอียด":
+        - cell "2026-11-24 20:07:45"
+        - cell "SMS-ODR2611240003"
+        - cell "1453 | บริษัทของฉัน"
+        - cell "STARTER PACKAGE 500 x 500"
+        - cell "500"
+        - cell "535.00"
+        - cell "โอนเงิน"
+        - cell "รอการชำระ/โอนเงิน"
+        - cell "ดูรายละเอียด":
+          - button "ดูรายละเอียด"
+      - row "2026-11-24 20:07:16 SMS-ODR2611240002 1453 | บริษัทของฉัน STARTER PACKAGE 500 x 500 500 535.00 THAI QR รอการชำระ/โอนเงิน ดูรายละเอียด":
+        - cell "2026-11-24 20:07:16"
+        - cell "SMS-ODR2611240002"
+        - cell "1453 | บริษัทของฉัน"
+        - cell "STARTER PACKAGE 500 x 500"
+        - cell "500"
+        - cell "535.00"
+        - cell "THAI QR"
+        - cell "รอการชำระ/โอนเงิน"
+        - cell "ดูรายละเอียด":
+          - button "ดูรายละเอียด"
+      - row "2026-11-24 20:01:03 SMS-ODR2611240001 1453 | บริษัทของฉัน STARTER PACKAGE 500 x 500 500 535.00 THAI QR รอการชำระ/โอนเงิน ดูรายละเอียด":
+        - cell "2026-11-24 20:01:03"
+        - cell "SMS-ODR2611240001"
+        - cell "1453 | บริษัทของฉัน"
+        - cell "STARTER PACKAGE 500 x 500"
+        - cell "500"
+        - cell "535.00"
+        - cell "THAI QR"
+        - cell "รอการชำระ/โอนเงิน"
+        - cell "ดูรายละเอียด":
+          - button "ดูรายละเอียด"
+      - row "2026-08-18 10:11:22 SMS-ODR2608180002 1453 | บริษัทของฉัน STARTER PACKAGE 500 x 500 500 535.00 โอนเงิน ยกเลิกแล้ว ดูรายละเอียด":
+        - cell "2026-08-18 10:11:22"
+        - cell "SMS-ODR2608180002"
+        - cell "1453 | บริษัทของฉัน"
+        - cell "STARTER PACKAGE 500 x 500"
+        - cell "500"
+        - cell "535.00"
+        - cell "โอนเงิน"
+        - cell "ยกเลิกแล้ว"
+        - cell "ดูรายละเอียด":
+          - button "ดูรายละเอียด"
+      - row "2026-08-18 10:11:06 SMS-ODR2608180001 1453 | บริษัทของฉัน STARTER PACKAGE 500 x 500 500 535.00 THAI QR รอการชำระ/โอนเงิน ดูรายละเอียด":
+        - cell "2026-08-18 10:11:06"
+        - cell "SMS-ODR2608180001"
+        - cell "1453 | บริษัทของฉัน"
+        - cell "STARTER PACKAGE 500 x 500"
+        - cell "500"
+        - cell "535.00"
+        - cell "THAI QR"
+        - cell "รอการชำระ/โอนเงิน"
+        - cell "ดูรายละเอียด":
+          - button "ดูรายละเอียด"
+      - row "2026-08-14 03:53:09 SMS-ODR2608140001 1453 | บริษัทของฉัน STARTER PACKAGE 500 x 500 500 535.00 THAI QR รอการชำระ/โอนเงิน ดูรายละเอียด":
+        - cell "2026-08-14 03:53:09"
+        - cell "SMS-ODR2608140001"
+        - cell "1453 | บริษัทของฉัน"
+        - cell "STARTER PACKAGE 500 x 500"
+        - cell "500"
+        - cell "535.00"
+        - cell "THAI QR"
+        - cell "รอการชำระ/โอนเงิน"
+        - cell "ดูรายละเอียด":
+          - button "ดูรายละเอียด"
+      - row "2026-01-28 15:54:01 SMS-ODR2601280001 4 | Arincare Pharmacy STARTER PACKAGE 500 x 500 500 535.00 THAI QR รอการชำระ/โอนเงิน ดูรายละเอียด":
+        - cell "2026-01-28 15:54:01"
+        - cell "SMS-ODR2601280001"
+        - cell "4 | Arincare Pharmacy"
+        - cell "STARTER PACKAGE 500 x 500"
+        - cell "500"
+        - cell "535.00"
+        - cell "THAI QR"
+        - cell "รอการชำระ/โอนเงิน"
+        - cell "ดูรายละเอียด":
+          - button "ดูรายละเอียด"
+      - row "2025-06-10 14:05:05 SMS-ODR2506100001 1352 | แล้วแต่ดวงเภสัช STARTER PACKAGE 500 x 500 500 535.00 THAI QR ยกเลิกแล้ว ดูรายละเอียด":
+        - cell "2025-06-10 14:05:05"
+        - cell "SMS-ODR2506100001"
+        - cell "1352 | แล้วแต่ดวงเภสัช"
+        - cell "STARTER PACKAGE 500 x 500"
+        - cell "500"
+        - cell "535.00"
+        - cell "THAI QR"
+        - cell "ยกเลิกแล้ว"
+        - cell "ดูรายละเอียด":
+          - button "ดูรายละเอียด"
+      - row "2021-09-06 16:05:58 SMS-ODR2109060001 1310 | บริษัทของฉัน STARTER PACKAGE 500 x 500 500 535.00 THAI QR รอการชำระ/โอนเงิน ดูรายละเอียด":
+        - cell "2021-09-06 16:05:58"
+        - cell "SMS-ODR2109060001"
+        - cell "1310 | บริษัทของฉัน"
+        - cell "STARTER PACKAGE 500 x 500"
+        - cell "500"
+        - cell "535.00"
+        - cell "THAI QR"
+        - cell "รอการชำระ/โอนเงิน"
+        - cell "ดูรายละเอียด":
+          - button "ดูรายละเอียด"
+      - row "2020-10-23 20:44:07 SMS-ODR2010230001 4 | Arincare Pharmacy STARTER PACKAGE 500 x 500 500 535.00 THAI QR รอการชำระ/โอนเงิน ดูรายละเอียด":
+        - cell "2020-10-23 20:44:07"
+        - cell "SMS-ODR2010230001"
+        - cell "4 | Arincare Pharmacy"
+        - cell "STARTER PACKAGE 500 x 500"
+        - cell "500"
+        - cell "535.00"
+        - cell "THAI QR"
+        - cell "รอการชำระ/โอนเงิน"
+        - cell "ดูรายละเอียด":
+          - button "ดูรายละเอียด"
+      - row "2020-09-10 13:38:57 SMS-ODR2009100003 4 | Arincare Pharmacy STARTER PACKAGE 500 x 500 500 535.00 โอนเงิน เสร็จสิ้น ดูรายละเอียด":
+        - cell "2020-09-10 13:38:57"
+        - cell "SMS-ODR2009100003"
+        - cell "4 | Arincare Pharmacy"
+        - cell "STARTER PACKAGE 500 x 500"
+        - cell "500"
+        - cell "535.00"
+        - cell "โอนเงิน"
+        - cell "เสร็จสิ้น"
+        - cell "ดูรายละเอียด":
+          - button "ดูรายละเอียด"
+      - row "2020-09-10 11:41:00 SMS-ODR2009100002 4 | Arincare Pharmacy STARTER PACKAGE 500 x 500 500 535.00 THAI QR รอการชำระ/โอนเงิน ดูรายละเอียด":
+        - cell "2020-09-10 11:41:00"
+        - cell "SMS-ODR2009100002"
+        - cell "4 | Arincare Pharmacy"
+        - cell "STARTER PACKAGE 500 x 500"
+        - cell "500"
+        - cell "535.00"
+        - cell "THAI QR"
+        - cell "รอการชำระ/โอนเงิน"
+        - cell "ดูรายละเอียด":
+          - button "ดูรายละเอียด"
+  - navigation "Page navigation":
+    - list:
+      - listitem:
+        - button "First"
+      - listitem:
+        - button "Previous"
+      - listitem:
+        - button "1"
+      - listitem:
+        - button "2"
+      - listitem:
+        - button "3"
+      - listitem:
+        - button "4"
+      - listitem:
+        - button "Next"
+      - listitem:
+        - button "Last"
+  - text: Copyright © arincare 2026
+- text: "Messages Timeline Exceptions Views6 Route Queries8 Mails Auth Gate Session Request  120.99ms  2MB  GET package  web: patiwat"

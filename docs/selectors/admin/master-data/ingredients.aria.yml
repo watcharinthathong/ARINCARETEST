@@ -1,0 +1,236 @@
+- banner:
+  - navigation:
+    - img
+    - paragraph: ผู้ดูแลระบบ
+    - list:
+      - listitem:
+        - link "ผู้ใช้งาน":
+          - /url: https://admin-stg.arincare.com/users
+      - listitem:
+        - link "สินค้า":
+          - /url: https://admin-stg.arincare.com/products
+        - list:
+          - listitem:
+            - link "สินค้ากลาง":
+              - /url: https://admin-stg.arincare.com/products
+          - listitem:
+            - link "แก้ไขสินค้ากลาง":
+              - /url: https://admin-stg.arincare.com/products/edit
+          - listitem:
+            - link "แก้ไขสินค้า (TurnKey)":
+              - /url: https://admin-stg.arincare.com/products/turnkey
+          - listitem:
+            - link "Request Product":
+              - /url: https://admin-stg.arincare.com/products/request-product
+          - listitem:
+            - link "ระดับราคา":
+              - /url: https://admin-stg.arincare.com/price-levels
+          - listitem:
+            - link "หน่วยสินค้า":
+              - /url: https://admin-stg.arincare.com/units
+          - listitem:
+            - link "ประเภทสินค้า":
+              - /url: https://admin-stg.arincare.com/categories
+          - listitem:
+            - link "ประเภทยา":
+              - /url: https://admin-stg.arincare.com/treatment-classes
+          - listitem:
+            - link "ผู้ผลิต":
+              - /url: https://admin-stg.arincare.com/manufacturers
+          - listitem:
+            - link "หัวข้อข้อมูลยา":
+              - /url: https://admin-stg.arincare.com/medical-info-categories
+          - listitem:
+            - link "ส่วนผสม":
+              - /url: https://admin-stg.arincare.com/ingredients
+          - listitem:
+            - link "สูตรยา":
+              - /url: https://admin-stg.arincare.com/formulas
+          - listitem:
+            - link "แก้ไขหน่วยที่เล็กที่สุด":
+              - /url: https://admin-stg.arincare.com/list-smallest-units
+          - listitem:
+            - link "ราคากลาง":
+              - /url: https://admin-stg.arincare.com/prices
+          - listitem:
+            - link "เลือกสินค้า":
+              - /url: https://admin-stg.arincare.com/data-sourcing
+          - listitem:
+            - link "จับคู่สินค้า PCO":
+              - /url: https://admin-stg.arincare.com/data-merging
+          - listitem:
+            - link "เทียบราคาสินค้า":
+              - /url: https://admin-stg.arincare.com/merging-dashboard
+      - listitem:
+        - link "โรคประจำตัว":
+          - /url: https://admin-stg.arincare.com/diseases
+      - listitem:
+        - link "ข้อมูลจังหวัด":
+          - /url: https://admin-stg.arincare.com/address
+      - listitem:
+        - link "สิทธิ์การเข้าถึง":
+          - /url: https://admin-stg.arincare.com/roles
+      - listitem:
+        - link "รายงาน":
+          - /url: https://admin-stg.arincare.com/reports/sale-report
+      - listitem:
+        - link "Import":
+          - /url: https://admin-stg.arincare.com/data-import
+      - listitem:
+        - link "การเชื่อมต่อภายนอก":
+          - /url: https://admin-stg.arincare.com/integrations/kbank
+      - listitem:
+        - link "Bank Settlement":
+          - /url: https://admin-stg.arincare.com/bank-settlement
+      - listitem:
+        - link "MaxMe":
+          - /url: https://admin-stg.arincare.com/maxme/max-card-point-report
+      - listitem:
+        - link "Arinshare":
+          - /url: https://admin-stg.arincare.com/arinshare
+      - listitem:
+        - link "Package":
+          - /url: https://admin-stg.arincare.com/package
+      - listitem:
+        - link "OCR GR":
+          - /url: https://admin-stg.arincare.com/ocr-gr
+      - listitem:
+        - link "Arinlink":
+          - /url: https://admin-stg.arincare.com/arinlink/order-management
+      - listitem:
+        - link "Export Medcare sales data":
+          - /url: https://admin-stg.arincare.com/export-excel
+      - listitem:
+        - link "Avision":
+          - /url: https://admin-stg.arincare.com/avision/post-orders
+    - list:
+      - listitem:
+        - link "Arincare":
+          - /url: "#"
+- article:
+  - list:
+    - listitem:
+      - link "หน้าหลัก":
+        - /url: https://admin-stg.arincare.com
+    - listitem: / ข้อมูลส่วนผสม
+  - heading "ส่วนผสม" [level=2]
+  - text: + เพิ่มส่วนผสม
+  - searchbox "ค้นหาส่วนผสม"
+  - button "ค้นหา"
+  - link "ลบคำค้นหา":
+    - /url: https://admin-stg.arincare.com/ingredients
+  - separator
+  - table:
+    - rowgroup:
+      - row "# ชื่อส่วนผสม จำนวนสูตรยาที่ใช้":
+        - columnheader "#"
+        - columnheader "ชื่อส่วนผสม"
+        - columnheader "จำนวนสูตรยาที่ใช้"
+        - columnheader
+    - rowgroup:
+      - row "1 ABACAVIR 2 ✏ แก้ไข Toggle Dropdown":
+        - cell "1"
+        - cell "ABACAVIR"
+        - cell "2"
+        - cell "✏ แก้ไข Toggle Dropdown":
+          - text: ✏ แก้ไข
+          - button "Toggle Dropdown"
+      - row "2 LAMIVUDINE 4 ✏ แก้ไข Toggle Dropdown":
+        - cell "2"
+        - cell "LAMIVUDINE"
+        - cell "4"
+        - cell "✏ แก้ไข Toggle Dropdown":
+          - text: ✏ แก้ไข
+          - button "Toggle Dropdown"
+      - row "3 ZIDOVUDINE 3 ✏ แก้ไข Toggle Dropdown":
+        - cell "3"
+        - cell "ZIDOVUDINE"
+        - cell "3"
+        - cell "✏ แก้ไข Toggle Dropdown":
+          - text: ✏ แก้ไข
+          - button "Toggle Dropdown"
+      - row "4 ABATACEPT 1 ✏ แก้ไข Toggle Dropdown":
+        - cell "4"
+        - cell "ABATACEPT"
+        - cell "1"
+        - cell "✏ แก้ไข Toggle Dropdown":
+          - text: ✏ แก้ไข
+          - button "Toggle Dropdown"
+      - row "5 ABCIXIMAB 1 ✏ แก้ไข Toggle Dropdown":
+        - cell "5"
+        - cell "ABCIXIMAB"
+        - cell "1"
+        - cell "✏ แก้ไข Toggle Dropdown":
+          - text: ✏ แก้ไข
+          - button "Toggle Dropdown"
+      - row "6 ACAMPROSATE 1 ✏ แก้ไข Toggle Dropdown":
+        - cell "6"
+        - cell "ACAMPROSATE"
+        - cell "1"
+        - cell "✏ แก้ไข Toggle Dropdown":
+          - text: ✏ แก้ไข
+          - button "Toggle Dropdown"
+      - row "7 ACARBOSE 1 ✏ แก้ไข Toggle Dropdown":
+        - cell "7"
+        - cell "ACARBOSE"
+        - cell "1"
+        - cell "✏ แก้ไข Toggle Dropdown":
+          - text: ✏ แก้ไข
+          - button "Toggle Dropdown"
+      - row "8 ACEBUTOLOL 1 ✏ แก้ไข Toggle Dropdown":
+        - cell "8"
+        - cell "ACEBUTOLOL"
+        - cell "1"
+        - cell "✏ แก้ไข Toggle Dropdown":
+          - text: ✏ แก้ไข
+          - button "Toggle Dropdown"
+      - row "9 ACECLOFENAC 1 ✏ แก้ไข Toggle Dropdown":
+        - cell "9"
+        - cell "ACECLOFENAC"
+        - cell "1"
+        - cell "✏ แก้ไข Toggle Dropdown":
+          - text: ✏ แก้ไข
+          - button "Toggle Dropdown"
+      - row "10 ACEMETACIN 1 ✏ แก้ไข Toggle Dropdown":
+        - cell "10"
+        - cell "ACEMETACIN"
+        - cell "1"
+        - cell "✏ แก้ไข Toggle Dropdown":
+          - text: ✏ แก้ไข
+          - button "Toggle Dropdown"
+  - list:
+    - listitem: «
+    - listitem: "1"
+    - listitem:
+      - link "2":
+        - /url: https://admin-stg.arincare.com/ingredients?page=2
+    - listitem:
+      - link "3":
+        - /url: https://admin-stg.arincare.com/ingredients?page=3
+    - listitem:
+      - link "4":
+        - /url: https://admin-stg.arincare.com/ingredients?page=4
+    - listitem:
+      - link "5":
+        - /url: https://admin-stg.arincare.com/ingredients?page=5
+    - listitem:
+      - link "6":
+        - /url: https://admin-stg.arincare.com/ingredients?page=6
+    - listitem:
+      - link "7":
+        - /url: https://admin-stg.arincare.com/ingredients?page=7
+    - listitem:
+      - link "8":
+        - /url: https://admin-stg.arincare.com/ingredients?page=8
+    - listitem: ...
+    - listitem:
+      - link "184":
+        - /url: https://admin-stg.arincare.com/ingredients?page=184
+    - listitem:
+      - link "185":
+        - /url: https://admin-stg.arincare.com/ingredients?page=185
+    - listitem:
+      - link "»":
+        - /url: https://admin-stg.arincare.com/ingredients?page=2
+- contentinfo: Copyright © arincare 2026
+- text: "Messages Timeline Exceptions Views9 Route Queries10 Mails Auth Gate Session Request  406.76ms  4MB  GET ingredients  web: patiwat"

@@ -1,0 +1,269 @@
+- banner:
+  - navigation:
+    - link:
+      - /url: https://app-stg.arincare.com
+      - img
+    - paragraph:
+      - link "Watcharin TestTest":
+        - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+      - listitem:
+        - link "ข้อมูลสินค้า":
+          - /url: https://app-stg.arincare.com/companies/products
+      - listitem:
+        - link "สมาชิกการค้า":
+          - /url: https://app-stg.arincare.com/companies/suppliers
+        - list:
+          - listitem:
+            - link "จัดการเจ้าหนี้":
+              - /url: https://app-stg.arincare.com/companies/suppliers
+          - listitem:
+            - link "ข้อมูลลูกค้า":
+              - /url: https://app-stg.arincare.com/companies/customers
+          - listitem:
+            - link "SMS":
+              - /url: https://app-stg.arincare.com/companies/sms-bulks
+      - listitem:
+        - link "คลังสินค้า":
+          - /url: https://app-stg.arincare.com/companies/inventories
+      - listitem:
+        - link "การซื้อ/รับ":
+          - /url: https://app-stg.arincare.com/companies/goods-receipts/list
+      - listitem:
+        - link "การขาย":
+          - /url: https://app-stg.arincare.com/companies/list-bills
+      - listitem:
+        - link "รายงาน":
+          - /url: https://app-stg.arincare.com/companies/reports
+      - listitem:
+        - link "MedEx":
+          - /url: https://app-stg.arincare.com/companies/marketplace
+      - listitem:
+        - link "ตั้งค่าบริษัท":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL/edit
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://pos-stg.arincare.com/
+      - listitem: Watcharin
+- article:
+  - list:
+    - listitem:
+      - link "หน้าหลัก":
+        - /url: /
+    - listitem:
+      - text: /
+      - link "SMS":
+        - /url: /companies/sms-bulks
+    - listitem: / สร้างข้อความ SMS
+  - heading "✉ สร้างข้อความ SMS" [level=1]
+  - heading "สร้างข้อความ SMS" [level=3]
+  - 'heading "จำนวนเครดิต SMS ที่เหลือ: 0 เครดิต  ซื้อเพิ่ม" [level=3]':
+    - text: "จำนวนเครดิต SMS ที่เหลือ:"
+    - strong: "0"
+    - text: เครดิต
+    - link " ซื้อเพิ่ม":
+      - /url: /companies/packages/sms
+      - button " ซื้อเพิ่ม"
+  - heading " ประเภทข้อความ" [level=1]
+  - radio "ส่งทันที" [checked]
+  - text: ส่งทันที
+  - radio "ตั้งเวลาการส่ง"
+  - text: ตั้งเวลาการส่ง
+  - separator
+  - heading "✉ ข้อความ" [level=1]
+  - textbox "ใส่ข้อความ"
+  - heading " สรุปการใช้เครดิต" [level=1]
+  - text: "ความยาวข้อความ: 0 / 65 ตัวอักษร เครดิตต่อข้อความ: 1 เครดิต จำนวนลูกค้าที่เลือก: 0 ราย ใช้เครดิตทั้งหมด: 0 เครดิต"
+  - separator
+  - heading " ผู้รับ" [level=1]
+  - radio "ลูกค้าทั้งหมด (23)"
+  - text: ลูกค้าทั้งหมด (23)
+  - radio "เลือกลูกค้า" [checked]
+  - text: "เลือกลูกค้า ค้นหา:"
+  - textbox "ค้นหา:":
+    - /placeholder: ค้นหาลูกค้า
+  - button ""
+  - table:
+    - rowgroup:
+      - row "C00001 Watcharin Thathong 0926193838":
+        - cell:
+          - checkbox
+        - cell "C00001"
+        - cell "Watcharin Thathong"
+        - cell "0926193838"
+        - cell
+      - row "C00002 พี่กาน02 stg 0961689111":
+        - cell:
+          - checkbox
+        - cell "C00002"
+        - cell "พี่กาน02 stg"
+        - cell "0961689111"
+        - cell
+      - row "C00003 ไอแคร์ ฟาร์ม่า 0831475284":
+        - cell:
+          - checkbox
+        - cell "C00003"
+        - cell "ไอแคร์ ฟาร์ม่า"
+        - cell "0831475284"
+        - cell
+      - row "C00004 วิตอะเดย์ วิตามิน 0988776665":
+        - cell:
+          - checkbox
+        - cell "C00004"
+        - cell "วิตอะเดย์ วิตามิน"
+        - cell "0988776665"
+        - cell
+      - row "C00005 JADE PHARMACY 0992224419":
+        - cell:
+          - checkbox
+        - cell "C00005"
+        - cell "JADE PHARMACY"
+        - cell "0992224419"
+        - cell
+      - row "C00006 Happy Pharmacy 0836060908":
+        - cell:
+          - checkbox
+        - cell "C00006"
+        - cell "Happy Pharmacy"
+        - cell "0836060908"
+        - cell
+      - row "C00007 ทดสอบสมัคร01 ทดสอบ 0926190838":
+        - cell:
+          - checkbox
+        - cell "C00007"
+        - cell "ทดสอบสมัคร01 ทดสอบ"
+        - cell "0926190838"
+        - cell
+      - row "C00008 Class Milon 0894567895":
+        - cell:
+          - checkbox
+        - cell "C00008"
+        - cell "Class Milon"
+        - cell "0894567895"
+        - cell
+      - row "C00009 พิลัย บรรจง 0926190899":
+        - cell:
+          - checkbox
+        - cell "C00009"
+        - cell "พิลัย บรรจง"
+        - cell "0926190899"
+        - cell
+      - row "C00010 ดูดี มากใจ 0922333444":
+        - cell:
+          - checkbox
+        - cell "C00010"
+        - cell "ดูดี มากใจ"
+        - cell "0922333444"
+        - cell
+      - row "C00011 มารวย ใจดี 0984327144":
+        - cell:
+          - checkbox
+        - cell "C00011"
+        - cell "มารวย ใจดี"
+        - cell "0984327144"
+        - cell
+      - row "C00012 GoodGoodcompany 0926193838":
+        - cell:
+          - checkbox
+        - cell "C00012"
+        - cell "GoodGoodcompany"
+        - cell "0926193838"
+        - cell
+      - row "C00013 GoodGoodcompany 0926193838":
+        - cell:
+          - checkbox
+        - cell "C00013"
+        - cell "GoodGoodcompany"
+        - cell "0926193838"
+        - cell
+      - row "C00014 7K-DOGOG 0926193838":
+        - cell:
+          - checkbox
+        - cell "C00014"
+        - cell "7K-DOGOG"
+        - cell "0926193838"
+        - cell
+      - row "C00015 DULAGGO 0921213334":
+        - cell:
+          - checkbox
+        - cell "C00015"
+        - cell "DULAGGO"
+        - cell "0921213334"
+        - cell
+      - row "C00016 Manoju kio 0842174145":
+        - cell:
+          - checkbox
+        - cell "C00016"
+        - cell "Manoju kio"
+        - cell "0842174145"
+        - cell
+      - row "C00017 เต้ มางงชัย 0921213334":
+        - cell:
+          - checkbox
+        - cell "C00017"
+        - cell "เต้ มางงชัย"
+        - cell "0921213334"
+        - cell
+      - 'row "C00018 #094AEB #CADAFA 0926190838"':
+        - cell:
+          - checkbox
+        - cell "C00018"
+        - 'cell "#094AEB #CADAFA"'
+        - cell "0926190838"
+        - cell
+      - row "C00019 QAฉลาก แพ้ยาหนึ่ง 0991469001":
+        - cell:
+          - checkbox
+        - cell "C00019"
+        - cell "QAฉลาก แพ้ยาหนึ่ง"
+        - cell "0991469001"
+        - cell
+      - row "C00020 QAฉลากยาสอง แพ้ยาหลายรายการ 0991469002":
+        - cell:
+          - checkbox
+        - cell "C00020"
+        - cell "QAฉลากยาสอง แพ้ยาหลายรายการ"
+        - cell "0991469002"
+        - cell
+      - row "C00021 QAฉลาก ไม่แพ้ยา 0991469003":
+        - cell:
+          - checkbox
+        - cell "C00021"
+        - cell "QAฉลาก ไม่แพ้ยา"
+        - cell "0991469003"
+        - cell
+      - row "C00022 QA James 0995096694":
+        - cell:
+          - checkbox
+        - cell "C00022"
+        - cell "QA James"
+        - cell "0995096694"
+        - cell
+      - row "C00023 Phatcha - 0846936552":
+        - cell:
+          - checkbox
+        - cell "C00023"
+        - cell "Phatcha -"
+        - cell "0846936552"
+        - cell
+  - checkbox "เลือกทั้งหมด"
+  - text: เลือกทั้งหมด
+  - checkbox "แสดงเฉพาะรายการที่เลือก"
+  - text: "แสดงเฉพาะรายการที่เลือก จำนวนลูกค้าที่เลือก:"
+  - strong: "0"
+  - text: ราย
+  - button " ส่งข้อความ"
+  - link " ย้อนกลับ":
+    - /url: /companies/sms-bulks
+    - button " ย้อนกลับ"
+  - button " บันทึกฉบับร่าง"
+- contentinfo:
+  - text:  คิดเห็นอย่างไรบ้างเกี่ยวกับบริการของเรา © Copyright 2026
+  - link "Terms & Condition":
+    - /url: https://arincare.com/terms.html
+  - text: "| Arincare. All Right Reserved. BETA 1.0.0"
+- text: "// // // // // // Messages Timeline Exceptions Views9 Route Queries15 Mails Auth Gate Session Request  49.36ms  2MB  GET companies/sms-bulks/create  web: WatcharinTest"

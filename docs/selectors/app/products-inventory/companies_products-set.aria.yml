@@ -1,0 +1,131 @@
+- banner:
+  - navigation:
+    - link:
+      - /url: https://app-stg.arincare.com
+      - img
+    - paragraph:
+      - link "Watcharin TestTest":
+        - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+      - listitem:
+        - link "ข้อมูลสินค้า":
+          - /url: https://app-stg.arincare.com/companies/products
+        - list:
+          - listitem:
+            - link "ข้อมูลสินค้า":
+              - /url: https://app-stg.arincare.com/companies/products/list
+          - listitem:
+            - link "กลุ่มสินค้า":
+              - /url: https://app-stg.arincare.com/companies/product-groups
+          - listitem:
+            - link "ชุดสินค้า":
+              - /url: https://app-stg.arincare.com/companies/products-set
+          - listitem:
+            - link "พิมพ์บาร์โค้ดสินค้า":
+              - /url: https://app-stg.arincare.com/companies/product-barcodes
+          - listitem:
+            - link "จัดการฉลากยา":
+              - /url: https://app-stg.arincare.com/companies/drug-labels
+          - listitem:
+            - link "ตั้งราคาสินค้า":
+              - /url: https://app-stg.arincare.com/companies/bulk-price
+          - listitem:
+            - link "ข้อมูลชั้นวางสินค้า":
+              - /url: https://app-stg.arincare.com/companies/products/locations
+      - listitem:
+        - link "สมาชิกการค้า":
+          - /url: https://app-stg.arincare.com/companies/suppliers
+      - listitem:
+        - link "คลังสินค้า":
+          - /url: https://app-stg.arincare.com/companies/inventories
+      - listitem:
+        - link "การซื้อ/รับ":
+          - /url: https://app-stg.arincare.com/companies/goods-receipts/list
+      - listitem:
+        - link "การขาย":
+          - /url: https://app-stg.arincare.com/companies/list-bills
+      - listitem:
+        - link "รายงาน":
+          - /url: https://app-stg.arincare.com/companies/reports
+      - listitem:
+        - link "MedEx":
+          - /url: https://app-stg.arincare.com/companies/marketplace
+      - listitem:
+        - link "ตั้งค่าบริษัท":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL/edit
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://pos-stg.arincare.com/
+      - listitem: Watcharin
+- article:
+  - list:
+    - listitem:
+      - link "หน้าหลัก":
+        - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+    - listitem:
+      - text: /
+      - link "ข้อมูลสินค้า":
+        - /url: https://app-stg.arincare.com/companies/products
+    - listitem: / ชุดสินค้า
+  - heading "ชุดสินค้า" [level=3]
+  - heading "NEW" [level=2]
+  - heading "ค้นหาชุดสินค้า" [level=4]
+  - textbox "ค้นหาโดย ชื่อชุดสินค้า"
+  - button "ค้นหา"
+  - text: "ผลการค้นหา: พบ 3 รายการ"
+  - listbox:
+    - option "HoneKrasae"
+    - option "QA-R3 ชุดทดสอบฉลาก"
+    - option "กำไรติดลบ"
+  - text: "* double click ที่รายชื่อเพื่อดูข้อมูล"
+  - heading "ข้อมูลชุดสินค้า" [level=4]
+  - text: เพิ่มชุดสินค้าใหม่ ชื่อชุดสินค้า *
+  - textbox "ชื่อชุดสินค้า *":
+    - /placeholder: ชื่อชุดสินค้า
+  - text: สาขา
+  - combobox "สาขา":
+    - option "สาขาทั้งหมด" [selected]
+    - option "สำนักงานใหญ่"
+    - option "Vteg company"
+  - text: บาร์โค้ด *
+  - textbox "บาร์โค้ด *":
+    - /placeholder: บาร์โค้ด
+  - img
+  - button " สร้างบาร์โค้ด"
+  - text: ประเภทชุดสินค้า *
+  - combobox:
+    - option "สินค้าขายเป็นชุดเท่านั้น" [selected]
+    - option "สินค้าในชุดแยกขายเป็นชิ้น"
+  - table:
+    - rowgroup:
+      - row "หมายเลขอ้างอิง สินค้า จำนวน * หน่วย * ราคาขายต่อหน่วย * รวม":
+        - columnheader "หมายเลขอ้างอิง"
+        - columnheader "สินค้า"
+        - columnheader "จำนวน *"
+        - columnheader "หน่วย *"
+        - columnheader "ราคาขายต่อหน่วย *"
+        - columnheader "รวม"
+        - columnheader
+    - rowgroup:
+      - row "ไม่มีรายการสินค้า":
+        - cell "ไม่มีรายการสินค้า"
+    - rowgroup:
+      - row "เพิ่ม":
+        - cell "เพิ่ม"
+        - cell:
+          - strong
+        - cell
+  - separator
+  - link "ยกเลิก":
+    - /url: https://app-stg.arincare.com/companies/products-set
+  - button "บันทึก"
+- contentinfo:
+  - text:  คิดเห็นอย่างไรบ้างเกี่ยวกับบริการของเรา © Copyright 2026
+  - link "Terms & Condition":
+    - /url: https://arincare.com/terms.html
+  - text: "| Arincare. All Right Reserved. BETA 1.0.0"
+- text: "// // // // // // Messages Timeline Exceptions Views11 Route Queries16 Mails Auth Gate Session Request  47.32ms  2MB  GET companies/products-set  web: WatcharinTest"

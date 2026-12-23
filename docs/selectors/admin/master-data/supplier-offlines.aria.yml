@@ -1,0 +1,179 @@
+- banner:
+  - navigation:
+    - img
+    - paragraph: ผู้ดูแลระบบ
+    - list:
+      - listitem:
+        - link "ผู้ใช้งาน":
+          - /url: https://admin-stg.arincare.com/users
+        - list:
+          - listitem:
+            - link "ผู้ใช้งาน":
+              - /url: https://admin-stg.arincare.com/users
+          - listitem:
+            - link "บริษัท":
+              - /url: https://admin-stg.arincare.com/companies
+          - listitem:
+            - link "ประเภทเอกสาร":
+              - /url: https://admin-stg.arincare.com/document-type
+          - listitem:
+            - link "Sales Zone":
+              - /url: https://admin-stg.arincare.com/sales-zones
+          - listitem:
+            - link "Supplier Offline":
+              - /url: https://admin-stg.arincare.com/supplier-offlines
+          - listitem:
+            - link "ADS condition setting":
+              - /url: https://admin-stg.arincare.com/ads-conditions
+          - listitem:
+            - link "บล็อกการเข้าถึง (Security / Blocklist)":
+              - /url: https://admin-stg.arincare.com/blocked-access-rules
+          - listitem:
+            - link "การแจ้งเตือนป็อปอัพ":
+              - /url: https://admin-stg.arincare.com/popup-notifications
+      - listitem:
+        - link "สินค้า":
+          - /url: https://admin-stg.arincare.com/products
+      - listitem:
+        - link "โรคประจำตัว":
+          - /url: https://admin-stg.arincare.com/diseases
+      - listitem:
+        - link "ข้อมูลจังหวัด":
+          - /url: https://admin-stg.arincare.com/address
+      - listitem:
+        - link "สิทธิ์การเข้าถึง":
+          - /url: https://admin-stg.arincare.com/roles
+      - listitem:
+        - link "รายงาน":
+          - /url: https://admin-stg.arincare.com/reports/sale-report
+      - listitem:
+        - link "Import":
+          - /url: https://admin-stg.arincare.com/data-import
+      - listitem:
+        - link "การเชื่อมต่อภายนอก":
+          - /url: https://admin-stg.arincare.com/integrations/kbank
+      - listitem:
+        - link "Bank Settlement":
+          - /url: https://admin-stg.arincare.com/bank-settlement
+      - listitem:
+        - link "MaxMe":
+          - /url: https://admin-stg.arincare.com/maxme/max-card-point-report
+      - listitem:
+        - link "Arinshare":
+          - /url: https://admin-stg.arincare.com/arinshare
+      - listitem:
+        - link "Package":
+          - /url: https://admin-stg.arincare.com/package
+      - listitem:
+        - link "OCR GR":
+          - /url: https://admin-stg.arincare.com/ocr-gr
+      - listitem:
+        - link "Arinlink":
+          - /url: https://admin-stg.arincare.com/arinlink/order-management
+      - listitem:
+        - link "Export Medcare sales data":
+          - /url: https://admin-stg.arincare.com/export-excel
+      - listitem:
+        - link "Avision":
+          - /url: https://admin-stg.arincare.com/avision/post-orders
+    - list:
+      - listitem:
+        - link "Arincare":
+          - /url: "#"
+- article:
+  - list:
+    - listitem:
+      - link "หน้าหลัก":
+        - /url: https://admin-stg.arincare.com
+    - listitem: / Supplier Offline
+  - text: รายชื่อร้านยา
+  - button "เพิ่มรายชื่อร้านยา"
+  - table:
+    - rowgroup:
+      - row "# ID Seller Name Seller":
+        - columnheader "#"
+        - columnheader "ID Seller"
+        - columnheader "Name Seller"
+        - columnheader
+    - rowgroup:
+      - row "1 1234 Test Supplier ✏ แก้ไข":
+        - cell "1"
+        - cell "1234"
+        - cell "Test Supplier"
+        - cell "✏ แก้ไข":
+          - text: ✏ แก้ไข
+          - button
+      - row "3 9999 Test Supplier Offline ✏ แก้ไข":
+        - cell "3"
+        - cell "9999"
+        - cell "Test Supplier Offline"
+        - cell "✏ แก้ไข":
+          - text: ✏ แก้ไข
+          - button
+      - row "4 1111 Test test ✏ แก้ไข":
+        - cell "4"
+        - cell "1111"
+        - cell "Test test"
+        - cell "✏ แก้ไข":
+          - text: ✏ แก้ไข
+          - button
+      - row "5 12345 Test ✏ แก้ไข":
+        - cell "5"
+        - cell "12345"
+        - cell "Test"
+        - cell "✏ แก้ไข":
+          - text: ✏ แก้ไข
+          - button
+      - row "7 123456789 Test ร้านค้า ✏ แก้ไข":
+        - cell "7"
+        - cell "123456789"
+        - cell "Test ร้านค้า"
+        - cell "✏ แก้ไข":
+          - text: ✏ แก้ไข
+          - button
+      - row "8 2 สมศักดิ์เภสัช (SBG) ✏ แก้ไข":
+        - cell "8"
+        - cell "2"
+        - cell "สมศักดิ์เภสัช (SBG)"
+        - cell "✏ แก้ไข":
+          - text: ✏ แก้ไข
+          - button
+      - row "9 4 ปลื้มเภสัช ✏ แก้ไข":
+        - cell "9"
+        - cell "4"
+        - cell "ปลื้มเภสัช"
+        - cell "✏ แก้ไข":
+          - text: ✏ แก้ไข
+          - button
+      - row "10 898989 เทส Offline ✏ แก้ไข":
+        - cell "10"
+        - cell "898989"
+        - cell "เทส Offline"
+        - cell "✏ แก้ไข":
+          - text: ✏ แก้ไข
+          - button
+      - row "11 SMO01 Arincare Offline ✏ แก้ไข":
+        - cell "11"
+        - cell "SMO01"
+        - cell "Arincare Offline"
+        - cell "✏ แก้ไข":
+          - text: ✏ แก้ไข
+          - button
+    - rowgroup:
+      - row:
+        - cell
+  - navigation:
+    - navigation "Page navigation":
+      - list:
+        - listitem:
+          - button "First"
+        - listitem:
+          - button "Previous"
+        - listitem:
+          - button "1"
+        - listitem:
+          - button "Next"
+        - listitem:
+          - button "Last"
+  - text: Copyright © arincare 2026
+- text: "Messages Timeline Exceptions Views7 Route Queries8 Mails Auth Gate Session Request  196.49ms  2MB  GET supplier-offlines  web: patiwat"

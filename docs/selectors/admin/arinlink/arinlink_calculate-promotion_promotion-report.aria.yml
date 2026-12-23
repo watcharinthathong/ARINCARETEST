@@ -1,0 +1,345 @@
+- banner:
+  - navigation:
+    - img
+    - paragraph: ผู้ดูแลระบบ
+    - list:
+      - listitem:
+        - link "ผู้ใช้งาน":
+          - /url: https://admin-stg.arincare.com/users
+      - listitem:
+        - link "สินค้า":
+          - /url: https://admin-stg.arincare.com/products
+      - listitem:
+        - link "โรคประจำตัว":
+          - /url: https://admin-stg.arincare.com/diseases
+      - listitem:
+        - link "ข้อมูลจังหวัด":
+          - /url: https://admin-stg.arincare.com/address
+      - listitem:
+        - link "สิทธิ์การเข้าถึง":
+          - /url: https://admin-stg.arincare.com/roles
+      - listitem:
+        - link "รายงาน":
+          - /url: https://admin-stg.arincare.com/reports/sale-report
+      - listitem:
+        - link "Import":
+          - /url: https://admin-stg.arincare.com/data-import
+      - listitem:
+        - link "การเชื่อมต่อภายนอก":
+          - /url: https://admin-stg.arincare.com/integrations/kbank
+      - listitem:
+        - link "Bank Settlement":
+          - /url: https://admin-stg.arincare.com/bank-settlement
+      - listitem:
+        - link "MaxMe":
+          - /url: https://admin-stg.arincare.com/maxme/max-card-point-report
+      - listitem:
+        - link "Arinshare":
+          - /url: https://admin-stg.arincare.com/arinshare
+      - listitem:
+        - link "Package":
+          - /url: https://admin-stg.arincare.com/package
+      - listitem:
+        - link "OCR GR":
+          - /url: https://admin-stg.arincare.com/ocr-gr
+      - listitem:
+        - link "Arinlink":
+          - /url: https://admin-stg.arincare.com/arinlink/order-management
+        - list:
+          - listitem:
+            - link "Billing":
+              - /url: https://admin-stg.arincare.com/arinlink/billing
+          - listitem:
+            - link "Scheduled Jobs":
+              - /url: https://admin-stg.arincare.com/arinlink/scheduled_jobs
+          - listitem:
+            - link "Shipping Methods":
+              - /url: https://admin-stg.arincare.com/arinlink/shipping-method
+          - listitem:
+            - link "Payment Type":
+              - /url: https://admin-stg.arincare.com/arinlink/payment-type
+          - listitem:
+            - link "Order Management":
+              - /url: https://admin-stg.arincare.com/arinlink/order-management
+          - listitem:
+            - link "Catalog items":
+              - /url: https://admin-stg.arincare.com/arinlink/catalog
+          - listitem:
+            - link "Tier Setup":
+              - /url: https://admin-stg.arincare.com/arinlink/tier-setup
+          - listitem:
+            - link "Reward Catalog":
+              - /url: https://admin-stg.arincare.com/arinlink/reward-catalog
+          - listitem:
+            - link "Calculate Rebate":
+              - /url: https://admin-stg.arincare.com/arinlink/calculate-rebate
+          - listitem:
+            - link "Coupons":
+              - /url: https://admin-stg.arincare.com/arinlink/coupons
+          - listitem:
+            - link "Calculate Promotion":
+              - /url: https://admin-stg.arincare.com/arinlink/calculate-promotion
+          - listitem:
+            - link "Express":
+              - /url: https://admin-stg.arincare.com/arinlink/express
+      - listitem:
+        - link "Export Medcare sales data":
+          - /url: https://admin-stg.arincare.com/export-excel
+      - listitem:
+        - link "Avision":
+          - /url: https://admin-stg.arincare.com/avision/post-orders
+    - list:
+      - listitem:
+        - link "Arincare":
+          - /url: "#"
+- article:
+  - list:
+    - listitem:
+      - link "หน้าหลัก":
+        - /url: https://admin-stg.arincare.com
+    - listitem:
+      - text: /
+      - link "Arinlink":
+        - /url: https://admin-stg.arincare.com/arinlink/billing
+    - listitem: / Promotion Report
+  - heading "ค้นหารายการ....." [level=2]
+  - text: ปีที่ต้องการค้นหา
+  - combobox "ปีที่ต้องการค้นหา":
+    - option "กรุณาเลือก" [selected]
+    - option "2026"
+    - option "2025"
+    - option "2024"
+    - option "2023"
+    - option "2022"
+    - option "2021"
+    - option "2020"
+    - option "2019"
+    - option "2018"
+  - text: เดือนที่ต้องการค้นหา
+  - combobox "เดือนที่ต้องการค้นหา ประเภทโปรโมชั่น":
+    - option "กรุณาเลือก" [selected]
+    - option "มกราคม"
+    - option "กุมภาพันธ์"
+    - option "มีนาคม"
+    - option "เมษายน"
+    - option "พฤษภาคม"
+    - option "มิถุนายน"
+    - option "กรกฎาคม"
+    - option "สิงหาคม"
+    - option "กันยายน"
+    - option "ตุลาคม"
+    - option "พฤศจิกายน"
+    - option "ธันวาคม"
+  - text: ประเภทโปรโมชั่น
+  - combobox:
+    - option "กรุณาเลือก" [selected]
+    - option "Cashback"
+    - option "Coupon"
+  - button "ค้นหา"
+  - tablist:
+    - link "Promotion Setup":
+      - /url: /arinlink/calculate-promotion
+    - text: Report
+  - heading "รายการ" [level=4]
+  - textbox "ค้นหาด้วยชื่อร้าน"
+  - combobox:
+    - option "กรุณาเลือก" [selected]
+    - option "กรุงเทพมหานคร"
+    - option "สมุทรปราการ"
+    - option "นนทบุรี"
+    - option "ปทุมธานี"
+    - option "พระนครศรีอยุธยา"
+    - option "อ่างทอง"
+    - option "ลพบุรี"
+    - option "สิงห์บุรี"
+    - option "ชัยนาท"
+    - option "สระบุรี"
+    - option "ชลบุรี"
+    - option "ระยอง"
+    - option "จันทบุรี"
+    - option "ตราด"
+    - option "ฉะเชิงเทรา"
+    - option "ปราจีนบุรี"
+    - option "นครนายก"
+    - option "สระแก้ว"
+    - option "นครราชสีมา"
+    - option "บุรีรัมย์"
+    - option "สุรินทร์"
+    - option "ศรีสะเกษ"
+    - option "อุบลราชธานี"
+    - option "ยโสธร"
+    - option "ชัยภูมิ"
+    - option "อำนาจเจริญ"
+    - option "หนองบัวลำภู"
+    - option "ขอนแก่น"
+    - option "อุดรธานี"
+    - option "เลย"
+    - option "หนองคาย"
+    - option "มหาสารคาม"
+    - option "ร้อยเอ็ด"
+    - option "กาฬสินธุ์"
+    - option "สกลนคร"
+    - option "นครพนม"
+    - option "มุกดาหาร"
+    - option "เชียงใหม่"
+    - option "ลำพูน"
+    - option "ลำปาง"
+    - option "อุตรดิตถ์"
+    - option "แพร่"
+    - option "น่าน"
+    - option "พะเยา"
+    - option "เชียงราย"
+    - option "แม่ฮ่องสอน"
+    - option "นครสวรรค์"
+    - option "อุทัยธานี"
+    - option "กำแพงเพชร"
+    - option "ตาก"
+    - option "สุโขทัย"
+    - option "พิษณุโลก"
+    - option "พิจิตร"
+    - option "เพชรบูรณ์"
+    - option "ราชบุรี"
+    - option "กาญจนบุรี"
+    - option "สุพรรณบุรี"
+    - option "นครปฐม"
+    - option "สมุทรสาคร"
+    - option "สมุทรสงคราม"
+    - option "เพชรบุรี"
+    - option "ประจวบคีรีขันธ์"
+    - option "นครศรีธรรมราช"
+    - option "กระบี่"
+    - option "พังงา"
+    - option "ภูเก็ต"
+    - option "สุราษฎร์ธานี"
+    - option "ระนอง"
+    - option "ชุมพร"
+    - option "สงขลา"
+    - option "สตูล"
+    - option "ตรัง"
+    - option "พัทลุง"
+    - option "ปัตตานี"
+    - option "ยะลา"
+    - option "นราธิวาส"
+    - option "บึงกาฬ"
+  - button "Clear Filter"
+  - button "ค้นหา"
+  - table:
+    - rowgroup:
+      - row "Date Create ARC code ชื่อร้านยา Province Type Total Amount Date Receive Date Expire Promotion Ref No.":
+        - columnheader "Date Create"
+        - columnheader "ARC code"
+        - columnheader "ชื่อร้านยา"
+        - columnheader "Province"
+        - columnheader "Type"
+        - columnheader "Total Amount"
+        - columnheader "Date Receive"
+        - columnheader "Date Expire"
+        - columnheader "Promotion Ref No."
+        - columnheader
+    - rowgroup:
+      - 'row "2023-09-21 11:31:41 ARC1234 ใบเตยเภสัช กรุงเทพมหานคร COUPON 52,500.00 2024-01-22 14:12:44 PM202305YQUL Coupon code : Code : YKTMY มูลค่า : 735 บาท"':
+        - cell "2023-09-21 11:31:41"
+        - cell "ARC1234"
+        - cell "ใบเตยเภสัช"
+        - cell "กรุงเทพมหานคร"
+        - cell "COUPON"
+        - cell "52,500.00"
+        - cell "2024-01-22 14:12:44"
+        - cell
+        - cell "PM202305YQUL"
+        - 'cell "Coupon code : Code : YKTMY มูลค่า : 735 บาท"'
+      - 'row "2023-08-31 11:06:39 ARC2 บริษัทของฉัน กรุงเทพมหานคร CASHBACK 31,000.00 2023-09-21 10:58:42 PM202305WHZC โอนแล้ว : 248 บาท"':
+        - cell "2023-08-31 11:06:39"
+        - cell "ARC2"
+        - cell "บริษัทของฉัน"
+        - cell "กรุงเทพมหานคร"
+        - cell "CASHBACK"
+        - cell "31,000.00"
+        - cell "2023-09-21 10:58:42"
+        - cell
+        - cell "PM202305WHZC"
+        - 'cell "โอนแล้ว : 248 บาท"':
+          - 'button "โอนแล้ว : 248 บาท"'
+      - 'row "2023-08-23 11:25:51 ARC198 Arincare Pharmacy จันทบุรี CASHBACK 68,236.00 2023-09-21 11:26:47 PM202305YQUL โอนแล้ว : 817.63 บาท"':
+        - cell "2023-08-23 11:25:51"
+        - cell "ARC198"
+        - cell "Arincare Pharmacy"
+        - cell "จันทบุรี"
+        - cell "CASHBACK"
+        - cell "68,236.00"
+        - cell "2023-09-21 11:26:47"
+        - cell
+        - cell "PM202305YQUL"
+        - 'cell "โอนแล้ว : 817.63 บาท"':
+          - 'button "โอนแล้ว : 817.63 บาท"'
+      - 'row "2023-07-06 15:36:06 ARC823 นางฟ้าเภสัช กรุงเทพมหานคร COUPON 50,000.00 2023-07-06 16:15:47 2023-07-31 PM202305YQUL Coupon code : Code : PERZW มูลค่า : 698.6 บาท"':
+        - cell "2023-07-06 15:36:06"
+        - cell "ARC823"
+        - cell "นางฟ้าเภสัช"
+        - cell "กรุงเทพมหานคร"
+        - cell "COUPON"
+        - cell "50,000.00"
+        - cell "2023-07-06 16:15:47"
+        - cell "2023-07-31"
+        - cell "PM202305YQUL"
+        - 'cell "Coupon code : Code : PERZW มูลค่า : 698.6 บาท"'
+      - 'row "2023-05-30 17:05:07 ARC00015 แล้วแต่ดวงเภสัช กรุงเทพมหานคร COUPON 30,000.00 2023-05-31 17:15:06 2023-05-31 PM202305WHZC Coupon code : Code : FSULR มูลค่า : 300 บาท"':
+        - cell "2023-05-30 17:05:07"
+        - cell "ARC00015"
+        - cell "แล้วแต่ดวงเภสัช"
+        - cell "กรุงเทพมหานคร"
+        - cell "COUPON"
+        - cell "30,000.00"
+        - cell "2023-05-31 17:15:06"
+        - cell "2023-05-31"
+        - cell "PM202305WHZC"
+        - 'cell "Coupon code : Code : FSULR มูลค่า : 300 บาท"'
+      - 'row "2023-05-30 16:07:44 ARC823 นางฟ้าเภสัช กรุงเทพมหานคร CASHBACK 50,666.00 2023-06-06 13:29:02 2023-06-30 PM202305YQUL โอนแล้ว : 607.99 บาท"':
+        - cell "2023-05-30 16:07:44"
+        - cell "ARC823"
+        - cell "นางฟ้าเภสัช"
+        - cell "กรุงเทพมหานคร"
+        - cell "CASHBACK"
+        - cell "50,666.00"
+        - cell "2023-06-06 13:29:02"
+        - cell "2023-06-30"
+        - cell "PM202305YQUL"
+        - 'cell "โอนแล้ว : 607.99 บาท"':
+          - 'button "โอนแล้ว : 607.99 บาท"'
+      - 'row "2023-05-30 16:07:44 ARC198 Arincare Pharmacy จันทบุรี COUPON 105,294.00 2023-06-09 10:03:38 2023-06-30 PM202305YQUL Coupon code : Code : STCSG มูลค่า : 1474.12 บาท"':
+        - cell "2023-05-30 16:07:44"
+        - cell "ARC198"
+        - cell "Arincare Pharmacy"
+        - cell "จันทบุรี"
+        - cell "COUPON"
+        - cell "105,294.00"
+        - cell "2023-06-09 10:03:38"
+        - cell "2023-06-30"
+        - cell "PM202305YQUL"
+        - 'cell "Coupon code : Code : STCSG มูลค่า : 1474.12 บาท"'
+      - 'row "2023-05-30 16:07:44 ARC00015 แล้วแต่ดวงเภสัช กรุงเทพมหานคร CASHBACK 30,100.00 2023-06-02 16:51:43 2023-06-30 PM202305WHZC โอนแล้ว : 240.8 บาท"':
+        - cell "2023-05-30 16:07:44"
+        - cell "ARC00015"
+        - cell "แล้วแต่ดวงเภสัช"
+        - cell "กรุงเทพมหานคร"
+        - cell "CASHBACK"
+        - cell "30,100.00"
+        - cell "2023-06-02 16:51:43"
+        - cell "2023-06-30"
+        - cell "PM202305WHZC"
+        - 'cell "โอนแล้ว : 240.8 บาท"':
+          - 'button "โอนแล้ว : 240.8 บาท"'
+  - navigation "Page navigation":
+    - list:
+      - listitem:
+        - button "First"
+      - listitem:
+        - button "Previous"
+      - listitem:
+        - button "1"
+      - listitem:
+        - button "Next"
+      - listitem:
+        - button "Last"
+  - text: Copyright © arincare 2026
+- text: "Messages Timeline Exceptions Views7 Route Queries8 Mails Auth Gate Session Request  32.85ms  2MB  GET arinlink/calculate-promotion/promotion-report  web: patiwat"

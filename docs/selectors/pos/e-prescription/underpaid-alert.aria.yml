@@ -1,0 +1,169 @@
+- navigation:
+  - link:
+    - /url: /
+  - list:
+    - listitem: BETA 2.4.19
+    - text: watcharin pharmary (สำนักงานใหญ่)
+  - list:
+    - listitem:
+      - img
+      - text: "1"
+    - listitem:
+      - img
+    - button:
+      - img
+      - img
+    - listitem:
+      - img
+      - text: Watcharin
+    - listitem:
+      - img
+      - text: ออกจากระบบ
+- text: 
+- textbox "ค้นหาสินค้า (ctrl + Q)"
+- button ""
+- checkbox "ค้นหาจากสินค้าทั้งหมด"
+- text: ค้นหาจากสินค้าทั้งหมด
+- 'heading "รายการ : SR261223-101340679" [level=2]'
+- text: "ใบสั่งยา: MPS261223-00001"
+- table:
+  - rowgroup:
+    - row "สินค้า ตัวยา ปริมาณ ราคา จำนวน หน่วย":
+      - columnheader
+      - columnheader "สินค้า"
+      - columnheader "ตัวยา"
+      - columnheader "ปริมาณ"
+      - columnheader "ราคา"
+      - columnheader "จำนวน"
+      - columnheader "หน่วย"
+      - columnheader
+  - rowgroup:
+    - row " ยาแก้ไอ L.P. น้ำดำตราเสือดาว 120 มล. - - 70 1 ขวด  ":
+      - cell ""
+      - cell "ยาแก้ไอ L.P. น้ำดำตราเสือดาว 120 มล.":
+        - link "ยาแก้ไอ L.P. น้ำดำตราเสือดาว 120 มล.":
+          - /url: https://wiki.arincare.com/products/PCO00013
+      - cell "-"
+      - cell "-"
+      - cell "70"
+      - cell "1"
+      - cell "ขวด"
+      - cell " ":
+        - button ""
+        - button ""
+- text: ส่งวิธีใช้ยา ชื่อ ราคา จำนวน หน่วย รวม จัดการ 1
+- checkbox
+- link "PCO00013 - ยาแก้ไอ L.P. น้ำดำตราเสือดาว 120 มล.":
+  - /url: https://wiki.arincare.com/products/PCO00013
+- text:  70.00 1 ขวด 70.00
+- button "ดูข้อมูลยา MIMS ของ ยาแก้ไอ L.P. น้ำดำตราเสือดาว 120 มล.": MIMS
+- text:  
+- button " รายการบิล"
+- button " พักบิล" [disabled]
+- button "บริการอื่นๆ |"
+- alert:
+  - img
+  - text: จำนวนเงินที่จ่ายมาน้อยกว่าราคาสินค้า
+- textbox "ค้นหาลูกค้าสมาชิก (ctrl + M)"
+- button " สมัครสมาชิกใหม่"
+- text: e-Prescription
+- button "ดูรายละเอียด"
+- button "ยกเลิก"
+- table:
+  - rowgroup:
+    - row "รหัสอ้างอิง MPS261223-00001":
+      - cell "รหัสอ้างอิง"
+      - cell "MPS261223-00001"
+    - row "ชื่อผู้ใช้ยา Kirito -":
+      - cell "ชื่อผู้ใช้ยา"
+      - cell "Kirito -"
+    - row "แพทย์ผู้สั่งยา WatcharinQ Thathong":
+      - cell "แพทย์ผู้สั่งยา"
+      - cell "WatcharinQ Thathong"
+    - row "โรงพยาบาล MEDCARE EP":
+      - cell "โรงพยาบาล"
+      - cell "MEDCARE EP"
+    - row "Model สปสช. Prepaid":
+      - cell "Model สปสช."
+      - cell "Prepaid"
+    - row:
+      - cell:
+        - textbox "หมายเหตุการรับยา..."
+- text: "การรับยา: รับที่ร้านยาด้วยตนเอง"
+- table:
+  - rowgroup:
+    - row "หมายเหตุการรับยา -":
+      - cell "หมายเหตุการรับยา"
+      - cell "-"
+- table:
+  - rowgroup:
+    - row "ราคา ฿70.00":
+      - cell "ราคา"
+      - cell "฿70.00"
+    - row "ส่วนลด | Coupon ฿0.00":
+      - cell "ส่วนลด | Coupon":
+        - text: ส่วนลด |
+        - button "Coupon"
+      - cell "฿0.00"
+    - row "ราคา (หลังหักส่วนลด) ฿65.42":
+      - cell "ราคา (หลังหักส่วนลด)"
+      - cell "฿65.42"
+    - row "ภาษี 7% ฿4.58":
+      - cell "ภาษี 7%"
+      - cell "฿4.58"
+- text: ยอดรวม ฿70.00
+- button "ชำระเงิน"
+- dialog:
+  - document:
+    - heading "สรุปยอด" [level=5]
+    - button "Close"
+    - text: ยอดขาย
+    - heading "70.00 ฿" [level=2]
+    - text: ส่วนลดท้ายบิล
+    - textbox: "0"
+    - text: ฿
+    - button "MaxMe Max Point":
+      - img "MaxMe Max Point"
+    - text: ยอดชำระสุทธิ
+    - textbox: "70"
+    - text: ฿
+    - separator
+    - text: วิธีการชำระเงิน
+    - button " เงินสด"
+    - button " โอนเงิน" [disabled]
+    - button " บัตรเครดิต"
+    - button "MaxMe WalletMaxMe Wallet" [disabled]:
+      - img "MaxMe Wallet"
+      - text: MaxMe Wallet
+    - button "MaxMe QRMaxMe QR" [disabled]:
+      - img "MaxMe QR"
+      - text: MaxMe QR
+    - separator
+    - text: เงินรับชำระ
+    - textbox: "20"
+    - text: ฿ เงินทอน
+    - heading "0.00 ฿" [level=2]
+    - table:
+      - rowgroup:
+        - row "1 2 3":
+          - cell "1"
+          - cell "2"
+          - cell "3"
+        - row "4 5 6":
+          - cell "4"
+          - cell "5"
+          - cell "6"
+        - row "7 8 9":
+          - cell "7"
+          - cell "8"
+          - cell "9"
+        - row ". 0 ลบ":
+          - cell "."
+          - cell "0"
+          - cell "ลบ"
+    - button "1000 ฿"
+    - button "500 ฿"
+    - button "100 ฿"
+    - button "50 ฿"
+    - button "20 ฿"
+    - button "ชำระเงิน"

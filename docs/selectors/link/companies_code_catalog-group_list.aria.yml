@@ -1,0 +1,79 @@
+- complementary:
+  - list:
+    - listitem:
+      - link "แผงควบคุม":
+        - /url: /companies/VNgInLfgga/
+    - listitem: สินค้า
+    - listitem: ออเดอร์
+    - listitem: ลูกค้า
+    - listitem: รายงาน
+    - listitem: การตั้งค่า
+- navigation:
+  - link:
+    - /url: /
+    - img
+  - button
+  - text: ARINCARE SHOP (For Test)
+  - button "th / en"
+  - button "Arincare":
+    - img "Arincare"
+- main:
+  - navigation: จัดกลุ่มข้อมูลสินค้า
+  - text: มีหมวดสินค้าทั้งหมด 17 / มีสินค้าทั้งหมด 46
+  - textbox "ค้นหาหมวดหมู่"
+  - button "เพิ่มหมวดสินค้า"
+  - list:
+    - text: หมวดสินค้า
+    - listitem:
+      - combobox:
+        - textbox "กรุณาเลือก" [disabled]
+      - text: หมวดหมู่นี้มีสินค้าทั้งหมด 2 รายการ
+      - button "เพิ่มสินค้า"
+      - button
+  - list:
+    - text: หมวดสินค้า
+    - listitem:
+      - combobox:
+        - text: เครื่องมือแพทย์
+        - textbox "กรุณาเลือก" [disabled]
+      - text: หมวดหมู่นี้มีสินค้าทั้งหมด 10 รายการ
+      - button "เพิ่มสินค้า"
+      - button
+  - list:
+    - text: หมวดสินค้า
+    - listitem:
+      - combobox:
+        - text: อาหารเสริม
+        - textbox "กรุณาเลือก" [disabled]
+      - text: หมวดหมู่นี้มีสินค้าทั้งหมด 6 รายการ
+      - button "เพิ่มสินค้า"
+      - button
+  - list:
+    - text: หมวดสินค้า
+    - listitem:
+      - combobox:
+        - textbox "กรุณาเลือก" [disabled]
+      - text: หมวดหมู่นี้มีสินค้าทั้งหมด 1 รายการ
+      - button "เพิ่มสินค้า"
+      - button
+  - list:
+    - text: หมวดสินค้า
+    - listitem:
+      - combobox:
+        - textbox "กรุณาเลือก" [disabled]
+      - text: หมวดหมู่นี้มีสินค้าทั้งหมด 1 รายการ
+      - button "เพิ่มสินค้า"
+      - button
+  - list:
+    - listitem:
+      - button
+    - listitem:
+      - button "1"
+    - listitem:
+      - button "2"
+    - listitem:
+      - button "3"
+    - listitem:
+      - button "4"
+    - listitem:
+      - button

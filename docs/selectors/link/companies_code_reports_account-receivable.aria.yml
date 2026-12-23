@@ -1,0 +1,62 @@
+- complementary:
+  - list:
+    - listitem:
+      - link "แผงควบคุม":
+        - /url: /companies/VNgInLfgga/
+    - listitem: สินค้า
+    - listitem: ออเดอร์
+    - listitem: ลูกค้า
+    - listitem: รายงาน
+    - listitem:
+      - link "รายงานออเดอร์":
+        - /url: /companies/VNgInLfgga/reports/order
+    - listitem:
+      - link "รายงานสรุปการขายสินค้า":
+        - /url: /companies/VNgInLfgga/reports/sales-summary-report
+    - listitem:
+      - link "รายงานความเคลื่อนไหวสินค้ารายตัว":
+        - /url: /companies/VNgInLfgga/reports/product-movement
+    - listitem:
+      - link "รายงานลูกค้า":
+        - /url: /companies/VNgInLfgga/reports/customer
+    - listitem:
+      - link "รายงานลูกหนี้คงค้าง":
+        - /url: /companies/VNgInLfgga/reports/account-receivable
+    - listitem:
+      - link "รายงานยอดจัดจำหน่าย":
+        - /url: /companies/VNgInLfgga/reports/summary-sales
+    - listitem: การตั้งค่า
+- navigation:
+  - link:
+    - /url: /
+    - img
+  - button
+  - text: ARINCARE SHOP (For Test)
+  - button "th / en"
+  - button "Arincare":
+    - img "Arincare"
+- main:
+  - navigation: รายงานลูกหนี้คงค้าง
+  - textbox "ชื่อหรือรหัสของลูกค้า"
+  - button "ค้นหา"
+  - table:
+    - rowgroup:
+      - row "Customer ID Company name Contact Phone number Email Owed amount Owed orders Last order":
+        - columnheader "Customer ID"
+        - columnheader "Company name"
+        - columnheader "Contact"
+        - columnheader "Phone number"
+        - columnheader "Email"
+        - columnheader "Owed amount"
+        - columnheader "Owed orders"
+        - columnheader "Last order"
+      - row:
+        - columnheader
+    - rowgroup:
+      - row "ไม่พบรายการ":
+        - cell "ไม่พบรายการ"
+    - rowgroup:
+      - row "พิมพ์รายงาน บันทึกเป็น Excel":
+        - cell "พิมพ์รายงาน บันทึกเป็น Excel":
+          - button "พิมพ์รายงาน"
+          - button "บันทึกเป็น Excel"

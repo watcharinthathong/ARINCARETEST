@@ -1,0 +1,373 @@
+- banner:
+  - navigation:
+    - img
+    - paragraph: ผู้ดูแลระบบ
+    - list:
+      - listitem:
+        - link "ผู้ใช้งาน":
+          - /url: https://admin-stg.arincare.com/users
+      - listitem:
+        - link "สินค้า":
+          - /url: https://admin-stg.arincare.com/products
+      - listitem:
+        - link "โรคประจำตัว":
+          - /url: https://admin-stg.arincare.com/diseases
+      - listitem:
+        - link "ข้อมูลจังหวัด":
+          - /url: https://admin-stg.arincare.com/address
+      - listitem:
+        - link "สิทธิ์การเข้าถึง":
+          - /url: https://admin-stg.arincare.com/roles
+      - listitem:
+        - link "รายงาน":
+          - /url: https://admin-stg.arincare.com/reports/sale-report
+      - listitem:
+        - link "Import":
+          - /url: https://admin-stg.arincare.com/data-import
+      - listitem:
+        - link "การเชื่อมต่อภายนอก":
+          - /url: https://admin-stg.arincare.com/integrations/kbank
+        - list:
+          - listitem:
+            - link "K PLUS SHOP":
+              - /url: https://admin-stg.arincare.com/integrations/kbank
+          - listitem:
+            - link "K PLUS SHOP (Bulk)":
+              - /url: https://admin-stg.arincare.com/integrations/kbank/bulk
+          - listitem:
+            - link "K PLUS Merchants":
+              - /url: https://admin-stg.arincare.com/integrations/kbank/merchants
+          - listitem:
+            - link "K PLUS QR Payments":
+              - /url: https://admin-stg.arincare.com/integrations/kbank/payments
+          - listitem:
+            - link "IMS Report":
+              - /url: https://admin-stg.arincare.com/integrations/iqvia
+          - listitem:
+            - link "IMS Setting Code":
+              - /url: https://admin-stg.arincare.com/integrations/iqvia-location-code
+          - listitem:
+            - link "IMS Select Company Manual Report":
+              - /url: https://admin-stg.arincare.com/integrations/iqvia-company-manual
+          - listitem:
+            - link "Service Delivery":
+              - /url: https://admin-stg.arincare.com/integrations/service-delivery
+          - listitem:
+            - link "รายได้เสริมกับ arincare":
+              - /url: https://admin-stg.arincare.com/integrations/supplemental-income-with-banner
+          - listitem:
+            - link "Payment Method":
+              - /url: https://admin-stg.arincare.com/integrations/payment-methods
+          - listitem:
+            - link "Line Notification Types":
+              - /url: https://admin-stg.arincare.com/integrations/line-notification-types
+      - listitem:
+        - link "Bank Settlement":
+          - /url: https://admin-stg.arincare.com/bank-settlement
+      - listitem:
+        - link "MaxMe":
+          - /url: https://admin-stg.arincare.com/maxme/max-card-point-report
+      - listitem:
+        - link "Arinshare":
+          - /url: https://admin-stg.arincare.com/arinshare
+      - listitem:
+        - link "Package":
+          - /url: https://admin-stg.arincare.com/package
+      - listitem:
+        - link "OCR GR":
+          - /url: https://admin-stg.arincare.com/ocr-gr
+      - listitem:
+        - link "Arinlink":
+          - /url: https://admin-stg.arincare.com/arinlink/order-management
+      - listitem:
+        - link "Export Medcare sales data":
+          - /url: https://admin-stg.arincare.com/export-excel
+      - listitem:
+        - link "Avision":
+          - /url: https://admin-stg.arincare.com/avision/post-orders
+    - list:
+      - listitem:
+        - link "Arincare":
+          - /url: "#"
+- article:
+  - list:
+    - listitem:
+      - link "หน้าหลัก":
+        - /url: https://admin-stg.arincare.com
+    - listitem:
+      - text: /
+      - link "การเชื่อมต่อภายนอก":
+        - /url: https://admin-stg.arincare.com/integrations/kbank
+    - listitem: / IMS Select Company Manual Report
+  - heading "ค้นหาตามพื้นที่ (Location Code)" [level=2]
+  - combobox:
+    - option "เลือกพื้นที่ (Location Code)" [selected]
+    - option "ชลบุรี"
+    - option "UPC301"
+    - option "กรุงเทพ"
+    - option "กรุงเทพ 101"
+    - option "กะบี่"
+    - option "กาญ"
+    - option "ต่างจังหวัด 201"
+    - option "ต่างจังหวัด 202"
+    - option "ต่างจังหวัด 206"
+    - option "ศรีสะเกษ"
+  - button "ค้นหา"
+  - heading "ข้อมูลบริษัท" [level=2]
+  - table:
+    - rowgroup:
+      - row "ID ชื่อบริษัท รหัสบริษัท ชื่อสาขา รหัสสาขา ที่อยู่ของสาขา ยอด GR ย้อนหลัง 1 เดือน":
+        - columnheader
+        - columnheader "ID"
+        - columnheader "ชื่อบริษัท"
+        - columnheader "รหัสบริษัท"
+        - columnheader "ชื่อสาขา"
+        - columnheader "รหัสสาขา"
+        - columnheader "ที่อยู่ของสาขา"
+        - columnheader "ยอด GR ย้อนหลัง 1 เดือน"
+        - columnheader
+    - rowgroup:
+      - 'row "1 บริษัทของฉัน dah5lAB2qf ทดสอบ Location Code zvNICuU1pT จังหวัด : กรุงเทพมหานคร อำเภอ : เขตวัฒนา"':
+        - rowheader:
+          - checkbox [checked] [disabled]
+        - cell "1"
+        - cell "บริษัทของฉัน"
+        - cell "dah5lAB2qf"
+        - cell "ทดสอบ Location Code"
+        - cell "zvNICuU1pT"
+        - 'cell "จังหวัด : กรุงเทพมหานคร อำเภอ : เขตวัฒนา"'
+        - cell
+        - columnheader
+      - 'row "1 บริษัทของฉัน dah5lAB2qf สาขาสอง QMBVu7Sohd จังหวัด : นครราชสีมา อำเภอ : เมืองนครราชสีมา"':
+        - rowheader:
+          - checkbox [checked] [disabled]
+        - cell "1"
+        - cell "บริษัทของฉัน"
+        - cell "dah5lAB2qf"
+        - cell "สาขาสอง"
+        - cell "QMBVu7Sohd"
+        - 'cell "จังหวัด : นครราชสีมา อำเภอ : เมืองนครราชสีมา"'
+        - cell
+        - columnheader
+      - 'row "2 วีระเภสัช ทับไทร Q5gAzFAgLD สำนักงานใหญ่ plhANKX2LS จังหวัด : จันทบุรี อำเภอ : โป่งน้ำร้อน"':
+        - rowheader:
+          - checkbox
+        - cell "2"
+        - cell "วีระเภสัช ทับไทร"
+        - cell "Q5gAzFAgLD"
+        - cell "สำนักงานใหญ่"
+        - cell "plhANKX2LS"
+        - 'cell "จังหวัด : จันทบุรี อำเภอ : โป่งน้ำร้อน"'
+        - cell
+        - columnheader
+      - 'row "2 วีระเภสัช ทับไทร Q5gAzFAgLD โกดังสินค้าสำเร็จรูป cwNcpQOIp6 จังหวัด : จันทบุรี อำเภอ : โป่งน้ำร้อน"':
+        - rowheader:
+          - checkbox
+        - cell "2"
+        - cell "วีระเภสัช ทับไทร"
+        - cell "Q5gAzFAgLD"
+        - cell "โกดังสินค้าสำเร็จรูป"
+        - cell "cwNcpQOIp6"
+        - 'cell "จังหวัด : จันทบุรี อำเภอ : โป่งน้ำร้อน"'
+        - cell
+        - columnheader
+      - 'row "2 วีระเภสัช ทับไทร Q5gAzFAgLD วีระเภสัช ขายปลีก (001) สาขาตลาดทับไทร vSzTpkChl5 จังหวัด : จันทบุรี อำเภอ : โป่งน้ำร้อน"':
+        - rowheader:
+          - checkbox
+        - cell "2"
+        - cell "วีระเภสัช ทับไทร"
+        - cell "Q5gAzFAgLD"
+        - cell "วีระเภสัช ขายปลีก (001) สาขาตลาดทับไทร"
+        - cell "vSzTpkChl5"
+        - 'cell "จังหวัด : จันทบุรี อำเภอ : โป่งน้ำร้อน"'
+        - cell
+        - columnheader
+      - 'row "3 ARINCARE Demo iy2AVXy4VG สำนักงานใหญ่ tbLu4JmHip จังหวัด : กรุงเทพมหานคร อำเภอ : เขตพระนคร"':
+        - rowheader:
+          - checkbox [checked] [disabled]
+        - cell "3"
+        - cell "ARINCARE Demo"
+        - cell "iy2AVXy4VG"
+        - cell "สำนักงานใหญ่"
+        - cell "tbLu4JmHip"
+        - 'cell "จังหวัด : กรุงเทพมหานคร อำเภอ : เขตพระนคร"'
+        - cell
+        - columnheader
+      - 'row "4 Arincare Pharmacy lbeIdC5mld arincare YE1shjucH3 จังหวัด : กรุงเทพมหานคร อำเภอ : เขตพระโขนง"':
+        - rowheader:
+          - checkbox [checked] [disabled]
+        - cell "4"
+        - cell "Arincare Pharmacy"
+        - cell "lbeIdC5mld"
+        - cell "arincare"
+        - cell "YE1shjucH3"
+        - 'cell "จังหวัด : กรุงเทพมหานคร อำเภอ : เขตพระโขนง"'
+        - cell
+        - columnheader
+      - 'row "4 Arincare Pharmacy lbeIdC5mld สยามสแควร์ SK51YTVs1i จังหวัด : กรุงเทพมหานคร อำเภอ : เขตปทุมวัน"':
+        - rowheader:
+          - checkbox [checked] [disabled]
+        - cell "4"
+        - cell "Arincare Pharmacy"
+        - cell "lbeIdC5mld"
+        - cell "สยามสแควร์"
+        - cell "SK51YTVs1i"
+        - 'cell "จังหวัด : กรุงเทพมหานคร อำเภอ : เขตปทุมวัน"'
+        - cell
+        - columnheader
+      - 'row "4 Arincare Pharmacy lbeIdC5mld สาขาพระโขนง RtVGHzceXZ จังหวัด : กรุงเทพมหานคร อำเภอ : เขตพระนคร"':
+        - rowheader:
+          - checkbox [checked] [disabled]
+        - cell "4"
+        - cell "Arincare Pharmacy"
+        - cell "lbeIdC5mld"
+        - cell "สาขาพระโขนง"
+        - cell "RtVGHzceXZ"
+        - 'cell "จังหวัด : กรุงเทพมหานคร อำเภอ : เขตพระนคร"'
+        - cell
+        - columnheader
+      - 'row "4 Arincare Pharmacy lbeIdC5mld ห้วยขวาง 29WDlYzePk จังหวัด : กรุงเทพมหานคร อำเภอ : เขตห้วยขวาง"':
+        - rowheader:
+          - checkbox [checked] [disabled]
+        - cell "4"
+        - cell "Arincare Pharmacy"
+        - cell "lbeIdC5mld"
+        - cell "ห้วยขวาง"
+        - cell "29WDlYzePk"
+        - 'cell "จังหวัด : กรุงเทพมหานคร อำเภอ : เขตห้วยขวาง"'
+        - cell
+        - columnheader
+      - 'row "4 Arincare Pharmacy lbeIdC5mld ขอนแก่น cTtN2fVWk1 จังหวัด : ขอนแก่น อำเภอ : ชุมแพ"':
+        - rowheader:
+          - checkbox [checked] [disabled]
+        - cell "4"
+        - cell "Arincare Pharmacy"
+        - cell "lbeIdC5mld"
+        - cell "ขอนแก่น"
+        - cell "cTtN2fVWk1"
+        - 'cell "จังหวัด : ขอนแก่น อำเภอ : ชุมแพ"'
+        - cell
+        - columnheader
+      - 'row "4 Arincare Pharmacy lbeIdC5mld เชียงราย aADxiSe3Sn จังหวัด : เชียงราย อำเภอ : เชียงของ"':
+        - rowheader:
+          - checkbox [checked] [disabled]
+        - cell "4"
+        - cell "Arincare Pharmacy"
+        - cell "lbeIdC5mld"
+        - cell "เชียงราย"
+        - cell "aADxiSe3Sn"
+        - 'cell "จังหวัด : เชียงราย อำเภอ : เชียงของ"'
+        - cell
+        - columnheader
+      - 'row "4 Arincare Pharmacy lbeIdC5mld บ้านปลาขายยา MyZjEOSEUn จังหวัด : กรุงเทพมหานคร อำเภอ : เขตพระนคร"':
+        - rowheader:
+          - checkbox [checked] [disabled]
+        - cell "4"
+        - cell "Arincare Pharmacy"
+        - cell "lbeIdC5mld"
+        - cell "บ้านปลาขายยา"
+        - cell "MyZjEOSEUn"
+        - 'cell "จังหวัด : กรุงเทพมหานคร อำเภอ : เขตพระนคร"'
+        - cell
+        - columnheader
+      - 'row "4 Arincare Pharmacy lbeIdC5mld New sQkjOT8KlP จังหวัด : กรุงเทพมหานคร อำเภอ : เขตพระนคร"':
+        - rowheader:
+          - checkbox [checked] [disabled]
+        - cell "4"
+        - cell "Arincare Pharmacy"
+        - cell "lbeIdC5mld"
+        - cell "New"
+        - cell "sQkjOT8KlP"
+        - 'cell "จังหวัด : กรุงเทพมหานคร อำเภอ : เขตพระนคร"'
+        - cell
+        - columnheader
+      - 'row "4 Arincare Pharmacy lbeIdC5mld TestNewBranch cTtN2fVCk1 จังหวัด : - อำเภอ : -"':
+        - rowheader:
+          - checkbox [checked] [disabled]
+        - cell "4"
+        - cell "Arincare Pharmacy"
+        - cell "lbeIdC5mld"
+        - cell "TestNewBranch"
+        - cell "cTtN2fVCk1"
+        - 'cell "จังหวัด : - อำเภอ : -"'
+        - cell
+        - columnheader
+      - 'row "4 Arincare Pharmacy lbeIdC5mld บางแค 3d5uytPs1r จังหวัด : - อำเภอ : -"':
+        - rowheader:
+          - checkbox [checked] [disabled]
+        - cell "4"
+        - cell "Arincare Pharmacy"
+        - cell "lbeIdC5mld"
+        - cell "บางแค"
+        - cell "3d5uytPs1r"
+        - 'cell "จังหวัด : - อำเภอ : -"'
+        - cell
+        - columnheader
+      - 'row "4 Arincare Pharmacy lbeIdC5mld ทดสอบ Location Code NuL0rNk1ZR จังหวัด : - อำเภอ : -"':
+        - rowheader:
+          - checkbox [checked] [disabled]
+        - cell "4"
+        - cell "Arincare Pharmacy"
+        - cell "lbeIdC5mld"
+        - cell "ทดสอบ Location Code"
+        - cell "NuL0rNk1ZR"
+        - 'cell "จังหวัด : - อำเภอ : -"'
+        - cell
+        - columnheader
+      - 'row "4 Arincare Pharmacy lbeIdC5mld ทดสอบ Location Code AU8soAgoUV จังหวัด : - อำเภอ : -"':
+        - rowheader:
+          - checkbox [checked] [disabled]
+        - cell "4"
+        - cell "Arincare Pharmacy"
+        - cell "lbeIdC5mld"
+        - cell "ทดสอบ Location Code"
+        - cell "AU8soAgoUV"
+        - 'cell "จังหวัด : - อำเภอ : -"'
+        - cell
+        - columnheader
+      - 'row "4 Arincare Pharmacy lbeIdC5mld ทดสอบ Location Code cwrcVrdwbM จังหวัด : - อำเภอ : -"':
+        - rowheader:
+          - checkbox [checked] [disabled]
+        - cell "4"
+        - cell "Arincare Pharmacy"
+        - cell "lbeIdC5mld"
+        - cell "ทดสอบ Location Code"
+        - cell "cwrcVrdwbM"
+        - 'cell "จังหวัด : - อำเภอ : -"'
+        - cell
+        - columnheader
+      - 'row "4 Arincare Pharmacy lbeIdC5mld ทดสอบ Location Code mjwH0SF7uM จังหวัด : - อำเภอ : -"':
+        - rowheader:
+          - checkbox [checked] [disabled]
+        - cell "4"
+        - cell "Arincare Pharmacy"
+        - cell "lbeIdC5mld"
+        - cell "ทดสอบ Location Code"
+        - cell "mjwH0SF7uM"
+        - 'cell "จังหวัด : - อำเภอ : -"'
+        - cell
+        - columnheader
+  - navigation "Page navigation":
+    - list:
+      - listitem:
+        - button "First"
+      - listitem:
+        - button "Previous"
+      - listitem:
+        - button "1"
+      - listitem:
+        - button "2"
+      - listitem:
+        - button "3"
+      - listitem:
+        - button "4"
+      - listitem:
+        - button "5"
+      - listitem:
+        - button "Next group"
+      - listitem:
+        - button "Next"
+      - listitem:
+        - button "Last"
+  - text: Copyright © arincare 2026
+- text: "Messages Timeline Exceptions Views7 Route Queries8 Mails Auth Gate Session Request  38.43ms  2MB  GET integrations/iqvia-company-manual  web: patiwat"

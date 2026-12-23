@@ -1,0 +1,105 @@
+- banner:
+  - navigation:
+    - link:
+      - /url: https://app-stg.arincare.com
+      - img
+    - paragraph:
+      - link "Watcharin TestTest":
+        - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+      - listitem:
+        - link "ข้อมูลสินค้า":
+          - /url: https://app-stg.arincare.com/companies/products
+      - listitem:
+        - link "สมาชิกการค้า":
+          - /url: https://app-stg.arincare.com/companies/suppliers
+      - listitem:
+        - link "คลังสินค้า":
+          - /url: https://app-stg.arincare.com/companies/inventories
+        - list:
+          - listitem:
+            - link "รายการสินค้าคงคลัง":
+              - /url: https://app-stg.arincare.com/companies/inventories/list
+          - listitem:
+            - link "รายการปรับสต็อคสินค้า":
+              - /url: https://app-stg.arincare.com/companies/inventory-adjustments
+          - listitem:
+            - link "ส่งสินค้าคืนบริษัท":
+              - /url: https://app-stg.arincare.com/companies/supplier-returns
+          - listitem:
+            - link "ย้าย SKU สินค้า":
+              - /url: https://app-stg.arincare.com/companies/change-sku
+          - listitem:
+            - link "บันทึกอุณหภูมิ (GPP)":
+              - /url: https://app-stg.arincare.com/companies/temperature-monitoring
+          - listitem:
+            - link "จัดการตู้ยา":
+              - /url: https://app-stg.arincare.com/companies/temperature-equipments
+      - listitem:
+        - link "การซื้อ/รับ":
+          - /url: https://app-stg.arincare.com/companies/goods-receipts/list
+      - listitem:
+        - link "การขาย":
+          - /url: https://app-stg.arincare.com/companies/list-bills
+      - listitem:
+        - link "รายงาน":
+          - /url: https://app-stg.arincare.com/companies/reports
+      - listitem:
+        - link "MedEx":
+          - /url: https://app-stg.arincare.com/companies/marketplace
+      - listitem:
+        - link "ตั้งค่าบริษัท":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL/edit
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://pos-stg.arincare.com/
+      - listitem: Watcharin
+- article:
+  - list:
+    - listitem:
+      - link "หน้าหลัก":
+        - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+    - listitem: / คลังสินค้า
+  - heading "รายการสินค้าคงคลัง" [level=1]
+  - link:
+    - /url: inventories/list
+    - img
+  - heading "รายการปรับสต็อคสินค้า" [level=1]
+  - link:
+    - /url: /companies/inventory-adjustments
+    - img
+  - heading "ส่งสินค้าคืนบริษัท" [level=1]
+  - link:
+    - /url: /companies/supplier-returns
+    - img
+  - heading "ย้าย SKU สินค้า" [level=1]
+  - link:
+    - /url: /companies/change-sku
+    - img
+  - heading "บันทึกอุณหภูมิ" [level=1]
+  - link:
+    - /url: /companies/temperature-monitoring
+    - img
+  - heading "จัดการตู้เก็บยา" [level=1]
+  - link:
+    - /url: /companies/temperature-equipments
+    - img
+  - link "💡 MedEx Shopping Tips 💡 เลือกคูปองก่อนจ่าย ทุกครั้ง! 🛒 เข้าช้อปผ่าน MedEx บนระบบ Arincare ได้เลย":
+    - /url: //wiki.arincare.com/click/ads?id=6a3007c19a3c8c3f1363e612&view=6b238e1dc569191c58713d95
+    - heading "💡 MedEx Shopping Tips" [level=3]:
+      - strong: 💡 MedEx Shopping Tips
+    - text: 💡 เลือกคูปองก่อนจ่าย ทุกครั้ง! 🛒 เข้าช้อปผ่าน MedEx บนระบบ Arincare ได้เลย
+  - link "🚚 ขายส่ง ถูก ‼️ จัดส่งไว 💯":
+    - /url: //wiki.arincare.com/click/ads?id=6a34c4dc9a3c8c3f136fbbcf&view=6b238e1dc569191c58713d94
+    - heading "🚚 ขายส่ง ถูก ‼️ จัดส่งไว 💯" [level=3]:
+      - strong: 🚚 ขายส่ง ถูก ‼️ จัดส่งไว 💯
+- contentinfo:
+  - text:  คิดเห็นอย่างไรบ้างเกี่ยวกับบริการของเรา © Copyright 2026
+  - link "Terms & Condition":
+    - /url: https://arincare.com/terms.html
+  - text: "| Arincare. All Right Reserved. BETA 1.0.0"
+- text: "// // // // // // Messages Timeline Exceptions Views10 Route Queries15 Mails Auth Gate Session Request  50.13ms  2MB  GET companies/inventories  web: WatcharinTest"

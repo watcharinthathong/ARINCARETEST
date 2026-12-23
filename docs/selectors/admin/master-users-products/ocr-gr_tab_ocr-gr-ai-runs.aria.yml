@@ -1,0 +1,1093 @@
+- banner:
+  - navigation:
+    - img
+    - paragraph: ผู้ดูแลระบบ
+    - list:
+      - listitem:
+        - link "ผู้ใช้งาน":
+          - /url: https://admin-stg.arincare.com/users
+      - listitem:
+        - link "สินค้า":
+          - /url: https://admin-stg.arincare.com/products
+      - listitem:
+        - link "โรคประจำตัว":
+          - /url: https://admin-stg.arincare.com/diseases
+      - listitem:
+        - link "ข้อมูลจังหวัด":
+          - /url: https://admin-stg.arincare.com/address
+      - listitem:
+        - link "สิทธิ์การเข้าถึง":
+          - /url: https://admin-stg.arincare.com/roles
+      - listitem:
+        - link "รายงาน":
+          - /url: https://admin-stg.arincare.com/reports/sale-report
+      - listitem:
+        - link "Import":
+          - /url: https://admin-stg.arincare.com/data-import
+      - listitem:
+        - link "การเชื่อมต่อภายนอก":
+          - /url: https://admin-stg.arincare.com/integrations/kbank
+      - listitem:
+        - link "Bank Settlement":
+          - /url: https://admin-stg.arincare.com/bank-settlement
+      - listitem:
+        - link "MaxMe":
+          - /url: https://admin-stg.arincare.com/maxme/max-card-point-report
+      - listitem:
+        - link "Arinshare":
+          - /url: https://admin-stg.arincare.com/arinshare
+      - listitem:
+        - link "Package":
+          - /url: https://admin-stg.arincare.com/package
+      - listitem:
+        - link "OCR GR":
+          - /url: https://admin-stg.arincare.com/ocr-gr
+        - list:
+          - listitem:
+            - link "Dashboard":
+              - /url: https://admin-stg.arincare.com/ocr-gr?tab=ocr-gr-dashboard
+          - listitem:
+            - link "Company Orders":
+              - /url: https://admin-stg.arincare.com/ocr-gr?tab=ocr-gr-orders
+          - listitem:
+            - link "Company Credits":
+              - /url: https://admin-stg.arincare.com/ocr-gr?tab=ocr-gr-credits
+          - listitem:
+            - link "Packages":
+              - /url: https://admin-stg.arincare.com/ocr-gr?tab=ocr-gr-packages
+          - listitem:
+            - link "Documents":
+              - /url: https://admin-stg.arincare.com/ocr-gr?tab=ocr-gr-documents
+          - listitem:
+            - link "AI Runs":
+              - /url: https://admin-stg.arincare.com/ocr-gr?tab=ocr-gr-ai-runs
+      - listitem:
+        - link "Arinlink":
+          - /url: https://admin-stg.arincare.com/arinlink/order-management
+      - listitem:
+        - link "Export Medcare sales data":
+          - /url: https://admin-stg.arincare.com/export-excel
+      - listitem:
+        - link "Avision":
+          - /url: https://admin-stg.arincare.com/avision/post-orders
+    - list:
+      - listitem:
+        - link "Arincare":
+          - /url: "#"
+- article:
+  - list:
+    - listitem:
+      - link "หน้าหลัก":
+        - /url: /
+    - listitem:
+      - text: /
+      - link "OCR GR":
+        - /url: /ocr-gr
+    - listitem: / ประวัติ AI Runs
+  - heading "ค้นหา" [level=2]
+  - text: ค้นหา (Run ID / Doc ID / Model / Error)
+  - textbox "ค้นหา (Run ID / Doc ID / Model / Error)":
+    - /placeholder: เช่น gemini-4-hydrogen, Run ID, Doc ID
+  - text: บริษัท Select... ขั้นตอน (Purpose)
+  - combobox "ขั้นตอน (Purpose)":
+    - option "ทั้งหมด (OCR + MATCH)" [selected]
+    - option "OCR (สกัดข้อมูลใบรับสินค้า)"
+    - option "MATCH (จับคู่สินค้าอัตโนมัติ)"
+  - text: AI Provider
+  - combobox "AI Provider":
+    - option "ทั้งหมด (Gemini + Claude)" [selected]
+    - option "GEMINI"
+    - option "CLAUDE"
+  - text: สถานะการทำงาน
+  - combobox "สถานะการทำงาน":
+    - option "ทั้งหมด" [selected]
+    - option "SUCCESS (สำเร็จ)"
+    - option "ERROR (ผิดพลาด)"
+    - option "UNUSABLE_OUTPUT (ผลลัพธ์ใช้ไม่ได้)"
+  - text: จากวันที่
+  - textbox "จากวันที่"
+  - button ""
+  - text: ถึงวันที่
+  - textbox "ถึงวันที่"
+  - button ""
+  - text: จำนวนแสดงผล
+  - combobox "จำนวนแสดงผล":
+    - option "25"
+    - option "50" [selected]
+    - option "100"
+    - option "200"
+  - button "ค้นหา"
+  - button "ล้างตัวกรอง"
+  - heading "ประวัติ AI Runs" [level=2]
+  - text: แสดง
+  - strong: "50"
+  - text: รายการ
+  - table:
+    - rowgroup:
+      - row "Run ID เวลา บริษัท เอกสาร ID ขั้นตอน Provider / Model Prompt Version Prompt / Output Tokens รวม ต้นทุน (USD) เวลา (ms) สถานะ การกระทำ":
+        - columnheader "Run ID"
+        - columnheader "เวลา"
+        - columnheader "บริษัท"
+        - columnheader "เอกสาร ID"
+        - columnheader "ขั้นตอน"
+        - columnheader "Provider / Model"
+        - columnheader "Prompt Version"
+        - columnheader "Prompt / Output"
+        - columnheader "Tokens รวม"
+        - columnheader "ต้นทุน (USD)"
+        - columnheader "เวลา (ms)"
+        - columnheader "สถานะ"
+        - columnheader "การกระทำ"
+    - rowgroup:
+      - row "273 (ครั้งที่ 2) 2026-12-17 14:21:46 1469 | Watcharin TestTest DOC 210 MATCH GEMINI gemini-4-hydrogen (low) 2026-11-26.1 12,510 / 19 12,888 $0.02160 3,062 ms SUCCESS ดูรายละเอียด":
+        - cell "273 (ครั้งที่ 2)":
+          - strong: "273"
+          - text: (ครั้งที่ 2)
+        - cell "2026-12-17 14:21:46"
+        - cell "1469 | Watcharin TestTest"
+        - cell "DOC 210"
+        - cell "MATCH"
+        - cell "GEMINI gemini-4-hydrogen (low)"
+        - cell "2026-11-26.1":
+          - code: 2026-11-26.1
+        - cell "12,510 / 19"
+        - cell "12,888":
+          - strong: 12,888
+        - cell "$0.02160"
+        - cell "3,062 ms"
+        - cell "SUCCESS"
+        - cell "ดูรายละเอียด":
+          - button "ดูรายละเอียด"
+      - row "272 (ครั้งที่ 1) 2026-12-17 14:21:42 1469 | Watcharin TestTest DOC 210 OCR GEMINI gemini-4-hydrogen (low) 2026-11-26.1 7,113 / 532 8,465 $0.02081 9,639 ms SUCCESS ดูรายละเอียด":
+        - cell "272 (ครั้งที่ 1)":
+          - strong: "272"
+          - text: (ครั้งที่ 1)
+        - cell "2026-12-17 14:21:42"
+        - cell "1469 | Watcharin TestTest"
+        - cell "DOC 210"
+        - cell "OCR"
+        - cell "GEMINI gemini-4-hydrogen (low)"
+        - cell "2026-11-26.1":
+          - code: 2026-11-26.1
+        - cell "7,113 / 532"
+        - cell "8,465":
+          - strong: 8,465
+        - cell "$0.02081"
+        - cell "9,639 ms"
+        - cell "SUCCESS"
+        - cell "ดูรายละเอียด":
+          - button "ดูรายละเอียด"
+      - row "271 (ครั้งที่ 2) 2026-12-17 13:41:15 1453 | บริษัทของฉัน DOC 209 MATCH GEMINI gemini-4-hydrogen (low) 2026-11-26.1 13,340 / 468 15,738 $0.03800 8,391 ms SUCCESS ดูรายละเอียด":
+        - cell "271 (ครั้งที่ 2)":
+          - strong: "271"
+          - text: (ครั้งที่ 2)
+        - cell "2026-12-17 13:41:15"
+        - cell "1453 | บริษัทของฉัน"
+        - cell "DOC 209"
+        - cell "MATCH"
+        - cell "GEMINI gemini-4-hydrogen (low)"
+        - cell "2026-11-26.1":
+          - code: 2026-11-26.1
+        - cell "13,340 / 468"
+        - cell "15,738":
+          - strong: 15,738
+        - cell "$0.03800"
+        - cell "8,391 ms"
+        - cell "SUCCESS"
+        - cell "ดูรายละเอียด":
+          - button "ดูรายละเอียด"
+      - row "270 (ครั้งที่ 1) 2026-12-17 13:41:04 1453 | บริษัทของฉัน DOC 209 OCR GEMINI gemini-4-hydrogen (low) 2026-11-26.1 7,113 / 1,925 10,883 $0.03895 16,609 ms SUCCESS ดูรายละเอียด":
+        - cell "270 (ครั้งที่ 1)":
+          - strong: "270"
+          - text: (ครั้งที่ 1)
+        - cell "2026-12-17 13:41:04"
+        - cell "1453 | บริษัทของฉัน"
+        - cell "DOC 209"
+        - cell "OCR"
+        - cell "GEMINI gemini-4-hydrogen (low)"
+        - cell "2026-11-26.1":
+          - code: 2026-11-26.1
+        - cell "7,113 / 1,925"
+        - cell "10,883":
+          - strong: 10,883
+        - cell "$0.03895"
+        - cell "16,609 ms"
+        - cell "SUCCESS"
+        - cell "ดูรายละเอียด":
+          - button "ดูรายละเอียด"
+      - row "269 (ครั้งที่ 2) 2026-12-16 21:38:38 1453 | บริษัทของฉัน DOC 208 MATCH GEMINI gemini-4-hydrogen (low) 2026-11-26.1 12,689 / 24 13,301 $0.02362 4,253 ms SUCCESS ดูรายละเอียด":
+        - cell "269 (ครั้งที่ 2)":
+          - strong: "269"
+          - text: (ครั้งที่ 2)
+        - cell "2026-12-16 21:38:38"
+        - cell "1453 | บริษัทของฉัน"
+        - cell "DOC 208"
+        - cell "MATCH"
+        - cell "GEMINI gemini-4-hydrogen (low)"
+        - cell "2026-11-26.1":
+          - code: 2026-11-26.1
+        - cell "12,689 / 24"
+        - cell "13,301":
+          - strong: 13,301
+        - cell "$0.02362"
+        - cell "4,253 ms"
+        - cell "SUCCESS"
+        - cell "ดูรายละเอียด":
+          - button "ดูรายละเอียด"
+      - row "268 (ครั้งที่ 1) 2026-12-16 21:38:33 1453 | บริษัทของฉัน DOC 208 OCR GEMINI gemini-4-hydrogen (low) 2026-11-26.1 7,113 / 532 8,471 $0.02085 10,760 ms SUCCESS ดูรายละเอียด":
+        - cell "268 (ครั้งที่ 1)":
+          - strong: "268"
+          - text: (ครั้งที่ 1)
+        - cell "2026-12-16 21:38:33"
+        - cell "1453 | บริษัทของฉัน"
+        - cell "DOC 208"
+        - cell "OCR"
+        - cell "GEMINI gemini-4-hydrogen (low)"
+        - cell "2026-11-26.1":
+          - code: 2026-11-26.1
+        - cell "7,113 / 532"
+        - cell "8,471":
+          - strong: 8,471
+        - cell "$0.02085"
+        - cell "10,760 ms"
+        - cell "SUCCESS"
+        - cell "ดูรายละเอียด":
+          - button "ดูรายละเอียด"
+      - row "267 (ครั้งที่ 2) 2026-12-16 15:32:20 1453 | บริษัทของฉัน DOC 207 MATCH GEMINI gemini-4-hydrogen (low) 2026-11-26.1 12,689 / 25 13,205 $0.02290 3,018 ms SUCCESS ดูรายละเอียด":
+        - cell "267 (ครั้งที่ 2)":
+          - strong: "267"
+          - text: (ครั้งที่ 2)
+        - cell "2026-12-16 15:32:20"
+        - cell "1453 | บริษัทของฉัน"
+        - cell "DOC 207"
+        - cell "MATCH"
+        - cell "GEMINI gemini-4-hydrogen (low)"
+        - cell "2026-11-26.1":
+          - code: 2026-11-26.1
+        - cell "12,689 / 25"
+        - cell "13,205":
+          - strong: 13,205
+        - cell "$0.02290"
+        - cell "3,018 ms"
+        - cell "SUCCESS"
+        - cell "ดูรายละเอียด":
+          - button "ดูรายละเอียด"
+      - row "266 (ครั้งที่ 1) 2026-12-16 15:32:17 1453 | บริษัทของฉัน DOC 207 OCR GEMINI gemini-4-hydrogen (low) 2026-11-26.1 7,113 / 530 8,597 $0.02180 9,865 ms SUCCESS ดูรายละเอียด":
+        - cell "266 (ครั้งที่ 1)":
+          - strong: "266"
+          - text: (ครั้งที่ 1)
+        - cell "2026-12-16 15:32:17"
+        - cell "1453 | บริษัทของฉัน"
+        - cell "DOC 207"
+        - cell "OCR"
+        - cell "GEMINI gemini-4-hydrogen (low)"
+        - cell "2026-11-26.1":
+          - code: 2026-11-26.1
+        - cell "7,113 / 530"
+        - cell "8,597":
+          - strong: 8,597
+        - cell "$0.02180"
+        - cell "9,865 ms"
+        - cell "SUCCESS"
+        - cell "ดูรายละเอียด":
+          - button "ดูรายละเอียด"
+      - row "265 (ครั้งที่ 2) 2026-12-16 15:31:15 1453 | บริษัทของฉัน DOC 206 MATCH GEMINI gemini-4-hydrogen (low) 2026-11-26.1 13,809 / 355 16,256 $0.03907 8,761 ms SUCCESS ดูรายละเอียด":
+        - cell "265 (ครั้งที่ 2)":
+          - strong: "265"
+          - text: (ครั้งที่ 2)
+        - cell "2026-12-16 15:31:15"
+        - cell "1453 | บริษัทของฉัน"
+        - cell "DOC 206"
+        - cell "MATCH"
+        - cell "GEMINI gemini-4-hydrogen (low)"
+        - cell "2026-11-26.1":
+          - code: 2026-11-26.1
+        - cell "13,809 / 355"
+        - cell "16,256":
+          - strong: 16,256
+        - cell "$0.03907"
+        - cell "8,761 ms"
+        - cell "SUCCESS"
+        - cell "ดูรายละเอียด":
+          - button "ดูรายละเอียด"
+      - row "264 (ครั้งที่ 1) 2026-12-16 15:31:03 1453 | บริษัทของฉัน DOC 206 OCR GEMINI gemini-4-hydrogen (low) 2026-11-26.1 7,113 / 2,002 11,081 $0.04043 19,718 ms SUCCESS ดูรายละเอียด":
+        - cell "264 (ครั้งที่ 1)":
+          - strong: "264"
+          - text: (ครั้งที่ 1)
+        - cell "2026-12-16 15:31:03"
+        - cell "1453 | บริษัทของฉัน"
+        - cell "DOC 206"
+        - cell "OCR"
+        - cell "GEMINI gemini-4-hydrogen (low)"
+        - cell "2026-11-26.1":
+          - code: 2026-11-26.1
+        - cell "7,113 / 2,002"
+        - cell "11,081":
+          - strong: 11,081
+        - cell "$0.04043"
+        - cell "19,718 ms"
+        - cell "SUCCESS"
+        - cell "ดูรายละเอียด":
+          - button "ดูรายละเอียด"
+      - 'row "263 (ครั้งที่ 1) 2026-12-01 08:49:28 1469 | Watcharin TestTest DOC 201 OCR GEMINI gemini-4-hydrogen (low) 2026-11-26.1 0 / 0 0 $0.00000 - ERROR Gemini API HTTP 402 (RESOURCE_EXHAUSTED): Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. ดูรายละเอียด"':
+        - cell "263 (ครั้งที่ 1)":
+          - strong: "263"
+          - text: (ครั้งที่ 1)
+        - cell "2026-12-01 08:49:28"
+        - cell "1469 | Watcharin TestTest"
+        - cell "DOC 201"
+        - cell "OCR"
+        - cell "GEMINI gemini-4-hydrogen (low)"
+        - cell "2026-11-26.1":
+          - code: 2026-11-26.1
+        - cell "0 / 0"
+        - cell "0":
+          - strong: "0"
+        - cell "$0.00000"
+        - cell "-"
+        - 'cell "ERROR Gemini API HTTP 402 (RESOURCE_EXHAUSTED): Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay."'
+        - cell "ดูรายละเอียด":
+          - button "ดูรายละเอียด"
+      - 'row "262 (ครั้งที่ 1) 2026-12-01 00:01:07 1469 | Watcharin TestTest DOC 200 OCR GEMINI gemini-4-hydrogen (low) 2026-11-26.1 0 / 0 0 $0.00000 - ERROR Gemini API HTTP 402 (RESOURCE_EXHAUSTED): Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. ดูรายละเอียด"':
+        - cell "262 (ครั้งที่ 1)":
+          - strong: "262"
+          - text: (ครั้งที่ 1)
+        - cell "2026-12-01 00:01:07"
+        - cell "1469 | Watcharin TestTest"
+        - cell "DOC 200"
+        - cell "OCR"
+        - cell "GEMINI gemini-4-hydrogen (low)"
+        - cell "2026-11-26.1":
+          - code: 2026-11-26.1
+        - cell "0 / 0"
+        - cell "0":
+          - strong: "0"
+        - cell "$0.00000"
+        - cell "-"
+        - 'cell "ERROR Gemini API HTTP 402 (RESOURCE_EXHAUSTED): Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay."'
+        - cell "ดูรายละเอียด":
+          - button "ดูรายละเอียด"
+      - 'row "261 (ครั้งที่ 1) 2026-11-30 23:59:46 1469 | Watcharin TestTest DOC 199 OCR GEMINI gemini-4-hydrogen (low) 2026-11-26.1 0 / 0 0 $0.00000 - ERROR Gemini API HTTP 402 (RESOURCE_EXHAUSTED): Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. ดูรายละเอียด"':
+        - cell "261 (ครั้งที่ 1)":
+          - strong: "261"
+          - text: (ครั้งที่ 1)
+        - cell "2026-11-30 23:59:46"
+        - cell "1469 | Watcharin TestTest"
+        - cell "DOC 199"
+        - cell "OCR"
+        - cell "GEMINI gemini-4-hydrogen (low)"
+        - cell "2026-11-26.1":
+          - code: 2026-11-26.1
+        - cell "0 / 0"
+        - cell "0":
+          - strong: "0"
+        - cell "$0.00000"
+        - cell "-"
+        - 'cell "ERROR Gemini API HTTP 402 (RESOURCE_EXHAUSTED): Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay."'
+        - cell "ดูรายละเอียด":
+          - button "ดูรายละเอียด"
+      - 'row "260 (ครั้งที่ 1) 2026-11-30 23:59:07 1469 | Watcharin TestTest DOC 198 OCR GEMINI gemini-4-hydrogen (low) 2026-11-26.1 0 / 0 0 $0.00000 - ERROR Gemini API HTTP 402 (RESOURCE_EXHAUSTED): Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. ดูรายละเอียด"':
+        - cell "260 (ครั้งที่ 1)":
+          - strong: "260"
+          - text: (ครั้งที่ 1)
+        - cell "2026-11-30 23:59:07"
+        - cell "1469 | Watcharin TestTest"
+        - cell "DOC 198"
+        - cell "OCR"
+        - cell "GEMINI gemini-4-hydrogen (low)"
+        - cell "2026-11-26.1":
+          - code: 2026-11-26.1
+        - cell "0 / 0"
+        - cell "0":
+          - strong: "0"
+        - cell "$0.00000"
+        - cell "-"
+        - 'cell "ERROR Gemini API HTTP 402 (RESOURCE_EXHAUSTED): Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay."'
+        - cell "ดูรายละเอียด":
+          - button "ดูรายละเอียด"
+      - row "259 (ครั้งที่ 2) 2026-11-30 09:37:09 1469 | Watcharin TestTest DOC 197 MATCH GEMINI gemini-4-hydrogen (low) 2026-11-26.1 12,904 / 273 15,377 $0.03790 11,085 ms SUCCESS ดูรายละเอียด":
+        - cell "259 (ครั้งที่ 2)":
+          - strong: "259"
+          - text: (ครั้งที่ 2)
+        - cell "2026-11-30 09:37:09"
+        - cell "1469 | Watcharin TestTest"
+        - cell "DOC 197"
+        - cell "MATCH"
+        - cell "GEMINI gemini-4-hydrogen (low)"
+        - cell "2026-11-26.1":
+          - code: 2026-11-26.1
+        - cell "12,904 / 273"
+        - cell "15,377":
+          - strong: 15,377
+        - cell "$0.03790"
+        - cell "11,085 ms"
+        - cell "SUCCESS"
+        - cell "ดูรายละเอียด":
+          - button "ดูรายละเอียด"
+      - row "258 (ครั้งที่ 1) 2026-11-30 09:36:55 1469 | Watcharin TestTest DOC 197 OCR GEMINI gemini-4-hydrogen (low) 2026-11-26.1 7,110 / 1,566 10,728 $0.03780 16,728 ms SUCCESS ดูรายละเอียด":
+        - cell "258 (ครั้งที่ 1)":
+          - strong: "258"
+          - text: (ครั้งที่ 1)
+        - cell "2026-11-30 09:36:55"
+        - cell "1469 | Watcharin TestTest"
+        - cell "DOC 197"
+        - cell "OCR"
+        - cell "GEMINI gemini-4-hydrogen (low)"
+        - cell "2026-11-26.1":
+          - code: 2026-11-26.1
+        - cell "7,110 / 1,566"
+        - cell "10,728":
+          - strong: 10,728
+        - cell "$0.03780"
+        - cell "16,728 ms"
+        - cell "SUCCESS"
+        - cell "ดูรายละเอียด":
+          - button "ดูรายละเอียด"
+      - row "257 (ครั้งที่ 2) 2026-11-30 09:36:11 1469 | Watcharin TestTest DOC 196 MATCH GEMINI gemini-4-hydrogen (low) 2026-11-26.1 13,101 / 276 15,054 $0.03430 8,919 ms SUCCESS ดูรายละเอียด":
+        - cell "257 (ครั้งที่ 2)":
+          - strong: "257"
+          - text: (ครั้งที่ 2)
+        - cell "2026-11-30 09:36:11"
+        - cell "1469 | Watcharin TestTest"
+        - cell "DOC 196"
+        - cell "MATCH"
+        - cell "GEMINI gemini-4-hydrogen (low)"
+        - cell "2026-11-26.1":
+          - code: 2026-11-26.1
+        - cell "13,101 / 276"
+        - cell "15,054":
+          - strong: 15,054
+        - cell "$0.03430"
+        - cell "8,919 ms"
+        - cell "SUCCESS"
+        - cell "ดูรายละเอียด":
+          - button "ดูรายละเอียด"
+      - row "256 (ครั้งที่ 1) 2026-11-30 09:35:59 1469 | Watcharin TestTest DOC 196 OCR GEMINI gemini-4-hydrogen (low) 2026-11-26.1 7,110 / 1,629 11,184 $0.04122 18,293 ms SUCCESS ดูรายละเอียด":
+        - cell "256 (ครั้งที่ 1)":
+          - strong: "256"
+          - text: (ครั้งที่ 1)
+        - cell "2026-11-30 09:35:59"
+        - cell "1469 | Watcharin TestTest"
+        - cell "DOC 196"
+        - cell "OCR"
+        - cell "GEMINI gemini-4-hydrogen (low)"
+        - cell "2026-11-26.1":
+          - code: 2026-11-26.1
+        - cell "7,110 / 1,629"
+        - cell "11,184":
+          - strong: 11,184
+        - cell "$0.04122"
+        - cell "18,293 ms"
+        - cell "SUCCESS"
+        - cell "ดูรายละเอียด":
+          - button "ดูรายละเอียด"
+      - row "255 (ครั้งที่ 2) 2026-11-30 09:35:11 1469 | Watcharin TestTest DOC 195 MATCH GEMINI gemini-4-hydrogen (low) 2026-11-26.1 12,849 / 267 14,996 $0.03538 9,181 ms SUCCESS ดูรายละเอียด":
+        - cell "255 (ครั้งที่ 2)":
+          - strong: "255"
+          - text: (ครั้งที่ 2)
+        - cell "2026-11-30 09:35:11"
+        - cell "1469 | Watcharin TestTest"
+        - cell "DOC 195"
+        - cell "MATCH"
+        - cell "GEMINI gemini-4-hydrogen (low)"
+        - cell "2026-11-26.1":
+          - code: 2026-11-26.1
+        - cell "12,849 / 267"
+        - cell "14,996":
+          - strong: 14,996
+        - cell "$0.03538"
+        - cell "9,181 ms"
+        - cell "SUCCESS"
+        - cell "ดูรายละเอียด":
+          - button "ดูรายละเอียด"
+      - row "254 (ครั้งที่ 1) 2026-11-30 09:34:59 1469 | Watcharin TestTest DOC 195 OCR GEMINI gemini-4-hydrogen (low) 2026-11-26.1 7,110 / 1,947 11,015 $0.03995 16,981 ms SUCCESS ดูรายละเอียด":
+        - cell "254 (ครั้งที่ 1)":
+          - strong: "254"
+          - text: (ครั้งที่ 1)
+        - cell "2026-11-30 09:34:59"
+        - cell "1469 | Watcharin TestTest"
+        - cell "DOC 195"
+        - cell "OCR"
+        - cell "GEMINI gemini-4-hydrogen (low)"
+        - cell "2026-11-26.1":
+          - code: 2026-11-26.1
+        - cell "7,110 / 1,947"
+        - cell "11,015":
+          - strong: 11,015
+        - cell "$0.03995"
+        - cell "16,981 ms"
+        - cell "SUCCESS"
+        - cell "ดูรายละเอียด":
+          - button "ดูรายละเอียด"
+      - row "253 (ครั้งที่ 2) 2026-11-30 09:34:10 1469 | Watcharin TestTest DOC 194 MATCH GEMINI gemini-4-hydrogen (low) 2026-11-26.1 12,601 / 244 14,757 $0.03507 9,072 ms SUCCESS ดูรายละเอียด":
+        - cell "253 (ครั้งที่ 2)":
+          - strong: "253"
+          - text: (ครั้งที่ 2)
+        - cell "2026-11-30 09:34:10"
+        - cell "1469 | Watcharin TestTest"
+        - cell "DOC 194"
+        - cell "MATCH"
+        - cell "GEMINI gemini-4-hydrogen (low)"
+        - cell "2026-11-26.1":
+          - code: 2026-11-26.1
+        - cell "12,601 / 244"
+        - cell "14,757":
+          - strong: 14,757
+        - cell "$0.03507"
+        - cell "9,072 ms"
+        - cell "SUCCESS"
+        - cell "ดูรายละเอียด":
+          - button "ดูรายละเอียด"
+      - row "252 (ครั้งที่ 1) 2026-11-30 09:33:58 1469 | Watcharin TestTest DOC 194 OCR GEMINI gemini-4-hydrogen (low) 2026-11-26.1 7,110 / 1,598 10,724 $0.03777 15,399 ms SUCCESS ดูรายละเอียด":
+        - cell "252 (ครั้งที่ 1)":
+          - strong: "252"
+          - text: (ครั้งที่ 1)
+        - cell "2026-11-30 09:33:58"
+        - cell "1469 | Watcharin TestTest"
+        - cell "DOC 194"
+        - cell "OCR"
+        - cell "GEMINI gemini-4-hydrogen (low)"
+        - cell "2026-11-26.1":
+          - code: 2026-11-26.1
+        - cell "7,110 / 1,598"
+        - cell "10,724":
+          - strong: 10,724
+        - cell "$0.03777"
+        - cell "15,399 ms"
+        - cell "SUCCESS"
+        - cell "ดูรายละเอียด":
+          - button "ดูรายละเอียด"
+      - row "251 (ครั้งที่ 2) 2026-11-30 09:33:15 1469 | Watcharin TestTest DOC 193 MATCH GEMINI gemini-4-hydrogen (low) 2026-11-26.1 13,350 / 480 15,917 $0.03928 10,822 ms SUCCESS ดูรายละเอียด":
+        - cell "251 (ครั้งที่ 2)":
+          - strong: "251"
+          - text: (ครั้งที่ 2)
+        - cell "2026-11-30 09:33:15"
+        - cell "1469 | Watcharin TestTest"
+        - cell "DOC 193"
+        - cell "MATCH"
+        - cell "GEMINI gemini-4-hydrogen (low)"
+        - cell "2026-11-26.1":
+          - code: 2026-11-26.1
+        - cell "13,350 / 480"
+        - cell "15,917":
+          - strong: 15,917
+        - cell "$0.03928"
+        - cell "10,822 ms"
+        - cell "SUCCESS"
+        - cell "ดูรายละเอียด":
+          - button "ดูรายละเอียด"
+      - row "250 (ครั้งที่ 1) 2026-11-30 09:33:01 1469 | Watcharin TestTest DOC 193 OCR GEMINI gemini-4-hydrogen (low) 2026-11-26.1 7,110 / 2,010 11,553 $0.04399 21,719 ms SUCCESS ดูรายละเอียด":
+        - cell "250 (ครั้งที่ 1)":
+          - strong: "250"
+          - text: (ครั้งที่ 1)
+        - cell "2026-11-30 09:33:01"
+        - cell "1469 | Watcharin TestTest"
+        - cell "DOC 193"
+        - cell "OCR"
+        - cell "GEMINI gemini-4-hydrogen (low)"
+        - cell "2026-11-26.1":
+          - code: 2026-11-26.1
+        - cell "7,110 / 2,010"
+        - cell "11,553":
+          - strong: 11,553
+        - cell "$0.04399"
+        - cell "21,719 ms"
+        - cell "SUCCESS"
+        - cell "ดูรายละเอียด":
+          - button "ดูรายละเอียด"
+      - row "249 (ครั้งที่ 2) 2026-11-30 09:32:09 1469 | Watcharin TestTest DOC 192 MATCH GEMINI gemini-4-hydrogen (low) 2026-11-26.1 12,552 / 351 14,018 $0.02982 6,716 ms SUCCESS ดูรายละเอียด":
+        - cell "249 (ครั้งที่ 2)":
+          - strong: "249"
+          - text: (ครั้งที่ 2)
+        - cell "2026-11-30 09:32:09"
+        - cell "1469 | Watcharin TestTest"
+        - cell "DOC 192"
+        - cell "MATCH"
+        - cell "GEMINI gemini-4-hydrogen (low)"
+        - cell "2026-11-26.1":
+          - code: 2026-11-26.1
+        - cell "12,552 / 351"
+        - cell "14,018":
+          - strong: 14,018
+        - cell "$0.02982"
+        - cell "6,716 ms"
+        - cell "SUCCESS"
+        - cell "ดูรายละเอียด":
+          - button "ดูรายละเอียด"
+      - row "248 (ครั้งที่ 1) 2026-11-30 09:32:00 1469 | Watcharin TestTest DOC 192 OCR GEMINI gemini-4-hydrogen (low) 2026-11-26.1 7,110 / 1,728 10,529 $0.03631 16,261 ms SUCCESS ดูรายละเอียด":
+        - cell "248 (ครั้งที่ 1)":
+          - strong: "248"
+          - text: (ครั้งที่ 1)
+        - cell "2026-11-30 09:32:00"
+        - cell "1469 | Watcharin TestTest"
+        - cell "DOC 192"
+        - cell "OCR"
+        - cell "GEMINI gemini-4-hydrogen (low)"
+        - cell "2026-11-26.1":
+          - code: 2026-11-26.1
+        - cell "7,110 / 1,728"
+        - cell "10,529":
+          - strong: 10,529
+        - cell "$0.03631"
+        - cell "16,261 ms"
+        - cell "SUCCESS"
+        - cell "ดูรายละเอียด":
+          - button "ดูรายละเอียด"
+      - row "247 (ครั้งที่ 2) 2026-11-27 00:13:52 1453 | บริษัทของฉัน DOC 191 MATCH GEMINI gemini-4-hydrogen (low) 2026-11-26.1 13,337 / 471 15,490 $0.03615 10,382 ms SUCCESS ดูรายละเอียด":
+        - cell "247 (ครั้งที่ 2)":
+          - strong: "247"
+          - text: (ครั้งที่ 2)
+        - cell "2026-11-27 00:13:52"
+        - cell "1453 | บริษัทของฉัน"
+        - cell "DOC 191"
+        - cell "MATCH"
+        - cell "GEMINI gemini-4-hydrogen (low)"
+        - cell "2026-11-26.1":
+          - code: 2026-11-26.1
+        - cell "13,337 / 471"
+        - cell "15,490":
+          - strong: 15,490
+        - cell "$0.03615"
+        - cell "10,382 ms"
+        - cell "SUCCESS"
+        - cell "ดูรายละเอียด":
+          - button "ดูรายละเอียด"
+      - row "246 (ครั้งที่ 2) 2026-11-27 00:13:52 1453 | บริษัทของฉัน DOC 190 MATCH GEMINI gemini-4-hydrogen (low) 2026-11-26.1 13,520 / 482 15,846 $0.03773 10,552 ms SUCCESS ดูรายละเอียด":
+        - cell "246 (ครั้งที่ 2)":
+          - strong: "246"
+          - text: (ครั้งที่ 2)
+        - cell "2026-11-27 00:13:52"
+        - cell "1453 | บริษัทของฉัน"
+        - cell "DOC 190"
+        - cell "MATCH"
+        - cell "GEMINI gemini-4-hydrogen (low)"
+        - cell "2026-11-26.1":
+          - code: 2026-11-26.1
+        - cell "13,520 / 482"
+        - cell "15,846":
+          - strong: 15,846
+        - cell "$0.03773"
+        - cell "10,552 ms"
+        - cell "SUCCESS"
+        - cell "ดูรายละเอียด":
+          - button "ดูรายละเอียด"
+      - row "245 (ครั้งที่ 2) 2026-11-27 00:13:46 1453 | บริษัทของฉัน DOC 188 MATCH GEMINI gemini-4-hydrogen (low) 2026-11-26.1 13,070 / 294 14,800 $0.03258 8,284 ms SUCCESS ดูรายละเอียด":
+        - cell "245 (ครั้งที่ 2)":
+          - strong: "245"
+          - text: (ครั้งที่ 2)
+        - cell "2026-11-27 00:13:46"
+        - cell "1453 | บริษัทของฉัน"
+        - cell "DOC 188"
+        - cell "MATCH"
+        - cell "GEMINI gemini-4-hydrogen (low)"
+        - cell "2026-11-26.1":
+          - code: 2026-11-26.1
+        - cell "13,070 / 294"
+        - cell "14,800":
+          - strong: 14,800
+        - cell "$0.03258"
+        - cell "8,284 ms"
+        - cell "SUCCESS"
+        - cell "ดูรายละเอียด":
+          - button "ดูรายละเอียด"
+      - row "244 (ครั้งที่ 2) 2026-11-27 00:13:42 1453 | บริษัทของฉัน DOC 189 MATCH GEMINI gemini-4-hydrogen (low) 2026-11-26.1 13,153 / 300 14,988 $0.03349 8,595 ms SUCCESS ดูรายละเอียด":
+        - cell "244 (ครั้งที่ 2)":
+          - strong: "244"
+          - text: (ครั้งที่ 2)
+        - cell "2026-11-27 00:13:42"
+        - cell "1453 | บริษัทของฉัน"
+        - cell "DOC 189"
+        - cell "MATCH"
+        - cell "GEMINI gemini-4-hydrogen (low)"
+        - cell "2026-11-26.1":
+          - code: 2026-11-26.1
+        - cell "13,153 / 300"
+        - cell "14,988":
+          - strong: 14,988
+        - cell "$0.03349"
+        - cell "8,595 ms"
+        - cell "SUCCESS"
+        - cell "ดูรายละเอียด":
+          - button "ดูรายละเอียด"
+      - row "243 (ครั้งที่ 2) 2026-11-27 00:13:38 1453 | บริษัทของฉัน DOC 187 MATCH GEMINI gemini-4-hydrogen (low) 2026-11-26.1 13,646 / 467 15,972 $0.03791 11,317 ms SUCCESS ดูรายละเอียด":
+        - cell "243 (ครั้งที่ 2)":
+          - strong: "243"
+          - text: (ครั้งที่ 2)
+        - cell "2026-11-27 00:13:38"
+        - cell "1453 | บริษัทของฉัน"
+        - cell "DOC 187"
+        - cell "MATCH"
+        - cell "GEMINI gemini-4-hydrogen (low)"
+        - cell "2026-11-26.1":
+          - code: 2026-11-26.1
+        - cell "13,646 / 467"
+        - cell "15,972":
+          - strong: 15,972
+        - cell "$0.03791"
+        - cell "11,317 ms"
+        - cell "SUCCESS"
+        - cell "ดูรายละเอียด":
+          - button "ดูรายละเอียด"
+      - row "242 (ครั้งที่ 1) 2026-11-27 00:13:38 1453 | บริษัทของฉัน DOC 191 OCR GEMINI gemini-4-hydrogen (low) 2026-11-26.1 7,110 / 2,408 11,677 $0.04492 20,301 ms SUCCESS ดูรายละเอียด":
+        - cell "242 (ครั้งที่ 1)":
+          - strong: "242"
+          - text: (ครั้งที่ 1)
+        - cell "2026-11-27 00:13:38"
+        - cell "1453 | บริษัทของฉัน"
+        - cell "DOC 191"
+        - cell "OCR"
+        - cell "GEMINI gemini-4-hydrogen (low)"
+        - cell "2026-11-26.1":
+          - code: 2026-11-26.1
+        - cell "7,110 / 2,408"
+        - cell "11,677":
+          - strong: 11,677
+        - cell "$0.04492"
+        - cell "20,301 ms"
+        - cell "SUCCESS"
+        - cell "ดูรายละเอียด":
+          - button "ดูรายละเอียด"
+      - row "241 (ครั้งที่ 1) 2026-11-27 00:13:35 1453 | บริษัทของฉัน DOC 190 OCR GEMINI gemini-4-hydrogen (low) 2026-11-26.1 7,110 / 2,465 11,619 $0.04448 23,074 ms SUCCESS ดูรายละเอียด":
+        - cell "241 (ครั้งที่ 1)":
+          - strong: "241"
+          - text: (ครั้งที่ 1)
+        - cell "2026-11-27 00:13:35"
+        - cell "1453 | บริษัทของฉัน"
+        - cell "DOC 190"
+        - cell "OCR"
+        - cell "GEMINI gemini-4-hydrogen (low)"
+        - cell "2026-11-26.1":
+          - code: 2026-11-26.1
+        - cell "7,110 / 2,465"
+        - cell "11,619":
+          - strong: 11,619
+        - cell "$0.04448"
+        - cell "23,074 ms"
+        - cell "SUCCESS"
+        - cell "ดูรายละเอียด":
+          - button "ดูรายละเอียด"
+      - row "240 (ครั้งที่ 2) 2026-11-27 00:13:31 1453 | บริษัทของฉัน DOC 186 MATCH GEMINI gemini-4-hydrogen (low) 2026-11-26.1 12,968 / 344 14,401 $0.03020 7,558 ms SUCCESS ดูรายละเอียด":
+        - cell "240 (ครั้งที่ 2)":
+          - strong: "240"
+          - text: (ครั้งที่ 2)
+        - cell "2026-11-27 00:13:31"
+        - cell "1453 | บริษัทของฉัน"
+        - cell "DOC 186"
+        - cell "MATCH"
+        - cell "GEMINI gemini-4-hydrogen (low)"
+        - cell "2026-11-26.1":
+          - code: 2026-11-26.1
+        - cell "12,968 / 344"
+        - cell "14,401":
+          - strong: 14,401
+        - cell "$0.03020"
+        - cell "7,558 ms"
+        - cell "SUCCESS"
+        - cell "ดูรายละเอียด":
+          - button "ดูรายละเอียด"
+      - row "239 (ครั้งที่ 1) 2026-11-27 00:13:23 1453 | บริษัทของฉัน DOC 188 OCR GEMINI gemini-4-hydrogen (low) 2026-11-26.1 7,110 / 1,952 11,290 $0.04201 21,444 ms SUCCESS ดูรายละเอียด":
+        - cell "239 (ครั้งที่ 1)":
+          - strong: "239"
+          - text: (ครั้งที่ 1)
+        - cell "2026-11-27 00:13:23"
+        - cell "1453 | บริษัทของฉัน"
+        - cell "DOC 188"
+        - cell "OCR"
+        - cell "GEMINI gemini-4-hydrogen (low)"
+        - cell "2026-11-26.1":
+          - code: 2026-11-26.1
+        - cell "7,110 / 1,952"
+        - cell "11,290":
+          - strong: 11,290
+        - cell "$0.04201"
+        - cell "21,444 ms"
+        - cell "SUCCESS"
+        - cell "ดูรายละเอียด":
+          - button "ดูรายละเอียด"
+      - row "238 (ครั้งที่ 1) 2026-11-27 00:13:22 1453 | บริษัทของฉัน DOC 189 OCR GEMINI gemini-4-hydrogen (low) 2026-11-26.1 7,110 / 2,431 11,697 $0.04507 19,938 ms SUCCESS ดูรายละเอียด":
+        - cell "238 (ครั้งที่ 1)":
+          - strong: "238"
+          - text: (ครั้งที่ 1)
+        - cell "2026-11-27 00:13:22"
+        - cell "1453 | บริษัทของฉัน"
+        - cell "DOC 189"
+        - cell "OCR"
+        - cell "GEMINI gemini-4-hydrogen (low)"
+        - cell "2026-11-26.1":
+          - code: 2026-11-26.1
+        - cell "7,110 / 2,431"
+        - cell "11,697":
+          - strong: 11,697
+        - cell "$0.04507"
+        - cell "19,938 ms"
+        - cell "SUCCESS"
+        - cell "ดูรายละเอียด":
+          - button "ดูรายละเอียด"
+      - row "237 (ครั้งที่ 1) 2026-11-27 00:13:17 1453 | บริษัทของฉัน DOC 187 OCR GEMINI gemini-4-hydrogen (low) 2026-11-26.1 7,110 / 1,653 11,116 $0.04071 18,890 ms SUCCESS ดูรายละเอียด":
+        - cell "237 (ครั้งที่ 1)":
+          - strong: "237"
+          - text: (ครั้งที่ 1)
+        - cell "2026-11-27 00:13:17"
+        - cell "1453 | บริษัทของฉัน"
+        - cell "DOC 187"
+        - cell "OCR"
+        - cell "GEMINI gemini-4-hydrogen (low)"
+        - cell "2026-11-26.1":
+          - code: 2026-11-26.1
+        - cell "7,110 / 1,653"
+        - cell "11,116":
+          - strong: 11,116
+        - cell "$0.04071"
+        - cell "18,890 ms"
+        - cell "SUCCESS"
+        - cell "ดูรายละเอียด":
+          - button "ดูรายละเอียด"
+      - row "236 (ครั้งที่ 1) 2026-11-27 00:13:12 1453 | บริษัทของฉัน DOC 186 OCR GEMINI gemini-4-hydrogen (low) 2026-11-26.1 7,110 / 1,728 10,446 $0.03569 16,924 ms SUCCESS ดูรายละเอียด":
+        - cell "236 (ครั้งที่ 1)":
+          - strong: "236"
+          - text: (ครั้งที่ 1)
+        - cell "2026-11-27 00:13:12"
+        - cell "1453 | บริษัทของฉัน"
+        - cell "DOC 186"
+        - cell "OCR"
+        - cell "GEMINI gemini-4-hydrogen (low)"
+        - cell "2026-11-26.1":
+          - code: 2026-11-26.1
+        - cell "7,110 / 1,728"
+        - cell "10,446":
+          - strong: 10,446
+        - cell "$0.03569"
+        - cell "16,924 ms"
+        - cell "SUCCESS"
+        - cell "ดูรายละเอียด":
+          - button "ดูรายละเอียด"
+      - row "235 (ครั้งที่ 2) 2026-11-26 23:48:54 1453 | บริษัทของฉัน DOC 185 MATCH GEMINI gemini-4-hydrogen (low) 2026-11-26.1 13,043 / 390 14,922 $0.03366 9,971 ms SUCCESS ดูรายละเอียด":
+        - cell "235 (ครั้งที่ 2)":
+          - strong: "235"
+          - text: (ครั้งที่ 2)
+        - cell "2026-11-26 23:48:54"
+        - cell "1453 | บริษัทของฉัน"
+        - cell "DOC 185"
+        - cell "MATCH"
+        - cell "GEMINI gemini-4-hydrogen (low)"
+        - cell "2026-11-26.1":
+          - code: 2026-11-26.1
+        - cell "13,043 / 390"
+        - cell "14,922":
+          - strong: 14,922
+        - cell "$0.03366"
+        - cell "9,971 ms"
+        - cell "SUCCESS"
+        - cell "ดูรายละเอียด":
+          - button "ดูรายละเอียด"
+      - row "234 (ครั้งที่ 1) 2026-11-26 23:48:42 1453 | บริษัทของฉัน DOC 185 OCR GEMINI gemini-4-hydrogen (low) 2026-11-26.1 7,110 / 1,925 11,008 $0.03990 19,196 ms SUCCESS ดูรายละเอียด":
+        - cell "234 (ครั้งที่ 1)":
+          - strong: "234"
+          - text: (ครั้งที่ 1)
+        - cell "2026-11-26 23:48:42"
+        - cell "1453 | บริษัทของฉัน"
+        - cell "DOC 185"
+        - cell "OCR"
+        - cell "GEMINI gemini-4-hydrogen (low)"
+        - cell "2026-11-26.1":
+          - code: 2026-11-26.1
+        - cell "7,110 / 1,925"
+        - cell "11,008":
+          - strong: 11,008
+        - cell "$0.03990"
+        - cell "19,196 ms"
+        - cell "SUCCESS"
+        - cell "ดูรายละเอียด":
+          - button "ดูรายละเอียด"
+      - row "233 (ครั้งที่ 2) 2026-11-26 21:50:40 1453 | บริษัทของฉัน DOC 184 MATCH GEMINI gemini-3.8-flash (low) 2026-11-26.1 12,764 / 49 12,813 $0.00976 3,324 ms SUCCESS ดูรายละเอียด":
+        - cell "233 (ครั้งที่ 2)":
+          - strong: "233"
+          - text: (ครั้งที่ 2)
+        - cell "2026-11-26 21:50:40"
+        - cell "1453 | บริษัทของฉัน"
+        - cell "DOC 184"
+        - cell "MATCH"
+        - cell "GEMINI gemini-3.8-flash (low)"
+        - cell "2026-11-26.1":
+          - code: 2026-11-26.1
+        - cell "12,764 / 49"
+        - cell "12,813":
+          - strong: 12,813
+        - cell "$0.00976"
+        - cell "3,324 ms"
+        - cell "SUCCESS"
+        - cell "ดูรายละเอียด":
+          - button "ดูรายละเอียด"
+      - row "232 (ครั้งที่ 1) 2026-11-26 21:50:36 1453 | บริษัทของฉัน DOC 184 OCR GEMINI gemini-3.8-flash (low) 2026-11-26.1 5,418 / 630 6,048 $0.00643 9,762 ms SUCCESS ดูรายละเอียด":
+        - cell "232 (ครั้งที่ 1)":
+          - strong: "232"
+          - text: (ครั้งที่ 1)
+        - cell "2026-11-26 21:50:36"
+        - cell "1453 | บริษัทของฉัน"
+        - cell "DOC 184"
+        - cell "OCR"
+        - cell "GEMINI gemini-3.8-flash (low)"
+        - cell "2026-11-26.1":
+          - code: 2026-11-26.1
+        - cell "5,418 / 630"
+        - cell "6,048":
+          - strong: 6,048
+        - cell "$0.00643"
+        - cell "9,762 ms"
+        - cell "SUCCESS"
+        - cell "ดูรายละเอียด":
+          - button "ดูรายละเอียด"
+      - row "231 (ครั้งที่ 2) 2026-11-26 21:14:50 1453 | บริษัทของฉัน DOC 183 MATCH GEMINI gemini-3.8-flash (low) 2026-11-26.1 13,100 / 115 13,215 $0.01026 3,421 ms SUCCESS ดูรายละเอียด":
+        - cell "231 (ครั้งที่ 2)":
+          - strong: "231"
+          - text: (ครั้งที่ 2)
+        - cell "2026-11-26 21:14:50"
+        - cell "1453 | บริษัทของฉัน"
+        - cell "DOC 183"
+        - cell "MATCH"
+        - cell "GEMINI gemini-3.8-flash (low)"
+        - cell "2026-11-26.1":
+          - code: 2026-11-26.1
+        - cell "13,100 / 115"
+        - cell "13,215":
+          - strong: 13,215
+        - cell "$0.01026"
+        - cell "3,421 ms"
+        - cell "SUCCESS"
+        - cell "ดูรายละเอียด":
+          - button "ดูรายละเอียด"
+      - row "230 (ครั้งที่ 1) 2026-11-26 21:14:45 1453 | บริษัทของฉัน DOC 183 OCR GEMINI gemini-3.8-flash (low) 2026-11-26.1 5,418 / 1,817 7,235 $0.01088 17,795 ms SUCCESS ดูรายละเอียด":
+        - cell "230 (ครั้งที่ 1)":
+          - strong: "230"
+          - text: (ครั้งที่ 1)
+        - cell "2026-11-26 21:14:45"
+        - cell "1453 | บริษัทของฉัน"
+        - cell "DOC 183"
+        - cell "OCR"
+        - cell "GEMINI gemini-3.8-flash (low)"
+        - cell "2026-11-26.1":
+          - code: 2026-11-26.1
+        - cell "5,418 / 1,817"
+        - cell "7,235":
+          - strong: 7,235
+        - cell "$0.01088"
+        - cell "17,795 ms"
+        - cell "SUCCESS"
+        - cell "ดูรายละเอียด":
+          - button "ดูรายละเอียด"
+      - row "229 (ครั้งที่ 2) 2026-11-26 14:39:52 1469 | Watcharin TestTest DOC 182 MATCH GEMINI gemini-3.8-flash (low) 2026-11-26.1 12,155 / 6 12,161 $0.00914 4,535 ms SUCCESS ดูรายละเอียด":
+        - cell "229 (ครั้งที่ 2)":
+          - strong: "229"
+          - text: (ครั้งที่ 2)
+        - cell "2026-11-26 14:39:52"
+        - cell "1469 | Watcharin TestTest"
+        - cell "DOC 182"
+        - cell "MATCH"
+        - cell "GEMINI gemini-3.8-flash (low)"
+        - cell "2026-11-26.1":
+          - code: 2026-11-26.1
+        - cell "12,155 / 6"
+        - cell "12,161":
+          - strong: 12,161
+        - cell "$0.00914"
+        - cell "4,535 ms"
+        - cell "SUCCESS"
+        - cell "ดูรายละเอียด":
+          - button "ดูรายละเอียด"
+      - row "228 (ครั้งที่ 1) 2026-11-26 14:39:46 1469 | Watcharin TestTest DOC 182 OCR GEMINI gemini-3.8-flash (low) 2026-11-26.1 5,445 / 1,038 6,483 $0.00798 10,134 ms SUCCESS ดูรายละเอียด":
+        - cell "228 (ครั้งที่ 1)":
+          - strong: "228"
+          - text: (ครั้งที่ 1)
+        - cell "2026-11-26 14:39:46"
+        - cell "1469 | Watcharin TestTest"
+        - cell "DOC 182"
+        - cell "OCR"
+        - cell "GEMINI gemini-3.8-flash (low)"
+        - cell "2026-11-26.1":
+          - code: 2026-11-26.1
+        - cell "5,445 / 1,038"
+        - cell "6,483":
+          - strong: 6,483
+        - cell "$0.00798"
+        - cell "10,134 ms"
+        - cell "SUCCESS"
+        - cell "ดูรายละเอียด":
+          - button "ดูรายละเอียด"
+      - row "227 (ครั้งที่ 2) 2026-11-26 09:22:42 1469 | Watcharin TestTest DOC 181 MATCH GEMINI gemini-3.8-flash (low) 2026-11-26.1 12,658 / 445 13,103 $0.01116 4,688 ms SUCCESS ดูรายละเอียด":
+        - cell "227 (ครั้งที่ 2)":
+          - strong: "227"
+          - text: (ครั้งที่ 2)
+        - cell "2026-11-26 09:22:42"
+        - cell "1469 | Watcharin TestTest"
+        - cell "DOC 181"
+        - cell "MATCH"
+        - cell "GEMINI gemini-3.8-flash (low)"
+        - cell "2026-11-26.1":
+          - code: 2026-11-26.1
+        - cell "12,658 / 445"
+        - cell "13,103":
+          - strong: 13,103
+        - cell "$0.01116"
+        - cell "4,688 ms"
+        - cell "SUCCESS"
+        - cell "ดูรายละเอียด":
+          - button "ดูรายละเอียด"
+      - row "226 (ครั้งที่ 1) 2026-11-26 09:22:34 1469 | Watcharin TestTest DOC 181 OCR GEMINI gemini-3.8-flash (low) 2026-11-26.1 5,418 / 2,418 7,836 $0.01313 16,197 ms SUCCESS ดูรายละเอียด":
+        - cell "226 (ครั้งที่ 1)":
+          - strong: "226"
+          - text: (ครั้งที่ 1)
+        - cell "2026-11-26 09:22:34"
+        - cell "1469 | Watcharin TestTest"
+        - cell "DOC 181"
+        - cell "OCR"
+        - cell "GEMINI gemini-3.8-flash (low)"
+        - cell "2026-11-26.1":
+          - code: 2026-11-26.1
+        - cell "5,418 / 2,418"
+        - cell "7,836":
+          - strong: 7,836
+        - cell "$0.01313"
+        - cell "16,197 ms"
+        - cell "SUCCESS"
+        - cell "ดูรายละเอียด":
+          - button "ดูรายละเอียด"
+      - row "225 (ครั้งที่ 2) 2026-11-26 09:21:47 1469 | Watcharin TestTest DOC 180 MATCH GEMINI gemini-3.8-flash (low) 2026-11-26.1 12,866 / 455 13,321 $0.01136 3,999 ms SUCCESS ดูรายละเอียด":
+        - cell "225 (ครั้งที่ 2)":
+          - strong: "225"
+          - text: (ครั้งที่ 2)
+        - cell "2026-11-26 09:21:47"
+        - cell "1469 | Watcharin TestTest"
+        - cell "DOC 180"
+        - cell "MATCH"
+        - cell "GEMINI gemini-3.8-flash (low)"
+        - cell "2026-11-26.1":
+          - code: 2026-11-26.1
+        - cell "12,866 / 455"
+        - cell "13,321":
+          - strong: 13,321
+        - cell "$0.01136"
+        - cell "3,999 ms"
+        - cell "SUCCESS"
+        - cell "ดูรายละเอียด":
+          - button "ดูรายละเอียด"
+      - row "224 (ครั้งที่ 1) 2026-11-26 09:21:40 1469 | Watcharin TestTest DOC 180 OCR GEMINI gemini-3.8-flash (low) 2026-11-26.1 5,418 / 2,479 7,897 $0.01336 17,462 ms SUCCESS ดูรายละเอียด":
+        - cell "224 (ครั้งที่ 1)":
+          - strong: "224"
+          - text: (ครั้งที่ 1)
+        - cell "2026-11-26 09:21:40"
+        - cell "1469 | Watcharin TestTest"
+        - cell "DOC 180"
+        - cell "OCR"
+        - cell "GEMINI gemini-3.8-flash (low)"
+        - cell "2026-11-26.1":
+          - code: 2026-11-26.1
+        - cell "5,418 / 2,479"
+        - cell "7,897":
+          - strong: 7,897
+        - cell "$0.01336"
+        - cell "17,462 ms"
+        - cell "SUCCESS"
+        - cell "ดูรายละเอียด":
+          - button "ดูรายละเอียด"
+  - text: Copyright © arincare 2026
+- text: "Messages Timeline Exceptions Views6 Route Queries8 Mails Auth Gate Session Request  138.08ms  2MB  GET ocr-gr  web: patiwat"

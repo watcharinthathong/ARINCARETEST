@@ -1,0 +1,184 @@
+- banner:
+  - navigation:
+    - img
+    - paragraph: ผู้ดูแลระบบ
+    - list:
+      - listitem:
+        - link "ผู้ใช้งาน":
+          - /url: https://admin-stg.arincare.com/users
+      - listitem:
+        - link "สินค้า":
+          - /url: https://admin-stg.arincare.com/products
+      - listitem:
+        - link "โรคประจำตัว":
+          - /url: https://admin-stg.arincare.com/diseases
+      - listitem:
+        - link "ข้อมูลจังหวัด":
+          - /url: https://admin-stg.arincare.com/address
+      - listitem:
+        - link "สิทธิ์การเข้าถึง":
+          - /url: https://admin-stg.arincare.com/roles
+      - listitem:
+        - link "รายงาน":
+          - /url: https://admin-stg.arincare.com/reports/sale-report
+      - listitem:
+        - link "Import":
+          - /url: https://admin-stg.arincare.com/data-import
+      - listitem:
+        - link "การเชื่อมต่อภายนอก":
+          - /url: https://admin-stg.arincare.com/integrations/kbank
+        - list:
+          - listitem:
+            - link "K PLUS SHOP":
+              - /url: https://admin-stg.arincare.com/integrations/kbank
+          - listitem:
+            - link "K PLUS SHOP (Bulk)":
+              - /url: https://admin-stg.arincare.com/integrations/kbank/bulk
+          - listitem:
+            - link "K PLUS Merchants":
+              - /url: https://admin-stg.arincare.com/integrations/kbank/merchants
+          - listitem:
+            - link "K PLUS QR Payments":
+              - /url: https://admin-stg.arincare.com/integrations/kbank/payments
+          - listitem:
+            - link "IMS Report":
+              - /url: https://admin-stg.arincare.com/integrations/iqvia
+          - listitem:
+            - link "IMS Setting Code":
+              - /url: https://admin-stg.arincare.com/integrations/iqvia-location-code
+          - listitem:
+            - link "IMS Select Company Manual Report":
+              - /url: https://admin-stg.arincare.com/integrations/iqvia-company-manual
+          - listitem:
+            - link "Service Delivery":
+              - /url: https://admin-stg.arincare.com/integrations/service-delivery
+          - listitem:
+            - link "รายได้เสริมกับ arincare":
+              - /url: https://admin-stg.arincare.com/integrations/supplemental-income-with-banner
+          - listitem:
+            - link "Payment Method":
+              - /url: https://admin-stg.arincare.com/integrations/payment-methods
+          - listitem:
+            - link "Line Notification Types":
+              - /url: https://admin-stg.arincare.com/integrations/line-notification-types
+      - listitem:
+        - link "Bank Settlement":
+          - /url: https://admin-stg.arincare.com/bank-settlement
+      - listitem:
+        - link "MaxMe":
+          - /url: https://admin-stg.arincare.com/maxme/max-card-point-report
+      - listitem:
+        - link "Arinshare":
+          - /url: https://admin-stg.arincare.com/arinshare
+      - listitem:
+        - link "Package":
+          - /url: https://admin-stg.arincare.com/package
+      - listitem:
+        - link "OCR GR":
+          - /url: https://admin-stg.arincare.com/ocr-gr
+      - listitem:
+        - link "Arinlink":
+          - /url: https://admin-stg.arincare.com/arinlink/order-management
+      - listitem:
+        - link "Export Medcare sales data":
+          - /url: https://admin-stg.arincare.com/export-excel
+      - listitem:
+        - link "Avision":
+          - /url: https://admin-stg.arincare.com/avision/post-orders
+    - list:
+      - listitem:
+        - link "Arincare":
+          - /url: "#"
+- article:
+  - list:
+    - listitem:
+      - link "หน้าหลัก":
+        - /url: https://admin-stg.arincare.com
+    - listitem:
+      - text: /
+      - link "การเชื่อมต่อภายนอก":
+        - /url: https://admin-stg.arincare.com/integrations/kbank
+    - listitem: / K PLUS Merchant
+  - heading "ค้นหารายการ" [level=2]
+  - text: คำค้น
+  - textbox "คำค้น"
+  - text: QR Type
+  - combobox "QR Type":
+    - option "ทั้งหมด" [selected]
+    - option "Alipay"
+    - option "Wechat Pay"
+    - option "THAI QR"
+  - text: จำนวนต่อหน้า
+  - combobox "จำนวนต่อหน้า":
+    - option "12" [selected]
+    - option "25"
+    - option "50"
+    - option "100"
+  - button "ค้นหา"
+  - heading "รายการ K PLUS Merchant" [level=4]
+  - table:
+    - rowgroup:
+      - row "บริษัท Merchant ID รหัสร้าน ชื่อร้านค้า สถานะ เวลา Action":
+        - columnheader "บริษัท"
+        - columnheader "Merchant ID"
+        - columnheader "รหัสร้าน"
+        - columnheader "ชื่อร้านค้า"
+        - columnheader "สถานะ"
+        - columnheader "เวลา"
+        - columnheader "Action"
+    - rowgroup:
+      - row "ระบบส่วนกลาง Arincare EXT01000250162 ARINCARE01 อรินแคร์ | Arincare OPEN 2019-04-21 23:02:11":
+        - cell "ระบบส่วนกลาง Arincare":
+          - strong: ระบบส่วนกลาง Arincare
+        - cell "EXT01000250162"
+        - cell "ARINCARE01"
+        - cell "อรินแคร์ | Arincare"
+        - cell "OPEN"
+        - cell "2019-04-21 23:02:11"
+        - cell
+      - row "4 | Arincare Pharmacy HEL04001461737 SH00004BTF อรินแคร์ | ARINCARE OPEN 2018-07-14 10:49:58":
+        - cell "4 | Arincare Pharmacy"
+        - cell "HEL04001461737"
+        - cell "SH00004BTF"
+        - cell "อรินแคร์ | ARINCARE"
+        - cell "OPEN"
+        - cell "2018-07-14 10:49:58"
+        - cell
+      - row "546 | บีพีเมดิกรุ๊ป จำกัด KB000001525094 SH00546BEH บริษัท บีพี เมดิกรุ๊ป จำกัด | BP Medigroup Co.,Ltd. OPEN 2018-11-27 10:59:05":
+        - cell "546 | บีพีเมดิกรุ๊ป จำกัด"
+        - cell "KB000001525094"
+        - cell "SH00546BEH"
+        - cell "บริษัท บีพี เมดิกรุ๊ป จำกัด | BP Medigroup Co.,Ltd."
+        - cell "OPEN"
+        - cell "2018-11-27 10:59:05"
+        - cell
+      - row "764 | ชัชวาลการยา KB000001527414 SH00764MBR ร้านยาชัชวาลการยา | Chatchawal Pharmacy OPEN 2018-12-13 14:12:10":
+        - cell "764 | ชัชวาลการยา"
+        - cell "KB000001527414"
+        - cell "SH00764MBR"
+        - cell "ร้านยาชัชวาลการยา | Chatchawal Pharmacy"
+        - cell "OPEN"
+        - cell "2018-12-13 14:12:10"
+        - cell
+      - row "1055 | 911 DRUG STORE KB000001557166 SH01055R2N 911 ดรัก สโตว์ | 911 Drug Store OPEN 2019-06-28 16:40:32":
+        - cell "1055 | 911 DRUG STORE"
+        - cell "KB000001557166"
+        - cell "SH01055R2N"
+        - cell "911 ดรัก สโตว์ | 911 Drug Store"
+        - cell "OPEN"
+        - cell "2019-06-28 16:40:32"
+        - cell
+  - navigation "Page navigation":
+    - list:
+      - listitem:
+        - button "First"
+      - listitem:
+        - button "Previous"
+      - listitem:
+        - button "1"
+      - listitem:
+        - button "Next"
+      - listitem:
+        - button "Last"
+  - text: ทั้งหมด 5 รายการ Copyright © arincare 2026
+- text: "Messages Timeline Exceptions Views7 Route Queries8 Mails Auth Gate Session Request  33.92ms  2MB  GET integrations/kbank/merchants  web: patiwat"

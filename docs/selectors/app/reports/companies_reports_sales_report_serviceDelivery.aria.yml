@@ -1,0 +1,144 @@
+- banner:
+  - navigation:
+    - link:
+      - /url: https://app-stg.arincare.com
+      - img
+    - paragraph:
+      - link "Watcharin TestTest":
+        - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+      - listitem:
+        - link "ข้อมูลสินค้า":
+          - /url: https://app-stg.arincare.com/companies/products
+      - listitem:
+        - link "สมาชิกการค้า":
+          - /url: https://app-stg.arincare.com/companies/suppliers
+      - listitem:
+        - link "คลังสินค้า":
+          - /url: https://app-stg.arincare.com/companies/inventories
+      - listitem:
+        - link "การซื้อ/รับ":
+          - /url: https://app-stg.arincare.com/companies/goods-receipts/list
+      - listitem:
+        - link "การขาย":
+          - /url: https://app-stg.arincare.com/companies/list-bills
+      - listitem:
+        - link "รายงาน":
+          - /url: https://app-stg.arincare.com/companies/reports
+        - list:
+          - listitem:
+            - link "รายงานการขาย":
+              - /url: https://app-stg.arincare.com/companies/reports/sales
+          - listitem:
+            - link "รายงานคลังสินค้า":
+              - /url: https://app-stg.arincare.com/companies/reports/inventories
+          - listitem:
+            - link "รายงาน ขย.":
+              - /url: https://app-stg.arincare.com/companies/reports/generate-report
+      - listitem:
+        - link "MedEx":
+          - /url: https://app-stg.arincare.com/companies/marketplace
+      - listitem:
+        - link "ตั้งค่าบริษัท":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL/edit
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://pos-stg.arincare.com/
+      - listitem: Watcharin
+- article:
+  - text: Search รายงาน
+  - combobox "รายงาน":
+    - option "บทวิเคราะห์สำหรับผู้บริหาร"
+    - option "รายงานสรุปการขายสินค้า"
+    - option "รายงานสรุปยอดขายแต่ละวัน"
+    - option "รายงานกำไร-ขาดทุน/สินค้า"
+    - option "รายงานกำไร-ขาดทุน/บิล"
+    - option "รายงานสรุปการคืนสินค้า"
+    - option "รายชื่อลูกค้าสมาชิกทั้งหมด"
+    - option "รายงานลูกค้าตามยอดขาย"
+    - option "สรุปยอดค่าธรรมเนียมบัตรเครดิต"
+    - option "รายงานการขายสินค้าล็อตจำลอง"
+    - option "รายงานการขายสินค้าชุด"
+    - option "รายงานใบกำกับภาษีฉบับเต็ม"
+    - option "รายงานใบกำกับภาษีอย่างย่อ"
+    - option "รายงานประวัติการซื้อสินค้ารายตัวของลูกค้า"
+    - option "รายงานประวัติการขายสินค้าของพนักงาน"
+    - option "รายงานการรับชำระเงินผ่าน Thai QR Payment"
+    - option "รายงานสรุปการขายสินค้าและส่วนลด"
+    - option "รายงานการขายสินค้ารายตัวและกำไรขั้นต้น"
+    - option "รายงานการใช้คูปองส่วนลด"
+    - option "รายงานการใช้บริการขนส่ง" [selected]
+    - option "รายงานการใช้บริการ Max Card Point"
+    - option "รายงานสรุปการขายสินค้าบน E-commerce Platform"
+  - text: สาขา
+  - combobox "สาขา":
+    - option "สำนักงานใหญ่" [selected]
+    - option "Vteg company"
+  - text: จากวันที่สร้าง
+  - img
+  - textbox: 2026-12-01
+  - text: ถึงวันที่สร้าง
+  - textbox: 2026-12-31
+  - button "ดูรายงาน"
+  - text: ผู้ให้บริการ
+  - combobox "ผู้ให้บริการ":
+    - option "ทั้งหมด" [selected]
+    - option "FOODPANDA"
+  - text: สถานะออเดอร์
+  - combobox "สถานะออเดอร์":
+    - option "ทั้งหมด" [selected]
+    - option "ยืนยันแล้ว"
+    - option "รอชำระเงิน"
+    - option "กำลังหาคนขับ"
+    - option "ทำรายการไม่สำเร็จ"
+    - option "คนขับกำลังไปรับพัสดุ"
+    - option "คนขับใกล้ถึงร้าน"
+    - option "อยู่ระหว่างขนส่ง"
+    - option "คนขับใกล้ถึงผู้รับ"
+    - option "ทำรายการสำเร็จ"
+    - option "ทำรายการไม่สำเร็จ"
+    - option "ยกเลิกออเดอร์"
+    - option "ยกเลิกออเดอร์ (ลองใหม่)"
+  - text: สถานะชำระเงิน
+  - combobox "สถานะชำระเงิน":
+    - option "ทั้งหมด" [selected]
+    - option "รอชำระเงิน"
+    - option "ชำระด้วย Thai QR"
+    - option "ชำระด้วย Thai QR (รอคืนเงิน)"
+    - option "คืนเงินแล้ว"
+    - option "ถูกโอนไปยังออเดอร์ใหม่"
+  - text: Service Delivery
+  - button "Export Excel"
+  - table:
+    - rowgroup:
+      - row "เวลาที่สร้าง สาขา รหัสอ้างอิง ผู้ให้บริการ ผู้เรียก สถานะ ผู้รับ ที่อยู่ผู้รับ หมายเลขโทรศัพท์ผู้รับ ค่าบริการ SR":
+        - columnheader "เวลาที่สร้าง"
+        - columnheader "สาขา"
+        - columnheader "รหัสอ้างอิง"
+        - columnheader "ผู้ให้บริการ"
+        - columnheader "ผู้เรียก"
+        - columnheader "สถานะ"
+        - columnheader "ผู้รับ"
+        - columnheader "ที่อยู่ผู้รับ"
+        - columnheader "หมายเลขโทรศัพท์ผู้รับ"
+        - columnheader "ค่าบริการ"
+        - columnheader "SR"
+    - rowgroup:
+      - row "ไม่มีข้อมูล":
+        - cell "ไม่มีข้อมูล"
+  - navigation "Page navigation":
+    - list:
+      - listitem:
+        - button "Previous"
+      - listitem:
+        - button "Next"
+- contentinfo:
+  - text:  คิดเห็นอย่างไรบ้างเกี่ยวกับบริการของเรา © Copyright 2026
+  - link "Terms & Condition":
+    - /url: https://arincare.com/terms.html
+  - text: "| Arincare. All Right Reserved. BETA 1.0.0"
+- text: "// // // // // // Messages Timeline Exceptions Views9 Route Queries19 Mails Auth Gate Session Request  98.18ms  2MB  GET companies/reports/sales  web: WatcharinTest"

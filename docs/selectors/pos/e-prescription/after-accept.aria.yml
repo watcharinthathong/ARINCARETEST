@@ -1,0 +1,147 @@
+- navigation:
+  - link:
+    - /url: /
+  - list:
+    - listitem: BETA 2.4.19
+    - text: watcharin pharmary (สำนักงานใหญ่)
+  - list:
+    - listitem:
+      - img
+      - text: "1"
+    - listitem:
+      - img
+    - button:
+      - img
+      - img
+    - listitem:
+      - img
+      - text: Watcharin
+    - listitem:
+      - img
+      - text: ออกจากระบบ
+- text: 
+- textbox "ค้นหาสินค้า (ctrl + Q)"
+- button ""
+- checkbox "ค้นหาจากสินค้าทั้งหมด"
+- text: ค้นหาจากสินค้าทั้งหมด
+- 'heading "รายการ : SRxxxxx-xxxxx" [level=2]'
+- text: ส่งวิธีใช้ยา ชื่อ ราคา จำนวน หน่วย รวม จัดการ ไม่พบรายการสินค้า
+- button " รายการบิล"
+- button "บริการอื่นๆ |"
+- alert:
+  - img
+  - heading "เรียบร้อย" [level=4]
+  - text: รับใบสั่งยาแล้ว
+- textbox "ค้นหาลูกค้าสมาชิก (ctrl + M)"
+- button " สมัครสมาชิกใหม่"
+- table:
+  - rowgroup:
+    - row "ราคา ฿0.00":
+      - cell "ราคา"
+      - cell "฿0.00"
+    - row "ส่วนลด | Coupon ฿0.00":
+      - cell "ส่วนลด | Coupon":
+        - text: ส่วนลด |
+        - button "Coupon"
+      - cell "฿0.00"
+    - row "ราคา (หลังหักส่วนลด) ฿0.00":
+      - cell "ราคา (หลังหักส่วนลด)"
+      - cell "฿0.00"
+    - row "ภาษี 7% ฿0.00":
+      - cell "ภาษี 7%"
+      - cell "฿0.00"
+- text: ยอดรวม ฿0.00
+- button "ชำระเงิน"
+- dialog:
+  - document:
+    - heading "e-Prescriptions list" [level=5]
+    - button "Close"
+    - list:
+      - listitem: Inbox
+      - listitem: Done
+    - img
+    - combobox:
+      - option "รายการทั้งหมด" [selected]
+      - option "รอรับใบสั่ง"
+      - option "รอทำรายการ"
+    - list:
+      - button "รอทำรายการ MPS261223-00001":
+        - img
+        - text: รอทำรายการ MPS261223-00001
+    - list:
+      - listitem:
+        - link "Go to first page":
+          - /url: "#"
+          - text: «
+      - listitem:
+        - link "Go to previous page":
+          - /url: "#"
+          - text: ⟨
+      - listitem:
+        - link "Go to page number 1":
+          - /url: "#"
+          - text: "1"
+      - listitem:
+        - link "Go to next page":
+          - /url: "#"
+          - text: ⟩
+      - listitem:
+        - link "Go to last page":
+          - /url: "#"
+          - text: »
+    - text: "MPS261223-00001 สถานะใบสั่งยา: รอทำรายการ"
+    - table:
+      - rowgroup:
+        - row "สินค้า ตัวยา ปริมาณ ราคา จำนวน หน่วย":
+          - columnheader "สินค้า"
+          - columnheader "ตัวยา"
+          - columnheader "ปริมาณ"
+          - columnheader "ราคา"
+          - columnheader "จำนวน"
+          - columnheader "หน่วย"
+      - rowgroup:
+        - row "ยาแก้ไอ L.P. น้ำดำตราเสือดาว 120 มล. - - - 70 1 ขวด":
+          - cell "ยาแก้ไอ L.P. น้ำดำตราเสือดาว 120 มล. -"
+          - cell "-"
+          - cell "-"
+          - cell "70"
+          - cell "1"
+          - cell "ขวด"
+        - 'row "หมายเหตุ: รับประทานครั้งละ 2-4 วันละ 1 ครั้ง เช้า กลางวัน เย็น พร้อมอาหาร"':
+          - 'cell "หมายเหตุ: รับประทานครั้งละ 2-4 วันละ 1 ครั้ง เช้า กลางวัน เย็น พร้อมอาหาร"'
+    - text: ข้อมูลผู้ส่งใบสั่งยา
+    - table:
+      - rowgroup:
+        - row "สั่งยาโดย แพทย์ / เภสัช WatcharinQ Thathong":
+          - cell "สั่งยาโดย แพทย์ / เภสัช"
+          - cell "WatcharinQ Thathong"
+        - row "เบอร์ติดต่อผู้สั่งยา -":
+          - cell "เบอร์ติดต่อผู้สั่งยา"
+          - cell "-"
+        - row "สถานที่ส่งโดย MEDCARE EP":
+          - cell "สถานที่ส่งโดย"
+          - cell "MEDCARE EP"
+        - row "เบอร์ติดต่อสถานที่ -":
+          - cell "เบอร์ติดต่อสถานที่"
+          - cell "-"
+        - row "Model สปสช. Prepaid":
+          - cell "Model สปสช."
+          - cell "Prepaid"
+    - text: ข้อมูลคนไข้
+    - table:
+      - rowgroup:
+        - row "ชื่อผู้ป่วย ข้อมูลถูกซ่อน":
+          - cell "ชื่อผู้ป่วย"
+          - cell "ข้อมูลถูกซ่อน"
+        - row "แพ้ตัวยา":
+          - cell "แพ้ตัวยา"
+          - cell
+    - text: "การรับยา: รับที่ร้านยาด้วยตนเอง"
+    - table:
+      - rowgroup:
+        - row "หมายเหตุการรับยา -":
+          - cell "หมายเหตุการรับยา"
+          - cell "-"
+    - text: "Note จำนวนครั้งที่รับยา: 0 / 1 บันทึก แพทย์ / เภสัช: -"
+    - button "หยิบรายการลงหน้าขาย"
+    - button "ไม่รับใบสั่งยา"

@@ -1,0 +1,154 @@
+- banner:
+  - navigation:
+    - img
+    - paragraph: ผู้ดูแลระบบ
+    - list:
+      - listitem:
+        - link "ผู้ใช้งาน":
+          - /url: https://admin-stg.arincare.com/users
+        - list:
+          - listitem:
+            - link "ผู้ใช้งาน":
+              - /url: https://admin-stg.arincare.com/users
+          - listitem:
+            - link "บริษัท":
+              - /url: https://admin-stg.arincare.com/companies
+          - listitem:
+            - link "ประเภทเอกสาร":
+              - /url: https://admin-stg.arincare.com/document-type
+          - listitem:
+            - link "Sales Zone":
+              - /url: https://admin-stg.arincare.com/sales-zones
+          - listitem:
+            - link "Supplier Offline":
+              - /url: https://admin-stg.arincare.com/supplier-offlines
+          - listitem:
+            - link "ADS condition setting":
+              - /url: https://admin-stg.arincare.com/ads-conditions
+          - listitem:
+            - link "บล็อกการเข้าถึง (Security / Blocklist)":
+              - /url: https://admin-stg.arincare.com/blocked-access-rules
+          - listitem:
+            - link "การแจ้งเตือนป็อปอัพ":
+              - /url: https://admin-stg.arincare.com/popup-notifications
+      - listitem:
+        - link "สินค้า":
+          - /url: https://admin-stg.arincare.com/products
+      - listitem:
+        - link "โรคประจำตัว":
+          - /url: https://admin-stg.arincare.com/diseases
+      - listitem:
+        - link "ข้อมูลจังหวัด":
+          - /url: https://admin-stg.arincare.com/address
+      - listitem:
+        - link "สิทธิ์การเข้าถึง":
+          - /url: https://admin-stg.arincare.com/roles
+      - listitem:
+        - link "รายงาน":
+          - /url: https://admin-stg.arincare.com/reports/sale-report
+      - listitem:
+        - link "Import":
+          - /url: https://admin-stg.arincare.com/data-import
+      - listitem:
+        - link "การเชื่อมต่อภายนอก":
+          - /url: https://admin-stg.arincare.com/integrations/kbank
+      - listitem:
+        - link "Bank Settlement":
+          - /url: https://admin-stg.arincare.com/bank-settlement
+      - listitem:
+        - link "MaxMe":
+          - /url: https://admin-stg.arincare.com/maxme/max-card-point-report
+      - listitem:
+        - link "Arinshare":
+          - /url: https://admin-stg.arincare.com/arinshare
+      - listitem:
+        - link "Package":
+          - /url: https://admin-stg.arincare.com/package
+      - listitem:
+        - link "OCR GR":
+          - /url: https://admin-stg.arincare.com/ocr-gr
+      - listitem:
+        - link "Arinlink":
+          - /url: https://admin-stg.arincare.com/arinlink/order-management
+      - listitem:
+        - link "Export Medcare sales data":
+          - /url: https://admin-stg.arincare.com/export-excel
+      - listitem:
+        - link "Avision":
+          - /url: https://admin-stg.arincare.com/avision/post-orders
+    - list:
+      - listitem:
+        - link "Arincare":
+          - /url: "#"
+- article:
+  - list:
+    - listitem:
+      - link "หน้าหลัก":
+        - /url: /
+    - listitem:
+      - text: /
+      - link "รายการบริษัท":
+        - /url: /companies
+    - listitem:
+      - text: /
+      - link "แก้ไขข้อมูลบริษัท":
+        - /url: /companies/1/edit
+    - listitem: / สาขา
+  - heading "แก้ไขข้อมูลบริษัท บริษัทของฉัน" [level=1]
+  - list:
+    - listitem:
+      - link "ข้อมูลทั่วไป":
+        - /url: "#general"
+    - listitem:
+      - link "การขาย":
+        - /url: "#selling"
+    - listitem:
+      - link "เอกสารยืนยัน":
+        - /url: "#documents"
+    - listitem:
+      - link "สาขา":
+        - /url: "#branches"
+    - listitem:
+      - link "ข้อมูล Subscription":
+        - /url: "#subscription"
+    - listitem:
+      - link "Line Account":
+        - /url: "#line-account"
+  - heading "สาขา" [level=4]
+  - table:
+    - rowgroup:
+      - row "สาขาที่เปิดใช้งาน ณ ปัจจุบัน 2 สาขา เพิ่มสาขา":
+        - cell "สาขาที่เปิดใช้งาน ณ ปัจจุบัน 2 สาขา"
+        - cell "เพิ่มสาขา":
+          - button "เพิ่มสาขา"
+  - table:
+    - rowgroup:
+      - row "ID สร้างเมื่อ NAME Location Code(Only arincare) อับเดทล่าสุดเมื่อ วันที่ลบสาขา Action":
+        - columnheader "ID"
+        - columnheader "สร้างเมื่อ"
+        - columnheader "NAME"
+        - columnheader "Location Code(Only arincare)"
+        - columnheader "อับเดทล่าสุดเมื่อ"
+        - columnheader "วันที่ลบสาขา"
+        - columnheader "Action"
+    - rowgroup:
+      - row "1 2016-07-29 16:56:08 ทดสอบ Location Code MED 2 2026-01-07 10:14:04 - แก้ไข":
+        - cell "1"
+        - cell "2016-07-29 16:56:08"
+        - rowheader "ทดสอบ Location Code"
+        - columnheader "MED 2"
+        - columnheader "2026-01-07 10:14:04"
+        - columnheader "-"
+        - columnheader "แก้ไข":
+          - button "แก้ไข"
+      - row "675 2018-01-08 17:41:19 สาขาสอง 2026-01-07 10:14:04 - แก้ไข":
+        - cell "675"
+        - cell "2018-01-08 17:41:19"
+        - rowheader "สาขาสอง"
+        - columnheader
+        - columnheader "2026-01-07 10:14:04"
+        - columnheader "-"
+        - columnheader "แก้ไข":
+          - button "แก้ไข"
+  - text: Copyright © arincare 2026
+- text: "Messages Timeline Exceptions Views6 Route Queries9 Mails Auth Gate Session Request  254.08ms  2MB  GET companies/{companies}/edit  web: patiwat"

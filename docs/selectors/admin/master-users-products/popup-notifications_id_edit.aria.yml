@@ -1,0 +1,235 @@
+- banner:
+  - navigation:
+    - img
+    - paragraph: ผู้ดูแลระบบ
+    - list:
+      - listitem:
+        - link "ผู้ใช้งาน":
+          - /url: https://admin-stg.arincare.com/users
+        - list:
+          - listitem:
+            - link "ผู้ใช้งาน":
+              - /url: https://admin-stg.arincare.com/users
+          - listitem:
+            - link "บริษัท":
+              - /url: https://admin-stg.arincare.com/companies
+          - listitem:
+            - link "ประเภทเอกสาร":
+              - /url: https://admin-stg.arincare.com/document-type
+          - listitem:
+            - link "Sales Zone":
+              - /url: https://admin-stg.arincare.com/sales-zones
+          - listitem:
+            - link "Supplier Offline":
+              - /url: https://admin-stg.arincare.com/supplier-offlines
+          - listitem:
+            - link "ADS condition setting":
+              - /url: https://admin-stg.arincare.com/ads-conditions
+          - listitem:
+            - link "บล็อกการเข้าถึง (Security / Blocklist)":
+              - /url: https://admin-stg.arincare.com/blocked-access-rules
+          - listitem:
+            - link "การแจ้งเตือนป็อปอัพ":
+              - /url: https://admin-stg.arincare.com/popup-notifications
+      - listitem:
+        - link "สินค้า":
+          - /url: https://admin-stg.arincare.com/products
+      - listitem:
+        - link "โรคประจำตัว":
+          - /url: https://admin-stg.arincare.com/diseases
+      - listitem:
+        - link "ข้อมูลจังหวัด":
+          - /url: https://admin-stg.arincare.com/address
+      - listitem:
+        - link "สิทธิ์การเข้าถึง":
+          - /url: https://admin-stg.arincare.com/roles
+      - listitem:
+        - link "รายงาน":
+          - /url: https://admin-stg.arincare.com/reports/sale-report
+      - listitem:
+        - link "Import":
+          - /url: https://admin-stg.arincare.com/data-import
+      - listitem:
+        - link "การเชื่อมต่อภายนอก":
+          - /url: https://admin-stg.arincare.com/integrations/kbank
+      - listitem:
+        - link "Bank Settlement":
+          - /url: https://admin-stg.arincare.com/bank-settlement
+      - listitem:
+        - link "MaxMe":
+          - /url: https://admin-stg.arincare.com/maxme/max-card-point-report
+      - listitem:
+        - link "Arinshare":
+          - /url: https://admin-stg.arincare.com/arinshare
+      - listitem:
+        - link "Package":
+          - /url: https://admin-stg.arincare.com/package
+      - listitem:
+        - link "OCR GR":
+          - /url: https://admin-stg.arincare.com/ocr-gr
+      - listitem:
+        - link "Arinlink":
+          - /url: https://admin-stg.arincare.com/arinlink/order-management
+      - listitem:
+        - link "Export Medcare sales data":
+          - /url: https://admin-stg.arincare.com/export-excel
+      - listitem:
+        - link "Avision":
+          - /url: https://admin-stg.arincare.com/avision/post-orders
+    - list:
+      - listitem:
+        - link "Arincare":
+          - /url: "#"
+- article:
+  - list:
+    - listitem:
+      - link "หน้าหลัก":
+        - /url: https://admin-stg.arincare.com
+    - listitem:
+      - text: /
+      - link "การแจ้งเตือนป็อปอัพ":
+        - /url: https://admin-stg.arincare.com/popup-notifications
+    - listitem: / แก้ไขแคมเปญ
+  - link " กลับหน้ารายการ":
+    - /url: /popup-notifications
+  - heading "แก้ไขป็อปอัพแจ้งเตือน" [level=1]
+  - button " ดูตัวอย่าง (Preview)"
+  - button " บันทึกการแก้ไข"
+  - heading " 1. ข้อมูลทั่วไป" [level=3]
+  - text: ชื่อหัวข้อป็อปอัพ *
+  - textbox "เช่น แจ้งปรับปรุงระบบประจำเดือน, ข่าวสารประชาสัมพันธ์": 💊 Arincare x MIMS ยกระดับมาตรฐานข้อมูลยา เพื่อเภสัชกรไทย
+  - text: รหัสอ้างอิง (Code)
+  - textbox "เช่น POPUP_NOTICE_2026": QA_MIMS_1797478036646
+  - text: สถานะ *
+  - combobox:
+    - option "Active (เปิดใช้งาน)" [selected]
+    - option "Inactive (ปิดการใช้งาน)"
+  - text: วันเวลาเริ่มต้น *
+  - textbox: 2026-12-17T10:22
+  - text: วันเวลาสิ้นสุด *
+  - textbox: 2027-01-16T10:27
+  - heading " 2. กลุ่มเป้าหมายและเงื่อนไขการแสดงผล" [level=3]
+  - text: แพลตฟอร์มที่แสดงผล (Platforms) *
+  - checkbox " Web-App (ERP หลังร้าน)" [checked]
+  - text: 
+  - strong: Web-App
+  - text: (ERP หลังร้าน)
+  - checkbox " POS-v2 (หน้าร้านขายยา)" [checked]
+  - text: 
+  - strong: POS-v2
+  - text: (หน้าร้านขายยา)
+  - checkbox " Med-Ex (ระบบสั่งซื้อยา)"
+  - text: 
+  - strong: Med-Ex
+  - text: (ระบบสั่งซื้อยา) * สามารถเลือกแสดงผลได้หลายช่องทางพร้อมกัน ความถี่ในการแสดงผล (Display Frequency) *
+  - combobox:
+    - option "ครั้งเดียวต่อพนักงาน (Once) - แสดง 1 ครั้งจนกว่าจะกดปิด" [selected]
+    - option "วันละ 1 ครั้ง (Daily) - แสดงทุกวันจนกว่าจะหมดช่วงเวลา"
+    - option "สัปดาห์ละ 1 ครั้ง (Weekly) - แสดงสัปดาห์ละครั้งตามรอบสัปดาห์"
+    - option "เดือนละ 1 ครั้ง (Monthly) - แสดงเดือนละครั้งตามรอบเดือน"
+  - text: ขอบเขตการแสดงผล (Scope Targeting) *
+  - radio "ทุกร้านค้าและสาขา (Global)" [checked]
+  - strong: ทุกร้านค้าและสาขา (Global)
+  - radio "กำหนดเฉพาะร้านค้า / สาขา"
+  - strong: กำหนดเฉพาะร้านค้า / สาขา
+  - heading " 3. ออกแบบและแก้ไขเนื้อหาป็อปอัพ (Visual WYSIWYG Editor)" [level=3]
+  - text: "ขนาดป็อปอัพ:"
+  - button "SM"
+  - button "MD"
+  - button "LG"
+  - button "XL"
+  - button "2XL"
+  - button " จำลอง Modal จริง"
+  - text: " แม่แบบสำเร็จรูป (Quick Templates):"
+  - button " โปรโมชั่นสินค้า + แบนเนอร์"
+  - button " ประกาศแจ้งปิดปรับปรุงระบบ"
+  - button " แนะนำฟีเจอร์ใหม่"
+  - button " ข่าวประชาสัมพันธ์ทั่วไป"
+  - button " สลับไปโหมดเขียนโค้ด Raw HTML"
+  - combobox:
+    - option "ปกติ (Paragraph)" [selected]
+    - option "หัวข้อใหญ่ (H1)"
+    - option "หัวข้อกลาง (H2)"
+    - option "หัวข้อย่อย (H3)"
+  - combobox:
+    - option "Kanit (คณิต) - ค่าเริ่มต้น" [selected]
+    - option "Prompt (พร้อม)"
+    - option "Sarabun (สารบัญ)"
+    - option "Inter"
+    - option "Arial"
+    - option "Tahoma"
+    - option "Courier (Monospace)"
+    - option "ฟอนต์ดั้งเดิมของระบบ (System)"
+  - combobox:
+    - option "ขนาดฟอนต์" [selected]
+    - option "12px (เล็กมาก)"
+    - option "14px (ปกติ)"
+    - option "16px (เด่น)"
+    - option "18px (หัวข้อย่อย)"
+    - option "20px (หัวข้อกลาง)"
+    - option "24px (หัวข้อใหญ่)"
+    - option "28px"
+    - option "32px (เน้นพิเศษ)"
+    - option "40px (Hero Text)"
+  - button ""
+  - button ""
+  - button ""
+  - button ""
+  - text: 
+  - textbox "": "#0f172a"
+  - text: 
+  - textbox "": "#fef08a"
+  - button ""
+  - button ""
+  - button ""
+  - button ""
+  - button ""
+  - button ""
+  - button ""
+  - button ""
+  - button ""
+  - button " แทรกรูปภาพ"
+  - button " ลิงก์"
+  - button " ตาราง"
+  - button " เส้นคั่น"
+  - button " กล่องไฮไลท์"
+  - button ""
+  - button ""
+  - paragraph:
+    - text: 💊 Arincare x MIMS ยกระดับมาตรฐานข้อมูลยา เพื่อเภสัชกรไทย
+    - img "Arincare x MIMS"
+  - paragraph: อีกก้าวสำคัญของวงการ Digital Pharmacy! Arincare ผนึกกำลัง MIMS ผู้เชี่ยวชาญด้านข้อมูลยาและข้อมูลทางการแพทย์ระดับโลกกว่า 60 ปี มุ่งพัฒนาระบบบริหารจัดการร้านยา พร้อมยกระดับการเข้าถึงข้อมูลยาที่ถูกต้อง ครบถ้วน และเชื่อถือได้
+  - paragraph: 📖 อ่านเรื่องราวความร่วมมือครั้งสำคัญได้ที่นี่ XXXXXXX
+  - heading " 4. ปุ่ม Action (Custom CTA Buttons)" [level=3]
+  - button "+ เพิ่มปุ่ม Action"
+  - text: " ปุ่ม #1"
+  - button "×"
+  - text: ข้อความบนปุ่ม
+  - textbox "เช่น สั่งซื้อเลย, ดูรายละเอียด": รับทราบ
+  - text: สไตล์สีปุ่ม
+  - combobox:
+    - option "Primary (สีน้ำเงิน)" [selected]
+    - option "Success (สีเขียว)"
+    - option "Warning (สีส้ม)"
+    - option "Danger (สีแดง)"
+    - option "Info (สีฟ้า)"
+    - option "Default (สีเทา)"
+  - text: Action เมื่อคลิก
+  - combobox:
+    - option "เปิดลิงก์ (Redirect URL)"
+    - option "ปิดหน้าต่าง (Close Modal)" [selected]
+    - option "เรียก API ภายนอก"
+  - heading " 5. ตัวอย่างการแสดงผลจริง (Live Preview)" [level=3]
+  - text: "ขนาด:"
+  - strong: XL
+  - button " จำลองเปิด Modal จริง"
+  - button "×"
+  - paragraph:
+    - text: 💊 Arincare x MIMS ยกระดับมาตรฐานข้อมูลยา เพื่อเภสัชกรไทย
+    - img "Arincare x MIMS"
+  - paragraph: อีกก้าวสำคัญของวงการ Digital Pharmacy! Arincare ผนึกกำลัง MIMS ผู้เชี่ยวชาญด้านข้อมูลยาและข้อมูลทางการแพทย์ระดับโลกกว่า 60 ปี มุ่งพัฒนาระบบบริหารจัดการร้านยา พร้อมยกระดับการเข้าถึงข้อมูลยาที่ถูกต้อง ครบถ้วน และเชื่อถือได้
+  - paragraph: 📖 อ่านเรื่องราวความร่วมมือครั้งสำคัญได้ที่นี่ XXXXXXX
+  - button "รับทราบ"
+  - button " คลิกที่นี่เพื่อเปิดหน้าต่าง Popup Modal จำลองขนาดจริง"
+  - text: Copyright © arincare 2026
+- text: "Messages Timeline Exceptions Views7 Route Queries8 Mails Auth Gate Session Request  158.58ms  2MB  GET popup-notifications/{id}/edit  web: patiwat"

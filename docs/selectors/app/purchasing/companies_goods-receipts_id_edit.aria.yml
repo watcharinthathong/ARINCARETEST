@@ -1,0 +1,149 @@
+- banner:
+  - navigation:
+    - link:
+      - /url: https://app-stg.arincare.com
+      - img
+    - paragraph:
+      - link "Watcharin TestTest":
+        - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+      - listitem:
+        - link "ข้อมูลสินค้า":
+          - /url: https://app-stg.arincare.com/companies/products
+      - listitem:
+        - link "สมาชิกการค้า":
+          - /url: https://app-stg.arincare.com/companies/suppliers
+      - listitem:
+        - link "คลังสินค้า":
+          - /url: https://app-stg.arincare.com/companies/inventories
+      - listitem:
+        - link "การซื้อ/รับ":
+          - /url: https://app-stg.arincare.com/companies/goods-receipts/list
+        - list:
+          - listitem:
+            - link "รายการใบรับสินค้า":
+              - /url: https://app-stg.arincare.com/companies/goods-receipts
+          - listitem:
+            - link "รายการใบสั่งซื้อสินค้า":
+              - /url: https://app-stg.arincare.com/companies/purchase-orders
+          - listitem:
+            - link "รายการใบรับสินค้า (OCR)":
+              - /url: https://app-stg.arincare.com/companies/goods-receipts/ocr
+      - listitem:
+        - link "การขาย":
+          - /url: https://app-stg.arincare.com/companies/list-bills
+      - listitem:
+        - link "รายงาน":
+          - /url: https://app-stg.arincare.com/companies/reports
+      - listitem:
+        - link "MedEx":
+          - /url: https://app-stg.arincare.com/companies/marketplace
+      - listitem:
+        - link "ตั้งค่าบริษัท":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL/edit
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://pos-stg.arincare.com/
+      - listitem: Watcharin
+- article:
+  - list:
+    - listitem:
+      - link "หน้าหลัก":
+        - /url: /
+    - listitem:
+      - text: /
+      - link "รายการใบรับสินค้า":
+        - /url: /companies/goods-receipts
+    - listitem: / GR2600168
+  - heading "ใบรับสินค้า" [level=4]
+  - heading "GR2600168" [level=1]
+  - text: สถานะและการชำระเงิน
+  - button "เตรียมรายการ"
+  - button "ยังไม่จ่าย"
+  - text: สรุปยอดชำระ ราคาสินค้า 0.00 ส่วนลด - 0.00 ยอดชำระทั้งหมด 0.00
+  - tablist:
+    - tab "ข้อมูลทั่วไป"
+    - tab "รายการสินค้า (0)"
+    - tab "พิมพ์ใบรับสินค้า"
+    - listitem:
+      - button "Auto GR"
+      - button "เพิ่มสินค้ารับเข้า"
+      - button "บันทึก"
+  - tabpanel:
+    - text: สาขาที่รับสินค้า *
+    - combobox "สาขาที่รับสินค้า *":
+      - option "-- เลือกสาขา --" [selected]
+      - option "สำนักงานใหญ่"
+      - option "Vteg company"
+    - text: ผู้จัดจำหน่าย *
+    - button
+    - textbox "ผู้จัดจำหน่าย *":
+      - /placeholder: ค้นหาผู้จัดจำหน่าย
+    - text: ชื่อผู้ติดต่อ
+    - textbox "ชื่อผู้ติดต่อ"
+    - text: ที่อยู่ผู้จัดจำหน่าย
+    - textbox "ที่อยู่ผู้จัดจำหน่าย"
+    - text: เป็นสินค้าตั้งต้นไม่มีข้อมูลผู้จัดจำหน่าย
+    - radio "ใช่"
+    - text: ใช่
+    - radio "ไม่" [checked]
+    - text: ไม่ หมายเลขใบสั่งซื้อ
+    - textbox "หมายเลขใบสั่งซื้อ"
+    - button
+    - text: หมายเลขใบกำกับภาษี
+    - textbox "หมายเลขใบกำกับภาษี"
+    - text: วันที่ใบกำกับภาษี
+    - textbox "วันที่ใบกำกับภาษี"
+    - button ""
+    - text: เบอร์โทรติดต่อ
+    - textbox "เบอร์โทรติดต่อ"
+    - text: E-mail
+    - textbox "E-mail"
+    - text: วันที่สร้างใบรับสินค้า
+    - textbox "วันที่สร้างใบรับสินค้า": 2026-12-11
+    - text: วันที่รับสินค้าตามเอกสาร *
+    - textbox "วันที่รับสินค้าตามเอกสาร"
+    - button ""
+    - text: เครดิต
+    - spinbutton "เครดิต": "0"
+    - text: ครบกำหนด
+    - textbox "ครบกำหนด"
+    - text: จำนวนเงินที่จ่ายแล้ว
+    - spinbutton "จำนวนเงินที่จ่ายแล้ว": "0"
+    - text: บาท จำนวนเงินค้างชำระ
+    - spinbutton "จำนวนเงินค้างชำระ": "0"
+    - text: บาท วิธีคิดคำนวนภาษี
+    - combobox "วิธีคิดคำนวนภาษี":
+      - option "ไม่มีภาษี" [selected]
+      - text: ไม่มีภาษี
+      - option "ราคารวมภาษี"
+      - option "ราคายังไม่รวมภาษี"
+    - text: ภาษีมูลค่าเพิ่ม
+    - spinbutton "ภาษีมูลค่าเพิ่ม" [disabled]: "7.00"
+    - text: "% ภาษีและต้นทุน"
+    - combobox "ภาษีและต้นทุน" [disabled]:
+      - option "คิดต้นทุนแบบรวมภาษี" [selected]
+      - option "คิดต้นทุนแบบไม่รวมภาษี"
+    - text: ส่วนลด
+    - spinbutton "ส่วนลด": "0"
+    - text: บาท การคำนวณ
+    - checkbox "ใช้ส่วนลดในการคำนวนต้นทุน"
+    - text: ใช้ส่วนลดในการคำนวนต้นทุน
+    - checkbox "คิดส่วนลดหลังรวมภาษี" [disabled]
+    - text: คิดส่วนลดหลังรวมภาษี
+    - separator
+    - text: หมายเหตุ
+    - textbox "หมายเหตุ"
+    - text: อับโหลดใบรับสินค้า รูปถ่ายต้องสามารถอ่านข้อความได้ ขนาดไฟล์ไม่เกิน 3MB (.jpg, .png, .gif, .pdf, .doc, .docx) จำกัด 3 ไฟล์ 
+    - separator
+    - button "บันทึก"
+- contentinfo:
+  - text:  คิดเห็นอย่างไรบ้างเกี่ยวกับบริการของเรา © Copyright 2026
+  - link "Terms & Condition":
+    - /url: https://arincare.com/terms.html
+  - text: "| Arincare. All Right Reserved. BETA 1.0.0"
+- text: "// // // // // //     9   15       44.27ms  2MB  GET companies/goods-receipts/{goods_receipts}/edit  web: WatcharinTest"

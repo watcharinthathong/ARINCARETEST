@@ -1,0 +1,137 @@
+- banner:
+  - navigation:
+    - img
+    - paragraph: ผู้ดูแลระบบ
+    - list:
+      - listitem:
+        - link "ผู้ใช้งาน":
+          - /url: https://admin-stg.arincare.com/users
+      - listitem:
+        - link "สินค้า":
+          - /url: https://admin-stg.arincare.com/products
+      - listitem:
+        - link "โรคประจำตัว":
+          - /url: https://admin-stg.arincare.com/diseases
+      - listitem:
+        - link "ข้อมูลจังหวัด":
+          - /url: https://admin-stg.arincare.com/address
+      - listitem:
+        - link "สิทธิ์การเข้าถึง":
+          - /url: https://admin-stg.arincare.com/roles
+      - listitem:
+        - link "รายงาน":
+          - /url: https://admin-stg.arincare.com/reports/sale-report
+      - listitem:
+        - link "Import":
+          - /url: https://admin-stg.arincare.com/data-import
+        - list:
+          - listitem:
+            - link "นำเข้าข้อมูลสินค้า":
+              - /url: https://admin-stg.arincare.com/data-import
+          - listitem:
+            - link "ย้าย Members มา Customers":
+              - /url: https://admin-stg.arincare.com/customers
+          - listitem:
+            - link "Create/Update PCO":
+              - /url: https://admin-stg.arincare.com/import-excel
+          - listitem:
+            - link "Import Excel to company":
+              - /url: https://admin-stg.arincare.com/import-excel-company
+          - listitem:
+            - link "Import Product":
+              - /url: https://admin-stg.arincare.com/import-excel-product
+      - listitem:
+        - link "การเชื่อมต่อภายนอก":
+          - /url: https://admin-stg.arincare.com/integrations/kbank
+      - listitem:
+        - link "Bank Settlement":
+          - /url: https://admin-stg.arincare.com/bank-settlement
+      - listitem:
+        - link "MaxMe":
+          - /url: https://admin-stg.arincare.com/maxme/max-card-point-report
+      - listitem:
+        - link "Arinshare":
+          - /url: https://admin-stg.arincare.com/arinshare
+      - listitem:
+        - link "Package":
+          - /url: https://admin-stg.arincare.com/package
+      - listitem:
+        - link "OCR GR":
+          - /url: https://admin-stg.arincare.com/ocr-gr
+      - listitem:
+        - link "Arinlink":
+          - /url: https://admin-stg.arincare.com/arinlink/order-management
+      - listitem:
+        - link "Export Medcare sales data":
+          - /url: https://admin-stg.arincare.com/export-excel
+      - listitem:
+        - link "Avision":
+          - /url: https://admin-stg.arincare.com/avision/post-orders
+    - list:
+      - listitem:
+        - link "Arincare":
+          - /url: "#"
+- article:
+  - list:
+    - listitem:
+      - link "หน้าหลัก":
+        - /url: https://admin-stg.arincare.com
+    - listitem: / Create/Update PCO
+  - text: Action
+  - radio "สร้าง PCO ใหม่"
+  - text: สร้าง PCO ใหม่
+  - radio "อับเดท PCO"
+  - text: "อับเดท PCO Excel file:"
+  - button "Choose File"
+  - button " อัพโหลด"
+  - heading "Product found" [level=2]
+  - button "Submit"
+  - table:
+    - rowgroup:
+      - row "- Excel arincare DB -":
+        - cell "-"
+        - cell "Excel"
+        - cell "arincare DB"
+        - cell "-"
+      - row "No . Product Name(en) Product Name(th) Barcode Unit barcode Smallest unit Product Name(en) Product Name(th) Barcode Unit barcode Smallest unit Action":
+        - cell "No ."
+        - cell "Product Name(en)"
+        - cell "Product Name(th)"
+        - cell "Barcode"
+        - cell "Unit barcode"
+        - cell "Smallest unit"
+        - cell "Product Name(en)"
+        - cell "Product Name(th)"
+        - cell "Barcode"
+        - cell "Unit barcode"
+        - cell "Smallest unit"
+        - cell "Action"
+    - rowgroup:
+      - row "....":
+        - cell "....":
+          - heading "...." [level=2]
+  - heading "Product not found" [level=2]
+  - table:
+    - rowgroup:
+      - row "- Excel arincare DB":
+        - cell "-"
+        - cell "Excel"
+        - cell "arincare DB"
+      - row "No . Product Name(en) Product Name(th) Barcode Unit barcode Smallest unit Product Name(en) Product Name(th) Barcode Unit barcode Smallest unit":
+        - cell "No ."
+        - cell "Product Name(en)"
+        - cell "Product Name(th)"
+        - cell "Barcode"
+        - cell "Unit barcode"
+        - cell "Smallest unit"
+        - cell "Product Name(en)"
+        - cell "Product Name(th)"
+        - cell "Barcode"
+        - cell "Unit barcode"
+        - cell "Smallest unit"
+    - rowgroup:
+      - row "....":
+        - cell "....":
+          - heading "...." [level=2]
+  - text: Copyright © arincare 2026
+- text: "Messages Timeline Exceptions Views7 Route Queries8 Mails Auth Gate Session Request  79.67ms  2MB  GET import-excel  web: patiwat"

@@ -1,0 +1,148 @@
+- banner:
+  - navigation:
+    - link:
+      - /url: https://app-stg.arincare.com
+      - img
+    - paragraph:
+      - link "Watcharin TestTest":
+        - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+      - listitem:
+        - link "ข้อมูลสินค้า":
+          - /url: https://app-stg.arincare.com/companies/products
+      - listitem:
+        - link "สมาชิกการค้า":
+          - /url: https://app-stg.arincare.com/companies/suppliers
+      - listitem:
+        - link "คลังสินค้า":
+          - /url: https://app-stg.arincare.com/companies/inventories
+      - listitem:
+        - link "การซื้อ/รับ":
+          - /url: https://app-stg.arincare.com/companies/goods-receipts/list
+      - listitem:
+        - link "การขาย":
+          - /url: https://app-stg.arincare.com/companies/list-bills
+      - listitem:
+        - link "รายงาน":
+          - /url: https://app-stg.arincare.com/companies/reports
+      - listitem:
+        - link "MedEx":
+          - /url: https://app-stg.arincare.com/companies/marketplace
+      - listitem:
+        - link "ตั้งค่าบริษัท":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL/edit
+        - list:
+          - listitem:
+            - link "ทั่วไป":
+              - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL/edit
+          - listitem:
+            - link "จัดการสาขา":
+              - /url: https://app-stg.arincare.com/companies/branches
+          - listitem:
+            - link "จัดการพนักงาน":
+              - /url: https://app-stg.arincare.com/companies/employees
+          - listitem:
+            - link "สมุดบัญชีธนาคาร":
+              - /url: https://app-stg.arincare.com/companies/bank-accounts
+          - listitem:
+            - link "ข้อความท้ายใบเสร็จ":
+              - /url: https://app-stg.arincare.com/companies/sale-receipt-setup
+          - listitem:
+            - link "เครื่องพิมพ์ใบเสร็จ":
+              - /url: https://app-stg.arincare.com/companies/pos-printer
+          - listitem:
+            - link "การเชื่อมต่อภายนอก":
+              - /url: https://app-stg.arincare.com/companies/integrations
+          - listitem:
+            - link "แพ็คเกจเสริม":
+              - /url: https://app-stg.arincare.com/companies/packages
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://pos-stg.arincare.com/
+      - listitem: Watcharin
+- article:
+  - list:
+    - listitem:
+      - link "หน้าหลัก":
+        - /url: /
+    - listitem:
+      - text: /
+      - link "รายการบริษัท":
+        - /url: /companies
+    - listitem:
+      - text: /
+      - link "แก้ไขข้อมูลบริษัท":
+        - /url: /companies/1469/edit
+    - listitem: / ตั้งค่าข้อมูลการขาย
+  - list:
+    - listitem:
+      - link "ข้อมูลทั่วไป":
+        - /url: "#general"
+    - listitem:
+      - link "การขาย":
+        - /url: "#selling"
+    - listitem:
+      - link "ใบกำกับภาษี":
+        - /url: "#tax_invoice"
+    - listitem:
+      - link "เอกสารยืนยัน":
+        - /url: "#documents"
+    - listitem:
+      - link "Dashboard Widgets":
+        - /url: "#dashboard_widgets"
+    - listitem:
+      - link "ฉลากยา":
+        - /url: "#drug_label"
+  - heading "ตั้งค่าข้อมูลการขาย" [level=4]
+  - heading "ตั้งค่าการใช้งาน POS" [level=4]
+  - text: ภาษีมูลค่าเพิ่ม
+  - spinbutton "ภาษีมูลค่าเพิ่ม": "7"
+  - text: "% พิมพ์ใบเสร็จรับเงิน"
+  - combobox "พิมพ์ใบเสร็จรับเงิน":
+    - option "พิมพ์" [selected]
+    - option "ไม่พิมพ์"
+  - text: วิธีคิดภาษีใน POS
+  - combobox "วิธีคิดภาษีใน POS":
+    - option "ไม่มีภาษี"
+    - option "ราคารวมภาษีแล้ว" [selected]
+    - option "ราคายังไม่รวมภาษี"
+  - text: แสดงภาษีในใบเสร็จรับเงินอย่างย่อ
+  - combobox "แสดงภาษีในใบเสร็จรับเงินอย่างย่อ":
+    - option "แสดง" [selected]
+    - option "ไม่แสดง"
+  - text: วิธีคิดค่าธรรมเนียมบัตรเครคิต
+  - combobox "วิธีคิดค่าธรรมเนียมบัตรเครคิต":
+    - option "ไม่มีค่าธรรมเนียมบัตรเครคิต" [selected]
+    - option "ราคารวมค่าธรรมเนียมบัตรเครคิตแล้ว"
+    - option "ราคายังไม่รวมค่าธรรมเนียมบัตรเครคิต"
+  - heading "ระดับราคาสมาชิก" [level=4]
+  - text: ราคาขายปลีกสำหรับสมาชิก
+  - combobox "ราคาขายปลีกสำหรับสมาชิก":
+    - option "ระดับสูงสุด (Level 1)" [selected]
+    - option "ระดับสูง (Level 2)"
+    - option "ระดับกลาง (Level 3)"
+    - option "ระดับต่ำ (Level 4)"
+    - option "ระดับต่ำสุด (Level 5)"
+  - separator
+  - button "บันทึก"
+  - heading "โลโก้ร้านบนฉลากยา" [level=4]
+  - paragraph: พิมพ์ขนาด 9×9 มม. ทางซ้ายของชื่อร้านบนฉลากยา (เครื่องพิมพ์ฉลากพิมพ์เป็นขาวดำ) ไฟล์ PNG หรือ JPG ขนาดอย่างน้อย 300×300 pixels ไม่เกิน 2 MB · แนะนำพื้นหลังโปร่งใสหรือสีขาว
+  - img "โลโก้ร้านบนฉลากยา"
+  - text: เปลี่ยนโลโก้
+  - button "ลบโลโก้"
+  - separator
+  - heading "วันหมดอายุบนฉลากยา" [level=4]
+  - checkbox "ไม่พิมพ์วันหมดอายุบนฉลากยา"
+  - text: ไม่พิมพ์วันหมดอายุบนฉลากยา
+  - paragraph: ค่าเริ่มต้นคือพิมพ์ · ถ้าพิมพ์ พนักงานยังแก้วันหมดอายุก่อนพิมพ์ใน POS ได้เหมือนเดิม
+  - button "บันทึก" [disabled]
+- contentinfo:
+  - text:  คิดเห็นอย่างไรบ้างเกี่ยวกับบริการของเรา © Copyright 2026
+  - link "Terms & Condition":
+    - /url: https://arincare.com/terms.html
+  - text: "| Arincare. All Right Reserved. BETA 1.0.0"
+- text: "// // // // // // Messages Timeline Exceptions Views9 Route Queries20 Mails Auth Gate Session Request  54.47ms  2MB  GET companies/{companies}/edit  web: WatcharinTest"

@@ -1,0 +1,168 @@
+- banner:
+  - navigation:
+    - img
+    - paragraph: ผู้ดูแลระบบ
+    - list:
+      - listitem:
+        - link "ผู้ใช้งาน":
+          - /url: https://admin-stg.arincare.com/users
+      - listitem:
+        - link "สินค้า":
+          - /url: https://admin-stg.arincare.com/products
+      - listitem:
+        - link "โรคประจำตัว":
+          - /url: https://admin-stg.arincare.com/diseases
+      - listitem:
+        - link "ข้อมูลจังหวัด":
+          - /url: https://admin-stg.arincare.com/address
+      - listitem:
+        - link "สิทธิ์การเข้าถึง":
+          - /url: https://admin-stg.arincare.com/roles
+        - list:
+          - listitem:
+            - link "ผู้ใช้งาน":
+              - /url: https://admin-stg.arincare.com/roles
+          - listitem:
+            - link "บริษัท":
+              - /url: https://admin-stg.arincare.com/company-roles
+          - listitem:
+            - link "สาขา":
+              - /url: https://admin-stg.arincare.com/branch-roles
+      - listitem:
+        - link "รายงาน":
+          - /url: https://admin-stg.arincare.com/reports/sale-report
+      - listitem:
+        - link "Import":
+          - /url: https://admin-stg.arincare.com/data-import
+      - listitem:
+        - link "การเชื่อมต่อภายนอก":
+          - /url: https://admin-stg.arincare.com/integrations/kbank
+      - listitem:
+        - link "Bank Settlement":
+          - /url: https://admin-stg.arincare.com/bank-settlement
+      - listitem:
+        - link "MaxMe":
+          - /url: https://admin-stg.arincare.com/maxme/max-card-point-report
+      - listitem:
+        - link "Arinshare":
+          - /url: https://admin-stg.arincare.com/arinshare
+      - listitem:
+        - link "Package":
+          - /url: https://admin-stg.arincare.com/package
+      - listitem:
+        - link "OCR GR":
+          - /url: https://admin-stg.arincare.com/ocr-gr
+      - listitem:
+        - link "Arinlink":
+          - /url: https://admin-stg.arincare.com/arinlink/order-management
+      - listitem:
+        - link "Export Medcare sales data":
+          - /url: https://admin-stg.arincare.com/export-excel
+      - listitem:
+        - link "Avision":
+          - /url: https://admin-stg.arincare.com/avision/post-orders
+    - list:
+      - listitem:
+        - link "Arincare":
+          - /url: "#"
+- article:
+  - list:
+    - listitem:
+      - link "หน้าหลัก":
+        - /url: https://admin-stg.arincare.com
+    - listitem: / ข้อมูลบทบาท
+  - heading "บทบาท" [level=2]
+  - searchbox "ค้นหาบทบาท"
+  - button "ค้นหา"
+  - link "ลบคำค้นหา":
+    - /url: https://admin-stg.arincare.com/roles
+  - separator
+  - table:
+    - rowgroup:
+      - row "# ชื่อบทบาท Slug":
+        - columnheader "#"
+        - columnheader "ชื่อบทบาท"
+        - columnheader "Slug"
+        - columnheader
+    - rowgroup:
+      - row "1 ผู้ดูแลระบบ ADMINISTRATOR ✏ แก้ไข":
+        - cell "1"
+        - cell "ผู้ดูแลระบบ"
+        - cell "ADMINISTRATOR"
+        - cell "✏ แก้ไข":
+          - link "✏ แก้ไข":
+            - /url: https://admin-stg.arincare.com/roles/1/edit
+      - row "2 เจ้าของกิจการ BUSINESS ✏ แก้ไข":
+        - cell "2"
+        - cell "เจ้าของกิจการ"
+        - cell "BUSINESS"
+        - cell "✏ แก้ไข":
+          - link "✏ แก้ไข":
+            - /url: https://admin-stg.arincare.com/roles/2/edit
+      - row "3 ผู้ใช้งานทั่วไป USER ✏ แก้ไข":
+        - cell "3"
+        - cell "ผู้ใช้งานทั่วไป"
+        - cell "USER"
+        - cell "✏ แก้ไข":
+          - link "✏ แก้ไข":
+            - /url: https://admin-stg.arincare.com/roles/3/edit
+      - row "4 ผู้ดูแลระบบ ผู้จัดจำหน่าย SUPPLIER_ADMINISTRATOR ✏ แก้ไข":
+        - cell "4"
+        - cell "ผู้ดูแลระบบ ผู้จัดจำหน่าย"
+        - cell "SUPPLIER_ADMINISTRATOR"
+        - cell "✏ แก้ไข":
+          - link "✏ แก้ไข":
+            - /url: https://admin-stg.arincare.com/roles/4/edit
+      - row "5 พนักงาน ผู้จัดจำหน่าย SUPPLIER_EMPLOYEE ✏ แก้ไข":
+        - cell "5"
+        - cell "พนักงาน ผู้จัดจำหน่าย"
+        - cell "SUPPLIER_EMPLOYEE"
+        - cell "✏ แก้ไข":
+          - link "✏ แก้ไข":
+            - /url: https://admin-stg.arincare.com/roles/5/edit
+      - row "6 พนักงาน Arincare ARINCARE ✏ แก้ไข":
+        - cell "6"
+        - cell "พนักงาน Arincare"
+        - cell "ARINCARE"
+        - cell "✏ แก้ไข":
+          - link "✏ แก้ไข":
+            - /url: https://admin-stg.arincare.com/roles/6/edit
+      - row "7 โรงพยาบาล HOSPITAL ✏ แก้ไข":
+        - cell "7"
+        - cell "โรงพยาบาล"
+        - cell "HOSPITAL"
+        - cell "✏ แก้ไข":
+          - link "✏ แก้ไข":
+            - /url: https://admin-stg.arincare.com/roles/7/edit
+      - row "8 แพทย์ DOCTOR ✏ แก้ไข":
+        - cell "8"
+        - cell "แพทย์"
+        - cell "DOCTOR"
+        - cell "✏ แก้ไข":
+          - link "✏ แก้ไข":
+            - /url: https://admin-stg.arincare.com/roles/8/edit
+      - row "9 ผู้ดูแลระบบสูงสุด SUPER_ADMINISTRATOR ✏ แก้ไข":
+        - cell "9"
+        - cell "ผู้ดูแลระบบสูงสุด"
+        - cell "SUPER_ADMINISTRATOR"
+        - cell "✏ แก้ไข":
+          - link "✏ แก้ไข":
+            - /url: https://admin-stg.arincare.com/roles/9/edit
+      - row "10 คนไข้ PATIENT ✏ แก้ไข":
+        - cell "10"
+        - cell "คนไข้"
+        - cell "PATIENT"
+        - cell "✏ แก้ไข":
+          - link "✏ แก้ไข":
+            - /url: https://admin-stg.arincare.com/roles/10/edit
+  - list:
+    - listitem: «
+    - listitem: "1"
+    - listitem:
+      - link "2":
+        - /url: https://admin-stg.arincare.com/roles?page=2
+    - listitem:
+      - link "»":
+        - /url: https://admin-stg.arincare.com/roles?page=2
+  - text: Copyright © arincare 2026
+- text: "Messages Timeline Exceptions Views7 Route Queries10 Mails Auth Gate Session Request  82.52ms  2MB  GET roles  web: patiwat"

@@ -1,0 +1,123 @@
+- banner:
+  - navigation:
+    - img
+    - paragraph: ผู้ดูแลระบบ
+    - list:
+      - listitem:
+        - link "ผู้ใช้งาน":
+          - /url: https://admin-stg.arincare.com/users
+      - listitem:
+        - link "สินค้า":
+          - /url: https://admin-stg.arincare.com/products
+      - listitem:
+        - link "โรคประจำตัว":
+          - /url: https://admin-stg.arincare.com/diseases
+      - listitem:
+        - link "ข้อมูลจังหวัด":
+          - /url: https://admin-stg.arincare.com/address
+      - listitem:
+        - link "สิทธิ์การเข้าถึง":
+          - /url: https://admin-stg.arincare.com/roles
+      - listitem:
+        - link "รายงาน":
+          - /url: https://admin-stg.arincare.com/reports/sale-report
+      - listitem:
+        - link "Import":
+          - /url: https://admin-stg.arincare.com/data-import
+      - listitem:
+        - link "การเชื่อมต่อภายนอก":
+          - /url: https://admin-stg.arincare.com/integrations/kbank
+      - listitem:
+        - link "Bank Settlement":
+          - /url: https://admin-stg.arincare.com/bank-settlement
+      - listitem:
+        - link "MaxMe":
+          - /url: https://admin-stg.arincare.com/maxme/max-card-point-report
+        - list:
+          - listitem:
+            - link "Max Card Point Report":
+              - /url: https://admin-stg.arincare.com/maxme/max-card-point-report
+      - listitem:
+        - link "Arinshare":
+          - /url: https://admin-stg.arincare.com/arinshare
+      - listitem:
+        - link "Package":
+          - /url: https://admin-stg.arincare.com/package
+      - listitem:
+        - link "OCR GR":
+          - /url: https://admin-stg.arincare.com/ocr-gr
+      - listitem:
+        - link "Arinlink":
+          - /url: https://admin-stg.arincare.com/arinlink/order-management
+      - listitem:
+        - link "Export Medcare sales data":
+          - /url: https://admin-stg.arincare.com/export-excel
+      - listitem:
+        - link "Avision":
+          - /url: https://admin-stg.arincare.com/avision/post-orders
+    - list:
+      - listitem:
+        - link "Arincare":
+          - /url: "#"
+- article:
+  - list:
+    - listitem:
+      - link "หน้าหลัก":
+        - /url: https://admin-stg.arincare.com
+    - listitem:
+      - text: /
+      - link "MaxMe":
+        - /url: "#"
+    - listitem: / Max Card Point Report
+  - heading "รายการงานขาย" [level=6]
+  - text: บริษัท
+  - combobox "ค้นหาบริษัท...":
+    - textbox "ค้นหาบริษัท..."
+  - text: ประเภทการชำระเงิน
+  - combobox "เลือกประเภทการชำระเงิน...":
+    - textbox "เลือกประเภทการชำระเงิน..."
+  - text: จาก
+  - textbox: 2026-12-17
+  - text: ถึง
+  - textbox: 2026-12-17
+  - button " ดูรายงาน"
+  - heading "Maxme Payment Report" [level=6]
+  - text: ขนาดตัวอักษร
+  - combobox:
+    - option "เล็ก"
+    - option "ปกติ" [selected]
+    - option "ใหญ่"
+  - link "บันทึกเป็น Excel":
+    - /url: "#"
+  - heading "ทุกบริษัท" [level=4]
+  - heading "Maxme Payment Report" [level=4]
+  - table:
+    - rowgroup:
+      - row "ผลลัพธ์ทั้งหมด 0 รายการ ยอดรวมเงิน 0.00 บาท ข้อมูล ณ วันที่ 2026-12-17 ข้อมูลจากวันที่ 2026-12-17 ถึงวันที่ 2026-12-17":
+        - cell "ผลลัพธ์ทั้งหมด 0 รายการ ยอดรวมเงิน 0.00 บาท"
+        - cell "ข้อมูล ณ วันที่ 2026-12-17"
+        - cell "ข้อมูลจากวันที่ 2026-12-17 ถึงวันที่ 2026-12-17"
+  - table:
+    - rowgroup:
+      - row "# วันเวลาที่ทำรายการ  บริษัท  สาขา  Transaction ID  Sales Receipt ID  ยอดชำระ (บาท)  Payment Type ":
+        - columnheader "#"
+        - columnheader "วันเวลาที่ทำรายการ "
+        - columnheader "บริษัท "
+        - columnheader "สาขา "
+        - columnheader "Transaction ID "
+        - columnheader "Sales Receipt ID "
+        - columnheader "ยอดชำระ (บาท) "
+        - columnheader "Payment Type "
+    - rowgroup:
+      - row "กรุณาเลือกข้อมูลและกดปุ่ม \"ดูรายงาน\"":
+        - cell "กรุณาเลือกข้อมูลและกดปุ่ม \"ดูรายงาน\""
+  - text: จำนวนข้อมูลต่อหน้า
+  - combobox:
+    - option "10" [selected]
+    - option "25"
+    - option "50"
+    - option "100"
+  - navigation "รายการหน้า":
+    - list
+  - text: Copyright © arincare 2026
+- text: "Messages Timeline Exceptions Views7 Route Queries8 Mails Auth Gate Session Request  136.53ms  2MB  GET maxme/max-card-point-report  web: patiwat"

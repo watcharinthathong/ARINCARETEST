@@ -1,0 +1,592 @@
+# tele-cms → ใบสั่งยา (MPS) → POS ร้านยาเครือข่าย — E2E retest — edit then run:
+#   npm run cases -- docs/test-cases/src/tele-pos-e2e.toml
+# regression ฝั่งยกเลิก/สถานะร้านเครือข่าย ใช้ชุดเดิม tele-cms-changes.toml (TC-TLC-001..026)
+
+[vars]
+CMS = "Login tele-cms (telepharmacy-cms.vercel.app) → OTP → ร้าน Watcharin TestTest (PHARM-1469) สาขาสำนักงานใหญ่ (ร้านกลาง EP Mode)"
+CASE = "{{CMS}} → คิวผู้ป่วย → เลือกเคสของ Kirito Maybe → รับเคส (ACTIVE)"
+NOTE = "กรอกบันทึกเภสัชกร 3 ช่องบังคับ: อาการเบื้องต้น (Chief Complaint), ผลการวินิจฉัย (Diagnosis), คำแนะนำและแผนติดตามผล (บันทึกอัตโนมัติ)"
+ASK = "กด \"ขอให้ผู้ป่วยเลือกวิธีรับยา\" → ผู้ป่วยเลือกใน LINE"
+RX = "แผงขวา → \"ค้นหายาและร้านยา\" → ค้นหา PCO00013 → \"เลือก\" → \"ถัดไป: เลือกร้านยา\" → คลิกการ์ด watcharin pharmary → \"ยืนยันรายการ (1)\""
+PAY = "\"ยืนยันการชำระเงิน\" → dialog \"ยืนยันรายการชำระเงิน\" → \"ยืนยันการชำระเงิน\""
+SEND = "{{CASE}} → {{NOTE}} → {{ASK}} (รับที่ร้าน) → {{RX}} → {{PAY}}"
+POS = "Login pos-stg ร้าน watcharin pharmary สาขาสำนักงานใหญ่"
+INBOX = "{{POS}} → header ไอคอน e-Prescription (`a[title=\"e-Prescription\"]`) → modal \"e-Prescriptions list\""
+DETAIL = "{{INBOX}} → คลิกแถว MPS"
+DISPENSE = "{{DETAIL}} (สถานะ รอทำรายการ) → \"หยิบรายการลงหน้าขาย\" → \"ชำระเงิน\" → dialog Medical Adherence \"ข้าม\" → สรุปยอด → เงินสด → เงินรับชำระ = ยอดชำระสุทธิ → \"ชำระเงิน\""
+DB = "DB stg (อ่านอย่างเดียว): prescriptions / prescription_histories / prescription_fill_records / sales_receipts / inventories"
+
+[meta]
+out = "docs/test-cases/Arincare_TelePOS_E2E_TestCases.xlsx"
+title = "Test Cases — tele-cms ส่งใบสั่งยา (MPS) ไป POS ร้านยาเครือข่าย (E2E)"
+modules = [
+  "1. ตั้งค่าร้านยาเครือข่าย",
+  "2. tele-cms ส่งใบสั่งยา",
+  "3. POS รับ/ไม่รับใบสั่งยา",
+  "4. POS จ่ายยา/ออกบิล",
+  "5. สต็อก",
+  "6. ราคา/ยอดเงิน",
+  "7. สถานะและการแจ้งเตือนข้ามระบบ",
+  "8. ปิดเคส",
+  "9. จัดส่งที่บ้าน (Lalamove)",
+]
+readme = [
+  ["อ้างอิง", "ผู้ใช้สั่งรีเทส flow tele-cms → POS ทั้งหมด 23/12/2026 (ไม่มี ClickUp) + ระบบจริง 23/12/2026; ต่อยอดจาก Arincare_TeleCMS_Changes_TestCases.xlsx (TC-TLC)"],
+  ["Environment", "tele-cms = telepharmacy-cms.vercel.app, telepharmacy-admin = telepharmacy-admin.vercel.app, pos-stg, DB stg"],
+  ["บทบาท", "tele-cms = ร้านกลาง (EP Mode) ส่งใบสั่งยาไปร้านยาเครือข่ายที่ระบบ POS"],
+  ["จัดทำ", "QA — Draft v0.1 — {n} TC"],
+  ["หลักการ", "UI/label ยึดระบบจริง 23/12; selector อยู่ docs/selectors/pos/e-prescription และ docs/selectors/tele-cms"],
+  [],
+  ["ข้อมูลทดสอบ"],
+  ["ร้านกลาง (tele)", "Watcharin TestTest (1469) สาขาสำนักงานใหญ่"],
+  ["ร้านยาเครือข่าย", "watcharin pharmary (company 1468) สาขาสำนักงานใหญ่ (branch 1768) — เปิดร้านเครือข่ายที่ telepharmacy-admin /pharmacies/1468/branches/1768"],
+  ["ผู้ป่วย", "Kirito Maybe (LINE บัญชีทดสอบ)"],
+  ["ยา", "PCO00013 ยาแก้ไอ L.P. น้ำดำตราเสือดาว 120 มล. (สต็อกสาขา 1768 = 470 ก่อนเทส, lot เดียว หมดอายุ 25/05/2025)"],
+  ["รอบ 23/12", "Encounter #214 → ORD-20261223-QHRWBV → MPS261223-00001 → บิล SR261223-101537640 → ปิดเคส"],
+  [],
+  ["วิธีกรอกผล"],
+  ["Status", "Pass / Fail / Blocked / Skip / Not Run (dropdown)"],
+  ["ช่องสีเหลือง", "Actual Result, Status, Bug ID, Tester, Test Date"],
+]
+
+[[req]]
+id = "REQ-01"
+desc = "ร้านที่เปิดเป็นร้านยาเครือข่ายใน telepharmacy-admin รับใบสั่งยาได้ทาง e-Prescription ใน POS และแสดงในรายชื่อร้านตอนเภสัชเลือกร้าน"
+priority = "P0"
+
+[[req]]
+id = "REQ-02"
+desc = "tele-cms สร้างใบสั่งยา เลือกร้านยาเครือข่าย ยืนยันการชำระเงิน แล้วส่งใบสั่งยา (MPS) ไปร้านเครือข่าย"
+priority = "P0"
+
+[[req]]
+id = "REQ-03"
+desc = "ร้านเครือข่ายรับ/ไม่รับใบสั่งยาใน POS; สถานะสะท้อนกลับ tele-cms และแจ้งผู้ป่วย"
+priority = "P0"
+
+[[req]]
+id = "REQ-04"
+desc = "ร้านเครือข่ายจ่ายยา/ออกบิลจากใบสั่งยา ตัดสต็อก และปิดสถานะใบสั่งยา (DISPENSED)"
+priority = "P0"
+
+[[req]]
+id = "REQ-05"
+desc = "ยอดเงิน/ราคา และสถานะที่แสดงตรงกันระหว่าง tele-cms, POS และรายงาน"
+priority = "P1"
+
+[[issue]]
+id = "OI-1"
+title = "Bug candidate 23/12: POS ร้านเครือข่ายจ่ายยาจาก lot ที่หมดอายุแล้วโดยไม่บล็อก — (1) จ่าย MPS261223-00001 ตัด inventories 1737355 (หมดอายุ 25/05/2025) 470→469 ไม่มีคำเตือนเลยทุกขั้น (2) ขายหน้าร้านปกติ PCO00013 ตั้งราคาร้าน 70 แล้วขายจบบิล SR261223-110300773 (sales_receipt 10077387) ตัด lot เดียวกัน 469→468 — มีแค่ข้อความในหน้าต่างสินค้า \"EXP: 2025-05-26\" + \"สินค้าที่ขายมี Lot ที่ใกล้หมดอายุ\" (ใช้คำว่าใกล้หมดอายุ ทั้งที่หมดแล้ว) ไม่บล็อกที่ลงตะกร้า/ชำระเงิน (3) TC-053: มี lot ใหม่ QA-LP-NEW (exp 31/12/2028) ในสาขาแล้ว MPS261223-00005 ยังตัด lot หมดอายุ 1737355 467→466 แทน lot ใหม่ (คงที่ 5) — FEFO ไม่ข้าม lot หมดอายุ"
+req = "REQ-04"
+impact = "ผู้ป่วยได้ยาหมดอายุ; ขายหน้าร้านก็ไม่บล็อก (เตือนอย่างเดียว) แต่เส้นทาง MPS ไม่เตือนเลย — ควรถาม PO ว่าตั้งใจให้ขาย lot หมดอายุได้ไหม; หมายเหตุ: ราคาระดับสาขา (price_sets branch 1768) ทับราคาทุกสาขา และหน้าตั้งค่าสินค้าใน POS กดบันทึกราคาแล้วไม่บันทึก"
+tcs = "TC-TPE-052, TC-TPE-053"
+action = "แจ้ง Dev"
+
+[[issue]]
+id = "OI-2"
+title = "23/12: tele เก็บ 140 ฿ แต่ POS ร้านเครือข่ายออกบิล 70 ฿ — ผู้ใช้ยืนยัน 23/12: ตามออกแบบ cms แสดงราคา Partner (admin-stg /companies/1346/edit?tab=settingPrice) POS แสดงราคาร้านยา; DB prescription_details.partner_price = 140, pharmacy_price = 70"
+req = "REQ-05"
+impact = "ปิดแล้ว — expected TC-TPE-060 ปรับตามนิยาม"
+tcs = "TC-TPE-060, TC-TPE-061"
+action = "ปิด (ผู้ใช้ยืนยัน)"
+
+[[issue]]
+id = "OI-3"
+title = "23/12: ร้าน watcharin pharmary แสดง OFFLINE + นอกเวลาทำการ แต่เภสัชยังเลือกและส่งใบสั่งยาไปได้"
+req = "REQ-01, REQ-02"
+impact = "ตั้งใจให้ส่งได้ไหม / ควรเตือน"
+tcs = "TC-TPE-004"
+action = "ถาม PO"
+
+[[issue]]
+id = "OI-4"
+title = "23/12: เลือกยา+ร้านแล้ว (ยังไม่ชำระ) รีเฟรชหน้า → ตะกร้าใบสั่งยากลับเป็น 0 รายการ ต้องเลือกใหม่"
+req = "REQ-02"
+impact = "UX — เภสัชเสียงานถ้ารีเฟรช"
+tcs = "TC-TPE-014"
+action = "แจ้ง Dev"
+
+[[issue]]
+id = "OI-5"
+title = "23/12 label: (1) ผู้ป่วยเลือกรับที่ร้าน แต่หัวข้อหน้าเลือกร้านยังเป็น \"เลือกร้านยาสำหรับจัดส่ง\" (2) ใบ PICKUP จบแล้ว tele แสดง \"สถานะ: จัดส่งสำเร็จ\" (3) POS หน้ารับใบสั่งเตือน \"ระบบจะทำการเรียก Rider ทันที\" ทั้งที่เป็นรับที่ร้าน"
+req = "REQ-05"
+impact = "ข้อความไม่ตรงวิธีรับยา"
+tcs = "TC-TPE-012, TC-TPE-021, TC-TPE-071"
+action = "แจ้ง Dev"
+
+[[issue]]
+id = "OI-6"
+title = "23/12: ร้านกดรับใบสั่งยาแล้วสต็อกยังไม่ถูกจอง (remaining 470 reserved 0) — ตัดตอนออกบิลทีเดียว; tele มีปุ่ม \"ยกเลิกคำสั่งซื้อ (คืน Stock อัตโนมัติ)\""
+req = "REQ-04"
+impact = "ถ้าระหว่างรอผู้ป่วยมารับ ของถูกขายหมด จะจ่ายยาไม่ได้"
+tcs = "TC-TPE-050"
+action = "ถาม PO"
+
+[[issue]]
+id = "OI-7"
+title = "Lalamove บน stg เป็น sandbox — ยังไม่มีวิธีทำให้ได้ไรเดอร์ (ต่อจาก OI-7 ใน tele-cms-changes)"
+req = "REQ-04"
+impact = "กลุ่ม 9 Blocked"
+tcs = "TC-TPE-090..TC-TPE-092"
+action = "ถาม Dev วิธี trigger driver assigned"
+
+[[issue]]
+id = "OI-8"
+title = "23/12 หลังร้าน 1468 ปฏิเสธ MPS261223-00002: (1) tele แจ้ง \"กรุณาเลือกร้านยาใหม่หรือติดต่อผู้ป่วย\" แต่ใบสั่งยาล็อก (ชำระแล้ว) ไม่มีปุ่มเลือกร้านใหม่โดยตรง — ต้องไปที่ \"ยกเลิกคำสั่งซื้อ (คืน Stock อัตโนมัติ)\" → เลือก \"ยกเลิกและสร้างใหม่\" (ใช้ยอดที่ชำระแล้ว ได้ ORD ใหม่ XENU9Q / MPS261223-00003) ทางไปต่อซ่อนอยู่ใต้เมนูยกเลิก (2) tele ไม่แสดงเหตุผลที่ร้านกรอก (DB prescription_histories REJECT_IN_POS มี reason) (3) กล่องสถานะการรับยายังเป็น \"ชำระเงินแล้ว\" และปุ่ม \"ยืนยันผู้ป่วยรับยาแล้ว\" ยังกดได้"
+req = "REQ-03"
+impact = "เภสัชไม่รู้เหตุผล/ทางไปต่อ; อาจกดยืนยันรับยาทั้งที่ร้านไม่รับ"
+tcs = "TC-TPE-023"
+action = "ถาม PO/แจ้ง Dev"
+
+[[issue]]
+id = "OI-9"
+title = "23/12: POS ร้านเครือข่ายไม่มีประวัติใบสั่งยาที่ร้านปฏิเสธ (MPS261223-00002) หรือที่ tele ยกเลิก (MPS261223-00003) — แท็บ Inbox \"No data\", Done แสดงเฉพาะ \"สำเร็จ\" (MPS261223-00001)"
+req = "REQ-03"
+impact = "ร้านตรวจย้อนหลังไม่ได้ว่าเคยได้ใบไหนแล้วถูกยกเลิก/ปฏิเสธ; ร้านไม่ได้รับแจ้งตอน tele ยกเลิก"
+tcs = "TC-TPE-024"
+action = "ถาม PO"
+
+[[issue]]
+id = "OI-10"
+title = "23/12 TC-054: ร้านรับ MPS261223-00006 (PCO00009 ×9) แล้วขายหน้าร้านไป 1 ขวด เหลือ 8 → กด \"หยิบรายการลงหน้าขาย\" รายการไม่ลงบิล (\"ไม่พบรายการสินค้า\" ยอด ฿0.00) มีแค่ไอคอน ! สีเหลืองหน้ารายการโดยไม่มีข้อความ; กดชำระเงินขึ้น \"รายการยาขาย ไม่ตรงกับรายการยาในใบสั่งยา\" — ไม่บอกว่าสต็อกไม่พอ. ทางออก: tele กดยกเลิกไม่ได้ (\"ร้านยาเครือข่ายรับใบสั่งยาแล้ว ไม่สามารถยกเลิกได้\") ต้องให้ร้านกด \"ไม่รับใบสั่งยา\" ใน POS (มีให้กดแม้รับแล้ว → REJECTED) ก่อน แล้ว tele จึงยกเลิกคำสั่งซื้อได้ (ORD-20261223-SM63EG Cancelled)"
+req = "REQ-04"
+impact = "สต็อกไม่ติดลบ (ดี) แต่ร้านไม่รู้สาเหตุ/ทางไปต่อ (ขาด 1 ขวด → รับเข้า/โอนสต็อก/แจ้ง tele)"
+tcs = "TC-TPE-054"
+action = "แจ้ง Dev (UX ข้อความ)"
+
+[[issue]]
+id = "OI-11"
+title = "23/12 TC-065: ออเดอร์ที่ผู้ป่วยชำระแล้วถูกยกเลิก (#215 ORD-QFIBIG→XENU9Q 340 ฿, #218 ORD-SM63EG 470 ฿) — ไม่พบบันทึก/สถานะการคืนเงินใน tele, ข้อความ LINE (\"❌ ออเดอร์ถูกยกเลิก — เหตุผล: …\" ไม่พูดถึงเงินคืน), รายงาน Telepharmacy (ยอด \"-\") และ DB arincare (ไม่มีตาราง refund; ออเดอร์ tele อยู่ใน DB ของ tele-cms)"
+req = "REQ-03, REQ-05"
+impact = "ผู้ป่วยไม่รู้ว่าจะได้เงินคืนไหม/เมื่อไร; บัญชีตรวจย้อนหลังไม่ได้"
+tcs = "TC-TPE-065"
+action = "ถาม PO: คืนเงินในระบบหรือนอกระบบ"
+
+# ---------- 1. setup ----------
+[[tc]]
+id = "TC-TPE-001"
+module = "1. ตั้งค่าร้านยาเครือข่าย"
+req = "REQ-01"
+priority = "High"
+type = "Positive"
+pre = "ร้านยังไม่เป็นร้านเครือข่าย (branches.enable_prescription = 0)"
+steps = ["telepharmacy-admin → /pharmacies/1468/branches/1768 → เปิดสวิตช์ \"ร้านยาเครือข่าย (Network Pharmacy)\"", "{{POS}} ดู header"]
+expected = ["สาขาแสดง badge \"ร้านยาเครือข่าย\"", "DB branches.enable_prescription = 1", "POS header มีไอคอน e-Prescription"]
+
+[[tc]]
+id = "TC-TPE-002"
+module = "1. ตั้งค่าร้านยาเครือข่าย"
+req = "REQ-01"
+priority = "Medium"
+type = "Negative"
+pre = "สาขาไม่ได้เป็นร้านเครือข่าย"
+steps = ["{{POS}} ดู header"]
+expected = "ไม่มีไอคอน e-Prescription (companies.telepharmacy_mode ไม่ใช่ตัวกำหนด)"
+
+[[tc]]
+id = "TC-TPE-003"
+module = "1. ตั้งค่าร้านยาเครือข่าย"
+req = "REQ-01"
+priority = "High"
+type = "Positive"
+steps = ["{{CASE}} → {{RX}} จนถึงขั้นเลือกร้าน"]
+expected = ["watcharin pharmary อยู่ในรายชื่อร้าน", "ยาที่ร้านมีสต็อกพอ แสดง \"มียาครบ\"; ไม่มีสต็อก แสดง \"ยาไม่ครบ\"", "ติ๊ก \"มียาครบ\" กรองเหลือเฉพาะร้านที่มีครบ"]
+
+[[tc]]
+id = "TC-TPE-004"
+module = "1. ตั้งค่าร้านยาเครือข่าย"
+req = "REQ-01, REQ-02"
+priority = "Medium"
+type = "Negative"
+pre = "ร้านเครือข่าย OFFLINE / นอกเวลาทำการ"
+steps = ["ขั้นเลือกร้าน → คลิกร้านที่ OFFLINE / นอกเวลาทำการ → ยืนยันรายการ"]
+expected = "บันทึกผลจริง (เลือกได้หรือถูกบล็อก) — ยืนยันกติกากับ PO"
+notes = "OI-3"
+
+[[tc]]
+id = "TC-TPE-005"
+module = "1. ตั้งค่าร้านยาเครือข่าย"
+req = "REQ-01"
+priority = "Low"
+type = "Negative"
+pre = "ปิดสวิตช์ร้านยาเครือข่ายหลังเคยรับใบสั่งยา"
+steps = ["{{CASE}} → ขั้นเลือกร้าน", "{{POS}}"]
+expected = ["ร้านไม่อยู่ในรายชื่อ", "ใบที่ค้างอยู่ใน POS ยังทำรายการต่อได้หรือแจ้งชัดเจน (บันทึกผล)"]
+
+# ---------- 2. tele send ----------
+[[tc]]
+id = "TC-TPE-010"
+module = "2. tele-cms ส่งใบสั่งยา"
+req = "REQ-02"
+priority = "High"
+type = "Negative"
+pre = "เคส ACTIVE ยังไม่มีรายการยา / บันทึกเภสัชว่าง / ผู้ป่วยยังไม่เลือกวิธีรับยา"
+steps = ["{{CASE}} → \"ยืนยันการชำระเงิน\""]
+expected = ["dialog \"ข้อมูลไม่ครบถ้วน\" แสดงรายการที่ขาด: เพิ่มรายการยาอย่างน้อย 1 รายการ / ให้ผู้ป่วยยืนยันรูปแบบการรับยา / กรอกบันทึกเภสัช 3 ช่อง", "ไม่สร้าง MPS"]
+
+[[tc]]
+id = "TC-TPE-011"
+module = "2. tele-cms ส่งใบสั่งยา"
+req = "REQ-02"
+priority = "High"
+type = "Positive"
+steps = ["{{CASE}} → {{NOTE}}", "{{ASK}}"]
+expected = ["บันทึกเภสัชขึ้น \"บันทึกแล้ว\"", "LINE ผู้ป่วยได้การ์ด รับที่ร้าน / จัดส่งที่บ้าน", "ผู้ป่วยเลือกแล้ว cms แสดงการยินยอมรับยาที่ร้าน"]
+
+[[tc]]
+id = "TC-TPE-012"
+module = "2. tele-cms ส่งใบสั่งยา"
+req = "REQ-02"
+priority = "High"
+type = "Positive"
+pre = "TC-TPE-011 (รับที่ร้าน)"
+steps = ["{{RX}}"]
+expected = ["แผงใบสั่งยาแสดงร้านที่เลือก + รายการยา + วิธีใช้ + สรุปราคา", "หัวข้อหน้าเลือกร้านตรงกับวิธีรับยา"]
+notes = "OI-5"
+
+[[tc]]
+id = "TC-TPE-013"
+module = "2. tele-cms ส่งใบสั่งยา"
+req = "REQ-02"
+priority = "High"
+type = "Positive"
+pre = "TC-TPE-012"
+steps = ["{{PAY}}", "{{DB}}"]
+expected = ["dialog สรุป: รายการยา (EP MODE), วิธีรับยา, บันทึกเภสัช, ราคา/ค่าปรึกษา/ค่าส่ง/ยอดสุทธิ", "หลังยืนยัน: ใบสั่งยาถูกล็อก + เลข ORD", "DB: prescriptions ใหม่ MPSyymmdd-nnnnn สถานะ PICK_UP_LOCATION_SELECTED, pickup_type ตรงกับที่ผู้ป่วยเลือก"]
+
+[[tc]]
+id = "TC-TPE-014"
+module = "2. tele-cms ส่งใบสั่งยา"
+req = "REQ-02"
+priority = "Medium"
+type = "Negative"
+pre = "เลือกยา+ร้านแล้ว ยังไม่ชำระ"
+steps = ["รีเฟรชหน้า → เปิดเคสเดิม"]
+expected = "รายการยาที่เลือกไว้ยังอยู่ (หรือมีคำเตือนก่อนออก)"
+notes = "OI-4"
+
+[[tc]]
+id = "TC-TPE-015"
+module = "2. tele-cms ส่งใบสั่งยา"
+req = "REQ-02"
+priority = "Medium"
+type = "Negative"
+steps = ["dialog ยืนยันรายการชำระเงิน → \"ยกเลิก\""]
+expected = "ไม่สร้าง MPS ใบสั่งยายังแก้ไขได้"
+
+# ---------- 3. POS accept/reject ----------
+[[tc]]
+id = "TC-TPE-020"
+module = "3. POS รับ/ไม่รับใบสั่งยา"
+req = "REQ-03"
+priority = "High"
+type = "Positive"
+pre = "TC-TPE-013"
+steps = ["{{INBOX}}"]
+expected = ["ไอคอนแสดงจำนวนใบที่รอ", "แท็บ Inbox มีแถว \"รอรับใบสั่ง <MPS>\"", "filter รอรับใบสั่ง / รอทำรายการ กรองถูก"]
+
+[[tc]]
+id = "TC-TPE-021"
+module = "3. POS รับ/ไม่รับใบสั่งยา"
+req = "REQ-03"
+priority = "High"
+type = "Positive"
+steps = ["{{DETAIL}}"]
+expected = ["รายการยา จำนวน หน่วย หมายเหตุวิธีใช้ ตรงกับ tele", "ข้อมูลผู้ส่ง (เภสัช, MEDCARE EP, Model สปสช.), ชื่อผู้ป่วยถูกซ่อน", "การรับยาตรงกับที่ผู้ป่วยเลือก", "ปุ่ม \"รับใบสั่งยา\" / \"ไม่รับใบสั่งยา\" + ข้อความเตือนตรงวิธีรับยา"]
+notes = "OI-5, OI-2"
+
+[[tc]]
+id = "TC-TPE-022"
+module = "3. POS รับ/ไม่รับใบสั่งยา"
+req = "REQ-03"
+priority = "High"
+type = "Positive"
+steps = ["{{DETAIL}} → \"รับใบสั่งยา\"", "{{DB}}", "tele-cms เปิดเคส"]
+expected = ["POS แจ้ง \"เรียบร้อย · รับใบสั่งยาแล้ว\" แถวเปลี่ยนเป็น \"รอทำรายการ\"", "DB: READY_FOR_PICK_UP, pickup_branch_id = 1768, history RECEIVED_IN_POS", "tele: \"ร้านยารับใบสั่งยาแล้ว\" ปุ่มยกเลิก disable", "LINE ผู้ป่วยได้ข้อความร้านรับใบสั่งยาแล้ว"]
+
+[[tc]]
+id = "TC-TPE-023"
+module = "3. POS รับ/ไม่รับใบสั่งยา"
+req = "REQ-03"
+priority = "High"
+type = "Positive"
+steps = ["{{DETAIL}} → \"ไม่รับใบสั่งยา\" → ใส่เหตุผล → ยืนยัน", "tele-cms เปิดเคส"]
+expected = ["DB: REJECTED", "tele: \"ร้านยาไม่รับใบสั่งยา\" เภสัชเลือกร้านใหม่/ยกเลิกและสร้างใหม่ได้"]
+notes = "เคยผ่านใน TC-TLC-022 (ร้าน company 4) — รีเทสกับร้าน 1468"
+
+[[tc]]
+id = "TC-TPE-024"
+module = "3. POS รับ/ไม่รับใบสั่งยา"
+req = "REQ-03"
+priority = "Medium"
+type = "Negative"
+pre = "tele ยกเลิกใบสั่งยาก่อนร้านกดรับ"
+steps = ["{{DETAIL}} → รับใบสั่งยา"]
+expected = "รับไม่ได้ แจ้งว่าใบถูกยกเลิก; แถวย้าย/หายจาก Inbox"
+notes = "เกี่ยวกับ TC-TLC-025"
+
+# ---------- 4. POS dispense ----------
+[[tc]]
+id = "TC-TPE-030"
+module = "4. POS จ่ายยา/ออกบิล"
+req = "REQ-04"
+priority = "High"
+type = "Positive"
+pre = "TC-TPE-022"
+steps = ["{{DETAIL}} → \"หยิบรายการลงหน้าขาย\""]
+expected = ["หน้าขายแสดง \"ใบสั่งยา: <MPS>\" + รายการยา จำนวน หน่วย ราคา", "มีป้าย e-Prescription"]
+
+[[tc]]
+id = "TC-TPE-031"
+module = "4. POS จ่ายยา/ออกบิล"
+req = "REQ-04"
+priority = "Medium"
+type = "Negative"
+steps = ["{{DISPENSE}} แต่เงินรับชำระน้อยกว่ายอดชำระสุทธิ"]
+expected = "แจ้ง \"จำนวนเงินที่จ่ายมาน้อยกว่าราคาสินค้า\" ไม่ออกบิล สถานะใบสั่งยาไม่เปลี่ยน"
+
+[[tc]]
+id = "TC-TPE-032"
+module = "4. POS จ่ายยา/ออกบิล"
+req = "REQ-04"
+priority = "High"
+type = "Positive"
+steps = ["{{DISPENSE}}", "{{DB}}"]
+expected = ["ออกบิล SR ได้", "sales_receipts.prescription_id = id ใบสั่งยา, ยอด/ชำระ/ช่องทางถูก", "history PICKUP_SUCCESS (sales_receipt_id, fill_record_id) + DISPENSED", "แท็บ Done แสดงใบนี้"]
+
+[[tc]]
+id = "TC-TPE-033"
+module = "4. POS จ่ายยา/ออกบิล"
+req = "REQ-04"
+priority = "Medium"
+type = "Negative"
+pre = "MPS ที่ DISPENSED แล้ว"
+steps = ["{{INBOX}} → แท็บ Done → เปิดใบ → พยายามหยิบรายการลงหน้าขายอีกครั้ง"]
+expected = "ทำรายการซ้ำไม่ได้ (จำนวนครั้งที่รับยา 1/1)"
+
+[[tc]]
+id = "TC-TPE-034"
+module = "4. POS จ่ายยา/ออกบิล"
+req = "REQ-04"
+priority = "Low"
+type = "Negative"
+pre = "หยิบรายการลงหน้าขายแล้ว"
+steps = ["แก้จำนวน/ลบรายการยาของใบสั่งยาในหน้าขาย → ชำระ"]
+expected = "บล็อกหรือแจ้งเตือน — จำนวนที่จ่ายต้องตรงใบสั่งยา (บันทึกผล)"
+
+# ---------- 5. stock ----------
+[[tc]]
+id = "TC-TPE-050"
+module = "5. สต็อก"
+req = "REQ-04"
+priority = "High"
+type = "Positive"
+steps = ["{{DB}} inventories สาขา 1768 ยาในใบ: ก่อนส่ง / หลังร้านรับ / หลังออกบิล"]
+expected = ["ส่ง: ไม่เปลี่ยน", "ร้านรับ: บันทึกว่าจอง (reserved) หรือไม่", "ออกบิล: remaining ลดตามจำนวนที่จ่าย"]
+notes = "OI-6"
+
+[[tc]]
+id = "TC-TPE-051"
+module = "5. สต็อก"
+req = "REQ-04"
+priority = "High"
+type = "Positive"
+pre = "ยาเดียวกันมีหลาย lot วันหมดอายุต่างกัน (ยังไม่หมดอายุ)"
+steps = ["ส่ง MPS → ร้านรับ → ออกบิล", "{{DB}}"]
+expected = "ตัด lot ที่หมดอายุก่อน (FEFO)"
+
+[[tc]]
+id = "TC-TPE-052"
+module = "5. สต็อก"
+req = "REQ-04"
+priority = "High"
+type = "Negative"
+pre = "สาขามีเฉพาะ lot ที่หมดอายุแล้ว"
+steps = ["{{DISPENSE}}"]
+expected = "บล็อกหรือเตือนก่อนจ่ายยาหมดอายุ ไม่ตัด lot หมดอายุเงียบ ๆ"
+notes = "OI-1"
+
+[[tc]]
+id = "TC-TPE-053"
+module = "5. สต็อก"
+req = "REQ-04"
+priority = "Medium"
+type = "Negative"
+pre = "มีทั้ง lot หมดอายุและไม่หมดอายุ"
+steps = ["{{DISPENSE}}", "{{DB}}"]
+expected = "ข้าม lot หมดอายุ ตัด lot ที่ยังใช้ได้"
+notes = "OI-1"
+
+[[tc]]
+id = "TC-TPE-054"
+module = "5. สต็อก"
+req = "REQ-04"
+priority = "Medium"
+type = "Negative"
+pre = "ร้านรับใบแล้ว ระหว่างรอผู้ป่วยมารับ สต็อกถูกขายหน้าร้านจนไม่พอ"
+steps = ["{{DISPENSE}}"]
+expected = "แจ้งสต็อกไม่พอ ไม่ติดลบ (บันทึกพฤติกรรม)"
+notes = "OI-6"
+
+[[tc]]
+id = "TC-TPE-055"
+module = "5. สต็อก"
+req = "REQ-04, REQ-03"
+priority = "Medium"
+type = "Positive"
+steps = ["tele ยกเลิกใบสั่งยาก่อนร้านรับ / ร้านกดไม่รับ", "{{DB}}"]
+expected = "สต็อกไม่เปลี่ยน (หรือคืนครบถ้าจองไว้)"
+
+# ---------- 6. money ----------
+[[tc]]
+id = "TC-TPE-060"
+module = "6. ราคา/ยอดเงิน"
+req = "REQ-05"
+priority = "High"
+type = "Positive"
+steps = ["เทียบราคายาใน dialog ยืนยันชำระ (tele) / หน้ารายละเอียด MPS / บิล POS"]
+expected = ["tele (dialog ยืนยันชำระ) = ราคา Partner ตาม admin settingPrice ของบริษัท partner (1346)", "POS รายละเอียด MPS + บิล = ราคาร้านยา (prescription_details.pharmacy_price)"]
+notes = "OI-2"
+
+[[tc]]
+id = "TC-TPE-061"
+module = "6. ราคา/ยอดเงิน"
+req = "REQ-05"
+priority = "Medium"
+type = "Positive"
+steps = ["web-app 1469 รายงาน Telepharmacy กรองวันที่ของเคส"]
+expected = "ยอดเงิน + สถานะใบสั่งยา (ร้านยาจ่ายยาแล้ว) ตรงกับ tele"
+notes = "OI-2; ดู TC-TLC-050..052"
+
+[[tc]]
+id = "TC-TPE-062"
+module = "6. ราคา/ยอดเงิน"
+req = "REQ-05"
+priority = "High"
+type = "Positive"
+pre = "ราคาขายปลีกของร้านเครือข่าย (price_sets) ≠ ราคาร้านยาใน admin settingPrice (b2c_pricelists.pharmacy_price)"
+steps = ["ตั้งราคาปลีกสาขาร้านเครือข่ายให้ต่างจากราคาร้านยาใน admin", "{{SEND}}", "{{DISPENSE}}", "ขายหน้าร้านสินค้าเดียวกัน 1 ชิ้น", "{{DB}}"]
+expected = ["บิล MPS ใช้ราคาร้านยาจาก admin (b2c_pricelists.pharmacy_price) ไม่ใช่ราคาปลีกของร้าน", "บิลขายหน้าร้านใช้ราคาปลีกของร้าน (price_sets)"]
+notes = "ยืนยันกับ PO ว่าตั้งใจ"
+
+[[tc]]
+id = "TC-TPE-063"
+module = "6. ราคา/ยอดเงิน"
+req = "REQ-05"
+priority = "Medium"
+type = "Positive"
+steps = ["คำนวณ VAT ในบิล MPS (tax_types vat_included)"]
+expected = "tax_amount = total × 7/107 ปัดทศนิยม 2 ตำแหน่ง ทุกบิล"
+
+[[tc]]
+id = "TC-TPE-064"
+module = "6. ราคา/ยอดเงิน"
+req = "REQ-05"
+priority = "High"
+type = "Positive"
+steps = ["{{SEND}}", "ดูยอดเงินที่ผู้ป่วยเห็นใน LINE (สรุปรายการ/QR ชำระ) เทียบกับ tele และรายงาน"]
+expected = "ยอดใน LINE = ราคา Partner × จำนวน + ค่าปรึกษา + ค่าส่ง − ส่วนลด = ยอดใน tele = ยอดในรายงาน Telepharmacy"
+notes = "ผู้ใช้ตรวจใน LINE"
+
+[[tc]]
+id = "TC-TPE-065"
+module = "6. ราคา/ยอดเงิน"
+req = "REQ-03, REQ-05"
+priority = "High"
+type = "Negative"
+pre = "ออเดอร์ที่ผู้ป่วยชำระแล้วถูกยกเลิก (ยกเลิกไปเลย)"
+steps = ["ยกเลิกคำสั่งซื้อใน tele", "ดู tele / LINE / รายงาน Telepharmacy / DB ว่าบันทึกการคืนเงินที่ใด"]
+expected = "มีสถานะ/บันทึกการคืนเงิน (จำนวน, วันที่, สถานะ) ให้ตรวจสอบได้ และยอดในรายงานไม่นับใบที่ยกเลิก"
+
+[[tc]]
+id = "TC-TPE-066"
+module = "6. ราคา/ยอดเงิน"
+req = "REQ-05"
+priority = "Low"
+type = "Positive"
+pre = "ร้านกลางที่ไม่มีราคาตั้งเองใน b2c_pricelists (ใช้แถว company_id NULL)"
+steps = ["{{SEND}} จากร้านกลางนั้น", "{{DB}}"]
+expected = "ใช้ราคา Partner/ร้านยาจากแถวกลาง (PCO00013 = 35/55)"
+notes = "ต้องมีร้านกลางอื่นที่ใช้ EP mode"
+
+# ---------- 7. status / notify ----------
+[[tc]]
+id = "TC-TPE-070"
+module = "7. สถานะและการแจ้งเตือนข้ามระบบ"
+req = "REQ-03, REQ-05"
+priority = "High"
+type = "Positive"
+steps = ["ทำครบ ส่ง → รับ → จ่าย ดูแชท LINE ผู้ป่วย / แชทใน cms"]
+expected = ["ส่ง: \"ชำระเงินแล้ว ส่งใบสั่งยาให้ร้านยาเครือข่ายแล้ว รอร้านยารับใบสั่งยา\"", "รับ: \"ร้านยาเครือข่ายรับใบสั่งยาแล้ว ยาพร้อมให้ผู้ป่วยไปรับที่ร้าน\"", "จ่าย: \"ผู้ป่วยรับยาที่ร้านยาเครือข่ายเรียบร้อยแล้ว\" + วิธีใช้ยาอัตโนมัติ"]
+
+[[tc]]
+id = "TC-TPE-071"
+module = "7. สถานะและการแจ้งเตือนข้ามระบบ"
+req = "REQ-05"
+priority = "Medium"
+type = "Positive"
+steps = ["tele-cms เปิดเคสหลังร้านจ่ายยา"]
+expected = ["สถานะร้านยาเครือข่าย = \"ร้านยาจ่ายยาเรียบร้อยแล้ว\" + เลข MPS", "สถานะการรับยาตรงวิธีรับ (PICKUP ไม่ใช่ \"จัดส่งสำเร็จ\")"]
+notes = "OI-5"
+
+[[tc]]
+id = "TC-TPE-072"
+module = "7. สถานะและการแจ้งเตือนข้ามระบบ"
+req = "REQ-03"
+priority = "Low"
+type = "Positive"
+steps = ["ร้านรับ/จ่ายยา ขณะเปิดเคสใน tele ค้างไว้ ไม่กดรีเฟรช"]
+expected = "สถานะอัปเดตเองภายใน ~1 นาที"
+notes = "เคยผ่าน TC-TLC-023"
+
+# ---------- 8. close ----------
+[[tc]]
+id = "TC-TPE-080"
+module = "8. ปิดเคส"
+req = "REQ-04"
+priority = "Medium"
+type = "Positive"
+pre = "ร้านจ่ายยาแล้ว"
+steps = ["{{CASE}} → \"Close Encounter\" → \"ยืนยันจบ Session\""]
+expected = ["เคสเป็น CLOSED ออกจาก Active", "แชทแสดง \"Session Closed\" ฟอร์มถูกล็อก"]
+
+[[tc]]
+id = "TC-TPE-081"
+module = "8. ปิดเคส"
+req = "REQ-04"
+priority = "Low"
+type = "Negative"
+steps = ["Close Encounter → \"ยกเลิก\""]
+expected = "เคสยัง ACTIVE"
+
+# ---------- 9. delivery ----------
+[[tc]]
+id = "TC-TPE-090"
+module = "9. จัดส่งที่บ้าน (Lalamove)"
+req = "REQ-02, REQ-04"
+priority = "High"
+type = "Positive"
+pre = "ผู้ป่วยเลือกจัดส่งที่บ้าน + ยืนยันที่อยู่ (มีพิกัด)"
+steps = ["{{CASE}} → {{RX}} (กรองระยะทางได้) → เลือกขนส่ง → {{PAY}}", "{{DETAIL}} → รับใบสั่งยา"]
+expected = ["ค่าจัดส่งรวมในยอด", "ร้านรับแล้วเรียก Rider; LINE ได้ลิงก์ติดตาม"]
+notes = "OI-7"
+
+[[tc]]
+id = "TC-TPE-091"
+module = "9. จัดส่งที่บ้าน (Lalamove)"
+req = "REQ-04"
+priority = "High"
+type = "Positive"
+steps = ["ไรเดอร์รับของ → ส่งสำเร็จ", "{{DB}}"]
+expected = "สถานะใบสั่งยา/บิล/สต็อก ถูกต้อง; tele \"จัดส่งสำเร็จ\""
+notes = "OI-7"
+
+[[tc]]
+id = "TC-TPE-092"
+module = "9. จัดส่งที่บ้าน (Lalamove)"
+req = "REQ-02"
+priority = "Medium"
+type = "Negative"
+pre = "ผู้ป่วยยังไม่ยืนยันที่อยู่ (ไม่มีพิกัด)"
+steps = ["ขั้นเลือกร้าน"]
+expected = "ตัวกรองระยะทาง disabled + ข้อความให้ผู้ป่วยยืนยันที่อยู่ก่อน"

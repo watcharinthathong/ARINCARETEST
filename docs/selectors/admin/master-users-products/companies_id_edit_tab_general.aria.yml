@@ -1,0 +1,310 @@
+- banner:
+  - navigation:
+    - img
+    - paragraph: ผู้ดูแลระบบ
+    - list:
+      - listitem:
+        - link "ผู้ใช้งาน":
+          - /url: https://admin-stg.arincare.com/users
+        - list:
+          - listitem:
+            - link "ผู้ใช้งาน":
+              - /url: https://admin-stg.arincare.com/users
+          - listitem:
+            - link "บริษัท":
+              - /url: https://admin-stg.arincare.com/companies
+          - listitem:
+            - link "ประเภทเอกสาร":
+              - /url: https://admin-stg.arincare.com/document-type
+          - listitem:
+            - link "Sales Zone":
+              - /url: https://admin-stg.arincare.com/sales-zones
+          - listitem:
+            - link "Supplier Offline":
+              - /url: https://admin-stg.arincare.com/supplier-offlines
+          - listitem:
+            - link "ADS condition setting":
+              - /url: https://admin-stg.arincare.com/ads-conditions
+          - listitem:
+            - link "บล็อกการเข้าถึง (Security / Blocklist)":
+              - /url: https://admin-stg.arincare.com/blocked-access-rules
+          - listitem:
+            - link "การแจ้งเตือนป็อปอัพ":
+              - /url: https://admin-stg.arincare.com/popup-notifications
+      - listitem:
+        - link "สินค้า":
+          - /url: https://admin-stg.arincare.com/products
+      - listitem:
+        - link "โรคประจำตัว":
+          - /url: https://admin-stg.arincare.com/diseases
+      - listitem:
+        - link "ข้อมูลจังหวัด":
+          - /url: https://admin-stg.arincare.com/address
+      - listitem:
+        - link "สิทธิ์การเข้าถึง":
+          - /url: https://admin-stg.arincare.com/roles
+      - listitem:
+        - link "รายงาน":
+          - /url: https://admin-stg.arincare.com/reports/sale-report
+      - listitem:
+        - link "Import":
+          - /url: https://admin-stg.arincare.com/data-import
+      - listitem:
+        - link "การเชื่อมต่อภายนอก":
+          - /url: https://admin-stg.arincare.com/integrations/kbank
+      - listitem:
+        - link "Bank Settlement":
+          - /url: https://admin-stg.arincare.com/bank-settlement
+      - listitem:
+        - link "MaxMe":
+          - /url: https://admin-stg.arincare.com/maxme/max-card-point-report
+      - listitem:
+        - link "Arinshare":
+          - /url: https://admin-stg.arincare.com/arinshare
+      - listitem:
+        - link "Package":
+          - /url: https://admin-stg.arincare.com/package
+      - listitem:
+        - link "OCR GR":
+          - /url: https://admin-stg.arincare.com/ocr-gr
+      - listitem:
+        - link "Arinlink":
+          - /url: https://admin-stg.arincare.com/arinlink/order-management
+      - listitem:
+        - link "Export Medcare sales data":
+          - /url: https://admin-stg.arincare.com/export-excel
+      - listitem:
+        - link "Avision":
+          - /url: https://admin-stg.arincare.com/avision/post-orders
+    - list:
+      - listitem:
+        - link "Arincare":
+          - /url: "#"
+- article:
+  - list:
+    - listitem:
+      - link "หน้าหลัก":
+        - /url: /
+    - listitem:
+      - text: /
+      - link "รายการบริษัท":
+        - /url: /companies
+    - listitem:
+      - text: /
+      - link "แก้ไขข้อมูลบริษัท":
+        - /url: /companies/1/edit
+    - listitem: / ข้อมูลทั่วไป
+  - heading "แก้ไขข้อมูลบริษัท บริษัทของฉัน" [level=1]
+  - list:
+    - listitem:
+      - link "ข้อมูลทั่วไป":
+        - /url: "#general"
+    - listitem:
+      - link "การขาย":
+        - /url: "#selling"
+    - listitem:
+      - link "เอกสารยืนยัน":
+        - /url: "#documents"
+    - listitem:
+      - link "สาขา":
+        - /url: "#branches"
+    - listitem:
+      - link "ข้อมูล Subscription":
+        - /url: "#subscription"
+    - listitem:
+      - link "Line Account":
+        - /url: "#line-account"
+  - heading "ข้อมูลทั่วไป" [level=4]
+  - heading "ข้อมูลพื้นฐานบริษัท" [level=4]
+  - text: รูปประจำตัว
+  - button "เปลี่ยนรูปภาพ"
+  - text: ชื่อบริษัท *
+  - textbox "ชื่อบริษัท *":
+    - /placeholder: ชื่อบริษัท
+    - text: บริษัทของฉัน
+  - text: เลขประจำตัวผู้เสียภาษี
+  - textbox "เลขประจำตัวผู้เสียภาษี": "1111111"
+  - text: ชื่อผู้เสียภาษี (ถ้ามี)
+  - textbox "ชื่อผู้เสียภาษี (ถ้ามี)"
+  - text: หมายเลขโทรศัพท์
+  - textbox "หมายเลขโทรศัพท์"
+  - text: ARC ID (ถ้ามี) *
+  - textbox "ARC ID (ถ้ามี) *":
+    - /placeholder: ARC ID
+    - text: ARC2
+  - text: เลขที่ใบอนุญาตขายยาหรือประกอบโรคศิลป์
+  - textbox "เลขที่ใบอนุญาตขายยาหรือประกอบโรคศิลป์"
+  - text: สามารถเข้าร่วมโครงการ IQVIA research
+  - combobox "สามารถเข้าร่วมโครงการ IQVIA research":
+    - option "-- เข้าร่วม/ไม่เข้าร่วม --" [selected]
+    - option "เข้าร่วมได้"
+    - option "ไม่เข้าร่วม"
+  - text: รหัสดูคูปองของบริษัท
+  - button "เพิ่ม"
+  - heading "ที่ตั้งบริษัท" [level=4]
+  - text: "* ชื่อสถานที่:"
+  - textbox "ชื่อสถานที่:":
+    - /placeholder: ชื่อสถานที่
+    - text: "1111111111"
+  - text: "* ที่อยู่ 1: ใส่ตัวอักษรได้ตามที่กำหนด (9/50)"
+  - textbox "ที่อยู่ 1:":
+    - /placeholder: ที่อยู่ 1
+    - text: "111111111"
+  - text: "ที่อยู่ 2: ใส่ตัวอักษรได้ตามที่กำหนด (0/25)"
+  - textbox "ที่อยู่ 2:":
+    - /placeholder: ที่อยู่ 2
+  - text: "* จังหวัด:"
+  - combobox "จังหวัด:":
+    - option "-- เลือกจังหวัด --"
+    - option "กรุงเทพมหานคร" [selected]
+    - option "สมุทรปราการ"
+    - option "นนทบุรี"
+    - option "ปทุมธานี"
+    - option "พระนครศรีอยุธยา"
+    - option "อ่างทอง"
+    - option "ลพบุรี"
+    - option "สิงห์บุรี"
+    - option "ชัยนาท"
+    - option "สระบุรี"
+    - option "ชลบุรี"
+    - option "ระยอง"
+    - option "จันทบุรี"
+    - option "ตราด"
+    - option "ฉะเชิงเทรา"
+    - option "ปราจีนบุรี"
+    - option "นครนายก"
+    - option "สระแก้ว"
+    - option "นครราชสีมา"
+    - option "บุรีรัมย์"
+    - option "สุรินทร์"
+    - option "ศรีสะเกษ"
+    - option "อุบลราชธานี"
+    - option "ยโสธร"
+    - option "ชัยภูมิ"
+    - option "อำนาจเจริญ"
+    - option "หนองบัวลำภู"
+    - option "ขอนแก่น"
+    - option "อุดรธานี"
+    - option "เลย"
+    - option "หนองคาย"
+    - option "มหาสารคาม"
+    - option "ร้อยเอ็ด"
+    - option "กาฬสินธุ์"
+    - option "สกลนคร"
+    - option "นครพนม"
+    - option "มุกดาหาร"
+    - option "เชียงใหม่"
+    - option "ลำพูน"
+    - option "ลำปาง"
+    - option "อุตรดิตถ์"
+    - option "แพร่"
+    - option "น่าน"
+    - option "พะเยา"
+    - option "เชียงราย"
+    - option "แม่ฮ่องสอน"
+    - option "นครสวรรค์"
+    - option "อุทัยธานี"
+    - option "กำแพงเพชร"
+    - option "ตาก"
+    - option "สุโขทัย"
+    - option "พิษณุโลก"
+    - option "พิจิตร"
+    - option "เพชรบูรณ์"
+    - option "ราชบุรี"
+    - option "กาญจนบุรี"
+    - option "สุพรรณบุรี"
+    - option "นครปฐม"
+    - option "สมุทรสาคร"
+    - option "สมุทรสงคราม"
+    - option "เพชรบุรี"
+    - option "ประจวบคีรีขันธ์"
+    - option "นครศรีธรรมราช"
+    - option "กระบี่"
+    - option "พังงา"
+    - option "ภูเก็ต"
+    - option "สุราษฎร์ธานี"
+    - option "ระนอง"
+    - option "ชุมพร"
+    - option "สงขลา"
+    - option "สตูล"
+    - option "ตรัง"
+    - option "พัทลุง"
+    - option "ปัตตานี"
+    - option "ยะลา"
+    - option "นราธิวาส"
+    - option "บึงกาฬ"
+  - text: "* อำเภอ:"
+  - combobox "อำเภอ:":
+    - option "-- เลือกอำเภอ --"
+    - option "เขตพระนคร" [selected]
+    - option "เขตดุสิต"
+    - option "เขตหนองจอก"
+    - option "เขตบางรัก"
+    - option "เขตบางเขน"
+    - option "เขตบางกะปิ"
+    - option "เขตปทุมวัน"
+    - option "เขตป้อมปราบศัตรูพ่าย"
+    - option "เขตพระโขนง"
+    - option "เขตมีนบุรี"
+    - option "เขตลาดกระบัง"
+    - option "เขตยานนาวา"
+    - option "เขตสัมพันธวงศ์"
+    - option "เขตพญาไท"
+    - option "เขตธนบุรี"
+    - option "เขตบางกอกใหญ่"
+    - option "เขตห้วยขวาง"
+    - option "เขตคลองสาน"
+    - option "เขตตลิ่งชัน"
+    - option "เขตบางกอกน้อย"
+    - option "เขตบางขุนเทียน"
+    - option "เขตภาษีเจริญ"
+    - option "เขตหนองแขม"
+    - option "เขตราษฎร์บูรณะ"
+    - option "เขตบางพลัด"
+    - option "เขตดินแดง"
+    - option "เขตบึงกุ่ม"
+    - option "เขตสาทร"
+    - option "เขตบางซื่อ"
+    - option "เขตจตุจักร"
+    - option "เขตบางคอแหลม"
+    - option "เขตประเวศ"
+    - option "เขตคลองเตย"
+    - option "เขตสวนหลวง"
+    - option "เขตจอมทอง"
+    - option "เขตดอนเมือง"
+    - option "เขตราชเทวี"
+    - option "เขตลาดพร้าว"
+    - option "เขตวัฒนา"
+    - option "เขตบางแค"
+    - option "เขตหลักสี่"
+    - option "เขตสายไหม"
+    - option "เขตคันนายาว"
+    - option "เขตสะพานสูง"
+    - option "เขตวังทองหลาง"
+    - option "เขตคลองสามวา"
+    - option "เขตบางนา"
+    - option "เขตทวีวัฒนา"
+    - option "เขตทุ่งครุ"
+    - option "เขตบางบอน"
+    - option "*บ้านทะวาย"
+  - text: "* ตำบล:"
+  - combobox "ตำบล:":
+    - option "-- เลือกตำบล --"
+    - option "พระบรมมหาราชวัง" [selected]
+    - option "วังบูรพาภิรมย์"
+    - option "วัดราชบพิธ"
+    - option "สำราญราษฎร์"
+    - option "ศาลเจ้าพ่อเสือ"
+    - option "เสาชิงช้า"
+    - option "บวรนิเวศ"
+    - option "ตลาดยอด"
+    - option "ชนะสงคราม"
+    - option "บ้านพานถม"
+    - option "บางขุนพรหม"
+    - option "วัดสามพระยา"
+  - text: "* รหัสไปรษณีย์:"
+  - textbox "รหัสไปรษณีย์:": "10200"
+  - separator
+  - button "บันทึก"
+  - text: Copyright © arincare 2026
+- text: "Messages Timeline Exceptions Views6 Route Queries9 Mails Auth Gate Session Request  254.08ms  2MB  GET companies/{companies}/edit  web: patiwat"

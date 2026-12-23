@@ -1,0 +1,131 @@
+- banner:
+  - navigation:
+    - link:
+      - /url: https://app-stg.arincare.com
+      - img
+    - paragraph:
+      - link "Watcharin TestTest":
+        - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+      - listitem:
+        - link "ข้อมูลสินค้า":
+          - /url: https://app-stg.arincare.com/companies/products
+      - listitem:
+        - link "สมาชิกการค้า":
+          - /url: https://app-stg.arincare.com/companies/suppliers
+      - listitem:
+        - link "คลังสินค้า":
+          - /url: https://app-stg.arincare.com/companies/inventories
+      - listitem:
+        - link "การซื้อ/รับ":
+          - /url: https://app-stg.arincare.com/companies/goods-receipts/list
+      - listitem:
+        - link "การขาย":
+          - /url: https://app-stg.arincare.com/companies/list-bills
+      - listitem:
+        - link "รายงาน":
+          - /url: https://app-stg.arincare.com/companies/reports
+      - listitem:
+        - link "MedEx":
+          - /url: https://app-stg.arincare.com/companies/marketplace
+      - listitem:
+        - link "ตั้งค่าบริษัท":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL/edit
+        - list:
+          - listitem:
+            - link "ทั่วไป":
+              - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL/edit
+          - listitem:
+            - link "จัดการสาขา":
+              - /url: https://app-stg.arincare.com/companies/branches
+          - listitem:
+            - link "จัดการพนักงาน":
+              - /url: https://app-stg.arincare.com/companies/employees
+          - listitem:
+            - link "สมุดบัญชีธนาคาร":
+              - /url: https://app-stg.arincare.com/companies/bank-accounts
+          - listitem:
+            - link "ข้อความท้ายใบเสร็จ":
+              - /url: https://app-stg.arincare.com/companies/sale-receipt-setup
+          - listitem:
+            - link "เครื่องพิมพ์ใบเสร็จ":
+              - /url: https://app-stg.arincare.com/companies/pos-printer
+          - listitem:
+            - link "การเชื่อมต่อภายนอก":
+              - /url: https://app-stg.arincare.com/companies/integrations
+          - listitem:
+            - link "แพ็คเกจเสริม":
+              - /url: https://app-stg.arincare.com/companies/packages
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://pos-stg.arincare.com/
+      - listitem: Watcharin
+- article:
+  - list:
+    - listitem:
+      - link "หน้าหลัก":
+        - /url: /
+    - listitem:
+      - text: /
+      - link "การเชื่อมต่อภายนอก":
+        - /url: /companies/integrations
+    - listitem: / Thai QR Payment
+  - complementary:
+    - text: บริการเชื่อมต่อ
+    - link "Thai QR Payment":
+      - /url: "#kbank"
+      - img
+      - text: Thai QR Payment
+    - link "MedAdherence":
+      - /url: "#medadherence"
+      - img
+      - text: MedAdherence
+    - link "Line Notification":
+      - /url: "#linenoti"
+      - img
+      - text: Line Notification
+  - button "ลงทะเบียนบัญชีใหม่"
+  - heading "การลงทะเบียน Thai QR Payment" [level=4]
+  - table:
+    - rowgroup:
+      - row "รหัสร้าน ชื่อร้านค้า รหัส Merchant ประเภทบัญชี สถานะการลงทะเบียน วันที่ลงทะเบียน Action":
+        - columnheader "รหัสร้าน"
+        - columnheader "ชื่อร้านค้า"
+        - columnheader "รหัส Merchant"
+        - columnheader "ประเภทบัญชี"
+        - columnheader "สถานะการลงทะเบียน"
+        - columnheader "วันที่ลงทะเบียน"
+        - columnheader "Action"
+    - rowgroup:
+      - row "SH01469QW5 test - บุคคลธรรมดา รอการอนุมัติจากอรินแคร์ 2025-04-24 10:18:57 ดูข้อมูล":
+        - cell "SH01469QW5"
+        - cell "test"
+        - cell "-"
+        - cell "บุคคลธรรมดา"
+        - cell "รอการอนุมัติจากอรินแคร์"
+        - cell "2025-04-24 10:18:57"
+        - cell "ดูข้อมูล":
+          - button "ดูข้อมูล"
+  - navigation "Page navigation":
+    - list:
+      - listitem:
+        - button "First"
+      - listitem:
+        - button "Previous"
+      - listitem:
+        - button "1"
+      - listitem:
+        - button "Next"
+      - listitem:
+        - button "Last"
+  - text: ทั้งหมด 1 รายการ
+- contentinfo:
+  - text:  คิดเห็นอย่างไรบ้างเกี่ยวกับบริการของเรา © Copyright 2026
+  - link "Terms & Condition":
+    - /url: https://arincare.com/terms.html
+  - text: "| Arincare. All Right Reserved. BETA 1.0.0"
+- text: "// // // // // // Messages Timeline Exceptions Views9 Route Queries15 Mails Auth Gate Session Request  54.38ms  2MB  GET companies/integrations  web: WatcharinTest"

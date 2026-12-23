@@ -1,0 +1,132 @@
+- complementary:
+  - list:
+    - listitem:
+      - link "แผงควบคุม":
+        - /url: /companies/VNgInLfgga/
+    - listitem: สินค้า
+    - listitem:
+      - link "แคตตาล็อกสินค้า":
+        - /url: /companies/VNgInLfgga/product/catalog
+    - listitem:
+      - link "เพิ่มสินค้าใหม่":
+        - /url: /companies/VNgInLfgga/product/new
+    - listitem:
+      - link "รายการโปรโมชั่น":
+        - /url: /companies/VNgInLfgga/product/promotion/list
+    - listitem:
+      - link "สร้างโปรโมชั่น":
+        - /url: /companies/VNgInLfgga/product/promotion/create
+    - listitem:
+      - link "จัดกลุ่มข้อมูลสินค้า":
+        - /url: /companies/VNgInLfgga/catalog-group/list
+    - listitem: ออเดอร์
+    - listitem: ลูกค้า
+    - listitem: รายงาน
+    - listitem: การตั้งค่า
+- navigation:
+  - link:
+    - /url: /
+    - img
+  - button
+  - text: ARINCARE SHOP (For Test)
+  - button "th / en"
+  - button "Arincare":
+    - img "Arincare"
+- main:
+  - navigation: ข้อมูลสินค้า
+  - textbox "ชื่อสินค้า" [disabled]: TYLENOL 500MG.10'S.
+  - textbox "รหัสสินค้า" [disabled]: PCO05174
+  - textbox "รหัสสินค้าภายในบริษัท"
+  - combobox:
+    - text: ยาสามัญประจำบ้าน, ยาบรรจุเสร็จ
+    - textbox "ประเภทสินค้า"
+  - text: "ราคาขาย: ในกรณีที่ต้องการเพิ่มหน่วยขาย กรุณาแจ้งทีมงาน Arincare"
+  - table:
+    - rowgroup:
+      - row "Enable Unit name Price/unit Barcode Special price Discount/unit From To Limit Products":
+        - columnheader "Enable"
+        - columnheader "Unit name"
+        - columnheader "Price/unit"
+        - columnheader "Barcode"
+        - columnheader "Special price"
+        - columnheader "Discount/unit"
+        - columnheader "From"
+        - columnheader "To"
+        - columnheader
+        - columnheader "Limit Products":
+          - checkbox
+          - text: Limit Products
+      - row:
+        - columnheader
+    - rowgroup:
+      - row "แผง ฿ 8850007850229 - - - - เพิ่มส่วนลด":
+        - cell:
+          - checkbox [checked]
+        - cell "แผง"
+        - cell "฿":
+          - text: ฿
+          - spinbutton: "6"
+        - cell "8850007850229"
+        - cell "-"
+        - cell "-"
+        - cell "-"
+        - cell "-"
+        - cell "เพิ่มส่วนลด":
+          - button "เพิ่มส่วนลด"
+        - cell:
+          - radiogroup:
+            - radio [disabled]
+          - textbox [disabled]
+      - row "BX (20 แผง) ฿ 8850583000315 - - - - เพิ่มส่วนลด":
+        - cell:
+          - checkbox [checked]
+        - cell "BX (20 แผง)"
+        - cell "฿":
+          - text: ฿
+          - spinbutton: "100"
+        - cell "8850583000315"
+        - cell "-"
+        - cell "-"
+        - cell "-"
+        - cell "-"
+        - cell "เพิ่มส่วนลด":
+          - button "เพิ่มส่วนลด"
+        - cell:
+          - radiogroup:
+            - radio [disabled]
+          - textbox [disabled]
+  - text: "Rows per page:"
+  - combobox:
+    - text: "5"
+    - textbox "Rows per page:"
+  - text: 1-2 of 2
+  - button "Previous page" [disabled]
+  - button "Next page" [disabled]
+  - checkbox "เปิดใช้งาน"
+  - text: สินค้า HOT ITEM
+  - textbox "วันที่เริ่มต้น" [disabled]
+  - textbox "ถึงวันที่" [disabled]
+  - button "แจ้งเตือนทันที" [disabled]
+  - text: เอกสารที่ต้องการประกอบการสั่งซื้อ
+  - checkbox "สำเนาบัตรประชาชน"
+  - checkbox "สำเนาทะเบียนบ้าน"
+  - checkbox "ใบทะเบียนพาณิชย์"
+  - checkbox "ใบทะเบียนภาษีมูลค่าเพิ่ม (ภพ 20)"
+  - checkbox "ใบอนุญาตขายยาแผนปัจจุบัน (ขย ๕)"
+  - checkbox "ใบอนุญาตผู้ประกอบวิชาชีพเภสัชกรรม"
+  - checkbox "สมุดบัญชี"
+  - text: รูปภาพสินค้า (ไฟล์ .jpg ขนาด 240x240 pixels)
+  - img
+  - img
+  - text: "Associated Promotions 0 Selected No promotions available Expiration Control Calculated Expiry: YYYY-MM-DD"
+  - spinbutton "ลำดับในการแสดงสินค้าบน Catalog (1 - แสดงก่อน, 999 - แสดงท้ายสุด)": "1"
+  - spinbutton "จำนวนคงเหลือ": "1347"
+  - text: "จำนวนจอง : 0 จำนวนที่สั่งซื้อได้ : 1347"
+  - checkbox "เปิดใช้งานแสดงสินค้าชิ้นนี้บนแคตตาล็อกทันที" [checked]
+  - checkbox "ไม่แสดงใน product recommend ใน หน้า แคตตาล๊อกสินค้า"
+  - textbox "คำอธิบายเพิ่มเติม"
+  - textbox "ข้อความแจ้งเตือน"
+  - combobox "สินค้าที่มักสับสนกัน"
+  - text: เลือกสินค้าที่ลูกค้ามักหยิบผิดกับสินค้านี้ ระบบจะเตือนขนาดบรรจุตอนหยิบลงตะกร้า 0 / 50 ยังไม่ได้เลือกสินค้าที่มักสับสนกัน
+  - button "ย้อนกลับ"
+  - button "บันทึก"

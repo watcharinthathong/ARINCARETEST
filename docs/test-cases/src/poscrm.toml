@@ -592,7 +592,7 @@ action = "ขอ Dev"
 
 [[issue]]
 id = "BUG-B1"
-title = "[High] Laravel Debugbar เปิดอยู่ทุกหน้าของ crm-cms และ crm-admin (Queries, Session, Request, Route)"
+title = "[High] Laravel Debugbar เปิดอยู่ทุกหน้าของ crm-cms และ crm-admin (Queries, Session, Request, Route) — รีเทส 18/12 ยังพบ และ /_debugbar/open ตอบ 200 โดยไม่ login คืนประวัติ request ของผู้ใช้อื่น"
 req = "req-nfc-011"
 impact = "ข้อมูลภายในรั่ว"
 tcs = "TC-SEC-011"
@@ -662,6 +662,290 @@ impact = "—"
 tcs = "TC-ADM-018"
 action = "เปิด bug"
 
+
+[[issue]]
+id = "BUG-B6"
+title = "[High] crm-admin บันทึกตั้งค่าสะสมแต้มได้ทั้งที่ LINE Login Channel ID ว่าง/ไม่ใช่ตัวเลข/มีช่องว่าง/ยาว 21 หลัก และเปิดใช้งานระบบได้"
+req = "req-fc-020"
+impact = "ร้านเปิดระบบด้วยค่าที่ใช้ไม่ได้ → ลูกค้า login LIFF ไม่ได้"
+tcs = "TC-ADM-004"
+action = "เปิด bug"
+
+[[issue]]
+id = "BUG-B7"
+title = "[Low] crm-api GET /v3/crm-liff/coupons/abc%00 ตอบ 200 พร้อม PHP Warning เผย path /var/www/html/server.php"
+req = "req-nfc-011"
+impact = "เผยโครงสร้างภายในเซิร์ฟเวอร์"
+tcs = "TC-SEC-009"
+action = "เปิด bug"
+
+[[issue]]
+id = "BUG-B8"
+title = "[Medium] crm-cms สร้างคูปองได้ทั้งที่ส่วนลด 0% / 101% / 0 บาท"
+req = "req-fc-017"
+impact = "คูปองไร้ผลหรือลดเกินราคาสินค้า"
+tcs = "TC-CPT-004"
+action = "เปิด bug"
+
+[[issue]]
+id = "BUG-B9"
+title = "[Medium] คูปองประเภทของแถม: ฟอร์มไม่มีช่องเลือกสินค้า/หน่วย/จำนวนเลย และบันทึกได้ (discount_value 0)"
+req = "req-fc-017"
+impact = "ลูกค้าแลกได้คูปองที่ใช้ที่ POS ไม่ได้"
+tcs = "TC-CPT-005, TC-CPT-003"
+action = "เปิด bug"
+
+[[issue]]
+id = "BUG-B10"
+title = "[Medium] crm-cms สร้างคูปองอายุแบบระบุวันที่ เป็นวันที่ผ่านมาแล้วได้ (เมื่อวาน)"
+req = "req-fc-017"
+impact = "คูปองหมดอายุตั้งแต่สร้าง"
+tcs = "TC-CPT-012"
+action = "เปิด bug"
+
+[[issue]]
+id = "OI-30"
+title = "crm-cms ไม่มีปุ่มลบคูปองและแคมเปญ (ทั้งหน้ารายการและหน้าแก้ไข) — ข้อมูลจากเทสค้างที่ร้าน 1469: คูปอง QA-* id 7–14, แคมเปญ QA-INVALID RDM-020 id 6–9 (ปิดใช้งานทั้งหมด)"
+req = "req-fc-017"
+impact = "ลบข้อมูลทดสอบ/คูปองหรือแคมเปญที่สร้างผิดไม่ได้"
+tcs = "TC-CPT-004, TC-CPT-005, TC-CPT-012, TC-CPT-015, TC-CPT-017, TC-RDM-020"
+action = "ถาม PO ว่าตั้งใจไม่มีลบหรือไม่ + ขอ Dev ลบคูปอง id 7–14 และแคมเปญ id 6–9"
+
+
+[[issue]]
+id = "BUG-B11"
+title = "[Medium] crm-cms แคมเปญแลกพอยท์บันทึกได้เมื่อจำนวนพอยท์ = 0 หรือว่าง (แลกฟรี) และจำกัดสิทธิ์ต่อคน/ต่อแคมเปญ = 0 ถูกเก็บเป็นไม่จำกัด (null) โดยไม่เตือน"
+req = "req-fc-015"
+impact = "ลูกค้าแลกคูปองได้ไม่ใช้แต้ม / ตั้ง 0 เพื่อปิดสิทธิ์กลายเป็นไม่จำกัด"
+tcs = "TC-RDM-020"
+action = "เปิด bug"
+
+[[issue]]
+id = "BUG-B12"
+title = "[Low] crm-cms แก้ข้อมูลจาก 2 หน้าต่างพร้อมกัน หน้าต่างที่บันทึกทีหลังทับค่าทั้งฟอร์มเงียบ ๆ (ตั้งค่าการสะสมแต้ม, คูปอง)"
+req = "req-fc-017"
+impact = "ค่าที่ผู้จัดการอีกคนบันทึกหายโดยไม่รู้ตัว"
+tcs = "TC-SET-019, TC-CPT-020"
+action = "เปิด bug"
+
+[[issue]]
+id = "BUG-B13"
+title = "[Low] crm-cms สร้างหมวดหมู่สิทธิพิเศษชื่อซ้ำกับหมวดเดิมได้"
+req = "req-fc-013"
+impact = "ลูกค้าเห็นหมวดชื่อซ้ำ"
+tcs = "TC-SET-016"
+action = "เปิด bug"
+
+[[issue]]
+id = "BUG-B14"
+title = "[Low] ข้อความตัวอย่างในหน้าตั้งค่าการสะสมแต้มไม่เปลี่ยนตามโหมดเศษแต้ม (ใช้ยอดหารลงตัวเสมอ เช่น ซื้อ 210 ได้ 7)"
+req = "req-fc-013"
+impact = "ผู้จัดการไม่เห็นผลของการปัดเศษก่อนบันทึก"
+tcs = "TC-SET-009"
+action = "เปิด bug"
+
+[[issue]]
+id = "OI-31"
+title = "หมวดหมู่สิทธิพิเศษและระดับสมาชิกไม่มีฟังก์ชันแก้ไข (ลบได้อย่างเดียว และลบทันทีไม่ถามยืนยัน); ไม่มีหน้าดู audit log ใน crm-cms (ข้อมูลอยู่ใน DB crm_change_logs เท่านั้น)"
+req = "req-fc-013"
+impact = "แก้ชื่อ/เกณฑ์แต้มต้องลบแล้วสร้างใหม่; TIR-013 ทำไม่ได้; ตรวจ audit ต้องใช้ DB"
+tcs = "TC-SET-016, TC-TIR-013, TC-SET-008, TC-CPT-009"
+action = "ถาม PO ว่าตั้งใจหรือไม่"
+
+[[issue]]
+id = "BUG-B15"
+title = "[High] audit log (crm_change_logs) ไม่ครบ: แก้ตั้งค่าการสะสมแต้ม, สร้าง/ลบระดับและหมวดหมู่, สร้างแคมเปญ และ \"สร้าง\" คูปอง ไม่มี log เลย — มีเฉพาะแก้ไข/ปิดคูปอง (field, old/new, actor, เวลา)"
+req = "req-fc-027"
+impact = "ตรวจย้อนหลังไม่ได้ว่าใครเปลี่ยนกติกาแต้ม/สร้างคูปอง"
+tcs = "TC-SET-008, TC-CPT-009"
+action = "เปิด bug"
+
+[[issue]]
+id = "OI-32"
+title = "คูปอง POS-CRM เก็บในตารางใหม่ crm_coupons (+ crm_customer_coupons) ไม่ได้ใช้ตาราง coupons เดิมตาม req-fc-042"
+req = "req-fc-042"
+impact = "ต่างจาก SDS; ถ้า POS อ่านคูปองจากตารางเดิมจะไม่เห็นคูปอง CRM"
+tcs = "TC-CPT-011"
+action = "ยืนยันกับ Dev/PO ว่าเปลี่ยน design แล้ว (ถ้าใช่ ปรับ req)"
+
+[[issue]]
+id = "BUG-B16"
+title = "[Medium] crm-cms เรียก crm-api (/v3/me/accept-consent, /v3/companies/{code}/widgets, /v2/logs) และ stgwiki /api/ads แล้วโดน CORS บล็อกทุก browser (Chrome/Firefox/Safari)"
+req = "req-nfc-011"
+impact = "ฟีเจอร์ยอมรับ PDPA consent / widget / log ฝั่ง crm-cms ไม่ทำงาน; console error ทุกหน้า"
+tcs = "TC-UX-005"
+action = "เปิด bug"
+
+[[issue]]
+id = "BUG-B17"
+title = "[Medium] ตาราง crm_member_otps เก็บ OTP เป็นตัวเลขตรง ๆ (ไม่ hash) พร้อมเบอร์เต็ม"
+req = "req-nfc-011"
+impact = "ผู้ที่อ่าน DB/Debugbar ได้ใช้ OTP ยืนยันตัวแทนลูกค้าได้"
+tcs = "TC-RPT-005"
+action = "เปิด bug"
+
+[[issue]]
+id = "BUG-B18"
+title = "[High] LINE channel access token เก็บใน crm_point_settings แบบไม่เข้ารหัส (พบที่ร้าน 4 และ 1367)"
+req = "req-nfc-011"
+impact = "DB รั่ว = ส่งข้อความในนาม LINE OA ของร้านได้"
+tcs = "TC-LIN-010"
+action = "เปิด bug"
+
+[[issue]]
+id = "BUG-B19"
+title = "[High] Google Safe Browsing ให้สถานะโดเมน crm-admin-production-…railway.app = บางหน้าไม่ปลอดภัย (ธง social engineering) — ต้องยืนยันที่ transparencyreport.google.com"
+req = "req-nfc-011"
+impact = "Chrome อาจขึ้นหน้าแดงเตือนก่อนเข้า crm-admin"
+tcs = "TC-SEC-010"
+action = "ยืนยันผลแล้วแจ้ง Dev (ย้ายไปโดเมน arincare / ขอ review)"
+[[issue]]
+id = "BUG-B20"
+title = "[Medium] ชื่อ LINE ที่มีอีโมจิถูกเก็บเป็น ???? — crm_members.line_display_name เป็น utf8mb3 (ข้อมูลหายถาวร)"
+req = "req-fc-026"
+impact = "ชื่อแสดงผิดใน crm-cms/LIFF; ต้องเปลี่ยนคอลัมน์ (และ connection) เป็น utf8mb4"
+tcs = "TC-REG-001"
+action = "แจ้ง Dev ALTER เป็น utf8mb4"
+[[issue]]
+id = "BUG-B21"
+title = "[Medium] เปิดระบบ / เปลี่ยน LINE Login Channel ID / LIFF ID ใน crm-admin ไม่ลง crm_change_logs"
+req = "req-nfc-011"
+impact = "ตรวจย้อนไม่ได้ว่าใครเปลี่ยน channel ของร้าน (ค่าที่กำหนดว่าลูกค้า login เข้าร้านไหน)"
+tcs = "TC-RPT-006"
+action = "แจ้ง Dev บันทึก audit ฝั่ง crm-admin"
+[[issue]]
+id = "OI-33"
+title = "ร้านมีลูกค้าเบอร์ซ้ำ 2 คน — สมัคร LIFF แล้วระบบผูกกับลูกค้าที่สร้างก่อน (id ต่ำสุด) โดยไม่ถาม"
+req = "req-fc-026"
+impact = "พอยท์/ประวัติอาจไปผิดคน ถ้าตั้งใจผูกอีกคน"
+tcs = "TC-REG-001"
+action = "ถาม Dev ว่า policy คือ id ต่ำสุด / ล่าสุด / ให้เลือก"
+[[issue]]
+id = "BUG-B22"
+title = "[Low] ปรับแต้มด้วยมือรับค่า 1e3 เป็น 1000 แต้ม (input type=number ยอมรับ exponent) + ข้อความ validation เป็นภาษาอังกฤษ (The points must be an integer / The reason field is required)"
+req = "req-fc-026"
+impact = "พนักงานพิมพ์ผิดแล้วได้แต้มเกินคาด; ข้อความไม่เป็นภาษาไทย; ไม่มีเพดานต่อครั้ง (+999999 ผ่าน)"
+tcs = "TC-MEM-007, TC-MEM-017"
+action = "แจ้ง Dev: กรองตัว e/E, จำกัดค่าสูงสุดต่อครั้ง, แปลข้อความ"
+[[issue]]
+id = "BUG-B23"
+title = "[Medium] Segment preview: field/operator ที่ไม่รู้จักถูกเพิกเฉย → กลุ่มกลายเป็นสมาชิกทั้งร้าน (ควรตอบ 422)"
+req = "req-fc-026"
+impact = "เงื่อนไขพัง/ถูกแก้ API แล้วบรอดแคสต์ไปทุกคนโดยไม่รู้ตัว"
+tcs = "TC-EXT-001"
+action = "แจ้ง Dev validate rules ฝั่ง server"
+[[issue]]
+id = "OI-34"
+title = "POS staging (pos-stg) ยังไม่ส่งยอดขายเข้า POS-CRM — ขาย SR261221-150324417 (350฿) ให้สมาชิก 1469 แล้วไม่มีแต้ม earn; panel ลูกค้าใน POS แสดงแต้ม/คูปองของ loyalty เดิม (452999 แต้ม, 2 คูปอง) ไม่ใช่ CRM (0)"
+req = "req-fc-005"
+impact = "เทสหมวดให้พอยท์จากการขาย/คูปอง/แลกพอยท์/RFM/คืนสินค้าผ่าน POS จริงไม่ได้; earn ในร้าน 4 มาจากการยิง API ตรง (actor 'API: pos', บิล CRMTEST…)"
+tcs = "TC-ERN-001, TC-EXT-004"
+action = "ถาม Dev: POS ที่ต่อ CRM deploy ที่ไหน / ขอ endpoint + API key ของ POS earn เพื่อจำลองฝั่ง POS"
+[[issue]]
+id = "BUG-B24"
+title = "[Medium] crm-admin บันทึก LIFF ID ผิดรูปแบบได้ทุกแบบ (ว่าง / 1234 / ใช้ _ แทน - / prefix ไม่ตรง Channel ID) ไม่มี validation"
+req = "req-fc-020"
+impact = "ลิงก์บัตรสมาชิกเสีย ลูกค้าเปิดไม่ได้ โดยแอดมินไม่รู้ตัว"
+tcs = "TC-ADM-005"
+action = "แจ้ง Dev validate รูปแบบ ^\\d{10}-\\w{8}$ และ prefix = Channel ID"
+[[issue]]
+id = "BUG-B25"
+title = "[Medium] crm-admin ไม่ trim Channel ID / LIFF ID — เก็บช่องว่างหน้า-หลัง ลิงก์บัตรสมาชิกกลายเป็น liff.line.me/ 2012903457-… (มีช่องว่าง)"
+req = "req-fc-020"
+impact = "copy ลิงก์ไปใส่ Rich menu แล้วเปิดไม่ได้"
+tcs = "TC-ADM-015"
+action = "แจ้ง Dev trim ก่อนบันทึก"
+[[issue]]
+id = "BUG-B26"
+title = "[Low] crm-admin แอดมิน 2 คนเปิดหน้าเดียวกัน — คนที่บันทึกทีหลัง (ฟอร์มเก่า) ทับค่าของอีกคนเงียบ ๆ (lost update)"
+req = "req-fc-020"
+impact = "ชื่อแบรนด์/LIFF ที่อีกคนเพิ่งแก้หายโดยไม่เตือน"
+tcs = "TC-ADM-020"
+action = "แจ้ง Dev: ส่ง updated_at ตรวจ conflict หรือบันทึกเฉพาะช่องที่แก้"
+[[issue]]
+id = "BUG-B27"
+title = "[Low] crm-admin ยอมให้ใส่ Channel ID + LIFF ID ซ้ำกับร้านอื่น (ร้าน 4) โดยไม่เตือน — การแยกข้อมูลตาม provider_code ทำงานถูก"
+req = "req-fc-020"
+impact = "ตั้งผิดร้านแล้วไม่รู้ตัว; ถ้าตั้งใจให้แชร์ LIFF ข้ามร้านได้ ให้ปิดเป็น by design"
+tcs = "TC-ADM-013"
+action = "ถาม Dev ว่าตั้งใจให้แชร์ได้ไหม"
+[[issue]]
+id = "OI-35"
+title = "รายงานความเคลื่อนไหวพอยท์รายเดือนมีแค่ แจก/ใช้ — ไม่แยก ปรับ/หมดอายุ/void (การปรับลบนับเป็นใช้) และไม่รับ preset ช่วงเวลา (ได้ 24 เดือนเสมอ)"
+req = "req-fc-026"
+impact = "ร้านตรวจยอดแต้มตามประเภทไม่ได้"
+tcs = "TC-RPT-001"
+action = "ถาม Dev/PO ว่าต้องแยกประเภทไหม"
+[[issue]]
+id = "BUG-B28"
+title = "[Low] สร้างคูปองอายุ 0 เดือน 0 วันได้ (ไม่ validation) — เก็บอายุว่าง; ค่าติดลบถูกปฏิเสธแต่ข้อความเป็นภาษาอังกฤษ"
+req = "req-fc-014"
+impact = "คูปองหมดอายุทันทีหรือไม่หมดอายุเลย (ไม่ชัด) หลังแลก"
+tcs = "TC-CPT-010"
+action = "แจ้ง Dev บังคับอายุ ≥ 1 วัน"
+[[issue]]
+id = "BUG-B29"
+title = "[Low] POS ค้นหาลูกค้าด้วยเบอร์ที่ไม่มี → ไม่แจ้ง 'ไม่พบ' และปุ่มสมัครสมาชิกใหม่ไม่กรอกเบอร์ที่ค้นให้"
+req = "req-fc-005"
+impact = "พนักงานไม่รู้ว่าค้นไม่เจอ ต้องพิมพ์เบอร์ซ้ำ"
+tcs = "TC-POS-007"
+action = "แจ้ง Dev (UX POS)"
+[[issue]]
+id = "BUG-B30"
+title = "[Medium] LIFF: แท็บที่เคยเปิดร้าน A แล้วเปิดลิงก์ร้าน B (LIFF ID เดียวกัน) → อัปเดต crm_liff_provider_code เป็นร้าน B แต่ใช้ token ร้าน A ต่อ ไม่เรียก auth/line ใหม่ → แสดงบัตร/แต้มร้าน A ใต้ลิงก์ร้าน B; ลิงก์ไม่มี/ผิด provider_code ก็แสดงร้าน A ต่อแทนข้อความ error"
+req = "req-fc-023"
+impact = "ลูกค้าที่เป็นสมาชิกหลายร้าน (หรือร้านที่ใช้ LIFF ร่วมกัน) เห็น/แลกแต้มผิดร้าน"
+tcs = "TC-LIF-010, TC-LIF-020"
+action = "แจ้ง Dev: ถ้า provider_code ใน URL ≠ ร้านใน token ให้ auth/line ใหม่"
+[[issue]]
+id = "BUG-B31"
+title = "[Medium] LIFF ช่องเบอร์สมัคร: ยอมให้กดถัดไปกับเบอร์ไม่ขึ้นต้น 0 (1812345678), เบอร์บ้าน (02…), และแปลง +66812345678 เป็น 6681234567"
+req = "req-fc-002"
+impact = "ส่ง OTP ไปเบอร์ผิด/เสียค่า SMS; ลูกค้าใส่ +66 แล้วสมัครไม่ได้"
+tcs = "TC-REG-005, TC-REG-033"
+action = "แจ้ง Dev validate ^0[689]\\d{8}$ และแปลง +66 → 0"
+[[issue]]
+id = "BUG-B32"
+title = "[Low] LIFF ประวัติการใช้บริการ: ปรับแต้มไม่แสดงเหตุผล, แลกของรางวัลแสดงเลขอ้างอิงแคมเปญแทนชื่อ, แตะรายการไม่มีรายละเอียด"
+req = "req-fc-024"
+impact = "ลูกค้าไม่รู้ว่าแต้มเปลี่ยนเพราะอะไร"
+tcs = "TC-LIF-022"
+action = "ถาม PO ว่าจะแสดงเหตุผล/ชื่อแคมเปญไหม"
+[[issue]]
+id = "BUG-B33"
+title = "[Medium] LIFF หน้าบัตรสมาชิกและ API /me แสดง/ส่งเบอร์โทรเต็ม — SDS กำหนดให้ mask (081-XXX-5678)"
+req = "req-fc-024"
+impact = "เปิดบัตรให้พนักงานสแกนแล้วคนข้าง ๆ เห็นเบอร์"
+tcs = "TC-REG-018"
+action = "แจ้ง Dev mask เบอร์"
+[[issue]]
+id = "BUG-B34"
+title = "[Medium] LIFF กด \"แลกของรางวัล\" แล้วหักแต้มทันที ไม่มี pop-up ยืนยัน (แต้มที่จะหัก/คงเหลือ)"
+req = "req-fc-015"
+impact = "ลูกค้ากดพลาดเสียแต้ม และไม่มีเมนูยกเลิกการแลก/คืนแต้ม (RDM-026)"
+tcs = "TC-RDM-027, TC-RDM-001"
+action = "แจ้ง Dev เพิ่ม pop-up ยืนยันตาม SDS"
+[[issue]]
+id = "BUG-B35"
+title = "[High] crm-cms สร้าง/บันทึกแคมเปญที่ใส่วันสิ้นสุด (อดีต หรือเริ่ม > สิ้นสุด) ได้ HTTP 500 \"เรียกข้อมูลไม่สำเร็จ\" แทนข้อความ validate"
+req = "req-fc-013"
+impact = "ตั้งแคมเปญที่มีวันสิ้นสุดไม่ได้เลย และผู้ใช้ไม่รู้ว่าผิดที่ไหน"
+tcs = "TC-RDM-019"
+action = "แจ้ง Dev ตรวจ endpoint สร้างแคมเปญ + validate วันที่"
+[[issue]]
+id = "BUG-B36"
+title = "[Medium] แอดมินแก้แต้มแคมเปญระหว่างลูกค้าเปิดหน้ารายละเอียด → ลูกค้ากดแลกถูกหักตามค่าใหม่โดยไม่แจ้ง (เห็น 100 ถูกหัก 120)"
+req = "req-fc-015"
+impact = "ลูกค้าถูกหักแต้มมากกว่าที่เห็นบนหน้าจอ"
+tcs = "TC-RDM-024"
+action = "แจ้ง Dev ส่งแต้มที่ลูกค้าเห็นไปกับ redeem แล้วตอบ 409 ถ้าไม่ตรง"
+[[issue]]
+id = "BUG-B37"
+title = "[Low] LIFF รายการแลกพอยท์ไม่บอกว่าแคมเปญสิทธิ์เต็มแล้ว/ลูกค้าใช้สิทธิ์ครบแล้ว รู้ต่อเมื่อเข้าหน้ารายละเอียดหรือกดแลกแล้วได้ 422"
+req = "req-fc-014"
+impact = "ลูกค้ากดเข้าแคมเปญที่แลกไม่ได้"
+tcs = "TC-RDM-032"
+action = "ถาม PO ว่าจะซ่อนหรือติดป้าย \"เต็มแล้ว\""
 [[tc]]
 id = "TC-ADM-001"
 module = "1. Tenant Setup (crm-admin)"

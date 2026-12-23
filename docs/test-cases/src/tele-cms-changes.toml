@@ -1,0 +1,581 @@
+# tele-cms change requests (user list 18/12/2026, items 1,2,6,8,9,10,14) — edit then run:
+#   npm run cases -- docs/test-cases/src/tele-cms-changes.toml
+
+[vars]
+CMS = "Login tele-cms (telepharmacy-cms.vercel.app) → OTP → ร้าน Watcharin TestTest (PHARM-1469) สาขาสำนักงานใหญ่"
+CASE = "{{CMS}} → คิวผู้ป่วย → เลือกเคส ACTIVE ของ Kirito Maybe → \"รับเคสนี้\""
+RX = "{{CASE}} → แผงขวา Prescription & Delivery → \"ค้นหายาและร้านยา\" → เลือกยา 2 รายการ → ส่งใบสั่งยา"
+POS = "Login pos-stg ร้าน Watcharin TestTest สาขาสำนักงานใหญ่ → รายการออเดอร์/บิลที่มาจาก Telepharmacy"
+LINE = "LINE บัญชีทดสอบ (ฝั่งลูกค้า Kirito Maybe) → ห้องแชท OA ร้าน"
+WEBAPP = "Login app-stg.arincare.com → เลือกบริษัท"
+TELE_SETTING = "{{WEBAPP}} → ตั้งค่าบริษัท (/companies/<id>/edit) → แท็บ \"Telepharmacy Setting\""
+TELE_HOLIDAY = "{{WEBAPP}} Watcharin TestTest → เมนู \"ตั้งค่า Telepharmacy\" (/companies/telepharmacy-settings) → เลือกสาขา → แท็บ \"วันหยุดพิเศษ\""
+TELE_REPORT = "{{WEBAPP}} → เมนูบริษัท \"รายงาน\" → \"รายงาน Telepharmacy\" (/companies/reports/telepharmacy)"
+CANCEL_BTN = "แผงขวา ส่วนสถานะการจัดส่ง → ปุ่ม \"ยกเลิกคำสั่งซื้อ (คืน Stock อัตโนมัติ)\""
+
+[meta]
+out = "docs/test-cases/Arincare_TeleCMS_Changes_TestCases.xlsx"
+title = "Test Cases — tele-cms change requests (ยกเลิก/สร้างใหม่ / สถานะร้านยาเครือข่าย / พักแชท / ข้อความวันหยุด / รายงาน / ลิงก์ Lalamove / ปุ่มส่งวิธีใช้)"
+modules = [
+  "1. ยกเลิกใบสั่งยา & สร้างใหม่",
+  "2. สถานะร้านยาเครือข่าย",
+  "6. พักแชท (Paused)",
+  "8. ข้อความตอบกลับวันหยุดพิเศษ (web-app)",
+  "9. รายงาน Telepharmacy (web-app)",
+  "10. ลิงก์ติดตาม Lalamove",
+  "14. ปุ่มส่งวิธีใช้ (ทุกรายการ)",
+]
+readme = [
+  ["อ้างอิง", "รายการแก้ไข tele 14 ข้อจากผู้ใช้ 18/12/2026 (ไม่มี ClickUp) — QA ทดสอบข้อ 1, 2, 6, 8, 9, 10, 14; ข้อ 3, 4, 5, 7, 11, 12, 13 ผู้ใช้เช็คเอง"],
+  ["Environment", "stg = telepharmacy-cms.vercel.app (ผู้ใช้ยืนยัน 18/12/2026)"],
+  ["กติกาเคส", "เคสที่จ่ายยาแล้วและเรียกไรเดอร์สำเร็จ ต้องปิดเคส (Close Encounter); จะเทสเคสถัดไปให้แจ้งผู้ใช้เปิด session ใหม่"],
+  ["สำรวจ UI", "tele-cms + app-stg 18/12/2026 — ดู OI-2, OI-3, OI-6 สำหรับสิ่งที่ยังไม่เห็นบนระบบ"],
+  ["จัดทำ", "QA — Draft v0.1 — {n} TC"],
+  ["หลักการ", "label ฝั่ง tele-cms ยึดจาก docs/selectors/tele-cms (17/12); หน้าจอใหม่ที่ยังไม่ได้สำรวจ ใช้ชื่อชั่วคราวและอยู่ใน Open Issues"],
+  [],
+  ["ข้อมูลทดสอบ"],
+  ["ร้าน", "Watcharin TestTest (1469) สาขาสำนักงานใหญ่"],
+  ["ลูกค้า", "Kirito Maybe (LINE บัญชีทดสอบ, เบอร์ 0926190838)"],
+  [],
+  ["วิธีกรอกผล"],
+  ["Status", "Pass / Fail / Blocked / Skip / Not Run (dropdown)"],
+  ["ช่องสีเหลือง", "Actual Result, Status, Bug ID, Tester, Test Date"],
+]
+
+[[req]]
+id = "REQ-01"
+desc = "ยกเลิกใบสั่งยา: ปุ่มยกเลิกมี 2 ตัวเลือก \"ยกเลิกและสร้างใหม่\" (คีย์ขายใหม่ได้) และ \"ยกเลิก\"; ส่งคำสั่งยกเลิกไป POS"
+priority = "P0"
+
+[[req]]
+id = "REQ-02"
+desc = "แสดงสถานะร้านยาเครือข่าย: ชำระเงินแล้ว/รอร้านยารับใบสั่งยา, รับใบสั่งยาแล้ว, ไม่รับใบสั่งยา + ปุ่มรีเฟรช"
+priority = "P1"
+
+[[req]]
+id = "REQ-06"
+desc = "กด Paused แล้วฝั่งลูกค้าไม่ขึ้น \"อ่านแล้ว\""
+priority = "P1"
+
+[[req]]
+id = "REQ-08"
+desc = "ตั้งข้อความตอบกลับกรณีวันหยุดพิเศษ (ตั้งใน web-app)"
+priority = "P1"
+
+[[req]]
+id = "REQ-09"
+desc = "รายงาน Telepharmacy (web-app) เพิ่มคอลัมน์ ยอดเงิน, สถานะใบสั่งยา"
+priority = "P1"
+
+[[req]]
+id = "REQ-10"
+desc = "ได้ไรเดอร์แล้ว ส่งข้อความอัตโนมัติเป็นลิงก์ติดตามสถานะ Lalamove"
+priority = "P1"
+
+[[req]]
+id = "REQ-14"
+desc = "ปุ่มส่งวิธีใช้ กดครั้งเดียวส่งทุกรายการยา"
+priority = "P1"
+
+[[issue]]
+id = "OI-1"
+title = "tele-cms stg แสดงพอยท์ HATO ของ prod (Kirito 65,888) ขณะที่สมาชิก stg มี 452,999 — HATO ที่ tele-cms stg ต่ออยู่เป็น prod?"
+req = "REQ-01"
+impact = "ไม่กระทบเคสชุดนี้โดยตรง แต่ต้องระวังข้อมูลที่ส่งออกไประบบภายนอก"
+tcs = "-"
+action = "แจ้ง Dev"
+
+[[issue]]
+id = "OI-2"
+title = "ระบบจริง 18/12: ปุ่ม \"ยกเลิกคำสั่งซื้อ (คืน Stock อัตโนมัติ)\" disable หลังร้านเครือข่ายรับใบสั่งยา / ไรเดอร์รับของ (tooltip บอกเหตุผล) — ยังไม่เห็น dialog 2 ตัวเลือก (ยกเลิกและสร้างใหม่ / ยกเลิก) เพราะไม่มีเคสที่ยกเลิกได้; หลังชำระแต่ร้านยังไม่รับ ยกเลิกได้ไหม?"
+req = "REQ-01"
+impact = "expected TC-TLC-007"
+tcs = "TC-TLC-007"
+action = "ถาม PO"
+
+[[issue]]
+id = "OI-3"
+title = "ระบบจริง 18/12: แผงขวามีส่วน \"สถานะร้านยาเครือข่าย\" (เช่น ร้านยาจ่ายยาเรียบร้อยแล้ว) + เลขใบสั่งยา (POS) + สถานะเปลี่ยนล่าสุด แต่ยังไม่พบปุ่มรีเฟรช — ยังไม่ deploy หรือเป็น realtime?"
+req = "REQ-02"
+impact = "step กลุ่ม 2"
+tcs = "TC-TLC-020..TC-TLC-026"
+action = "ยืนยันสาขาที่ผูก OA"
+
+[[issue]]
+id = "OI-5"
+title = "ปุ่มส่งวิธีใช้: ส่งเป็นข้อความเดียวหรือแยกรายการ; รายการที่ไม่มีวิธีใช้ทำอย่างไร"
+req = "REQ-14"
+impact = "expected กลุ่ม 14"
+tcs = "TC-TLC-070..TC-TLC-074"
+action = "ถาม PO"
+
+[[issue]]
+id = "OI-6"
+title = "ระบบจริง 18/12: รายงาน Telepharmacy มีคอลัมน์ ยอดเงิน + สถานะใบสั่งยาแล้ว; ตั้งค่าวันหยุดพิเศษอยู่ที่ เมนู ตั้งค่า Telepharmacy (/companies/telepharmacy-settings) → แท็บ วันหยุดพิเศษ (ตั้งรายสาขา) — ไม่ใช่แท็บ Telepharmacy Setting ในหน้าแก้ไขบริษัท. กติกาจากหน้าจอ: ปิดทั้งวัน, ส่งไม่เกินชั่วโมงละครั้งต่อเคส, สาขาแสดง \"นอกเวลาทำการ\" ในรายชื่อร้านยาเครือข่าย"
+req = "REQ-08, REQ-09"
+impact = "ต้องรู้ว่า LINE OA ทดสอบผูกกับสาขาไหน (Vteg company / สำนักงานใหญ่) ก่อนตั้งวันหยุด"
+tcs = "TC-TLC-040..TC-TLC-054"
+action = "ยืนยันสาขาที่ผูก OA"
+
+[[issue]]
+id = "OI-7"
+title = "Lalamove บน stg เป็น sandbox (ผู้ใช้ยืนยัน 18/12/2026) — ใน sandbox จะได้ไรเดอร์อย่างไร (รอ auto-assign / Dev ยิง webhook driver assigned / ยกเลิกไรเดอร์จำลองได้ไหม) และลิงก์ติดตามของ sandbox เปิดได้จริงหรือไม่"
+req = "REQ-10"
+impact = "TC-TLC-060..063 ต้องมีวิธีทำให้ได้ไรเดอร์ใน sandbox; TC-TLC-061 ลิงก์อาจเปิดหน้า sandbox ไม่ใช่หน้าจริง"
+tcs = "TC-TLC-060..TC-TLC-064"
+action = "ถาม Dev วิธี trigger driver assigned"
+
+# ---------- 1. cancel ----------
+[[tc]]
+id = "TC-TLC-001"
+module = "1. ยกเลิกใบสั่งยา & สร้างใหม่"
+req = "REQ-01"
+priority = "High"
+type = "Positive"
+pre = "ส่งใบสั่งยาแล้ว ลูกค้ายังไม่ชำระ"
+steps = ["{{RX}}", "กด {{CANCEL_BTN}}"]
+expected = "แสดงตัวเลือก 2 แบบ: \"ยกเลิกและสร้างใหม่\" และ \"ยกเลิก\" (+ ปิด/ไม่ยกเลิก)"
+notes = "OI-2"
+
+[[tc]]
+id = "TC-TLC-002"
+module = "1. ยกเลิกใบสั่งยา & สร้างใหม่"
+req = "REQ-01"
+priority = "High"
+type = "Positive"
+steps = ["{{RX}}", "กดยกเลิก → เลือก \"ยกเลิก\" → ยืนยัน", "{{POS}}"]
+expected = ["ใบสั่งยาสถานะยกเลิก แก้ไข/กู้คืนไม่ได้", "ไม่เปิดฟอร์มใบสั่งยาใหม่", "ออเดอร์ฝั่ง POS ถูกยกเลิก (สต๊อกที่จองคืน)"]
+
+[[tc]]
+id = "TC-TLC-003"
+module = "1. ยกเลิกใบสั่งยา & สร้างใหม่"
+req = "REQ-01"
+priority = "High"
+type = "Positive"
+steps = ["{{RX}}", "กดยกเลิก → เลือก \"ยกเลิกและสร้างใหม่\""]
+expected = ["ใบเดิมถูกยกเลิก + ส่งยกเลิกไป POS", "เปิดฟอร์มใหม่ให้คีย์ขายใหม่ — ข้อมูลผู้ป่วย/ที่อยู่คงเดิม รายการยาว่าง"]
+
+[[tc]]
+id = "TC-TLC-004"
+module = "1. ยกเลิกใบสั่งยา & สร้างใหม่"
+req = "REQ-01"
+priority = "High"
+type = "Positive"
+pre = "TC-TLC-003"
+steps = ["คีย์ยาใหม่ → ส่งใบสั่งยา", "{{LINE}}", "{{POS}}"]
+expected = ["ลูกค้าเห็นเฉพาะใบใหม่ ใบเดิมกดชำระไม่ได้", "POS: ใบเดิมยกเลิก + ใบใหม่ 1 ใบ"]
+
+[[tc]]
+id = "TC-TLC-005"
+module = "1. ยกเลิกใบสั่งยา & สร้างใหม่"
+req = "REQ-01"
+priority = "High"
+type = "Negative"
+pre = "ลูกค้าเปิดลิงก์ชำระของใบเดิมค้างไว้"
+steps = ["ยกเลิกใบสั่งยา (ทั้ง 2 ตัวเลือก)", "ลูกค้ากดชำระใบเดิม"]
+expected = "ชำระไม่ได้ แจ้งว่าใบสั่งยาถูกยกเลิก"
+
+[[tc]]
+id = "TC-TLC-006"
+module = "1. ยกเลิกใบสั่งยา & สร้างใหม่"
+req = "REQ-01"
+priority = "Medium"
+type = "Negative"
+steps = ["กดยกเลิก → ปิด popup / ไม่เลือกตัวเลือก"]
+expected = "ใบสั่งยาไม่เปลี่ยน POS ไม่เปลี่ยน"
+
+[[tc]]
+id = "TC-TLC-007"
+module = "1. ยกเลิกใบสั่งยา & สร้างใหม่"
+req = "REQ-01"
+priority = "Medium"
+type = "Negative"
+pre = "ลูกค้าชำระแล้ว / ร้านเครือข่ายรับใบสั่งยาแล้ว / ได้ไรเดอร์แล้ว"
+steps = ["กดยกเลิกในแต่ละสถานะ"]
+expected = ["ร้านเครือข่ายรับใบสั่งยาแล้ว: ปุ่มยกเลิก disable + tooltip \"ร้านยาเครือข่ายรับใบสั่งยาแล้ว ไม่สามารถยกเลิกได้\"", "ไรเดอร์รับของแล้ว: disable + \"ไรเดอร์รับของแล้ว ไม่สามารถยกเลิกได้\"", "ชำระแล้วแต่ร้านยังไม่รับ: บันทึกผลจริง (ยืนยันกติกากับ PO)"]
+notes = "OI-2"
+
+[[tc]]
+id = "TC-TLC-008"
+module = "1. ยกเลิกใบสั่งยา & สร้างใหม่"
+req = "REQ-01"
+priority = "Medium"
+type = "Negative"
+pre = "ส่งคำสั่งยกเลิกไป POS ไม่สำเร็จ (ถ้าจำลองได้ เช่น ตัดเน็ตตอนกด)"
+steps = ["กดยกเลิก"]
+expected = "แจ้ง error ไม่ขึ้นว่ายกเลิกแล้วทั้งที่ POS ยังไม่ยกเลิก"
+
+[[tc]]
+id = "TC-TLC-009"
+module = "1. ยกเลิกใบสั่งยา & สร้างใหม่"
+req = "REQ-01"
+priority = "Low"
+type = "Negative"
+steps = ["กดยืนยันยกเลิกซ้ำเร็ว ๆ 2 ครั้ง"]
+expected = "ยกเลิกครั้งเดียว; \"ยกเลิกและสร้างใหม่\" ไม่เปิดฟอร์มซ้ำ 2 ใบ"
+
+[[tc]]
+id = "TC-TLC-010"
+module = "1. ยกเลิกใบสั่งยา & สร้างใหม่"
+req = "REQ-01"
+priority = "Medium"
+type = "Positive"
+steps = ["ยกเลิกและสร้างใหม่ 2 รอบติดกัน → ส่งใบสุดท้าย"]
+expected = "ประวัติ: ยกเลิก 2 ใบ + ใช้งาน 1 ใบ; POS ตรงกัน"
+
+# ---------- 2. network pharmacy status ----------
+[[tc]]
+id = "TC-TLC-020"
+module = "2. สถานะร้านยาเครือข่าย"
+req = "REQ-02"
+priority = "High"
+type = "Positive"
+pre = "ใบสั่งยาส่งไปร้านยาเครือข่าย"
+steps = ["ลูกค้าชำระเงิน", "{{CASE}} ดูสถานะ"]
+expected = ["ส่วน \"สถานะร้านยาเครือข่าย\" แสดง \"ชำระเงินแล้ว / รอร้านยารับใบสั่งยา\"", "มีเลขใบสั่งยา (POS) และ \"สถานะเปลี่ยนล่าสุด\" (วัน/เวลา)"]
+notes = "OI-3"
+
+[[tc]]
+id = "TC-TLC-021"
+module = "2. สถานะร้านยาเครือข่าย"
+req = "REQ-02"
+priority = "High"
+type = "Positive"
+steps = ["ฝั่งร้านเครือข่าย (POS) กดรับใบสั่งยา", "cms กดรีเฟรช"]
+expected = "แสดง \"รับใบสั่งยาแล้ว\""
+
+[[tc]]
+id = "TC-TLC-022"
+module = "2. สถานะร้านยาเครือข่าย"
+req = "REQ-02"
+priority = "High"
+type = "Positive"
+steps = ["ฝั่งร้านเครือข่ายกดไม่รับใบสั่งยา", "cms กดรีเฟรช"]
+expected = ["แสดง \"ไม่รับใบสั่งยา\"", "เภสัชกรดำเนินการต่อได้ (เช่น ยกเลิกและสร้างใหม่ / เลือกร้านอื่น)"]
+
+[[tc]]
+id = "TC-TLC-023"
+module = "2. สถานะร้านยาเครือข่าย"
+req = "REQ-02"
+priority = "High"
+type = "Positive"
+steps = ["ร้านเครือข่ายเปลี่ยนสถานะ", "ไม่กดรีเฟรช รอ 1–2 นาที", "กดปุ่มรีเฟรช"]
+expected = ["บันทึกว่าอัปเดตเองหรือไม่ (realtime)", "หลังกดรีเฟรชสถานะตรงกับ POS ทันที"]
+
+[[tc]]
+id = "TC-TLC-024"
+module = "2. สถานะร้านยาเครือข่าย"
+req = "REQ-02"
+priority = "Medium"
+type = "Negative"
+steps = ["กดรีเฟรชรัว ๆ / กดตอนเน็ตหลุด"]
+expected = "ไม่ error ค้าง สถานะไม่เพี้ยน แจ้งเมื่อโหลดไม่สำเร็จ"
+
+[[tc]]
+id = "TC-TLC-025"
+module = "2. สถานะร้านยาเครือข่าย"
+req = "REQ-02, REQ-01"
+priority = "Medium"
+type = "Positive"
+steps = ["ยกเลิกใบสั่งยาที่รอร้านรับ", "ดูสถานะใน cms และฝั่งร้านเครือข่าย"]
+expected = "cms แสดงยกเลิก; ร้านเครือข่ายรับใบนั้นไม่ได้แล้ว"
+
+[[tc]]
+id = "TC-TLC-026"
+module = "2. สถานะร้านยาเครือข่าย"
+req = "REQ-02"
+priority = "Low"
+type = "Positive"
+steps = ["เปิดเคส CLOSED เก่า"]
+expected = "แสดงสถานะสุดท้าย ไม่ว่าง/ไม่ error"
+
+# ---------- 6. paused ----------
+[[tc]]
+id = "TC-TLC-030"
+module = "6. พักแชท (Paused)"
+req = "REQ-06"
+priority = "High"
+type = "Positive"
+steps = ["{{CASE}}", "กด \"Pause\"", "{{LINE}} ลูกค้าส่งข้อความ", "เภสัชกรเปิดดูเคสใน cms"]
+expected = "ฝั่งลูกค้าไม่ขึ้น \"อ่านแล้ว\" ใต้ข้อความ"
+
+[[tc]]
+id = "TC-TLC-031"
+module = "6. พักแชท (Paused)"
+req = "REQ-06"
+priority = "High"
+type = "Positive"
+pre = "เคสอยู่ในสถานะ Paused"
+steps = ["ยกเลิกพัก/กลับมาคุยต่อ", "ลูกค้าส่งข้อความ เภสัชกรเปิดอ่าน"]
+expected = "หลังเลิกพัก ฝั่งลูกค้าขึ้น \"อ่านแล้ว\" ตามปกติ"
+
+[[tc]]
+id = "TC-TLC-032"
+module = "6. พักแชท (Paused)"
+req = "REQ-06"
+priority = "Medium"
+type = "Positive"
+pre = "เคส ACTIVE ไม่ได้พัก"
+steps = ["ลูกค้าส่งข้อความ เภสัชกรเปิดอ่าน"]
+expected = "ขึ้น \"อ่านแล้ว\" ตามปกติ (regression)"
+
+[[tc]]
+id = "TC-TLC-033"
+module = "6. พักแชท (Paused)"
+req = "REQ-06"
+priority = "Medium"
+type = "Positive"
+pre = "Paused"
+steps = ["ดูคิวผู้ป่วย filter \"Paused\""]
+expected = "เคสอยู่ใน Paused และข้อความใหม่จากลูกค้ายังแจ้งเตือนเภสัชกร"
+
+[[issue]]
+id = "OI-8"
+title = "OBS 18/12: ข้อความ LINE ไม่เข้า tele เป็นช่วง ๆ — หาย ~11:19–12:13, 12:49, 12:51 (เคส #209/#210) แต่ LINE ขึ้น \"อ่านแล้ว\"; เข้าได้ 12:13, 12:27, 12:55. ไม่มีใน messages/jobs/failed_jobs, line_credentials 1769 ปกติ"
+req = "REQ-06, REQ-08"
+impact = "เทสที่ต้องรับข้อความลูกค้าผลไม่แน่นอน ต้องเช็ค DB ทุกครั้ง"
+tcs = "TC-TLC-032, TC-TLC-040..TC-TLC-045"
+action = "Dev ตรวจ webhook LINE Developers Console + log endpoint ตามช่วงเวลา"
+
+[[issue]]
+id = "OI-9"
+title = "OBS 18/12 รายงาน/เคสปิด: (1) ใบที่ชำระแล้วแต่ยกเลิก (#208 375 ฿) ยอดเงินแสดง \"-\" ไม่เห็นยอดที่เก็บไป/คืนเงิน (2) ไม่มี export รายงานรวม มีแค่ PDF แชทรายแถว (3) ค้นหาด้วยเลข ENC ไม่ได้ (4) PDF ตัว → แสดงเป็นช่องว่าง (5) เคส CLOSED #206 ปุ่ม \"ส่งวิธีใช้ยาอีกครั้ง\" ยังกดได้"
+req = "REQ-09, REQ-14"
+impact = "ต้องยืนยันนิยามยอดเงิน/ขอบเขต export กับ PO"
+tcs = "TC-TLC-026, TC-TLC-051, TC-TLC-053"
+action = "ถาม PO"
+
+[[issue]]
+id = "OI-10"
+title = "Bug candidate: ลูกค้ากดจัดส่งที่บ้าน แต่ระบบบันทึกเป็นรับที่ร้าน — เกิดใน #207 หลังเภสัชบันทึกที่อยู่แทน + \"ส่งแจ้งอีกครั้ง\" แล้วลูกค้าตอบการ์ดใบที่ 2; repro ใน #208 (เลือกครั้งแรก) ไม่เกิด"
+req = "REQ-01"
+impact = "ยังไม่ยืนยัน ต้อง repro ด้วย flow ส่งแจ้งอีกครั้ง"
+tcs = "-"
+action = "repro อีกรอบ"
+
+# ---------- 8. holiday reply ----------
+[[tc]]
+id = "TC-TLC-040"
+module = "8. ข้อความตอบกลับวันหยุดพิเศษ (web-app)"
+req = "REQ-08"
+priority = "High"
+type = "Positive"
+steps = ["{{TELE_HOLIDAY}}", "วันที่เริ่มหยุด = วันนี้, ถึงวันที่ ว่าง, ชื่อวันหยุด = QA holiday, ข้อความ = \"QA วันหยุด {ชื่อร้าน}\" → เพิ่มวันหยุดพิเศษ", "{{LINE}} ส่งข้อความเข้าร้าน"]
+expected = ["แสดงใน \"วันหยุดพิเศษที่กำลังจะถึง\"", "ลูกค้าได้รับข้อความวันหยุด โดย {ชื่อร้าน} ถูกแทนด้วยชื่อร้านจริง (แทนข้อความนอกเวลาทำการ)"]
+notes = "OI-6"
+
+[[tc]]
+id = "TC-TLC-041"
+module = "8. ข้อความตอบกลับวันหยุดพิเศษ (web-app)"
+req = "REQ-08"
+priority = "High"
+type = "Negative"
+pre = "ตั้งวันหยุด = พรุ่งนี้"
+steps = ["{{LINE}} ส่งข้อความวันนี้"]
+expected = "ไม่ได้รับข้อความวันหยุด (คิวปกติ)"
+
+[[tc]]
+id = "TC-TLC-042"
+module = "8. ข้อความตอบกลับวันหยุดพิเศษ (web-app)"
+req = "REQ-08"
+priority = "Medium"
+type = "Positive"
+pre = "วันหยุด = วันนี้"
+steps = ["{{TELE_HOLIDAY}} เว้นช่องข้อความว่าง → เพิ่ม", "{{LINE}} ส่งข้อความ"]
+expected = "ได้ข้อความเริ่มต้นตาม placeholder (\"วันนี้<ชื่อร้าน>หยุดให้บริการเป็นกรณีพิเศษ ...\")"
+
+[[tc]]
+id = "TC-TLC-043"
+module = "8. ข้อความตอบกลับวันหยุดพิเศษ (web-app)"
+req = "REQ-08"
+priority = "Medium"
+type = "Positive"
+steps = ["แก้ข้อความวันหยุด (ถ้ามีปุ่มแก้) → ลูกค้าส่งข้อความ", "ลบวันหยุด → ลูกค้าส่งข้อความ"]
+expected = ["ได้ข้อความใหม่", "หลังลบไม่ได้ข้อความวันหยุด"]
+
+[[tc]]
+id = "TC-TLC-044"
+module = "8. ข้อความตอบกลับวันหยุดพิเศษ (web-app)"
+req = "REQ-08"
+priority = "Medium"
+type = "Negative"
+steps = ["ไม่ใส่วันที่เริ่มหยุด → เพิ่ม", "ถึงวันที่ < วันที่เริ่ม → เพิ่ม", "วันที่ในอดีต → เพิ่ม"]
+expected = "แจ้ง validation ไม่บันทึก"
+
+[[tc]]
+id = "TC-TLC-045"
+module = "8. ข้อความตอบกลับวันหยุดพิเศษ (web-app)"
+req = "REQ-08"
+priority = "Medium"
+type = "Boundary"
+pre = "วันหยุด = วันนี้"
+steps = ["ลูกค้าส่งข้อความหลายครั้งภายใน 1 ชม. ในเคสเดียว", "รอเกิน 1 ชม. แล้วส่งอีก"]
+expected = ["ได้ข้อความวันหยุดครั้งเดียวต่อชั่วโมงต่อเคส", "ได้ข้อความวันหยุดอีกครั้ง"]
+
+[[tc]]
+id = "TC-TLC-046"
+module = "8. ข้อความตอบกลับวันหยุดพิเศษ (web-app)"
+req = "REQ-08"
+priority = "Low"
+type = "Negative"
+steps = ["{{TELE_HOLIDAY}} ตั้งวันหยุดเฉพาะสาขา A", "ลูกค้าส่งข้อความเข้าสาขา B / ดูรายชื่อร้านยาเครือข่าย"]
+expected = ["สาขา B ไม่ได้ข้อความวันหยุด", "สาขา A แสดง \"นอกเวลาทำการ\" ในรายชื่อร้านยาเครือข่าย"]
+
+# ---------- 9. report ----------
+[[tc]]
+id = "TC-TLC-050"
+module = "9. รายงาน Telepharmacy (web-app)"
+req = "REQ-09"
+priority = "High"
+type = "Positive"
+steps = ["{{TELE_REPORT}}", "กรอง ตั้งแต่/ถึง ให้ครอบเคสทดสอบ + สาขา"]
+expected = "คอลัมน์ครบ: Encounter No., วัน/เวลาที่เริ่มรักษา, วัน/เวลาที่สิ้นสุด, ข้อมูลคนไข้, ร้านยา / สาขา, ยอดเงิน, สถานะใบสั่งยา, ดาวน์โหลดประวัติ"
+notes = "OI-6"
+
+[[tc]]
+id = "TC-TLC-051"
+module = "9. รายงาน Telepharmacy (web-app)"
+req = "REQ-09"
+priority = "High"
+type = "Positive"
+pre = "มีเคสที่ชำระแล้ว / ยกเลิก / ยังไม่ชำระ / ไม่มีใบสั่งยา"
+steps = ["เปิดรายงาน เทียบกับ cms และ POS"]
+expected = ["ยอดเงินตรงกับยอดชำระจริง (รวมส่วนลด/ค่าส่งตามนิยาม)", "สถานะใบสั่งยาตรงกับ cms/POS ทุกเคส", "เคสไม่มีใบสั่งยาแสดง - หรือว่าง ไม่ error"]
+
+[[tc]]
+id = "TC-TLC-052"
+module = "9. รายงาน Telepharmacy (web-app)"
+req = "REQ-09, REQ-01"
+priority = "Medium"
+type = "Positive"
+pre = "เคสที่ยกเลิกแล้วสร้างใหม่ (TC-TLC-004)"
+steps = ["เปิดรายงาน"]
+expected = "ยอดเงินนับเฉพาะใบที่ใช้งาน ไม่นับใบที่ยกเลิกซ้ำ"
+
+[[tc]]
+id = "TC-TLC-053"
+module = "9. รายงาน Telepharmacy (web-app)"
+req = "REQ-09"
+priority = "Medium"
+type = "Positive"
+steps = ["Export รายงาน (Excel/CSV)"]
+expected = "ไฟล์มีคอลัมน์ยอดเงิน + สถานะใบสั่งยา ค่าตรงกับหน้าจอ ภาษาไทยไม่เพี้ยน"
+
+[[tc]]
+id = "TC-TLC-054"
+module = "9. รายงาน Telepharmacy (web-app)"
+req = "REQ-09"
+priority = "Low"
+type = "Positive"
+steps = ["filter/ช่วงวันที่ที่ไม่มีข้อมูล", "ยอดรวมท้ายรายงาน (ถ้ามี)"]
+expected = ["empty state ไม่ error", "ยอดรวม = ผลรวมคอลัมน์ยอดเงิน"]
+
+[[tc]]
+id = "TC-TLC-055"
+module = "9. รายงาน Telepharmacy (web-app)"
+req = "REQ-09"
+priority = "High"
+type = "Security"
+pre = "ผู้ใช้คนเดียวเป็นพนักงานหลายบริษัท (เช่น 1469, 1352, 1470, 4) และมีเภสัชกรคนเดียวกันทำเคสในหลายบริษัท (user 4: emp 2644@1352, 2855@1469)"
+steps = ["{{TELE_REPORT}} ในแต่ละบริษัท → ดูรายการทั้งหมด", "แก้ branch_id ใน GET /companies/reports/telepharmacy/encounters ให้เป็นสาขาบริษัทอื่น (+ company_id)", "เรียก /companies/reports/telepharmacy/encounters/{id}/export.pdf ด้วย id เคสของบริษัทอื่น"]
+expected = ["เห็นเฉพาะเคสของบริษัทที่เลือก จำนวนตรง DB", "ได้ 0 รายการ", "404 ไม่ได้ PDF"]
+
+# ---------- 10. lalamove ----------
+[[tc]]
+id = "TC-TLC-060"
+module = "10. ลิงก์ติดตาม Lalamove"
+req = "REQ-10"
+priority = "High"
+type = "Positive"
+pre = "ใบสั่งยาชำระแล้ว เลือกขนส่ง Lalamove (stg = sandbox)"
+steps = ["{{CASE}} → \"เลือกขนส่ง\" → Lalamove → จนได้ไรเดอร์", "{{LINE}}"]
+expected = ["ลูกค้าได้ข้อความอัตโนมัติพร้อมลิงก์ติดตาม Lalamove ทันทีที่ได้ไรเดอร์", "เภสัชกรไม่ต้องกดส่งเอง"]
+notes = "OI-7"
+
+[[tc]]
+id = "TC-TLC-061"
+module = "10. ลิงก์ติดตาม Lalamove"
+req = "REQ-10"
+priority = "High"
+type = "Positive"
+steps = ["ลูกค้ากดลิงก์ใน LINE"]
+expected = "เปิดหน้าติดตาม Lalamove ของออเดอร์นี้ได้ (sandbox: ตรวจว่าเลขออเดอร์ในลิงก์ตรงกับ order id ของ Lalamove; ข้อมูลไรเดอร์/ตำแหน่งตรวจบน prod)"
+
+[[tc]]
+id = "TC-TLC-062"
+module = "10. ลิงก์ติดตาม Lalamove"
+req = "REQ-10"
+priority = "Medium"
+type = "Negative"
+pre = "จองแล้วยังไม่ได้ไรเดอร์ / ไรเดอร์ยกเลิก"
+steps = ["ดูแชทลูกค้า"]
+expected = "ไม่ส่งลิงก์ก่อนได้ไรเดอร์; ไรเดอร์ยกเลิกแล้วได้คนใหม่ → ส่งลิงก์ที่ถูกต้อง (ลิงก์เดิมยังใช้ได้หรือส่งใหม่ — บันทึกผล)"
+
+[[tc]]
+id = "TC-TLC-063"
+module = "10. ลิงก์ติดตาม Lalamove"
+req = "REQ-10"
+priority = "Medium"
+type = "Negative"
+steps = ["สถานะไรเดอร์อัปเดตหลายครั้ง (รับของ / กำลังส่ง)"]
+expected = "ส่งลิงก์ครั้งเดียว ไม่ spam"
+
+[[tc]]
+id = "TC-TLC-064"
+module = "10. ลิงก์ติดตาม Lalamove"
+req = "REQ-10"
+priority = "Low"
+type = "Negative"
+pre = "เลือกขนส่งอื่น / รับยาเอง"
+steps = ["ทำเคสจนจัดส่ง"]
+expected = "ไม่ส่งลิงก์ Lalamove"
+
+# ---------- 14. send usage button ----------
+[[tc]]
+id = "TC-TLC-070"
+module = "14. ปุ่มส่งวิธีใช้ (ทุกรายการ)"
+req = "REQ-14"
+priority = "High"
+type = "Positive"
+pre = "ใบสั่งยา 3 รายการ มีวิธีใช้ครบ"
+steps = ["{{CASE}} → ส่วน \"วิธีใช้ยา\" (ก่อนกด แสดง \"ยังไม่ได้ส่ง — ระบบจะส่งให้อัตโนมัติตอนส่งมอบยา\")", "กดปุ่ม \"ส่งวิธีใช้ยา\" 1 ครั้ง", "{{LINE}}"]
+expected = ["ลูกค้าได้วิธีใช้ครบทั้ง 3 รายการจากการกดครั้งเดียว", "ชื่อยา ขนาด วิธีใช้ สรรพคุณ คำแนะนำติดตามอาการ ตรงกับใบสั่งยา", "cms เปลี่ยนเป็น \"ส่งให้ผู้ป่วยแล้ว <วัน เวลา>\" + ปุ่ม \"ส่งวิธีใช้ยาอีกครั้ง\""]
+notes = "OI-5"
+
+[[tc]]
+id = "TC-TLC-071"
+module = "14. ปุ่มส่งวิธีใช้ (ทุกรายการ)"
+req = "REQ-14"
+priority = "Medium"
+type = "Boundary"
+pre = "ยาบางรายการไม่มีวิธีใช้"
+steps = ["กดปุ่มส่งวิธีใช้"]
+expected = "รายการที่ cms แสดง \"ยังไม่ระบุวิธีใช้\" ข้ามหรือแสดงข้อความเหมาะสม ไม่ส่งค่าว่าง/null"
+
+[[tc]]
+id = "TC-TLC-072"
+module = "14. ปุ่มส่งวิธีใช้ (ทุกรายการ)"
+req = "REQ-14"
+priority = "Medium"
+type = "Negative"
+steps = ["กดปุ่มรัว ๆ 2 ครั้ง"]
+expected = "ส่งชุดเดียว หรือมีการป้องกัน/ยืนยันก่อนส่งซ้ำ; \"ส่งวิธีใช้ยาอีกครั้ง\" ส่งครบทุกรายการอีกชุด"
+
+[[tc]]
+id = "TC-TLC-073"
+module = "14. ปุ่มส่งวิธีใช้ (ทุกรายการ)"
+req = "REQ-14, REQ-01"
+priority = "Medium"
+type = "Negative"
+pre = "ยังไม่มีใบสั่งยา / ใบสั่งยาถูกยกเลิก"
+steps = ["ดูปุ่มส่งวิธีใช้"]
+expected = "ปุ่ม disable หรือแจ้งว่าไม่มีรายการ"
+
+[[tc]]
+id = "TC-TLC-074"
+module = "14. ปุ่มส่งวิธีใช้ (ทุกรายการ)"
+req = "REQ-14"
+priority = "Low"
+type = "Positive"
+steps = ["ดูแชทฝั่ง cms หลังส่ง"]
+expected = "ข้อความวิธีใช้แสดงในประวัติแชทของเคส"

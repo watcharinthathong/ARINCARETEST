@@ -26,3 +26,21 @@
 - "ดูรายการสั่งซื้อก่อนหน้าของคนไข้นี้" กดแล้วหน้าจอไม่เปลี่ยน (คนไข้นี้น่าจะไม่มีออเดอร์ก่อนหน้า)
 - รายการคิวไม่มี selector เฉพาะ — ใช้ `*:has-text("<วันที่>") >> nth=-1` หรือกรองด้วยชื่อผู้ป่วย
 - ไม่ได้ตรวจ DB (tele-cms ใช้ backend แยก ไม่มีสิทธิ์ DB) แต่ทุกขั้นเป็นการเปิดดู/กาง accordion/เปิด modal เท่านั้น
+
+## ส่งใบสั่งยาไปร้านยาเครือข่าย (เก็บ 23/12/2026, เคส #214 → MPS261223-00001)
+ทำ**ในรันเดียว** เพราะตะกร้าใบสั่งยาหายเมื่อรีโหลด — snapshot.ts ใช้ step `do:` (กดปุ่มที่เปลี่ยนข้อมูล) และ `fill:<selector>=><ข้อความ>`
+
+| หน้าจอ | คืออะไร | ไฟล์ |
+|---|---|---|
+| `rx-notes-filled` | บันทึกเภสัช 3 ช่องบังคับ (autosave) | [fields](rx-notes-filled.fields.md) · [aria](rx-notes-filled.aria.yml) |
+| `rx-ask-pickup-sent` | หลัง "ขอให้ผู้ป่วยเลือกวิธีรับยา" (การ์ดในแชท) | [fields](rx-ask-pickup-sent.fields.md) · [aria](rx-ask-pickup-sent.aria.yml) |
+| `rx-drug-search-result` | ค้นหายา PCO ในหน้าค้นหารายการ | [fields](rx-drug-search-result.fields.md) · [aria](rx-drug-search-result.aria.yml) |
+| `rx-drug-in-cart` | เลือกยาแล้ว ตะกร้า + "ถัดไป: เลือกร้านยา (n)" | [fields](rx-drug-in-cart.fields.md) · [aria](rx-drug-in-cart.aria.yml) |
+| `rx-select-pharmacy` | step 2 เลือกร้าน (ระยะทาง/สถานะ/มียาครบ) | [fields](rx-select-pharmacy.fields.md) · [aria](rx-select-pharmacy.aria.yml) |
+| `rx-incomplete-dialog` | dialog "ข้อมูลไม่ครบถ้วน" | [fields](rx-incomplete-dialog.fields.md) · [aria](rx-incomplete-dialog.aria.yml) |
+| `rx-payment-confirm-dialog` | dialog "ยืนยันรายการชำระเงิน" | [fields](rx-payment-confirm-dialog.fields.md) · [aria](rx-payment-confirm-dialog.aria.yml) |
+| `rx-paid-sent` | หลังชำระ: ใบสั่งยาล็อก + สถานะการรับยา + สถานะร้านเครือข่าย | [fields](rx-paid-sent.fields.md) · [aria](rx-paid-sent.aria.yml) |
+| `rx-dispensed` | หลังร้านจ่ายยา ("ร้านยาจ่ายยาเรียบร้อยแล้ว") | [fields](rx-dispensed.fields.md) · [aria](rx-dispensed.aria.yml) |
+| `close-encounter-dialog` | dialog "ยืนยันการจบ Session" | [fields](close-encounter-dialog.fields.md) · [aria](close-encounter-dialog.aria.yml) |
+
+selector ที่ใช้จริง: ค้นหา `input[placeholder*="ค้นหาสินค้ากลาง"]` + Enter · เลือกยา `table tbody tr:has-text("PCO00013") button:has-text("เลือก")` · เลือกร้าน `h4:text-is("watcharin pharmary")` (การ์ดไม่มี element โต้ตอบ — คลิกชื่อ) · `button:has-text("ยืนยันรายการ")` · `button:has-text("ยืนยันการชำระเงิน")` → `[role=dialog] button:has-text("ยืนยันการชำระเงิน")` · ปิดเคส `button:text-is("Close Encounter")` → `[role=dialog] button:text-is("ยืนยันจบ Session")`

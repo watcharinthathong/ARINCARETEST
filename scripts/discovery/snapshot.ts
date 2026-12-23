@@ -9,6 +9,9 @@
  * ขั้นตอนแบบคลิก (SPA เช่น POS / modal) ใส่แทน path ได้ เรียงตามลำดับ:
  *   @<ชื่อ>                 เก็บหน้าจอปัจจุบัน (ไม่เปลี่ยน URL)
  *   click:<ชื่อ>=<selector>  คลิก แล้วเก็บเป็น <ชื่อ> — ห้ามใช้กับปุ่มที่บันทึก/ชำระ/ยืนยัน (ปฏิเสธถ้าชื่อปุ่มเข้าข่าย)
+ *   do:<ชื่อ>=<selector>     เหมือน click แต่ไม่ปฏิเสธปุ่มที่เปลี่ยนข้อมูล — ใช้เฉพาะเมื่อผู้ใช้สั่งให้ทำรายการจริง
+ *   select:<selector>=><option>  เลือก option ใน <select> ตามข้อความ ไม่เก็บ
+ *   fill:<selector>=><ข้อความ>  กรอกช่อง ไม่เก็บ
  *   key:<Key>               กดคีย์ (เช่น Escape ปิด modal) ไม่เก็บ
  *   wait:<ms>               รอ (เช่น modal ที่โหลดข้อมูลช้า)
  *   close                   กดปุ่ม × ของ modal ที่เปิดอยู่ (modal ที่ Escape ปิดไม่ได้)
@@ -54,14 +57,16 @@ const LOGIN: Record<string, (p: Page) => Promise<void>> = {
     const l = new LoginPage(p);
     await l.goto();
     await l.login(env.TEST_USERNAME!, env.TEST_PASSWORD!);
-    await l.selectCompany('Watcharin TestTest'); // ร้านเทส 1469 เสมอ (COMPANY_NAME ใน .env = company 4 ห้ามแตะ)
-    await l.selectBranch('สำนักงานใหญ่');
+    // ร้านเทส 1469 เป็นค่าเริ่มต้น (COMPANY_NAME ใน .env = company 4 ห้ามแตะ); ร้านอื่นใช้ SNAP_APP_COMPANY / SNAP_APP_BRANCH
+    await l.selectCompany(env.SNAP_APP_COMPANY ?? 'Watcharin TestTest');
+    await l.selectBranch(env.SNAP_APP_BRANCH ?? 'สำนักงานใหญ่');
   },
   admin: (p) => adminLogin(p, BASE.admin, env.ADMIN_EMAIL!, env.ADMIN_PASSWORD!),
   pos: async (p) => {
     const pos = new PosRegisterPage(p);
     await pos.goto();
-    await pos.loginToPos({ company: 'Watcharin TestTest', branch: 'สำนักงานใหญ่' });
+    // ร้านอื่น (เช่น ร้านยาเครือข่ายที่รับ MPS = watcharin pharmary 1468): SNAP_POS_COMPANY / SNAP_POS_BRANCH
+    await pos.loginToPos({ company: env.SNAP_POS_COMPANY ?? 'Watcharin TestTest', branch: env.SNAP_POS_BRANCH ?? 'สำนักงานใหญ่' });
     await pos.stopAutoDismissPopups();
   },
   link: async (p) => {
@@ -253,13 +258,16 @@ try {
       await page.waitForTimeout(800);
       continue;
     }
+    if (t.startsWith('fill:')) { const [sel, text] = t.slice(5).split('=>'); await page.locator(sel).first().fill(text).catch((e) => console.log(`⚠️ กรอก ${sel} ไม่ได้: ${(e as Error).message.split('\n')[0]}`)); await page.waitForTimeout(500); continue; }
+    if (t.startsWith('select:')) { const [sel, label] = t.slice(7).split('=>'); await page.locator(sel).first().selectOption({ label }).catch((e) => console.log(`⚠️ เลือก ${sel} ไม่ได้: ${(e as Error).message.split('\n')[0]}`)); await page.waitForTimeout(500); continue; }
     if (t.startsWith('key:')) { await page.keyboard.press(t.slice(4)); await page.waitForTimeout(800); continue; }
     if (t.startsWith('@')) { await stepSnap(t.slice(1)); continue; }
-    if (t.startsWith('click:')) {
-      const [name, ...sel] = t.slice(6).split('=');
+    if (t.startsWith('click:') || t.startsWith('do:')) { // do: = ตั้งใจกดปุ่มที่เปลี่ยนข้อมูล (ไม่เช็คคำเสี่ยง) — ใช้เมื่อผู้ใช้สั่งเท่านั้น
+      const force = t.startsWith('do:');
+      const [name, ...sel] = t.slice(force ? 3 : 6).split('=');
       const el = page.locator(sel.join('=')).first();
       const label = (await el.innerText({ timeout: 5000 }).catch(() => '')).trim();
-      if (UNSAFE.test(label) || UNSAFE_TH.test(label)) { console.log(`⛔ ไม่คลิก "${label}" (${name})`); continue; }
+      if (!force && (UNSAFE.test(label) || UNSAFE_TH.test(label))) { console.log(`⛔ ไม่คลิก "${label}" (${name})`); continue; }
       const clicked = await el.click({ timeout: 8000 }).then(() => true).catch((e) => { console.log(`⚠️ คลิก ${name} ไม่ได้: ${(e as Error).message.split('\n')[0]}`); return false; });
       if (clicked) { await page.waitForTimeout(1500); await stepSnap(name); }
       continue;

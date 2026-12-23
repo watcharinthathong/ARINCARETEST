@@ -1,0 +1,440 @@
+# HATO coupon (point exchange) → used in tele — edit then run:
+#   npm run cases -- docs/test-cases/src/hato-coupon-tele.toml
+
+[vars]
+ADMIN_COUPON = "Login admin-stg → Coupons → สร้างคูปอง (Step 1 Coupon Info)"
+HATO = "Login portal.staging.hatohub.com (Google SSO watcharin.arincare@gmail.com) → แท็บ \"จัดการสมาชิก\" → โปรแกรม \"Medcare Member\" (เชื่อมกับ MEDCARE Test)"
+HATO_COUPON = "{{HATO}} → เมนู สิทธิพิเศษ ▸ คูปอง"
+HATO_COUPON_NEW = "{{HATO_COUPON}} → \"สร้างคูปอง\""
+HATO_EXCH = "{{HATO}} → เมนู สิทธิพิเศษ ▸ แลกพอยท์"
+HATO_EXCH_NEW = "{{HATO_EXCH}} → \"สร้างแคมเปญ\""
+HATO_MEMBER = "{{HATO}} → ข้อมูลสมาชิก ▸ สมาชิก → ค้นหา \"Kirito Maybe\" → แท็บ \"การสั่งซื้อ & เปลี่ยนแปลงพอยท์\""
+TELE = "Login ระบบ tele → เลือกร้าน Watcharin → สมาชิก \"Kirito Maybe\""
+TELE_COUPON = "{{TELE}} → เลือกการ์ดที่สถานะ active → กดปุ่ม \"คูปอง\""
+CODE = "Coupon Code ตัวอย่าง QA-HTC-<ddmm>-01 (ใช้ชุดเดียวกันทั้ง admin และ HATO)"
+
+[meta]
+out = "docs/test-cases/Arincare_HatoCoupon_Tele_TestCases.xlsx"
+title = "Test Cases — คูปองแลกพอยท์ HATO ใช้งานในระบบ tele"
+modules = [
+  "1. สร้างคูปองฝั่ง admin",
+  "2. สร้างคูปองฝั่ง HATO",
+  "3. แคมเปญแลกพอยท์ HATO",
+  "4. หน้าคูปองใน tele",
+  "5. แลกพอยท์จาก tele",
+  "6. ใช้คูปองใน tele",
+  "7. ข้อมูลข้ามระบบ / E2E",
+]
+readme = [
+  ["อ้างอิง", "flow จากผู้ใช้ 18/12/2026 + ระบบจริง HATO portal v4.1.30 (สำรวจ 18/12/2026) + ฟอร์มคูปอง admin (docs/coupon-discovery)"],
+  ["จัดทำ", "QA — Draft v0.1 — {n} TC"],
+  ["หลักการ", "UI/label ยึดระบบจริง; หน้า tele ยังไม่ได้สำรวจ selector — step ฝั่ง tele อาจต้องปรับ (ดู Open Issues)"],
+  [],
+  ["ข้อมูลทดสอบ"],
+  ["ร้าน tele", "Watcharin — สมาชิก Kirito Maybe (การ์ด active)"],
+  ["HATO", "โปรแกรม Medcare Member (shop MEDCARE Test), ระดับ Medcare Member"],
+  ["Coupon Code", "QA-HTC-<ddmm>-NN — admin Coupon Code = HATO เลขอ้างอิงคูปอง"],
+  [],
+  ["วิธีกรอกผล"],
+  ["Status", "Pass / Fail / Blocked / Skip / Not Run (dropdown)"],
+  ["ช่องสีเหลือง", "Actual Result, Status, Bug ID, Tester, Test Date"],
+]
+
+[[req]]
+id = "REQ-01"
+desc = "คูปองฝั่ง admin: Coupon Type = ARINCARE, Coupon Owner = HATO (ไม่ใช่ Arincare)"
+priority = "P0"
+
+[[req]]
+id = "REQ-02"
+desc = "คูปองฝั่ง HATO ต้องมีเลขอ้างอิงคูปองตรงกับ Coupon Code ฝั่ง admin"
+priority = "P0"
+
+[[req]]
+id = "REQ-03"
+desc = "แคมเปญแลกพอยท์ HATO ให้สมาชิกแลกพอยท์เป็นคูปอง"
+priority = "P0"
+
+[[req]]
+id = "REQ-04"
+desc = "tele: การ์ด active มีปุ่มคูปอง แสดงคูปองที่แลกแล้ว + แคมเปญที่แลกได้"
+priority = "P0"
+
+[[req]]
+id = "REQ-05"
+desc = "tele: แลกพอยท์เป็นคูปองจากหน้าคูปองได้ พอยท์ถูกหัก"
+priority = "P0"
+
+[[req]]
+id = "REQ-06"
+desc = "tele: ใช้คูปองที่แลกได้ ส่วนลดตามที่ตั้งฝั่ง admin"
+priority = "P0"
+
+[[issue]]
+id = "OI-1"
+title = "HATO มีสองช่องอ้างอิง: \"เลขอ้างอิงคูปอง\" (คูปอง) และ \"เลขอ้างอิงแคมเปญ\" (แลกพอยท์) — ช่องไหนต้องตรงกับ admin Coupon Code? ช่องหลังต้องตรงด้วยหรือไม่"
+req = "REQ-02, REQ-03"
+impact = "ถ้าผิดช่อง คูปองจะไม่ผูกกับ admin"
+tcs = "TC-HTC-010, TC-HTC-020"
+action = "ถาม Dev/PO"
+
+[[issue]]
+id = "OI-2"
+title = "ประเภทแคมเปญแลกพอยท์ (dropdown \"ประเภท\") มีตัวเลือกอะไร และกำหนดจำนวนพอยท์ที่ใช้แลก/จำนวนสิทธิ์ตรงไหน — ยังไม่ได้เลือกดู"
+req = "REQ-03"
+impact = "step สร้างแคมเปญยังไม่ครบ"
+tcs = "TC-HTC-020, TC-HTC-024"
+action = "สำรวจระบบจริงตอนสร้างข้อมูลเทส"
+
+[[issue]]
+id = "OI-3"
+title = "หน้าจอ tele (ระบบไหน, \"การ์ด active\" อยู่หน้าไหน, ปุ่มคูปอง) ยังไม่ได้สำรวจ selector"
+req = "REQ-04, REQ-05, REQ-06"
+impact = "step ฝั่ง tele เขียนตามคำอธิบาย อาจต้องปรับ"
+tcs = "TC-HTC-030..TC-HTC-062"
+action = "สำรวจระบบจริง"
+
+[[issue]]
+id = "OI-4"
+title = "Kirito Maybe เป็นสมาชิกโปรแกรม Medcare Member ใน HATO หรือไม่ และมีพอยท์พอแลกหรือไม่"
+req = "REQ-05"
+impact = "เตรียมข้อมูล"
+tcs = "TC-HTC-040"
+action = "เช็ค HATO ก่อนเทส"
+
+[[issue]]
+id = "OI-5"
+title = "ใช้คูปองที่จุดไหนของ tele (ตอนสรุปออเดอร์/ชำระเงิน?) และส่วนลดคิดจากค่าที่ตั้งฝั่ง admin หรือ HATO"
+req = "REQ-06"
+impact = "expected ของกลุ่ม 6"
+tcs = "TC-HTC-050..TC-HTC-055"
+action = "ถาม Dev/PO"
+
+# ---------- 1. admin ----------
+[[tc]]
+id = "TC-HTC-001"
+module = "1. สร้างคูปองฝั่ง admin"
+req = "REQ-01"
+priority = "High"
+type = "Positive"
+pre = "มีสิทธิ์สร้างคูปองใน admin-stg"
+data = "{{CODE}}, Coupon Type = ARINCARE, Owner = HATO, ส่วนลด 50 บาท"
+steps = ["{{ADMIN_COUPON}}", "กรอก Coupon Name, Coupon Code", "Coupon Type เลือก ARINCARE", "Coupon Owner: เอาติ๊ก Arincare ออก แล้วพิมพ์ HATO", "ตั้งส่วนลดและเงื่อนไขจนจบ Step 6 → บันทึก"]
+expected = ["บันทึกสำเร็จ", "รายการคูปองแสดง Coupon Code, Type = ARINCARE, Owner = HATO"]
+
+[[tc]]
+id = "TC-HTC-002"
+module = "1. สร้างคูปองฝั่ง admin"
+req = "REQ-01"
+priority = "Medium"
+type = "Negative"
+data = "Coupon Owner: เอาติ๊ก Arincare ออกแต่ไม่พิมพ์ HATO"
+steps = ["{{ADMIN_COUPON}}", "กรอกข้อมูลครบยกเว้น Coupon Owner (ช่องว่าง, Arincare ไม่ติ๊ก)", "กด NEXT >>"]
+expected = "ระบบไม่ให้ไปต่อ แจ้ง Coupon Owner * จำเป็นต้องกรอก"
+
+[[tc]]
+id = "TC-HTC-003"
+module = "1. สร้างคูปองฝั่ง admin"
+req = "REQ-01"
+priority = "Medium"
+type = "Negative"
+data = "Coupon Code ซ้ำกับคูปองที่มีอยู่"
+steps = ["{{ADMIN_COUPON}}", "ใส่ Coupon Code เดียวกับ TC-HTC-001", "บันทึก"]
+expected = "ระบบแจ้ง Coupon Code ซ้ำ ไม่สร้างคูปองใหม่"
+
+[[tc]]
+id = "TC-HTC-004"
+module = "1. สร้างคูปองฝั่ง admin"
+req = "REQ-01"
+priority = "Medium"
+type = "Negative"
+pre = "คูปอง admin สร้างโดยยังติ๊ก Arincare เป็น Owner (ไม่ใช่ HATO) + คูปอง HATO code ตรงกัน"
+steps = ["สร้างคูปองตาม pre", "แลกคูปองนี้ใน tele ({{TELE_COUPON}})", "ใช้คูปองกับออเดอร์"]
+expected = "คูปองใช้กับ flow HATO ไม่ได้ หรือแสดงพฤติกรรมตามที่ Dev กำหนด (บันทึกผลจริงลง Actual)"
+notes = "exploratory — ยืนยันว่า Owner = HATO จำเป็นจริง"
+
+# ---------- 2. HATO coupon ----------
+[[tc]]
+id = "TC-HTC-010"
+module = "2. สร้างคูปองฝั่ง HATO"
+req = "REQ-02"
+priority = "High"
+type = "Positive"
+pre = "TC-HTC-001 ผ่าน"
+data = "เลขอ้างอิงคูปอง = Coupon Code จาก admin"
+steps = ["{{HATO_COUPON_NEW}}", "อัปโหลดรูป 1024x1024 (jpeg/png), กรอกชื่อ (TH)", "เลขอ้างอิงคูปอง = Coupon Code ฝั่ง admin", "สำหรับระดับ: ติ๊ก Medcare Member", "อายุคูปอง: ระบุจำนวนวัน (เช่น อายุวัน 30)", "เปิดใช้งาน = on → บันทึก"]
+expected = ["บันทึกสำเร็จ", "คูปองแสดงในรายการ สิทธิพิเศษ ▸ คูปอง สถานะเปิดใช้งาน"]
+notes = "OI-1"
+
+[[tc]]
+id = "TC-HTC-011"
+module = "2. สร้างคูปองฝั่ง HATO"
+req = "REQ-02"
+priority = "Medium"
+type = "Negative"
+steps = ["{{HATO_COUPON_NEW}}", "เว้นชื่อ (TH) และเลขอ้างอิงคูปอง", "บันทึก"]
+expected = "แจ้ง required ที่ทั้งสองช่อง ไม่บันทึก"
+
+[[tc]]
+id = "TC-HTC-012"
+module = "2. สร้างคูปองฝั่ง HATO"
+req = "REQ-02"
+priority = "High"
+type = "Negative"
+data = "เลขอ้างอิงคูปองไม่ตรงกับ admin (เช่น ตัวพิมพ์เล็ก/ใหญ่ต่าง หรือมีช่องว่างท้าย)"
+steps = ["สร้างคูปอง HATO ด้วยเลขอ้างอิงที่ไม่ตรง แล้วสร้างแคมเปญแลกพอยท์ผูกคูปองนี้", "{{TELE_COUPON}} → แลกและใช้คูปอง"]
+expected = "ใช้คูปองไม่ได้ / ไม่ได้ส่วนลด มีข้อความแจ้งชัดเจน และพอยท์ไม่ควรถูกหักโดยไม่ได้คูปองที่ใช้ได้"
+
+[[tc]]
+id = "TC-HTC-013"
+module = "2. สร้างคูปองฝั่ง HATO"
+req = "REQ-02"
+priority = "Medium"
+type = "Negative"
+pre = "คูปอง HATO เปิดใช้งาน = off"
+steps = ["{{TELE_COUPON}}"]
+expected = "คูปอง/แคมเปญที่ผูกไม่แสดงให้แลก"
+
+# ---------- 3. point exchange ----------
+[[tc]]
+id = "TC-HTC-020"
+module = "3. แคมเปญแลกพอยท์ HATO"
+req = "REQ-03"
+priority = "High"
+type = "Positive"
+pre = "TC-HTC-010 ผ่าน"
+steps = ["{{HATO_EXCH_NEW}}", "รูป, ชื่อ (TH), เลขอ้างอิงแคมเปญ, รายละเอียด", "สำหรับระดับ: Medcare Member", "ประเภท: เลือกแลกเป็นคูปอง → เลือกคูปองจาก TC-HTC-010 + กำหนดพอยท์ที่ใช้แลก", "ช่วงเวลาแคมเปญ ครอบวันนี้", "เปิดใช้งาน = on → บันทึก"]
+expected = ["บันทึกสำเร็จ", "แคมเปญแสดงในรายการ สิทธิพิเศษ ▸ แลกพอยท์"]
+notes = "OI-1, OI-2"
+
+[[tc]]
+id = "TC-HTC-021"
+module = "3. แคมเปญแลกพอยท์ HATO"
+req = "REQ-03"
+priority = "Medium"
+type = "Negative"
+steps = ["{{HATO_EXCH_NEW}}", "ไม่กรอกชื่อ, เลขอ้างอิงแคมเปญ, ประเภท", "บันทึก"]
+expected = "แจ้ง required ไม่บันทึก"
+
+[[tc]]
+id = "TC-HTC-022"
+module = "3. แคมเปญแลกพอยท์ HATO"
+req = "REQ-03, REQ-04"
+priority = "Medium"
+type = "Boundary"
+pre = "แคมเปญช่วงเวลา เริ่มพรุ่งนี้"
+steps = ["{{TELE_COUPON}}"]
+expected = "แคมเปญที่ยังไม่เริ่มไม่แสดง (หรือแสดงแต่แลกไม่ได้)"
+
+[[tc]]
+id = "TC-HTC-023"
+module = "3. แคมเปญแลกพอยท์ HATO"
+req = "REQ-03, REQ-04"
+priority = "Medium"
+type = "Boundary"
+pre = "แคมเปญหมดช่วงเวลาแล้ว (วันสิ้นสุด = เมื่อวาน)"
+steps = ["{{TELE_COUPON}}"]
+expected = "แคมเปญที่หมดเวลาไม่แสดงให้แลก"
+
+[[tc]]
+id = "TC-HTC-024"
+module = "3. แคมเปญแลกพอยท์ HATO"
+req = "REQ-03"
+priority = "Medium"
+type = "Negative"
+pre = "แคมเปญเปิดใช้งาน = off"
+steps = ["{{TELE_COUPON}}"]
+expected = "แคมเปญไม่แสดง"
+
+# ---------- 4. tele coupon screen ----------
+[[tc]]
+id = "TC-HTC-030"
+module = "4. หน้าคูปองใน tele"
+req = "REQ-04"
+priority = "High"
+type = "Positive"
+pre = "Kirito Maybe มีการ์ด active, แคมเปญ TC-HTC-020 เปิดอยู่"
+steps = ["{{TELE}}", "เลือกการ์ดที่ active"]
+expected = "มีปุ่ม \"คูปอง\""
+notes = "OI-3"
+
+[[tc]]
+id = "TC-HTC-031"
+module = "4. หน้าคูปองใน tele"
+req = "REQ-04"
+priority = "Medium"
+type = "Negative"
+pre = "สมาชิกมีการ์ดที่ไม่ active"
+steps = ["{{TELE}}", "เลือกการ์ดที่ไม่ active"]
+expected = "ไม่มีปุ่มคูปอง หรือกดไม่ได้"
+
+[[tc]]
+id = "TC-HTC-032"
+module = "4. หน้าคูปองใน tele"
+req = "REQ-04"
+priority = "High"
+type = "Positive"
+steps = ["{{TELE_COUPON}}"]
+expected = ["แสดง 2 ส่วน: คูปองที่แลกไว้แล้ว และ แคมเปญที่แลกได้", "แคมเปญ TC-HTC-020 แสดงชื่อ รูป พอยท์ที่ใช้แลก ตรงกับ HATO", "แสดงพอยท์คงเหลือของสมาชิก (ถ้ามี) ตรงกับ HATO"]
+
+[[tc]]
+id = "TC-HTC-033"
+module = "4. หน้าคูปองใน tele"
+req = "REQ-04"
+priority = "Low"
+type = "Positive"
+pre = "สมาชิกยังไม่เคยแลกคูปอง"
+steps = ["{{TELE_COUPON}}"]
+expected = "ส่วนคูปองที่แลกแล้วแสดง empty state ไม่ error"
+
+[[tc]]
+id = "TC-HTC-034"
+module = "4. หน้าคูปองใน tele"
+req = "REQ-04"
+priority = "Low"
+type = "Negative"
+pre = "แคมเปญตั้งระดับอื่นที่สมาชิกไม่ได้อยู่ (ถ้ามีหลายระดับ)"
+steps = ["{{TELE_COUPON}}"]
+expected = "แคมเปญของระดับอื่นไม่แสดง"
+
+# ---------- 5. redeem ----------
+[[tc]]
+id = "TC-HTC-040"
+module = "5. แลกพอยท์จาก tele"
+req = "REQ-05"
+priority = "High"
+type = "Positive"
+pre = "Kirito Maybe มีพอยท์ ≥ พอยท์ที่ใช้แลก; จดพอยท์ก่อนแลก"
+steps = ["{{TELE_COUPON}}", "เลือกแคมเปญ TC-HTC-020 → กดแลก → ยืนยัน"]
+expected = ["แจ้งแลกสำเร็จ", "คูปองย้ายไปอยู่ในส่วนคูปองที่แลกแล้ว", "พอยท์คงเหลือลดลงเท่าพอยท์ที่ใช้แลก"]
+notes = "OI-4"
+
+[[tc]]
+id = "TC-HTC-041"
+module = "5. แลกพอยท์จาก tele"
+req = "REQ-05"
+priority = "High"
+type = "Negative"
+pre = "พอยท์สมาชิก < พอยท์ที่ใช้แลก"
+steps = ["{{TELE_COUPON}}", "กดแลกแคมเปญ"]
+expected = "แลกไม่ได้ แจ้งพอยท์ไม่พอ พอยท์ไม่ถูกหัก"
+
+[[tc]]
+id = "TC-HTC-042"
+module = "5. แลกพอยท์จาก tele"
+req = "REQ-05"
+priority = "Medium"
+type = "Negative"
+steps = ["{{TELE_COUPON}}", "กดแลกแล้วกดยืนยันซ้ำเร็ว ๆ 2 ครั้ง (double click)"]
+expected = "ได้คูปอง 1 ใบ พอยท์ถูกหักครั้งเดียว"
+
+[[tc]]
+id = "TC-HTC-043"
+module = "5. แลกพอยท์จาก tele"
+req = "REQ-05"
+priority = "Medium"
+type = "Negative"
+steps = ["{{TELE_COUPON}}", "กดแลก → ที่หน้ายืนยันกดยกเลิก"]
+expected = "ไม่มีคูปองใหม่ พอยท์ไม่เปลี่ยน"
+
+[[tc]]
+id = "TC-HTC-044"
+module = "5. แลกพอยท์จาก tele"
+req = "REQ-05"
+priority = "Low"
+type = "Boundary"
+pre = "พอยท์สมาชิก = พอยท์ที่ใช้แลกพอดี"
+steps = ["{{TELE_COUPON}}", "แลกแคมเปญ"]
+expected = "แลกสำเร็จ พอยท์คงเหลือ 0"
+
+# ---------- 6. use ----------
+[[tc]]
+id = "TC-HTC-050"
+module = "6. ใช้คูปองใน tele"
+req = "REQ-06"
+priority = "High"
+type = "Positive"
+pre = "TC-HTC-040 ผ่าน (มีคูปองที่แลกแล้ว), ออเดอร์ผ่านเงื่อนไขคูปอง admin"
+steps = ["{{TELE}} → สร้าง/เปิดออเดอร์", "{{TELE_COUPON}} → เลือกคูปองที่แลกแล้ว → ใช้", "ชำระเงิน/ยืนยันออเดอร์"]
+expected = ["ส่วนลดเท่าที่ตั้งฝั่ง admin (เช่น 50 บาท)", "ยอดสุทธิถูกต้อง", "คูปองเปลี่ยนเป็นใช้แล้ว"]
+notes = "OI-5"
+
+[[tc]]
+id = "TC-HTC-051"
+module = "6. ใช้คูปองใน tele"
+req = "REQ-06"
+priority = "High"
+type = "Negative"
+pre = "คูปองจาก TC-HTC-050 ใช้ไปแล้ว"
+steps = ["{{TELE_COUPON}}", "พยายามใช้คูปองเดิมกับออเดอร์ใหม่"]
+expected = "ใช้ไม่ได้ / คูปองไม่แสดงในรายการใช้ได้"
+
+[[tc]]
+id = "TC-HTC-052"
+module = "6. ใช้คูปองใน tele"
+req = "REQ-06"
+priority = "Medium"
+type = "Negative"
+pre = "ออเดอร์ไม่ผ่านเงื่อนไขคูปอง admin (เช่น ยอดต่ำกว่าขั้นต่ำ)"
+steps = ["{{TELE_COUPON}}", "ใช้คูปอง"]
+expected = "แจ้งไม่ผ่านเงื่อนไข ไม่ได้ส่วนลด คูปองยังไม่ถูกใช้"
+
+[[tc]]
+id = "TC-HTC-053"
+module = "6. ใช้คูปองใน tele"
+req = "REQ-06"
+priority = "Medium"
+type = "Boundary"
+pre = "คูปองที่แลกแล้วเลยอายุคูปอง HATO หรือเลย Expire at ฝั่ง admin"
+steps = ["{{TELE_COUPON}}", "ใช้คูปอง"]
+expected = "ใช้ไม่ได้ แสดงว่าหมดอายุ"
+
+[[tc]]
+id = "TC-HTC-054"
+module = "6. ใช้คูปองใน tele"
+req = "REQ-06"
+priority = "Medium"
+type = "Negative"
+steps = ["ใช้คูปองกับออเดอร์ → ยกเลิกออเดอร์ก่อนชำระ/หลังชำระ"]
+expected = "สถานะคูปองหลังยกเลิกเป็นไปตามกติกา (คืนคูปองหรือไม่) — บันทึกผลจริงและยืนยันกับ Dev"
+notes = "OI-5"
+
+[[tc]]
+id = "TC-HTC-055"
+module = "6. ใช้คูปองใน tele"
+req = "REQ-06"
+priority = "Low"
+type = "Negative"
+pre = "Coupon Code ฝั่ง admin ถูกปิด/หมดอายุ แต่คูปอง HATO ยังเปิด"
+steps = ["{{TELE_COUPON}}", "แลกและใช้คูปอง"]
+expected = "ไม่ควรหักพอยท์แล้วได้คูปองที่ใช้ไม่ได้; มีข้อความแจ้ง"
+
+# ---------- 7. cross-system ----------
+[[tc]]
+id = "TC-HTC-060"
+module = "7. ข้อมูลข้ามระบบ / E2E"
+req = "REQ-05"
+priority = "High"
+type = "Positive"
+pre = "TC-HTC-040 ผ่าน"
+steps = ["{{HATO_MEMBER}}"]
+expected = ["มีรายการแลกพอยท์ วันเวลาตรง พอยท์ที่ใช้ตรงกับแคมเปญ", "พอยท์คงเหลือตรงกับที่ tele แสดง"]
+
+[[tc]]
+id = "TC-HTC-061"
+module = "7. ข้อมูลข้ามระบบ / E2E"
+req = "REQ-06"
+priority = "Medium"
+type = "Positive"
+pre = "TC-HTC-050 ผ่าน"
+steps = ["admin-stg → ดูการใช้งานคูปอง Coupon Code นี้ (และ/หรือ query DB staging)", "HATO → สถานะคูปองของสมาชิก"]
+expected = "บันทึกการใช้คูปองตรงกับออเดอร์ tele ทั้งสองฝั่ง"
+
+[[tc]]
+id = "TC-HTC-062"
+module = "7. ข้อมูลข้ามระบบ / E2E"
+req = "REQ-01, REQ-02, REQ-03, REQ-04, REQ-05, REQ-06"
+priority = "High"
+type = "E2E"
+steps = ["สร้างคูปอง admin (TC-HTC-001)", "สร้างคูปอง HATO code ตรงกัน (TC-HTC-010)", "สร้างแคมเปญแลกพอยท์ (TC-HTC-020)", "{{TELE_COUPON}} → แลก (TC-HTC-040)", "ใช้คูปองกับออเดอร์ (TC-HTC-050)", "ตรวจ HATO + admin (TC-HTC-060/061)"]
+expected = "flow ครบจบได้ ข้อมูลพอยท์และคูปองตรงกันทุกระบบ"

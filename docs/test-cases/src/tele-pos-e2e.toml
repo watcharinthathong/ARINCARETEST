@@ -154,6 +154,14 @@ impact = "สต็อกไม่ติดลบ (ดี) แต่ร้าน
 tcs = "TC-TPE-054"
 action = "แจ้ง Dev (UX ข้อความ)"
 
+[[issue]]
+id = "OI-11"
+title = "23/12 TC-065: ออเดอร์ที่ผู้ป่วยชำระแล้วถูกยกเลิก (#215 ORD-QFIBIG→XENU9Q 340 ฿, #218 ORD-SM63EG 470 ฿) — ไม่พบบันทึก/สถานะการคืนเงินใน tele, ข้อความ LINE (\"❌ ออเดอร์ถูกยกเลิก — เหตุผล: …\" ไม่พูดถึงเงินคืน), รายงาน Telepharmacy (ยอด \"-\") และ DB arincare (ไม่มีตาราง refund; ออเดอร์ tele อยู่ใน DB ของ tele-cms)"
+req = "REQ-03, REQ-05"
+impact = "ผู้ป่วยไม่รู้ว่าจะได้เงินคืนไหม/เมื่อไร; บัญชีตรวจย้อนหลังไม่ได้"
+tcs = "TC-TPE-065"
+action = "ถาม PO: คืนเงินในระบบหรือนอกระบบ"
+
 # ---------- 1. setup ----------
 [[tc]]
 id = "TC-TPE-001"
@@ -449,6 +457,57 @@ type = "Positive"
 steps = ["web-app 1469 รายงาน Telepharmacy กรองวันที่ของเคส"]
 expected = "ยอดเงิน + สถานะใบสั่งยา (ร้านยาจ่ายยาแล้ว) ตรงกับ tele"
 notes = "OI-2; ดู TC-TLC-050..052"
+
+[[tc]]
+id = "TC-TPE-062"
+module = "6. ราคา/ยอดเงิน"
+req = "REQ-05"
+priority = "High"
+type = "Positive"
+pre = "ราคาขายปลีกของร้านเครือข่าย (price_sets) ≠ ราคาร้านยาใน admin settingPrice (b2c_pricelists.pharmacy_price)"
+steps = ["ตั้งราคาปลีกสาขาร้านเครือข่ายให้ต่างจากราคาร้านยาใน admin", "{{SEND}}", "{{DISPENSE}}", "ขายหน้าร้านสินค้าเดียวกัน 1 ชิ้น", "{{DB}}"]
+expected = ["บิล MPS ใช้ราคาร้านยาจาก admin (b2c_pricelists.pharmacy_price) ไม่ใช่ราคาปลีกของร้าน", "บิลขายหน้าร้านใช้ราคาปลีกของร้าน (price_sets)"]
+notes = "ยืนยันกับ PO ว่าตั้งใจ"
+
+[[tc]]
+id = "TC-TPE-063"
+module = "6. ราคา/ยอดเงิน"
+req = "REQ-05"
+priority = "Medium"
+type = "Positive"
+steps = ["คำนวณ VAT ในบิล MPS (tax_types vat_included)"]
+expected = "tax_amount = total × 7/107 ปัดทศนิยม 2 ตำแหน่ง ทุกบิล"
+
+[[tc]]
+id = "TC-TPE-064"
+module = "6. ราคา/ยอดเงิน"
+req = "REQ-05"
+priority = "High"
+type = "Positive"
+steps = ["{{SEND}}", "ดูยอดเงินที่ผู้ป่วยเห็นใน LINE (สรุปรายการ/QR ชำระ) เทียบกับ tele และรายงาน"]
+expected = "ยอดใน LINE = ราคา Partner × จำนวน + ค่าปรึกษา + ค่าส่ง − ส่วนลด = ยอดใน tele = ยอดในรายงาน Telepharmacy"
+notes = "ผู้ใช้ตรวจใน LINE"
+
+[[tc]]
+id = "TC-TPE-065"
+module = "6. ราคา/ยอดเงิน"
+req = "REQ-03, REQ-05"
+priority = "High"
+type = "Negative"
+pre = "ออเดอร์ที่ผู้ป่วยชำระแล้วถูกยกเลิก (ยกเลิกไปเลย)"
+steps = ["ยกเลิกคำสั่งซื้อใน tele", "ดู tele / LINE / รายงาน Telepharmacy / DB ว่าบันทึกการคืนเงินที่ใด"]
+expected = "มีสถานะ/บันทึกการคืนเงิน (จำนวน, วันที่, สถานะ) ให้ตรวจสอบได้ และยอดในรายงานไม่นับใบที่ยกเลิก"
+
+[[tc]]
+id = "TC-TPE-066"
+module = "6. ราคา/ยอดเงิน"
+req = "REQ-05"
+priority = "Low"
+type = "Positive"
+pre = "ร้านกลางที่ไม่มีราคาตั้งเองใน b2c_pricelists (ใช้แถว company_id NULL)"
+steps = ["{{SEND}} จากร้านกลางนั้น", "{{DB}}"]
+expected = "ใช้ราคา Partner/ร้านยาจากแถวกลาง (PCO00013 = 35/55)"
+notes = "ต้องมีร้านกลางอื่นที่ใช้ EP mode"
 
 # ---------- 7. status / notify ----------
 [[tc]]

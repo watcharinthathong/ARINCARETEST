@@ -1,0 +1,3502 @@
+# MedEx React V2 (Phase 1) — ClickUp 14ynekyndnc (subtask P1.X / P1.A / P1.B / P1.C / P1.BE) + คู่มือ QA (Google Doc 15/12/2026)
+#   npm run cases -- docs/test-cases/src/medex-v2.toml
+# selector/label: docs/medex-v2-discovery/ (สำรวจ medex-stg 23/12/2026)
+# ข้อมูลเทสที่สร้างใหม่ตั้งชื่อ QA-MXV2-* (รายการโปรด, ที่อยู่) — ลบหลังเทสทุกครั้ง
+# ห้ามกด "ข้าม"/กู้ตะกร้า LC-261223-LIJLU จนกว่าจะถึงเคสกู้ตะกร้า (ผู้ใช้สั่งเก็บไว้ 23/12)
+
+[vars]
+LOGIN = "เปิด medex-stg.arincare.com/login → กรอก \"ชื่อผู้ใช้ หรือ อีเมล\" + \"รหัสผ่าน\" บัญชีเทส → \"เข้าสู่ระบบ\" (เข้าร้าน Watcharin TestTest · รหัสลูกค้า COM00003)"
+HOME = "{{LOGIN}} → หน้าแรก (/) รอ skeleton หาย"
+SEARCH = "{{LOGIN}} → พิมพ์ \"para\" ในช่อง \"ค้นหายา ชื่อการค้า / ชื่อสามัญ (ไทย–อังกฤษ) / บริษัท\" → Enter (/?q=para)"
+PDP = "{{LOGIN}} → เปิด /suppliers/VNgInLfgga/catalogs/1384 (เยลลี่นอนหลับ · ARINCARE SHOP (For Test))"
+PDP_OOS = "{{LOGIN}} → เปิด /suppliers/VNgInLfgga/catalogs/1231 (PCO12253 · สินค้าหมดชั่วคราว)"
+SHOPS = "{{LOGIN}} → เมนู \"Exclusive Shops\" (/shops)"
+SHOP = "{{LOGIN}} → /shops → การ์ดร้าน ARINLINK → \"เข้าร้าน →\" (/suppliers/s51FtKq6Vr)"
+PROMO = "{{LOGIN}} → เมนู \"โปรโมชั่น\" (/promotion)"
+CART = "{{LOGIN}} → ไอคอน \"ตะกร้าสินค้า\" บน header (/cart)"
+ACC = "{{LOGIN}} → เมนู \"การซื้อของฉัน\""
+ORDERS = "{{ACC}} → sidebar \"คำสั่งซื้อ & สถานะ\" (/order-management/order)"
+CARTS = "{{ACC}} → sidebar \"รายการตะกร้า\" (/order-management/cart)"
+FAV = "{{ACC}} → sidebar \"รายการโปรด\" (/favorite-product-list)"
+ADDR = "{{ACC}} → sidebar \"ที่อยู่จัดส่ง & วางบิล\" (/address)"
+TAX = "{{ACC}} → sidebar \"ใบกำกับภาษี\" (/tax-invoice)"
+DOCS = "{{ACC}} → sidebar \"เอกสาร ขย.\" (/documents)"
+REWARDS = "{{LOGIN}} → ชิป \"MedEx Super · xx pt\" บน header (/rewards)"
+ADMIN_CAT = "Login admin-stg → Arinlink → Catalog List (/arinlink/catalog)"
+ADMIN_GRP = "Login admin-stg → /arinlink/catalog-group (แท็บหมวดหมู่สินค้า)"
+ADMIN_BILL = "Login admin-stg → แก้ไขบริษัท ARINCARE SHOP (For Test) (/companies/1309/edit) → แท็บ \"Arinlink Billing\""
+LINK_ORDER = "Login link-stg (บัญชีผู้ขาย) → ตั้งค่าออเดอร์ (/companies/VNgInLfgga/settings/order)"
+ADMIN_CART = "Login admin-stg → Arinlink → Order Management → Cart (/arinlink/order-management/cart)"
+ADMIN_ORD = "Login admin-stg → Arinlink → Order Management → Order (/arinlink/order-management/order)"
+ADMIN_COUPON = "Login admin-stg → Arinlink → Coupons (/arinlink/coupons) — สร้างที่ /arinlink/coupons/create (wizard 6 ขั้น)"
+LINK_ORDERS = "Login link-stg บัญชีผู้ขาย บริษัททดสอบการซื้อสินค้า B (MKPv2) → เมนู \"ออเดอร์\" (/companies/FcHqAvszFm/orders/list)"
+LINK_ORDER_B = "Login link-stg บัญชีผู้ขาย บริษัททดสอบการซื้อสินค้า B (MKPv2) → ตั้งค่าออเดอร์ (/companies/FcHqAvszFm/settings/order)"
+PDP_B = "{{LOGIN}} → เปิด /suppliers/FcHqAvszFm/catalogs/2580 (ACCUPRIL 10MG.14'S. PCO00108 · บริษัททดสอบการซื้อสินค้า B (MKPv2))"
+LINK_PROD = "Login link-stg บัญชีผู้ขาย บริษัททดสอบการซื้อสินค้า B (MKPv2) → สินค้า (/companies/FcHqAvszFm/product/catalog) → ค้นสินค้า → \"แก้ไข\" (/product/:id)"
+LINK_PROMO = "Login link-stg บัญชีผู้ขาย บริษัททดสอบการซื้อสินค้า B (MKPv2) → \"รายการโปรโมชั่น\" (/companies/FcHqAvszFm/product/promotion/list) / \"สร้างโปรโมชั่น\" (/product/promotion/create)"
+ADMIN_TIER = "Login admin-stg → Arinlink → Tier Setup (/arinlink/tier-setup)"
+ADMIN_REWARD = "Login admin-stg → Arinlink → Reward Catalog (/arinlink/reward-catalog)"
+ADMIN_REBATE = "Login admin-stg → Arinlink → Calculate Rebate (/arinlink/calculate-rebate)"
+ADMIN_BANNER = "Login admin-stg → Arinlink → Banners (/arinlink/banners)"
+SQL = "DB staging (อ่านอย่างเดียว) schema production_arincare"
+
+[meta]
+out = "docs/test-cases/Arincare_MedExV2_Phase1_TestCases.xlsx"
+title = "Test Cases — MedEx React V2 (Phase 1): หน้าผู้ซื้อทุกหน้า + Backoffice + DB ใหม่ 5 จุด"
+modules = [
+  "00. Login & Feature flag",
+  "01. Header / เมนู / ช่องค้นหา",
+  "02. หน้าแรก",
+  "03. ค้นหารวม PCO & ตัวกรอง",
+  "04. การ์ดสินค้า (ProductCard)",
+  "05. หน้าสินค้า (PDP)",
+  "06. ของหมด → แจ้งเตือน / ใช้แทนได้",
+  "07. Exclusive Shops & หน้าร้าน",
+  "08. โปรโมชั่น & คูปอง",
+  "09. ตะกร้า",
+  "10. Countdown & กู้ตะกร้า",
+  "11. ชำระเงิน & สั่งซื้อสำเร็จ",
+  "12. ซื้ออีกครั้ง",
+  "13. บัญชี: ภาพรวม / คำสั่งซื้อ / รายการตะกร้า",
+  "14. รายการโปรด",
+  "15. ที่อยู่ & ใบกำกับภาษี",
+  "16. เอกสาร ขย.",
+  "17. MedEx Rewards",
+  "18. Backoffice: โปรไฟล์ร้าน & ค่าส่ง (link_shop_profiles)",
+  "19. search_logs & จัดอันดับหมวด",
+  "20. สินค้าปักตะกร้า: เหตุผล & ลำดับ (recommend_reason)",
+  "21. Security & สิทธิ์ข้ามบริษัท",
+  "22. Responsive / Non-functional",
+  "23. E2E ข้ามระบบ: MedEx → Admin → Arinlink",
+  "24. โปรโมชั่นทุกรูปแบบ",
+  "25. คูปองทุกรูปแบบ",
+  "26. ผู้ขาย Arinlink ปรับข้อมูล → MedEx",
+  "27. MedEx Rewards: ตั้งค่า admin & ความถูกต้องคะแนน",
+  "28. UI / Visual Testing",
+  "29. แบนเนอร์ / การ์ดโฆษณา (admin Banners → MedEx)",
+]
+readme = [
+  ["อ้างอิง", "ClickUp 14ynekyndnc MedEx React V2 (Phase 1) + subtask P1.X/A/B/C/BE + คู่มือ Manual QA (Google Doc 1VrqnjnOM1t7SJ… 15/12/2026)"],
+  ["Environment", "ผู้ซื้อ medex-stg.arincare.com (V2 เปิดแล้ว 23/12) · Backoffice admin-stg / link-stg · DB staging อ่านอย่างเดียว"],
+  ["สำรวจ UI", "docs/medex-v2-discovery/ 23/12/2026 — desktop 1440, mobile 390, clicks, flows, admin, arinlink"],
+  ["จัดทำ", "QA — Draft v0.3 (24/12/2026: เพิ่ม E2E ข้ามระบบ, โปร/คูปอง MKPv2 B, ผู้ขาย Arinlink, Rewards admin, UI/Visual, Banners) — {n} TC"],
+  ["หลักการ", "label/ปุ่มยึดระบบจริง, กติกาธุรกิจยึด AC ใน ClickUp + คู่มือ, ที่ต่างกันอยู่ใน Open Issues; บั๊กที่พบระหว่างสำรวจอยู่ในชีต Bugs"],
+  [],
+  ["ข้อมูลทดสอบ"],
+  ["ร้านผู้ซื้อ", "Watcharin TestTest (company 1469 · COM00003) — ห้ามใช้ company 4"],
+  ["ร้านผู้ขาย", "ARINCARE SHOP (For Test) 1309 /suppliers/VNgInLfgga · ARINLINK 1294 s51FtKq6Vr · Arincare 1201 g965XEFVfM · NAKORNPATANA (Exclusive)"],
+  ["สินค้า", "มีของ: เยลลี่นอนหลับ catalog 1384 (คงเหลือ 2,495) · หมด: catalog 1231 PCO12253 · จำกัดต่อบิล: TIFFY DEY TABLETS 4'S (5 BX/บิล)"],
+  ["คูปอง", "QA-RST-943973 ลด ฿90 ขั้นต่ำ ฿1 (/coupons/19490)"],
+  ["ออเดอร์", "MOR-261217-0006 (/order-management/order/4761) ยอดสุทธิ ฿1,941"],
+  ["คำค้น", "para (31 รายการ) · xyz_no_drug_999 (0 รายการ)"],
+  ["ร้านผู้ขาย (โมดูล 23–26)", "บริษัททดสอบการซื้อสินค้า B (MKPv2) — company 1354 · /suppliers/FcHqAvszFm · สินค้าหลัก ACCUPRIL 10MG catalog 2580 (PCO00108), CARDURA 1MG 3332, จำกัดจำนวน: Test Product 6 catalog 2400 · ร้านที่ 2: ARINCARE SHOP (For Test) 1309"],
+  ["โปร QA-MXV2-PR-* (สร้าง 24/12 · 1354 · 24/12/2026–31/01/2027)", "443 ORDB ท้ายบิล −฿100 ขั้นต่ำ 1,000 · 444 ORDP ท้ายบิล −10% สูงสุด 200 ขั้นต่ำ 1,000 (ปิดไว้) · 445 AMTB STERON ครบ 3 −฿20 · 446 AMTP PROPRANOLOL ครบ 3 −5% · 447 VALB CEE-500 ครบ ฿1,000 −฿50 · 448 VALP GOLDEN CUP ครบ ฿1,000 −7% สูงสุด 100 (ห้ามใช้ร่วมคูปอง) · 449 GORD ครบ 2,000 แถม ASMASOLONE · 450 GITEM VITAMIN C ครบ 3 แถม ASPILETS · 451 GSTEP TIFFY SYRUP ทุก 2 แถม CARDURA 1MG (ทวีคูณ) · 452 MIX คละ CARDURA 2MG(บังคับ)/4MG/XL ครบ ฿300 แถม CARDURA 1MG"],
+  ["คูปอง QA-MXV2-CP-* (สร้าง 24/12 · ARINLINK · ร้าน 1354)", "19492 MIN −฿50 ขั้นต่ำ 500 · 19500 PCT −10% สูงสุด 100 · 19505 UPU −฿30 1 ครั้ง/ผู้ใช้ · 19501 QTY −฿30 มี 1 ใบ · 19502 REG −10% เฉพาะราคาปกติ สูงสุด 200 · 19494 CAT −฿40 เฉพาะ ACCUPRIL 2580 · 19497 FIRST −฿50 ครั้งแรก · 19504 SHIPF ส่งฟรี · 19503 SHIP ลดค่าส่ง ฿100 · 19506 AREA −฿50 ขั้นต่ำ 500 / ภาคเหนือ 1,500 · 19499 OTH −฿20 เฉพาะร้าน 1309 · 19498 FUT เริ่ม 10/01/2027 · 19496 EXP หมด 23/12 · 19495 DRAFT · 19493 BLOCK"],
+  ["Rewards (24/12)", "1469 = MedEx Super (อัตรา ทุก ฿100 = 3 คะแนน) คงเหลือ 39,322.50 · tier 0–6 Starter/Plus/Pro/Max/Ultimateeeee/Ultra/Super (OR) · รอบ tier 2 เดือน (rolling) · รอบ Rebate ครึ่งปี · รางวัล 5 รายการ (1,000 แต้ม) · ตาราง loyalty_tiers, company_point_ledger, company_point_balances, company_loyalty_tier_results, loyalty_rewards · ข้อมูลเทส QA-MXV2-TIER / QA-MXV2-RW ลบหลังเทส, ปรับคะแนนต้องหักคืนเสมอ"],
+  ["UI / Visual (24/12)", "ค่าที่วัดจริง docs/medex-v2-discovery/ui-visual/measure.json + ภาพ 1440/768/390 — ฟอนต์ IBM Plex Sans Thai · ปุ่มหลักแดง rgb(227,30,36) #E31E24 16px สูง 36px · ราคา 19px/700 แดง · ชื่อสินค้า 15px ตัด 2 บรรทัด · header sticky 111px (desktop/768) / 157px (390) · h1 ต่างกันตามหน้า 18–26px"],
+  ["Banners (24/12)", "ตาราง banners: id 1 → /promotion ลำดับ 1, id 2 → /shops ลำดับ 2 (ACTIVE 01/12/2026–31/12/2027) · รูป 1800×304 มีข้อความอยู่ในรูป · MedEx region \"แบนเนอร์โปรโมชั่นหลัก\" · แบนเนอร์เทสตั้งชื่อรูป QA-MXV2-BANNER ลบ/INACTIVE หลังเทส"],
+  ["สร้าง/ล้างข้อมูล", "โปร: npx tsx scripts/setup/create-medex-v2-promos.ts · คูปอง: scripts/setup/admin-coupon-api.ts · Cleanup: ปิดโปร 443–452 ใน link-stg + ตั้งคูปอง 19492–19506 เป็น DRAFT/บล็อก ใน admin"],
+  ["สถานะออเดอร์ (DB)", "link_orders.current_status_id ↔ link_cart_statuses: 3 ACCEPTED · 4 DELIVERED · 5 COMPLETED · 6 CANCELED · 7 REJECTED · payment_status PAID/CANCEL"],
+  ["Cleanup", "ลบสินค้าที่หยิบเพิ่ม/คูปอง/ติ๊กชำระ, ลบรายการโปรดและที่อยู่ QA-MXV2-*, เอาหัวใจที่กดเพิ่มออก — ตะกร้าตั้งต้น ARINCARE SHOP = PONSTAN 600 + PEPPERMINT 3 (฿2,136)"],
+  [],
+  ["วิธีกรอกผล"],
+  ["Status", "Pass / Fail / Blocked / Skip / Not Run (dropdown)"],
+  ["ช่องสีเหลือง", "Actual Result, Status, Bug ID, Tester, Test Date"],
+]
+
+# ---------------------------------------------------------------- requirements (AC ใน ClickUp)
+[[req]]
+id = "P1.X.01"
+desc = "Design system v2: ฟอนต์ IBM Plex Sans Thai ทั้งเว็บ, contrast AA, CTA สีแดงสีเดียว"
+priority = "P1"
+[[req]]
+id = "P1.X.03"
+desc = "Feature flag เปิด v2 ต่อร้าน แยก 1a/1b/1c, ร้าน pilot มีปุ่มกลับเว็บเดิม, ปิด flag แล้วกลับทันทีไม่ต้อง deploy"
+priority = "P0"
+[[req]]
+id = "P1.X.05"
+desc = "App shell: header ตาม prototype, dropdown หมวด 3 แท็บ, หมวดค้นบ่อย 1 บรรทัด, autocomplete ไทย↔อังกฤษ, scope ในร้าน, mini-cart, keyboard/Esc"
+priority = "P0"
+[[req]]
+id = "P1.X.06"
+desc = "Analytics events ของ P1 ยิงพร้อม release และ source"
+priority = "P2"
+[[req]]
+id = "P1.A.01"
+desc = "ProductCard v2: รูป·EXP·ชื่อ·ชื่อสามัญ·ราคา+หน่วย(ขีดฆ่า+%)·ป้ายโปร ≤2·xx ร้านหยิบ·ขายแล้ว·เลือกหน่วย+จำนวน+เพิ่ม·จำกัดต่อบิล·คะแนน·Exclusive·♥"
+priority = "P0"
+[[req]]
+id = "P1.A.02"
+desc = "EXP ทุกการ์ด/PDP (แดง < 6 เดือน), ราคาต่อหน่วยตาม API, บรรทัดตะกร้าแยกตามหน่วย, รหัส PCO ใน PDP"
+priority = "P0"
+[[req]]
+id = "P1.A.03"
+desc = "ผลค้นหารวม PCO: 1 แถว/สินค้า, เลือกหน่วย+จำนวน+เพิ่ม, เหตุผลที่เลือกร้าน, ของหมดจมท้าย, ไม่มี q → search guide, state ใน URL"
+priority = "P0"
+[[req]]
+id = "P1.A.04"
+desc = "กติกาเลือกร้าน 4 ข้อ: arincare | existingCart | cheapest | none"
+priority = "P0"
+[[req]]
+id = "P1.A.05"
+desc = "PDP \"คงเหลือ N หน่วย\", stepper หยุดที่ min(stock, limit) พร้อมข้อความ, ตะกร้าแจ้งเมื่อเกิน"
+priority = "P0"
+[[req]]
+id = "P1.A.06"
+desc = "ตัวกรอง 3 แกน top-5, panel 3 แท็บเลือกข้ามแท็บ, ปุ่มแสดงผล N รายการ, OR ในกลุ่ม AND ข้ามกลุ่ม, ค้นใน panel, ล้าง"
+priority = "P1"
+[[req]]
+id = "P1.A.07"
+desc = "PDP v2: ไม่มีสลับร้าน, Exclusive มีแถบสีร้าน, 3 แถวแนะนำ (หยิบทั้ง N), การ์ดโฆษณา 3 ใบ, แท็บข้อมูลสินค้า"
+priority = "P0"
+[[req]]
+id = "P1.A.08"
+desc = "คูปองคัดลอกโค้ด: PDP แสดงคูปองของร้าน + คัดลอก (toast), ตะกร้ามีช่องใส่โค้ดต่อร้าน, ข้อความ error เดิม"
+priority = "P0"
+[[req]]
+id = "P1.A.09"
+desc = "ตะกร้า v2: การ์ดต่อร้าน + ชำระร้านนี้, แถบส่งฟรี, revalidation banner, สรุปยอดต่อร้าน/ยอดโอนรวม(VAT)/คะแนน/ประหยัดได้ถึง, ยอดจาก API"
+priority = "P0"
+[[req]]
+id = "P1.A.10"
+desc = "Countdown ถึง 02:00 (Asia/Bangkok), หมดอายุ → modal แยกร้าน → กู้ทีละร้าน, modal ขึ้นเฉพาะตอนไม่มีตะกร้า active"
+priority = "P0"
+[[req]]
+id = "P1.A.11"
+desc = "การ์ดโฆษณา: ค้นหา 2 ใบใต้ตัวกรอง, PDP 3 ใบ, หมุน 7 วิ หยุดเมื่อ hover, < 1000px ไม่แสดง, reduced-motion หยุด"
+priority = "P2"
+[[req]]
+id = "P1.A.12"
+desc = "ของหมด → \"แจ้งเตือนเมื่อมีสินค้า\" ระดับ PCO: ใส่หัวใจทุกร้านที่ขาย PCO, ปุ่มเปลี่ยนเป็น ✓ ไม่มียกเลิก, ใช้แทนได้ N รายการ, toast ไม่สัญญา \"ทันที\""
+priority = "P1"
+[[req]]
+id = "P1.A.13"
+desc = "ป้าย EXCLUSIVE สีร้านบนการ์ด/แถว/ตะกร้า, PDP แถบ \"สินค้านี้ขายและจัดส่งโดย…\", shopbar ในร้าน"
+priority = "P1"
+[[req]]
+id = "P1.A.14"
+desc = "ชำระเงินทุกช่องทาง reskin ไม่เปลี่ยน logic, หน้าสำเร็จ (N ร้าน, ref, ETA, คะแนน, ปุ่ม 3 ปุ่ม)"
+priority = "P0"
+[[req]]
+id = "P1.B.01"
+desc = "Hero slider + dots + auto/pause on hover จากระบบ banner เดิม"
+priority = "P2"
+[[req]]
+id = "P1.B.02"
+desc = "ค้นตามหมวด + แนะนำสำหรับร้านคุณ"
+priority = "P2"
+[[req]]
+id = "P1.B.03"
+desc = "กล่องแท็บ ปักตะกร้า/โปรโมชั่น/Nicha: แท็บไม่มีของซ่อน, การ์ดปักตะกร้ามี 📌 เหตุผล, หยิบจากการ์ดได้"
+priority = "P1"
+[[req]]
+id = "P1.B.04"
+desc = "ซื้ออีกครั้ง: หน้าแรก + หน้าเต็ม, หยิบตามจำนวนประจำ, สั่งซ้ำทั้งออเดอร์ด้วยราคา/สต็อกปัจจุบัน, empty state"
+priority = "P1"
+[[req]]
+id = "P1.B.05"
+desc = "Exclusive Shops บนหน้าแรก: การ์ดร้าน (สี, EXCLUSIVE, AUTO GR, ยอดร้านนี้ vs ส่งฟรี, จำนวนสินค้า)"
+priority = "P1"
+[[req]]
+id = "P1.B.06"
+desc = "หน้ารวม Exclusive Shops: การ์ด + รายชื่อทั้งหมด 20+, ค้นชื่อ, กรอง AUTO GR / NO AUTO GR"
+priority = "P1"
+[[req]]
+id = "P1.B.07"
+desc = "หน้าร้าน: หัวร้านสี + เงื่อนไขส่ง, ค้นในร้าน, หมวดในร้าน, shopbar, ออกจากร้าน ✕, ไม่เจอ → ค้นทั้ง MedEx"
+priority = "P1"
+[[req]]
+id = "P1.B.08"
+desc = "หน้าโปรโมชั่น 4 แท็บ deep link ?tab=, บอกร้านเจ้าของ, หยิบจากการ์ด, empty state"
+priority = "P1"
+[[req]]
+id = "P1.B.09"
+desc = "หน้าคูปอง / รายละเอียดคูปอง"
+priority = "P1"
+[[req]]
+id = "P1.B.11"
+desc = "กล่อง \"สินค้าที่ต้องการสั่งซื้อแต่ไม่มีชื่อในรายการ\" → LINE OA"
+priority = "P2"
+[[req]]
+id = "P1.C.01"
+desc = "คำสั่งซื้อ: ที่ยังไม่จบแสดงเสมอ, กรองช่วงเวลา/สถานะชำระ, ค้น, แบ่งเดือน+ยอด, ทีละ 10, Excel, stepper 5 ขั้น, action พิมพ์/ขย.9/สั่งซ้ำ, แจ้งปัญหา LINE OA"
+priority = "P0"
+[[req]]
+id = "P1.C.02"
+desc = "รายการตะกร้า: ค้น ref, กรองสถานะชำระ, อายุตะกร้า, กู้คืน"
+priority = "P1"
+[[req]]
+id = "P1.C.03"
+desc = "รายการโปรดหลายรายการ ≤5: สร้าง/แก้ชื่อ/ลบ, ตารางคอลัมน์ครบ, เลือกหลายชิ้นเพิ่มลงตะกร้า"
+priority = "P1"
+[[req]]
+id = "P1.C.04"
+desc = "ที่อยู่จัดส่งหลายที่ + ตั้งหลัก, ที่อยู่วางบิล, ฟอร์มใบกำกับ (เลขผู้เสียภาษี 13 หลัก validate)"
+priority = "P1"
+[[req]]
+id = "P1.C.05"
+desc = "เอกสาร: ขย.9 ต่อออเดอร์, รายงาน ขย. รายเดือน (ออเดอร์·สินค้า·จำนวน·หน่วย·lot·EXP) พิมพ์/ส่งออก, การ์ดใบอนุญาต"
+priority = "P1"
+[[req]]
+id = "P1.C.06"
+desc = "MedEx Rewards: การ์ดระดับ + progress, grid 4 ช่อง, ประวัติคะแนน, เกณฑ์ระดับ, แลกผ่านเจ้าหน้าที่, chip header"
+priority = "P1"
+[[req]]
+id = "P1.C.07"
+desc = "ภาพรวมบัญชี"
+priority = "P2"
+[[req]]
+id = "DB-1"
+desc = "link_shop_profiles: ตั้งเงื่อนไขส่งจาก Arinlink + สี/อักษรย่อจาก Web-Admin, คำนวณค่าส่งจาก net_amount (หลังส่วนลด)"
+priority = "P0"
+[[req]]
+id = "DB-2"
+desc = "search_logs: บันทึกเฉพาะ page 1, q ไม่ว่าง, ไม่กรองกลุ่มยา/ผู้ผลิต, dedupe 60 วิ, result_count, purge > 90 วัน"
+priority = "P1"
+[[req]]
+id = "DB-3"
+desc = "compute-category-ranks: ordering ตามยอดค้น 30 วัน, ข้ามหมวด is_ordering_locked, Web-Admin แสดงยอดค้น 30 วัน"
+priority = "P1"
+[[req]]
+id = "DB-4"
+desc = "recommend_reason utf8mb4 (emoji) แสดงบนการ์ดปักตะกร้า, is_recommend_priority จัดใหม่ 1..n ไม่ซ้ำ"
+priority = "P1"
+[[req]]
+id = "DB-5"
+desc = "favorite_product_lists.default_company_id + unique index กัน default list ซ้ำ"
+priority = "P1"
+[[req]]
+id = "SEC"
+desc = "สิทธิ์ข้ามบริษัทใน web-api (ออเดอร์, ตะกร้า, สินค้า, ที่อยู่ ฯลฯ) + server action validate input (คอมเมนต์ Dev 11–14/12)"
+priority = "P0"
+[[req]]
+id = "NFR"
+desc = "Mobile 390px ไม่ overflow, 900px, console/pageerror = 0, ไม่มี network ≥ 400 ในหน้าหลัก"
+priority = "P1"
+
+# ---------------------------------------------------------------- open issues + bugs (พบระหว่างสำรวจ 23/12)
+[[issue]]
+id = "OI-1"
+title = "Feature flag เป็น env ตัวเดียว (NEXT_PUBLIC_MEDEX_V2_UI) แต่ AC ต้องการเปิดต่อร้าน แยก 1a/1b/1c และปุ่มกลับเว็บเดิม"
+req = "P1.X.03"
+impact = "เทสได้แค่สถานะเปิดทั้งระบบ เคส pilot/สลับกลับ Blocked"
+tcs = "TC-MXV2-003, TC-MXV2-004, TC-MXV2-005"
+action = "ถาม Dev/PO ว่า P1.X.03 อยู่ในรอบนี้ไหม"
+[[issue]]
+id = "OI-2"
+title = "เคสที่ต้องเขียน DB / รัน artisan (purge, compute-category-ranks, INSERT ซ้ำ 1062) — QA มีสิทธิ์ DB อ่านอย่างเดียว"
+req = "DB-2, DB-3, DB-5"
+impact = "เคสเหล่านี้ต้องให้ Dev รันหรืออนุมัติ ssh artisan"
+tcs = "TC-MXV2-195, TC-MXV2-199, TC-MXV2-201, TC-MXV2-202"
+action = "ขอ Dev รันพร้อม QA หรืออนุมัติให้ QA รัน"
+[[issue]]
+id = "OI-3"
+title = "link_shop_profiles ทั้ง 18 ร้านยังไม่มี free_ship_min → หน้าเว็บแสดง \"—\" ทุกร้าน"
+req = "DB-1, P1.B.05, P1.B.06"
+impact = "เคสส่งฟรี/ค่าส่ง/แถบ progress ต้องตั้งค่าร้านก่อน — ถามร้านที่แก้ได้บน stg"
+tcs = "TC-MXV2-183, TC-MXV2-184, TC-MXV2-185, TC-MXV2-112"
+action = "ขออนุญาตตั้งค่า ARINCARE SHOP (For Test) 3,000/150/15:00"
+[[issue]]
+id = "OI-4"
+title = "/shops ร้าน \"Arincare\" ติดป้าย EXCLUSIVE ทั้งที่ข้อความบอกว่าเป็นร้านหลัก; รายชื่อร้านมี 13 ร้าน แต่ AC เขียน 20+"
+req = "P1.B.06"
+impact = "ตัดสินผลเคสป้าย/จำนวนร้านไม่ได้"
+tcs = "TC-MXV2-086, TC-MXV2-087"
+action = "ถาม PO"
+[[issue]]
+id = "OI-5"
+title = "ระดับสมาชิกแสดง \"MedEx Super\" แต่ AC P1.C.06 กล่าวถึง Plus/Pro"
+req = "P1.C.06"
+impact = "ยืนยันชื่อระดับที่ถูกต้อง"
+tcs = "TC-MXV2-172"
+action = "ถาม PO"
+[[issue]]
+id = "OI-6"
+title = "toast \"ตะกร้าสินค้าหมดอายุ\" ขึ้นค้างทุกหน้าและบัง header (ปุ่มบัญชี) แม้มีตะกร้า active — AC บอก modal ขึ้นเฉพาะตอนไม่มีตะกร้า active"
+req = "P1.A.10"
+impact = "ผู้ใช้เปิดเมนูบัญชีไม่ได้จนกด ข้าม/ไปหน้าตะกร้า"
+tcs = "TC-MXV2-123, TC-MXV2-011"
+action = "ถาม Dev ว่าเป็นพฤติกรรมตั้งใจไหม"
+[[issue]]
+id = "OI-7"
+title = "PDP เยลลี่นอนหลับแสดง EXP 31/12/2024 (หมดอายุแล้ว) แต่ยังขายได้ และในตะกร้าแสดง \"EXP ไม่ระบุ\""
+req = "P1.A.02"
+impact = "ไม่ชัดว่า EXP มาจาก lot ไหน และสินค้าหมดอายุควรขายได้ไหม"
+tcs = "TC-MXV2-044, TC-MXV2-045"
+action = "ถาม Dev/PO"
+[[issue]]
+id = "OI-8"
+title = "ช่องเหตุผลแนะนำ/ตำแหน่งอยู่แท็บ \"สินค้าแนะนำ\" ใน /arinlink/catalog ไม่ใช่หน้าแก้ไขสินค้าตามคู่มือ; is_recommend_priority ปัจจุบันซ้ำ (1384/1230/1231 = 1)"
+req = "DB-4"
+impact = "ขั้นตอนเคสยึดระบบจริง; ข้อมูลตั้งต้นซ้ำอาจทำให้เคสลำดับ Fail ตั้งแต่ต้น"
+tcs = "TC-MXV2-205, TC-MXV2-209"
+action = "ถาม Dev ว่า priority แยกต่อร้านหรือรวมทั้งระบบ"
+[[issue]]
+id = "OI-9"
+title = "เคสที่ต้องชำระจริง (QR/โอน) เพื่อเห็นหน้า /payment/success และ stepper — ต้องมีวิธีจำลองชำระบน stg"
+req = "P1.A.14"
+impact = "TC หน้าสำเร็จ Blocked"
+tcs = "TC-MXV2-135, TC-MXV2-136"
+action = "ถาม Dev วิธี mark paid บน stg (callback/admin)"
+[[issue]]
+id = "OI-10"
+title = "เรื่องที่ Dev ยังเปิดอยู่ (14/12): QR callback ตั้งตะกร้าจ่ายแล้วโดยไม่ตรวจธนาคาร, พนักงานถูกปิดใช้งานยังผ่าน, ตะกร้าหลายผู้ขาย 422, รายละเอียดบิลมีออเดอร์ 500"
+req = "SEC"
+impact = "เคส security ที่เกี่ยวข้องรู้ล่วงหน้าว่าอาจ Fail"
+tcs = "TC-MXV2-216, TC-MXV2-217"
+action = "ถามว่าอยู่ใน scope รอบนี้ไหม"
+[[issue]]
+id = "OI-11"
+title = "ส่วนที่ซ่อน/รอ BE: B.02.2 แนะนำสำหรับร้านคุณ, B.05.2 เรียงตามยอดขาย, C.05.3/5/6 ใบกำกับฝั่งผู้ซื้อ, จำนวนสินค้าบน /shops เป็น \"—\""
+req = "P1.B.02, P1.B.05, P1.C.05"
+impact = "เคสที่เกี่ยวข้องตั้งเป็น Skip จนกว่า BE ส่ง"
+tcs = "TC-MXV2-024, TC-MXV2-160"
+action = "ยืนยัน scope กับ PO"
+[[issue]]
+id = "OI-12"
+title = "กดหัวใจบนการ์ดเพิ่มเข้ารายการหลักทันที (toast มีลิงก์ \"เปลี่ยน\") — AC P1.C.03 ให้หัวใจเลือกรายการได้ (Q-DES-4)"
+req = "P1.C.03"
+impact = "ยืนยัน UX ที่ต้องการ"
+tcs = "TC-MXV2-158"
+action = "ถาม DES/PO"
+[[issue]]
+id = "BUG-1"
+title = "[High] ค้นหาคูปองใน dialog \"โค้ดคูปองส่วนลด\" ที่ตะกร้า → error Server Action not found และไม่มีรายการ"
+req = "P1.A.08"
+impact = "ผู้ใช้เลือกคูปองจาก dialog ไม่ได้"
+tcs = "TC-MXV2-115"
+steps = ["{{CART}}", "ร้าน ARINCARE SHOP (For Test) → \"เลือกคูปอง\"", "พิมพ์ \"QA-RST\" ในช่อง \"พิมพ์หาโค้ดส่วนลด\" → \"ค้นหา\""]
+expected = "แสดงคูปอง QA-RST-943973 ให้เลือก"
+actual = "alert: Server Action \"707cf58f…\" was not found on the server + \"ไม่มีรายการ\" (23/12/2026)"
+action = "แจ้ง Dev (น่าจะ build/deploy ไม่ตรงกัน)"
+[[issue]]
+id = "BUG-2"
+title = "[High] พิมพ์ ขย.9 ต่อออเดอร์ → API 500 \"โหลดข้อมูลรายงาน ขย.9 ไม่สำเร็จ\" และหน้าจอไม่แจ้ง error"
+req = "P1.C.05"
+impact = "ร้านพิมพ์ ขย.9 ไม่ได้ (เอกสารตามกฎหมาย)"
+tcs = "TC-MXV2-160"
+steps = ["{{ORDERS}}", "ออเดอร์ OR-261211-0010 (สำเร็จ) → \"พิมพ์ ขย.9\""]
+expected = "ได้ไฟล์ ขย.9 ภาษาไทยครบ"
+actual = "GET /api/medex/orders/4748/ky9 = 500 {\"message\":\"โหลดข้อมูลรายงาน ขย.9 ไม่สำเร็จ\"} → download canceled, UI เงียบ"
+action = "แจ้ง Dev"
+[[issue]]
+id = "BUG-3"
+title = "[Medium] \"แจ้งเตือนเมื่อมีสินค้า\" ใส่หัวใจเฉพาะ catalog ที่ดู ไม่ใส่ร้านอื่นที่ขาย PCO เดียวกันและ active"
+req = "P1.A.12"
+impact = "ผู้ซื้อไม่ได้รับแจ้งเมื่อร้านอื่นมีของ"
+tcs = "TC-MXV2-062"
+steps = ["{{PDP_OOS}}", "กด \"แจ้งเตือนเมื่อมีสินค้า\"", "{{SQL}}: favorite_product_list_details ของรายการหลัก company 1469"]
+expected = "เพิ่ม catalog 1224, 1231, 1239 (active ทุกร้านที่ขาย PCO12253) — ไม่รวม 1247 (inactive)"
+actual = "เพิ่มเฉพาะ 1231"
+action = "แจ้ง Dev"
+[[issue]]
+id = "BUG-4"
+title = "[Low] ฟอร์มใบกำกับภาษี: เลขผู้เสียภาษี \"123\" กดบันทึกแล้วไม่มีข้อความ error"
+req = "P1.C.04"
+impact = "ผู้ใช้ไม่รู้ว่าผิดตรงไหน"
+tcs = "TC-MXV2-164"
+action = "แจ้ง Dev"
+[[issue]]
+id = "BUG-5"
+title = "[Low] ลบสินค้าในตะกร้า (ไอคอนถังขยะ) ลบทันทีไม่มีการยืนยัน"
+req = "P1.A.09"
+impact = "กดพลาดแล้วของหาย"
+tcs = "TC-MXV2-107"
+action = "ยืนยันกับ DES ว่าตั้งใจไหม"
+[[issue]]
+id = "BUG-6"
+title = "[Medium] รายงาน ขย. รายเดือน (ส่งออก xlsx) คอลัมน์ เลข Lot เป็น \"-\""
+req = "P1.C.05"
+impact = "ข้อมูล lot ขาดในเอกสาร ขย."
+tcs = "TC-MXV2-169"
+action = "ถาม Dev ว่ามี lot ในออเดอร์ MedEx ไหม"
+
+# ================================================================ 00 Login & Feature flag
+[[tc]]
+id = "TC-MXV2-001"
+module = "00. Login & Feature flag"
+req = "P1.X.05"
+priority = "High"
+type = "Positive"
+steps = ["เปิด medex-stg.arincare.com/login", "กรอกบัญชีเทสที่ถูกต้อง → \"เข้าสู่ระบบ\""]
+expected = ["เข้าหน้าแรก V2 (/) ภายใน 10 วิ (skeleton แล้วแสดงข้อมูล)", "header แสดงร้าน/ระดับ \"MedEx … · xx pt\", ตะกร้า, บัญชี", "<html lang=\"th\">"]
+[[tc]]
+id = "TC-MXV2-002"
+module = "00. Login & Feature flag"
+req = "P1.X.05"
+priority = "Medium"
+type = "Negative"
+steps = ["เปิด /login", "กรอกรหัสผ่านผิด → \"เข้าสู่ระบบ\"", "เว้นว่างทั้ง 2 ช่อง → \"เข้าสู่ระบบ\""]
+expected = ["แจ้ง error ชัดเจน ไม่ login", "ช่องที่ติด * แจ้งว่าจำเป็น", "ปุ่ม \"แสดงรหัสผ่าน\" สลับซ่อน/แสดงได้"]
+[[tc]]
+id = "TC-MXV2-003"
+module = "00. Login & Feature flag"
+req = "P1.X.03"
+priority = "High"
+type = "Positive"
+pre = "ตั้ง flag เปิด V2 ให้ร้าน pilot"
+steps = ["Login ร้าน pilot", "Login ร้านที่ไม่อยู่ pilot"]
+expected = ["ร้าน pilot เห็น V2", "ร้านอื่นเห็นเว็บเดิม"]
+notes = "Blocked: OI-1"
+[[tc]]
+id = "TC-MXV2-004"
+module = "00. Login & Feature flag"
+req = "P1.X.03"
+priority = "Medium"
+type = "Positive"
+steps = ["{{HOME}} (ร้าน pilot)", "กดปุ่ม \"กลับไปเว็บเดิม\""]
+expected = "ไปเว็บ V1 ทันที ข้อมูลตะกร้าคงเดิม"
+notes = "Blocked: OI-1"
+[[tc]]
+id = "TC-MXV2-005"
+module = "00. Login & Feature flag"
+req = "P1.X.03"
+priority = "High"
+type = "Positive"
+steps = ["ปิด flag V2 (NEXT_PUBLIC_MEDEX_V2_UI=false หรือ flag ต่อร้าน)", "refresh หน้าแรก / ตะกร้า"]
+expected = ["กลับเป็นเว็บ V1 ใช้งานได้ปกติ", "ตะกร้า/ออเดอร์ที่ทำใน V2 แสดงใน V1 ครบ"]
+notes = "Blocked: OI-1 (ปัจจุบันต้อง deploy ใหม่)"
+[[tc]]
+id = "TC-MXV2-006"
+module = "00. Login & Feature flag"
+req = "SEC"
+priority = "Medium"
+type = "Negative"
+steps = ["ยังไม่ login เปิด /cart, /order-management/order, /favorite-product-list ตรง ๆ"]
+expected = "redirect ไป /login ทุกหน้า หลัง login กลับหน้าที่ตั้งใจ"
+[[tc]]
+id = "TC-MXV2-007"
+module = "00. Login & Feature flag"
+req = "P1.X.05"
+priority = "Low"
+type = "Positive"
+steps = ["หน้า /login → ลิงก์ \"สมัครเพื่อสั่งซื้อสินค้ากับ MedEx\"", "ลิงก์ \"ลืมรหัสผ่าน? ตั้งรหัสผ่านใหม่คลิกที่นี่\""]
+expected = "เปิดหน้าสมัคร / ตั้งรหัสผ่านใหม่ได้ ไม่ 404"
+[[tc]]
+id = "TC-MXV2-008"
+module = "00. Login & Feature flag"
+req = "P1.X.05"
+priority = "Medium"
+type = "Positive"
+steps = ["{{HOME}}", "เมนู \"บัญชี\" → ออกจากระบบ", "กด Back ของ browser"]
+expected = ["กลับ /login", "Back แล้วไม่เห็นข้อมูลบัญชีเดิม"]
+notes = "ต้องปิด toast หมดอายุก่อน (OI-6)"
+
+# ================================================================ 01 Header / เมนู / ช่องค้นหา
+[[tc]]
+id = "TC-MXV2-010"
+module = "01. Header / เมนู / ช่องค้นหา"
+req = "P1.X.05"
+priority = "High"
+type = "Positive"
+steps = ["{{HOME}}", "ตรวจ header ทุกหน้า: /, /?q=para, /cart, /order-management/order"]
+expected = ["แถบ \"จัดส่งที่: <ที่อยู่หลัก>\"", "โลโก้ MedEx → /", "ช่องค้นหา + ปุ่ม \"ค้นหา\"", "ชิป \"MedEx Super · xx pt\" → /rewards", "\"ซื้ออีกครั้ง\" → /buy-again", "\"บัญชี\"", "\"ตะกร้าสินค้า N รายการ\" → /cart", "ไม่มีปุ่ม ERP / \"สินค้าทั้งหมด\""]
+[[tc]]
+id = "TC-MXV2-011"
+module = "01. Header / เมนู / ช่องค้นหา"
+req = "P1.X.05"
+priority = "Medium"
+type = "Positive"
+steps = ["{{HOME}}", "กด \"บัญชี\"", "กด Esc"]
+expected = ["เปิด dropdown เมนูบัญชี", "Esc ปิดได้"]
+notes = "toast หมดอายุบังปุ่ม (OI-6)"
+[[tc]]
+id = "TC-MXV2-012"
+module = "01. Header / เมนู / ช่องค้นหา"
+req = "P1.X.05"
+priority = "High"
+type = "Positive"
+steps = ["{{HOME}}", "กด \"หมวดหมู่\"", "สลับแท็บ \"หมวดหมู่สินค้า\" / \"กลุ่มยา\" / \"บริษัทผู้ผลิต\"", "คลิกรายการในแต่ละแท็บ"]
+expected = ["mega-menu 3 แท็บ หมวดเรียงตาม ordering", "คลิกแล้วไปผลค้นหาที่กรองตามรายการนั้น (เช่น /?category_ids=22)", "\"ปิดแผงหมวดหมู่\" / Esc ปิดได้"]
+[[tc]]
+id = "TC-MXV2-013"
+module = "01. Header / เมนู / ช่องค้นหา"
+req = "P1.X.05, DB-3"
+priority = "Medium"
+type = "Positive"
+steps = ["{{HOME}}", "ดูแถบเมนูหมวดค้นบ่อย (อาหารเสริม, ยาบำรุงกระดูก, …)", "ย่อหน้าจอจาก 1440 → 1000 → 390"]
+expected = ["หมวดเรียงตาม link_catalog_groups.ordering", "อยู่ 1 บรรทัดเสมอ จำนวนลดลงเองเมื่อจอแคบ ไม่ล้น", "ชื่อหมวดยาว (\"หมวดหมู่สินค้าที่ยาวที่สุดในโลก…\") ไม่ทำแถวแตก"]
+[[tc]]
+id = "TC-MXV2-014"
+module = "01. Header / เมนู / ช่องค้นหา"
+req = "P1.X.05"
+priority = "High"
+type = "Positive"
+steps = ["{{HOME}}", "พิมพ์ \"para\" ในช่องค้นหา (ยังไม่กด Enter)", "ใช้ลูกศรขึ้น/ลง + Enter เลือกคำแนะนำ", "พิมพ์ \"พารา\" (ไทย)"]
+expected = ["listbox \"คำแนะนำการค้นหา\" แสดงระดับ PCO เช่น \"PCO04205 RAMOL PARACETAMOL 10's\"", "เลือกด้วยคีย์บอร์ดได้ → ไปหน้าสินค้า/ผลค้นหา", "ภาษาไทยได้ผลที่สัมพันธ์ (ถ้า synonym ยังไม่ merge ให้บันทึกผลจริง)"]
+[[tc]]
+id = "TC-MXV2-015"
+module = "01. Header / เมนู / ช่องค้นหา"
+req = "P1.X.05"
+priority = "Medium"
+type = "Boundary"
+steps = ["{{HOME}}", "ค้นด้วยช่องว่างล้วน", "ค้นด้วยอักขระพิเศษ ' \" < > % ;", "ค้นข้อความยาว 300 ตัวอักษร"]
+expected = ["ช่องว่างล้วน → ไม่ค้น/แสดง search guide", "อักขระพิเศษไม่ทำให้หน้า error หรือ XSS", "ข้อความยาวถูกตัด ไม่ 500"]
+[[tc]]
+id = "TC-MXV2-016"
+module = "01. Header / เมนู / ช่องค้นหา"
+req = "P1.X.05"
+priority = "High"
+type = "Positive"
+steps = ["{{PDP}}", "กด \"หยิบลงตะกร้าร้านนี้\""]
+expected = ["mini-cart/toast แสดงสินค้าที่เพิ่ม + ลิงก์ไปตะกร้า", "ตัวเลขบนไอคอนตะกร้าเพิ่มทันที"]
+notes = "cleanup: ลบเยลลี่นอนหลับออกจากตะกร้า"
+[[tc]]
+id = "TC-MXV2-017"
+module = "01. Header / เมนู / ช่องค้นหา"
+req = "P1.X.05"
+priority = "Medium"
+type = "Positive"
+steps = ["{{SHOP}}", "พิมพ์คำในช่องค้นหาของ header"]
+expected = "placeholder เปลี่ยนเป็น \"ค้นหาใน ARINLINK\" และผลจำกัดในร้าน (scope ในร้าน)"
+[[tc]]
+id = "TC-MXV2-018"
+module = "01. Header / เมนู / ช่องค้นหา"
+req = "P1.X.05"
+priority = "Low"
+type = "Positive"
+steps = ["{{HOME}}", "footer: \"วิธีสั่งซื้อ\" / \"การจัดส่ง\" / \"คืนสินค้า\" / \"ติดต่อเรา\" / \"เงื่อนไขการใช้งาน\""]
+expected = "ทุกลิงก์เปิดได้ ไม่ 404 และข้อความ © 2026 Arincare Co., Ltd."
+
+# ================================================================ 02 หน้าแรก
+[[tc]]
+id = "TC-MXV2-020"
+module = "02. หน้าแรก"
+req = "P1.B.01"
+priority = "Medium"
+type = "Positive"
+steps = ["{{HOME}}", "รอ hero slider หมุนเอง", "hover บน slider", "กด \"สไลด์ถัดไป\" / \"สไลด์ก่อนหน้า\" / dot \"ไปยังแบนเนอร์ที่ N\"", "คลิกแบนเนอร์"]
+expected = ["หมุนอัตโนมัติ หยุดเมื่อ hover", "ปุ่ม/dot เปลี่ยนสไลด์ถูก", "รูปโหลดครบ คลิกไปปลายทางที่ตั้งในระบบ banner เดิม"]
+[[tc]]
+id = "TC-MXV2-021"
+module = "02. หน้าแรก"
+req = "P1.B.03, DB-4"
+priority = "High"
+type = "Positive"
+steps = ["{{HOME}}", "กล่องแท็บ: \"📌 สินค้าปักตะกร้า N\" / \"สินค้าโปรโมชั่น N\" / \"✦ แนะนำโดย Nicha AI N\"", "สลับทุกแท็บ", "กด \"เลื่อนไปทางขวา\""]
+expected = ["กรอบเดียวทุกแท็บ slider แถวเดียว", "ตัวเลขบนแท็บ = จำนวนการ์ด", "การ์ดปักตะกร้ามีเลขลำดับ + \"📌 เหตุผล\" (ถ้าตั้ง)", "เลื่อนได้จนสุด"]
+[[tc]]
+id = "TC-MXV2-022"
+module = "02. หน้าแรก"
+req = "P1.B.03"
+priority = "Medium"
+type = "Boundary"
+pre = "ไม่มีสินค้าปักตะกร้า (ปิด is_recommend ทุกตัว — ทำบน stg ได้เมื่อ Dev อนุญาต)"
+steps = ["{{HOME}}"]
+expected = "แท็บปักตะกร้าถูกซ่อน แท็บแรกเป็น \"สินค้าโปรโมชั่น\""
+[[tc]]
+id = "TC-MXV2-023"
+module = "02. หน้าแรก"
+req = "P1.B.03"
+priority = "High"
+type = "Positive"
+steps = ["{{HOME}}", "การ์ดในแท็บปักตะกร้า → เลือกหน่วย + จำนวน 2 → \"เพิ่มลงตะกร้า\""]
+expected = ["เพิ่มลงตะกร้าร้านเจ้าของ จำนวน 2 หน่วยที่เลือก", "ไอคอนตะกร้าอัปเดต"]
+notes = "cleanup ตะกร้า"
+[[tc]]
+id = "TC-MXV2-024"
+module = "02. หน้าแรก"
+req = "P1.B.02"
+priority = "Low"
+type = "Positive"
+steps = ["{{HOME}}", "ส่วน \"ค้นหาตามหมวด\" → คลิกหมวด", "ส่วน \"แนะนำสำหรับร้านคุณ\""]
+expected = ["ไปผลค้นหาตามหมวด", "แสดงสินค้าแนะนำของร้าน"]
+notes = "แนะนำสำหรับร้านคุณรอ BE — OI-11"
+[[tc]]
+id = "TC-MXV2-025"
+module = "02. หน้าแรก"
+req = "P1.B.04"
+priority = "Medium"
+type = "Positive"
+steps = ["{{HOME}}", "ส่วน \"ซื้ออีกครั้ง\" → ลิงก์ดูทั้งหมด"]
+expected = ["แสดงสินค้าที่ร้านซื้อประจำ", "ไป /buy-again"]
+[[tc]]
+id = "TC-MXV2-026"
+module = "02. หน้าแรก"
+req = "P1.B.05"
+priority = "Medium"
+type = "Positive"
+steps = ["{{HOME}}", "ส่วน \"Exclusive Shops\" → การ์ดร้าน → \"เข้าร้าน →\"", "ลิงก์ \"ดูทั้งหมด\""]
+expected = ["การ์ดร้าน: หัวสีร้าน/อักษรย่อ, EXCLUSIVE, AUTO GR/NO AUTO GR, เกณฑ์ส่งฟรี, ตัดรอบ", "แถวสินค้าร้านเด่น", "เข้าร้าน → /suppliers/<slug>", "ดูทั้งหมด → /shops"]
+notes = "ค่าส่งฟรีเป็น — จนตั้งค่า (OI-3)"
+[[tc]]
+id = "TC-MXV2-027"
+module = "02. หน้าแรก"
+req = "P1.B.11"
+priority = "Low"
+type = "Positive"
+steps = ["{{HOME}}", "กล่อง \"สินค้าที่ต้องการสั่งซื้อแต่ไม่มีชื่อในรายการ\" → \"ติดต่อเราผ่าน LINE OA\""]
+expected = "เปิด LINE OA ของ Arincare (แท็บใหม่) URL ตามที่ PM ยืนยัน"
+[[tc]]
+id = "TC-MXV2-028"
+module = "02. หน้าแรก"
+req = "P1.A.11"
+priority = "Low"
+type = "Positive"
+steps = ["{{HOME}}", "ตรวจการ์ดโฆษณา/banner ระบบเดิม"]
+expected = "รูปโหลดครบ คลิกไปหน้าเป้าหมายถูก"
+
+# ================================================================ 03 ค้นหารวม PCO & ตัวกรอง
+[[tc]]
+id = "TC-MXV2-030"
+module = "03. ค้นหารวม PCO & ตัวกรอง"
+req = "P1.A.03"
+priority = "High"
+type = "Positive"
+steps = ["{{SEARCH}}"]
+expected = ["หัวข้อ \"ผลการค้นหา “para”\" + \"31 รายการ\"", "1 แถวต่อ PCO ไม่แสดงจำนวนร้าน", "แต่ละแถวมีเลือกหน่วย + จำนวน + \"ใส่ตะกร้า\"", "บอกเหตุผลที่เลือกร้าน เช่น \"Arincare ไม่มีสินค้านี้ · ลงตะกร้า <ร้าน>\""]
+[[tc]]
+id = "TC-MXV2-031"
+module = "03. ค้นหารวม PCO & ตัวกรอง"
+req = "P1.A.04"
+priority = "High"
+type = "Positive"
+pre = "PCO ที่ ARINCARE SHOP มีของ และร้านอื่นขายถูกกว่า"
+steps = ["ค้น PCO นั้น"]
+expected = "เลือก Arincare เสมอ (reason = arincare) แม้ร้านอื่นถูกกว่า"
+[[tc]]
+id = "TC-MXV2-032"
+module = "03. ค้นหารวม PCO & ตัวกรอง"
+req = "P1.A.04"
+priority = "High"
+type = "Positive"
+pre = "Arincare ไม่มี PCO นั้น · ตะกร้ามีสินค้าร้าน X อยู่แล้ว · ร้าน Y ขายถูกกว่า X"
+steps = ["ค้น PCO นั้น"]
+expected = "เลือกร้าน X (existingCart) พร้อมข้อความเหตุผล"
+[[tc]]
+id = "TC-MXV2-033"
+module = "03. ค้นหารวม PCO & ตัวกรอง"
+req = "P1.A.04"
+priority = "High"
+type = "Positive"
+pre = "Arincare ไม่มี · ตะกร้าไม่มีร้านที่ขาย · มีหลายร้าน"
+steps = ["ค้น PCO นั้น"]
+expected = "เลือกร้านที่ถูกที่สุด (cheapest)"
+[[tc]]
+id = "TC-MXV2-034"
+module = "03. ค้นหารวม PCO & ตัวกรอง"
+req = "P1.A.04, P1.A.12"
+priority = "High"
+type = "Negative"
+pre = "PCO ที่ไม่มีร้านไหนมีของ"
+steps = ["ค้น PCO นั้น"]
+expected = "แถวจมท้ายรายการ ปุ่ม \"แจ้งเตือนเมื่อมีสินค้า\" แทนปุ่มใส่ตะกร้า (reason = none)"
+[[tc]]
+id = "TC-MXV2-035"
+module = "03. ค้นหารวม PCO & ตัวกรอง"
+req = "P1.A.03, DB-2"
+priority = "High"
+type = "Negative"
+steps = ["{{LOGIN}} → ค้น \"xyz_no_drug_999\""]
+expected = ["empty state + ข้อเสนอค้นใหม่/ติดต่อ LINE OA", "search_logs บันทึก result_count = 0"]
+[[tc]]
+id = "TC-MXV2-036"
+module = "03. ค้นหารวม PCO & ตัวกรอง"
+req = "P1.A.03"
+priority = "Medium"
+type = "Positive"
+steps = ["{{SEARCH}}", "copy URL ไปเปิดแท็บใหม่ / refresh / Back-Forward หลังติ๊กตัวกรองและเปลี่ยนหน้า"]
+expected = "q, ตัวกรอง, หน้า เก็บใน URL ผลเหมือนเดิมทุกครั้ง"
+[[tc]]
+id = "TC-MXV2-037"
+module = "03. ค้นหารวม PCO & ตัวกรอง"
+req = "P1.A.06"
+priority = "High"
+type = "Positive"
+steps = ["{{SEARCH}}", "sidebar \"ตัวกรอง\": กลุ่ม \"หมวดหมู่สินค้า\" / \"กลุ่มยา\" / \"ผู้ผลิต\" ติ๊ก 1 รายการ"]
+expected = ["แต่ละกลุ่มแสดง top-5 พร้อมจำนวน (เช่น \"อาหารเสริม 1\")", "ติ๊กแล้วตอบสนองทันที มี Loading", "ผลตรงตัวกรอง รายการที่เลือกขึ้นบนสุดของกลุ่ม"]
+[[tc]]
+id = "TC-MXV2-038"
+module = "03. ค้นหารวม PCO & ตัวกรอง"
+req = "P1.A.06"
+priority = "High"
+type = "Positive"
+steps = ["{{SEARCH}}", "ติ๊ก 2 หมวดในกลุ่มเดียวกัน", "เพิ่ม 1 กลุ่มยา"]
+expected = ["2 หมวด = OR (ผลรวมทั้งสองหมวด)", "ข้ามกลุ่ม = AND (ผลแคบลง)", "จำนวนรายการ = จำนวนที่แสดงจริง"]
+[[tc]]
+id = "TC-MXV2-039"
+module = "03. ค้นหารวม PCO & ตัวกรอง"
+req = "P1.A.06"
+priority = "Medium"
+type = "Positive"
+steps = ["{{SEARCH}}", "\"ดูหมวดหมู่สินค้าทั้งหมด ▸\" (หรือ \"เรียกดูตามหมวดหมู่ / กลุ่มยา / ผู้ผลิต\")", "เลือกหลายรายการข้ามแท็บ, ค้นใน panel", "ดูตัวเลขปุ่ม \"แสดงผล N รายการ\" → กด", "\"รีเซ็ตตัวกรอง\""]
+expected = ["panel ลอย 3 แท็บ", "N ตรงกับผลหลังกด", "ค้นใน panel กรองรายการได้", "รีเซ็ตแล้วกลับผลเดิม"]
+[[tc]]
+id = "TC-MXV2-040"
+module = "03. ค้นหารวม PCO & ตัวกรอง"
+req = "P1.A.03"
+priority = "Medium"
+type = "Positive"
+steps = ["{{SEARCH}}", "แถวที่มี \"ดูร้านอื่น (N ร้าน)\" → กด", "เลือกร้านอื่น → ใส่ตะกร้า"]
+expected = "popover แสดงร้านอื่น + ราคา เลือกแล้วลงตะกร้าร้านที่เลือก"
+notes = "cleanup ตะกร้า"
+[[tc]]
+id = "TC-MXV2-041"
+module = "03. ค้นหารวม PCO & ตัวกรอง"
+req = "P1.A.03"
+priority = "Medium"
+type = "Positive"
+steps = ["{{SEARCH}}", "\"หน้าถัดไป\" / \"หน้าก่อนหน้า\" / เลขหน้า"]
+expected = "เปลี่ยนหน้าได้ ไม่มีรายการซ้ำข้ามหน้า ของหมดอยู่ท้ายสุด"
+[[tc]]
+id = "TC-MXV2-042"
+module = "03. ค้นหารวม PCO & ตัวกรอง"
+req = "P1.A.03"
+priority = "Low"
+type = "Positive"
+steps = ["{{LOGIN}} → เปิด / โดยไม่มี q และไม่มีตัวกรอง"]
+expected = "หน้าแรกปกติ (search guide เมื่ออยู่หน้าค้นหาแบบไม่มีเงื่อนไข)"
+[[tc]]
+id = "TC-MXV2-043"
+module = "03. ค้นหารวม PCO & ตัวกรอง"
+req = "P1.A.11"
+priority = "Low"
+type = "Positive"
+steps = ["{{SEARCH}}", "ดูการ์ดโฆษณาใต้ตัวกรอง → รอ 7 วิ → hover", "ย่อจอ < 1000px", "เปิด OS prefers-reduced-motion"]
+expected = ["2 ใบใต้ตัวกรอง หมวดตรงขึ้นก่อน หมุนทุก 7 วิ หยุดเมื่อ hover/focus", "< 1000px ไม่แสดง", "reduced-motion ไม่หมุน"]
+
+# ================================================================ 04 ProductCard
+[[tc]]
+id = "TC-MXV2-044"
+module = "04. การ์ดสินค้า (ProductCard)"
+req = "P1.A.01, P1.A.02"
+priority = "High"
+type = "Positive"
+steps = ["ตรวจการ์ดใน หน้าแรก / ผลค้นหา / โปรโมชั่น / หน้าร้าน / PDP rows / ซื้ออีกครั้ง"]
+expected = ["รูป · ป้าย EXP · ชื่อ · ชื่อสามัญ · ราคา/หน่วย (ขีดฆ่า+% เมื่อมีโปร) · ป้ายโปร ≤ 2", "\"xx ร้านหยิบลงตะกร้า\" · \"ขายแล้ว N\"", "เลือกหน่วย + จำนวน + \"เพิ่มลงตะกร้า\" · \"+N pt\" · ป้าย EXCLUSIVE (ถ้าเป็น) · ♥", "หน้าตาเหมือนกันทุกหน้า"]
+notes = "OI-7"
+[[tc]]
+id = "TC-MXV2-045"
+module = "04. การ์ดสินค้า (ProductCard)"
+req = "P1.A.02"
+priority = "High"
+type = "Boundary"
+pre = "สินค้า EXP < 6 เดือน, EXP > 6 เดือน, ไม่มี EXP"
+steps = ["เปิดการ์ด/PDP ของแต่ละตัว"]
+expected = ["< 6 เดือน ป้ายสีแดง", "> 6 เดือน สีปกติ", "ไม่มีข้อมูล = \"EXP ไม่ระบุ\""]
+notes = "OI-7"
+[[tc]]
+id = "TC-MXV2-046"
+module = "04. การ์ดสินค้า (ProductCard)"
+req = "P1.A.01, P1.A.02"
+priority = "High"
+type = "Positive"
+steps = ["หน้าร้าน ARINCARE SHOP → การ์ด DIANE 21'S. → \"เลือกหน่วย\" เปลี่ยนหน่วย", "เพิ่มลงตะกร้า 2 หน่วยต่างกัน"]
+expected = ["ราคาเปลี่ยนตามหน่วยจาก API", "ตะกร้าแยกบรรทัดตามหน่วย"]
+notes = "cleanup ตะกร้า"
+[[tc]]
+id = "TC-MXV2-047"
+module = "04. การ์ดสินค้า (ProductCard)"
+req = "P1.A.05"
+priority = "High"
+type = "Boundary"
+steps = ["การ์ด TIFFY DEY TABLETS 4'S (\"จำกัด 5 BX/บิล\") → กด \"เพิ่มจำนวน\" จนเกิน 5", "พิมพ์ 99 ในช่องจำนวน"]
+expected = ["stepper หยุดที่ min(stock, 5) ปุ่ม + disabled พร้อมข้อความ", "ครบแล้วปุ่มเป็น \"ครบจำนวนจำกัดแล้ว\""]
+[[tc]]
+id = "TC-MXV2-048"
+module = "04. การ์ดสินค้า (ProductCard)"
+req = "P1.A.01"
+priority = "Medium"
+type = "Boundary"
+steps = ["การ์ดใดก็ได้: จำนวน 0 / ค่าว่าง / ติดลบ / ทศนิยม / ตัวอักษร"]
+expected = "ปุ่ม \"ลดจำนวน\" disabled ที่ 1, ค่าที่ไม่ถูกต้องถูกแก้เป็นค่าที่ใช้ได้ ไม่ส่งเข้าตะกร้า"
+[[tc]]
+id = "TC-MXV2-049"
+module = "04. การ์ดสินค้า (ProductCard)"
+req = "P1.A.13"
+priority = "Medium"
+type = "Positive"
+steps = ["{{SEARCH}}", "ดูแถวของร้าน Exclusive (NAKORNPATANA)"]
+expected = "ป้าย EXCLUSIVE + อักษรย่อ/สีร้าน + NO AUTO GR/AUTO GR ถูกต้องตามร้าน"
+[[tc]]
+id = "TC-MXV2-050"
+module = "04. การ์ดสินค้า (ProductCard)"
+req = "P1.A.01"
+priority = "Low"
+type = "Positive"
+steps = ["คลิกรูป/ชื่อบนการ์ด"]
+expected = "ไป PDP ของ catalog นั้น (/suppliers/<slug>/catalogs/<id>)"
+
+# ================================================================ 05 PDP
+[[tc]]
+id = "TC-MXV2-052"
+module = "05. หน้าสินค้า (PDP)"
+req = "P1.A.07, P1.A.02, P1.A.05"
+priority = "High"
+type = "Positive"
+steps = ["{{PDP}}"]
+expected = ["breadcrumb, รูป (\"รูปที่ 1/2/3\" สลับได้), ชื่อ, ชื่อสามัญ, รหัส PCO", "EXP, AUTO GR, \"คงเหลือ 2,495 กระปุก\", ราคา \"฿39 / กระปุก\"", "\"1. เลือกหน่วยที่จะซื้อ\", \"2. จำนวน\", \"รวม\"", "\"หยิบลงตะกร้าร้านนี้\" + \"สั่งเลย\"", "ไม่มีตัวสลับร้าน"]
+[[tc]]
+id = "TC-MXV2-053"
+module = "05. หน้าสินค้า (PDP)"
+req = "P1.A.05"
+priority = "High"
+type = "Boundary"
+steps = ["{{PDP}}", "ใส่จำนวน 2495 / 2496 / 99999"]
+expected = ["2495 ได้", "เกินสต็อกถูกจำกัดที่ 2495 พร้อมข้อความ", "\"รวม\" คำนวณตามจำนวนจริง"]
+[[tc]]
+id = "TC-MXV2-054"
+module = "05. หน้าสินค้า (PDP)"
+req = "P1.A.07"
+priority = "High"
+type = "Positive"
+steps = ["{{PDP}}", "กด \"สั่งเลย\""]
+expected = "เพิ่มลงตะกร้าแล้วไปหน้าตะกร้า/ชำระเงินของร้านนี้"
+notes = "cleanup ตะกร้า"
+[[tc]]
+id = "TC-MXV2-055"
+module = "05. หน้าสินค้า (PDP)"
+req = "P1.A.07"
+priority = "High"
+type = "Positive"
+steps = ["{{PDP}}", "แถว \"สินค้าที่ซื้อด้วยกันบ่อย — จากร้าน ARINCARE SHOP (For Test) · ลงตะกร้าเดียวกัน\" → \"หยิบทั้ง 4 รายการ · ฿18,568.90\""]
+expected = ["≤ 4 รายการจากร้านเดียวกัน", "ยอดบนปุ่ม = ผลรวมราคาจริง", "ทั้ง 4 ลงตะกร้าร้านเดียวกัน"]
+notes = "cleanup ตะกร้า"
+[[tc]]
+id = "TC-MXV2-056"
+module = "05. หน้าสินค้า (PDP)"
+req = "P1.A.07"
+priority = "Medium"
+type = "Positive"
+steps = ["{{PDP}}", "แถว \"สินค้าแนะนำ — จากร้าน …\" และ \"ร้านอื่นที่ขาย\" / \"สินค้าทดแทน\""]
+expected = ["3 แถวแนะนำครบ", "สินค้าทดแทนบอกเหตุผล (same/strength/symptom)", "สินค้า Exclusive แนะนำเฉพาะร้านนั้น"]
+[[tc]]
+id = "TC-MXV2-057"
+module = "05. หน้าสินค้า (PDP)"
+req = "P1.A.07"
+priority = "Medium"
+type = "Positive"
+steps = ["{{PDP}}", "แท็บ \"รายละเอียด\" / \"การจัดส่ง\" / ลิงก์ \"คืนสินค้า\""]
+expected = ["รายละเอียด: ตัวยาสำคัญ/ข้อบ่งใช้/วิธีใช้/หน่วยขายจากฟิลด์เดิม (แสดงเท่าที่มี)", "ไม่มีเลขทะเบียนยา", "การจัดส่ง: เงื่อนไขของร้าน"]
+[[tc]]
+id = "TC-MXV2-058"
+module = "05. หน้าสินค้า (PDP)"
+req = "P1.A.08"
+priority = "High"
+type = "Positive"
+steps = ["{{PDP}}", "กล่อง \"คูปองที่ใช้กับสินค้านี้ได้\" → \"คัดลอกโค้ด\" ของ QA-RST-943973", "วางใน notepad"]
+expected = ["แสดงเฉพาะคูปองที่ใช้กับร้านนี้ + เงื่อนไขขั้นต่ำ", "toast \"คัดลอกแล้ว\" และ clipboard = QA-RST-943973", "ไม่แสดงราคาหลังคูปอง (มีข้อความบอกให้ใช้ที่ตะกร้า)"]
+[[tc]]
+id = "TC-MXV2-059"
+module = "05. หน้าสินค้า (PDP)"
+req = "P1.A.13"
+priority = "Medium"
+type = "Positive"
+steps = ["{{LOGIN}} → PDP สินค้าของร้าน Exclusive (NAKORNPATANA)"]
+expected = "แถบใต้ breadcrumb \"สินค้านี้ขายและจัดส่งโดย … ไม่ใช่ 00 ARINCARE SHOP\" สีร้าน"
+[[tc]]
+id = "TC-MXV2-060"
+module = "05. หน้าสินค้า (PDP)"
+req = "P1.A.11"
+priority = "Low"
+type = "Positive"
+steps = ["{{PDP}}", "คอลัมน์ขวา การ์ดโฆษณา"]
+expected = "3 ใบ ไม่โฆษณาสินค้าที่กำลังดู หมุน 7 วิ หยุดเมื่อ hover"
+[[tc]]
+id = "TC-MXV2-061"
+module = "05. หน้าสินค้า (PDP)"
+req = "P1.A.07"
+priority = "Medium"
+type = "Negative"
+steps = ["{{LOGIN}} → เปิด /suppliers/VNgInLfgga/catalogs/99999999 และ /suppliers/xxxx/catalogs/1384"]
+expected = "หน้า 404/ไม่พบสินค้า ไม่ 500 ไม่ค้าง skeleton"
+
+# ================================================================ 06 ของหมด
+[[tc]]
+id = "TC-MXV2-062"
+module = "06. ของหมด → แจ้งเตือน / ใช้แทนได้"
+req = "P1.A.12"
+priority = "High"
+type = "Positive"
+steps = ["{{PDP_OOS}}", "กด \"แจ้งเตือนเมื่อมีสินค้า\"", "{{SQL}}: favorite_product_list_details ของรายการหลัก 1469"]
+expected = ["status \"สินค้าหมดชั่วคราว\"", "toast \"เพิ่มในรายการโปรดแล้ว จะแจ้งเตือนเมื่อผู้ขายแจ้งว่าสินค้ามีของ\" (ไม่มีคำว่า \"ทันที\")", "ปุ่มเปลี่ยนเป็น \"จะแจ้งเตือนเมื่อมีสินค้า\" กดซ้ำไม่ได้", "DB: เพิ่ม 1224, 1231, 1239 (active ทุกร้านของ PCO12253) ไม่เพิ่ม 1247 (inactive)"]
+notes = "BUG-3 · cleanup: เอาหัวใจออก"
+[[tc]]
+id = "TC-MXV2-063"
+module = "06. ของหมด → แจ้งเตือน / ใช้แทนได้"
+req = "P1.A.12"
+priority = "Medium"
+type = "Positive"
+pre = "catalog บางตัวของ PCO อยู่ในรายการโปรดแล้ว"
+steps = ["{{PDP_OOS}}", "กด \"แจ้งเตือนเมื่อมีสินค้า\""]
+expected = "ตัวที่มีอยู่แล้ว (422 \"มีสินค้านี้อยู่แล้ว\") นับเป็นสำเร็จ ไม่แสดง error"
+[[tc]]
+id = "TC-MXV2-064"
+module = "06. ของหมด → แจ้งเตือน / ใช้แทนได้"
+req = "P1.A.12"
+priority = "Medium"
+type = "Positive"
+steps = ["{{PDP_OOS}}", "ใต้ปุ่มแจ้งเตือน: \"ใช้แทนได้ N รายการ\" → \"+ หยิบ\""]
+expected = "แสดงสินค้าทดแทนพร้อมป้ายเหตุผล หยิบลงตะกร้าได้"
+[[tc]]
+id = "TC-MXV2-065"
+module = "06. ของหมด → แจ้งเตือน / ใช้แทนได้"
+req = "P1.A.12"
+priority = "Medium"
+type = "E2E"
+pre = "ทำ TC-MXV2-062 แล้ว"
+steps = ["admin/ผู้ขายเติมสต็อก catalog 1231 → ยิง hot item notify (arinlink)", "{{HOME}} ฝั่งผู้ซื้อ"]
+expected = "ได้แจ้งเตือนในเว็บ (realtime) ว่าสินค้ามีของ"
+notes = "ต้องประสานผู้ขาย/admin"
+[[tc]]
+id = "TC-MXV2-066"
+module = "06. ของหมด → แจ้งเตือน / ใช้แทนได้"
+req = "P1.A.12"
+priority = "Low"
+type = "Positive"
+steps = ["หน้าโปรโมชั่น/หน้าแรก การ์ดที่มีปุ่ม \"สินค้าหมด\""]
+expected = "ปุ่ม disabled ไม่เพิ่มลงตะกร้า และพฤติกรรมเหมือนกันทุกหน้า"
+
+# ================================================================ 07 Exclusive Shops & หน้าร้าน
+[[tc]]
+id = "TC-MXV2-086"
+module = "07. Exclusive Shops & หน้าร้าน"
+req = "P1.B.06"
+priority = "High"
+type = "Positive"
+steps = ["{{SHOPS}}"]
+expected = ["ข้อความอธิบาย 00 ARINCARE SHOP คือร้านหลัก", "\"ร้านค้าแนะนำ\" การ์ดร้าน: สี/อักษรย่อ, EXCLUSIVE, AUTO GR, เกณฑ์ส่งฟรี, ตัดรอบ, \"เข้าร้าน →\"", "\"รายชื่อร้านค้าทั้งหมด — N ร้าน\""]
+notes = "OI-4"
+[[tc]]
+id = "TC-MXV2-087"
+module = "07. Exclusive Shops & หน้าร้าน"
+req = "P1.B.06"
+priority = "Medium"
+type = "Positive"
+steps = ["{{SHOPS}}", "ปุ่ม \"ทั้งหมด\" / \"AUTO GR\" / \"NO AUTO GR\"", "ค้นชื่อร้าน (ไทย/อังกฤษ/บางส่วน)", "ร้านชื่อยาวมาก"]
+expected = ["กรองถูกตามประเภท", "ค้นเจอ / ไม่เจอมี empty state", "ชื่อยาวตัด … ไม่ล้น"]
+notes = "OI-4"
+[[tc]]
+id = "TC-MXV2-088"
+module = "07. Exclusive Shops & หน้าร้าน"
+req = "P1.B.07"
+priority = "High"
+type = "Positive"
+steps = ["{{SHOP}}"]
+expected = ["หัวร้านสีร้าน + เงื่อนไขส่ง (ส่งฟรี/ค่าส่ง/ตัดรอบ/ขนส่ง)", "shopbar แจ้งกำลังช็อปในร้าน + ✕ ออกจากร้าน", "ปุ่มหมวดในร้าน (\"ทั้งหมด\", …)", "การ์ดสินค้าของร้านนี้เท่านั้น"]
+[[tc]]
+id = "TC-MXV2-089"
+module = "07. Exclusive Shops & หน้าร้าน"
+req = "P1.B.07"
+priority = "High"
+type = "Positive"
+steps = ["{{SHOP}}", "ช่อง \"ค้นหาใน ARINLINK\" พิมพ์ \"para\" → Enter", "เลื่อนลง (lazy load)"]
+expected = ["ผลเฉพาะสินค้าร้านนี้", "โหลดเพิ่มต่อเนื่องไม่ซ้ำ"]
+[[tc]]
+id = "TC-MXV2-090"
+module = "07. Exclusive Shops & หน้าร้าน"
+req = "P1.B.07"
+priority = "Medium"
+type = "Negative"
+steps = ["{{SHOP}}", "ค้น \"xyz_no_drug_999\"", "กด \"ค้นทั้ง MedEx\""]
+expected = ["กล่อง \"ร้านนี้ไม่มี… ลองค้นทั้ง MedEx\"", "ไป /?q=xyz_no_drug_999 (scope ทั้งระบบ)"]
+[[tc]]
+id = "TC-MXV2-091"
+module = "07. Exclusive Shops & หน้าร้าน"
+req = "P1.B.07"
+priority = "Medium"
+type = "Positive"
+steps = ["หน้าร้าน ARINCARE SHOP (For Test) → ปุ่มหมวดในร้านทีละปุ่ม รวมหมวดชื่อยาว"]
+expected = "สินค้ากรองตามหมวด ปุ่มชื่อยาวไม่ล้นจอ"
+[[tc]]
+id = "TC-MXV2-092"
+module = "07. Exclusive Shops & หน้าร้าน"
+req = "P1.B.07"
+priority = "Medium"
+type = "Positive"
+steps = ["{{SHOP}}", "กด ✕ ออกจากร้าน"]
+expected = "กลับโหมดค้นทั้ง MedEx ช่องค้นหา header กลับเป็นปกติ"
+[[tc]]
+id = "TC-MXV2-093"
+module = "07. Exclusive Shops & หน้าร้าน"
+req = "P1.B.07"
+priority = "Medium"
+type = "Negative"
+steps = ["เปิด /suppliers/<slug ไม่มีจริง>", "/suppliers/s51FtKq6Vr?q=a&q=b", "?limit=1000&page=-1"]
+expected = ["404 ไม่ 500", "ใช้ค่าแรกของ q", "limit ถูก clamp ≤ 60, page ไม่ติดลบ"]
+[[tc]]
+id = "TC-MXV2-094"
+module = "07. Exclusive Shops & หน้าร้าน"
+req = "P1.B.07"
+priority = "Low"
+type = "Positive"
+steps = ["เปิด URL ร้านแบบเดิม (V1) ที่เคยใช้"]
+expected = "redirect ไป /suppliers/[slug]"
+
+# ================================================================ 08 โปรโมชั่น & คูปอง
+[[tc]]
+id = "TC-MXV2-096"
+module = "08. โปรโมชั่น & คูปอง"
+req = "P1.B.08, DB-4"
+priority = "High"
+type = "Positive"
+steps = ["{{PROMO}}", "แท็บ \"📌 สินค้าปักตะกร้า\" / \"สินค้าโปรโมชั่น\" / \"✦ แนะนำโดย Nicha AI\" / \"คูปองส่วนลด\""]
+expected = ["URL เปลี่ยน ?tab=pin|promo|nicha|coupon", "ปักตะกร้ามี Rank Badge + เหตุผล", "ทุกโปรบอกร้านเจ้าของ", "หยิบจากการ์ดได้"]
+[[tc]]
+id = "TC-MXV2-097"
+module = "08. โปรโมชั่น & คูปอง"
+req = "P1.B.08"
+priority = "Medium"
+type = "Positive"
+steps = ["เปิด /promotion?tab=coupon ตรง ๆ", "/promotion?tab=xxx"]
+expected = ["เปิดแท็บคูปองถูก", "tab ไม่รู้จัก → แท็บแรก ไม่ error"]
+[[tc]]
+id = "TC-MXV2-098"
+module = "08. โปรโมชั่น & คูปอง"
+req = "P1.B.08"
+priority = "Medium"
+type = "Positive"
+steps = ["{{PROMO}} ?tab=pin", "เลื่อนลงจนสุด"]
+expected = "lazy load ต่อเนื่อง ไม่มีการ์ดซ้ำ"
+[[tc]]
+id = "TC-MXV2-099"
+module = "08. โปรโมชั่น & คูปอง"
+req = "P1.B.08"
+priority = "Low"
+type = "Boundary"
+pre = "แท็บที่ไม่มีข้อมูล (เช่น Nicha ว่าง)"
+steps = ["เปิดแท็บนั้น"]
+expected = "empty state ข้อความชัด ไม่เป็นหน้าว่าง"
+[[tc]]
+id = "TC-MXV2-100"
+module = "08. โปรโมชั่น & คูปอง"
+req = "P1.B.09, P1.A.08"
+priority = "Medium"
+type = "Positive"
+steps = ["{{LOGIN}} → \"คูปอง & Rewards\" (/coupons)", "ช่อง \"ค้นหาคูปอง...\"", "\"คัดลอกโค้ด\"", "คลิกคูปอง QA-RST-943973"]
+expected = ["รายการคูปอง: ชื่อ, ลดทันที, ขั้นต่ำ", "ค้นได้", "คัดลอก + toast", "/coupons/19490 แสดง \"สินค้าที่ร่วมรายการ\" + เพิ่มลงตะกร้าได้ + แบ่งหน้า"]
+
+# ================================================================ 09 ตะกร้า
+[[tc]]
+id = "TC-MXV2-104"
+module = "09. ตะกร้า"
+req = "P1.A.09"
+priority = "High"
+type = "Positive"
+pre = "ตะกร้ามีสินค้า 2 ร้าน (ARINCARE SHOP + NAKORNPATANA)"
+steps = ["{{CART}}"]
+expected = ["stepper \"1 ตะกร้า · 2 ชำระเงิน · 3 เสร็จสิ้น\"", "\"ที่อยู่สำหรับจัดส่งและวางบิล\" + \"แก้ไขที่อยู่ >\" + \"เปลี่ยนที่อยู่\"", "ข้อความ \"N ร้าน = N ตะกร้า\"", "การ์ดต่อร้าน: \"ชำระร้านนี้\", ป้ายร้าน, \"ช็อปต่อที่ร้านนี้ →\", บรรทัดสินค้า, ช่องโค้ด, ยอดสินค้า/คูปอง/ค่าส่ง/รวมร้านนี้", "sidebar Nicha AI"]
+[[tc]]
+id = "TC-MXV2-105"
+module = "09. ตะกร้า"
+req = "P1.A.09"
+priority = "High"
+type = "Positive"
+steps = ["{{CART}}", "ติ๊ก checkbox \"ชำระร้านนี้\" ของ ARINCARE SHOP (ยอดผ่านขั้นต่ำ)", "ติ๊กร้านที่ 2"]
+expected = ["\"สรุปการชำระ · 1 ร้าน\" รายการ/ยอดถูก", "ปุ่มเป็น \"ชำระเงิน 1 ร้าน · N รายการ\"", "ยอดโอนรวม = ผลรวมร้านที่ติ๊ก, VAT = ยอด × 7/107", "\"ประหยัดได้ถึง\" = โปรรายตัว + ท้ายบิล + คูปอง"]
+[[tc]]
+id = "TC-MXV2-106"
+module = "09. ตะกร้า"
+req = "P1.A.09"
+priority = "High"
+type = "Negative"
+steps = ["{{CART}}", "ติ๊กร้านที่ยอดไม่ถึงขั้นต่ำ"]
+expected = ["ไม่ให้นับเข้าสรุปการชำระ", "แจ้ง \"มีรายการออเดอร์ที่ไม่ถึงยอดขั้นต่ำ…\" ชัดว่าร้านไหน", "ปุ่มดำเนินการ disabled ถ้าไม่มีร้านที่ผ่าน"]
+[[tc]]
+id = "TC-MXV2-107"
+module = "09. ตะกร้า"
+req = "P1.A.09"
+priority = "High"
+type = "Positive"
+steps = ["{{CART}}", "\"เพิ่มจำนวน\" / \"ลดจำนวน\" / พิมพ์จำนวน", "\"ลบ <สินค้า> ออกจากตะกร้า\""]
+expected = ["ยอดบรรทัด/ยอดร้าน/สรุป อัปเดตจาก API ทุกครั้ง", "ลบแล้วบรรทัดหาย ยอดถูก ร้านที่ว่างหายจากตะกร้า"]
+notes = "BUG-5"
+[[tc]]
+id = "TC-MXV2-108"
+module = "09. ตะกร้า"
+req = "P1.A.05, P1.A.09"
+priority = "High"
+type = "Boundary"
+steps = ["{{CART}}", "พิมพ์จำนวนเยลลี่นอนหลับ 99999 → Tab"]
+expected = ["ถูกจำกัดที่ 2,495 (สต็อก) พร้อมแจ้งเตือน", "ยอด = 2,495 × 39"]
+notes = "พบ 23/12: clamp ถูก แต่ไม่มีข้อความแจ้ง — ตรวจซ้ำ"
+[[tc]]
+id = "TC-MXV2-109"
+module = "09. ตะกร้า"
+req = "P1.A.09"
+priority = "High"
+type = "Positive"
+pre = "สินค้าในตะกร้าถูกแก้ราคา/สต็อกหมดหลังหยิบ (ให้ผู้ขายแก้บน arinlink)"
+steps = ["{{CART}} refresh"]
+expected = "revalidation banner แจ้งราคาเปลี่ยน (previous_unit_price) / สินค้าหมด / ไม่มีราคา / ต่ำกว่าขั้นต่ำ"
+[[tc]]
+id = "TC-MXV2-110"
+module = "09. ตะกร้า"
+req = "P1.A.09"
+priority = "High"
+type = "Positive"
+steps = ["{{CART}}", "เพิ่มจำนวนจนเข้าเงื่อนไขโปรท้ายบิล (ARINCARE SHOP)"]
+expected = ["กล่อง \"โปรโมชั่นท้ายบิล\": ส่วนลด (เช่น -฿100) + \"แถมฟรีท้ายบิล\" รายการของแถม", "ยอดร้าน/ยอดโอนหักส่วนลดถูก"]
+[[tc]]
+id = "TC-MXV2-111"
+module = "09. ตะกร้า"
+req = "P1.A.09"
+priority = "High"
+type = "Positive"
+steps = ["หยิบสินค้าที่มีโปรส่วนลดรายชิ้น และสินค้ามีของแถมรายชิ้น (\"สินค้ามีโปรโมชั่นของแถม 1\")", "{{CART}}"]
+expected = "ราคาหลังส่วนลดรายชิ้น และบรรทัดของแถมแสดงถูก ยอดตรงกับ API"
+[[tc]]
+id = "TC-MXV2-112"
+module = "09. ตะกร้า"
+req = "P1.A.09, DB-1"
+priority = "High"
+type = "Positive"
+pre = "ตั้งร้าน free_ship_min = 3,000 / ship_fee = 150 (TC-MXV2-183)"
+steps = ["{{CART}}", "ยอดร้าน 2,999 → 3,000 → 3,001"]
+expected = ["แถบส่งฟรีต่อร้านแสดงยอดที่ขาด", "< 3,000 ค่าส่ง ฿150", "≥ 3,000 ค่าส่ง ฿0", "Nicha แนะนำเติมสินค้าร้านเดียวกันให้ถึงส่งฟรี"]
+notes = "Blocked จนตั้งค่าร้าน OI-3"
+[[tc]]
+id = "TC-MXV2-113"
+module = "09. ตะกร้า"
+req = "P1.A.08"
+priority = "High"
+type = "Positive"
+steps = ["{{CART}}", "ช่อง \"กรอกโค้ดส่วนลดของร้าน\" ของ ARINCARE SHOP พิมพ์ QA-RST-943973 → \"ใช้คูปอง\""]
+expected = ["คูปองถูกใช้กับร้านนี้ \"คูปอง -฿90\"", "รวมร้านนี้/ยอดโอนลดลง 90", "ยกเลิกคูปองได้"]
+notes = "23/12 ปุ่มใช้คูปองเปิด dialog ค้นหาแทน — ยืนยัน flow กับ Dev"
+[[tc]]
+id = "TC-MXV2-114"
+module = "09. ตะกร้า"
+req = "P1.A.08"
+priority = "High"
+type = "Negative"
+steps = ["{{CART}}", "ใช้โค้ด QA-MXV2-INVALID", "ใช้โค้ดของร้านอื่น", "ใช้โค้ดที่ยอดไม่ถึงขั้นต่ำ / หมดอายุ"]
+expected = "ข้อความ error เดิมของระบบ ไม่ลดยอด"
+[[tc]]
+id = "TC-MXV2-115"
+module = "09. ตะกร้า"
+req = "P1.A.08"
+priority = "High"
+type = "Positive"
+steps = ["{{CART}}", "\"เลือกคูปอง\" → dialog \"โค้ดคูปองส่วนลด\"", "ค้น \"QA-RST\" → เลือก"]
+expected = ["dialog แสดงคูปองที่ใช้ได้กับร้าน", "เลือกแล้วยอดลด", "\"ปิด\" ปิดได้"]
+notes = "BUG-1"
+[[tc]]
+id = "TC-MXV2-116"
+module = "09. ตะกร้า"
+req = "P1.A.09"
+priority = "Medium"
+type = "Positive"
+steps = ["{{CART}}", "\"เปลี่ยนที่อยู่\" → เลือกที่อยู่อื่น", "ติ๊ก \"ที่อยู่ในการออกใบกำกับภาษี\" → \"แสดงที่อยู่ใบกำกับภาษี\""]
+expected = ["ที่อยู่จัดส่งเปลี่ยน แถบบน header เปลี่ยนตาม", "แสดงที่อยู่ใบกำกับ"]
+notes = "คืนค่าที่อยู่เดิมหลังเทส"
+[[tc]]
+id = "TC-MXV2-117"
+module = "09. ตะกร้า"
+req = "P1.A.09"
+priority = "Medium"
+type = "Positive"
+steps = ["{{CART}}", "ติ๊ก/เอาติ๊ก \"เลือกซื้อรายการสินค้า (เลือกทั้งหมด)\" และ \"เลือกสินค้าทั้งหมดจาก <ร้าน>\""]
+expected = "สถานะ checkbox ระดับบนสอดคล้องกับระดับร้าน (ทั้งหมด = ทุกร้านติ๊ก)"
+notes = "23/12 เห็น \"เลือกทั้งหมด\" ติ๊กอยู่แต่ร้านที่ 2 ไม่ติ๊ก"
+[[tc]]
+id = "TC-MXV2-118"
+module = "09. ตะกร้า"
+req = "P1.A.09"
+priority = "Medium"
+type = "Positive"
+steps = ["{{CART}}", "sidebar \"สินค้าแนะนำโดย Nicha AI\" → \"เพิ่มลงตะกร้า\""]
+expected = "เพิ่มเข้าตะกร้าร้านที่ถูกต้อง ยอดอัปเดต"
+[[tc]]
+id = "TC-MXV2-119"
+module = "09. ตะกร้า"
+req = "P1.A.09"
+priority = "Medium"
+type = "Boundary"
+pre = "ตะกร้าว่าง"
+steps = ["{{CART}}"]
+expected = "layout เดียวกับตอนมีของ (stepper/ที่อยู่/Nicha) + empty state + ลิงก์ช็อปต่อ"
+[[tc]]
+id = "TC-MXV2-120"
+module = "09. ตะกร้า"
+req = "P1.A.09"
+priority = "Medium"
+type = "Positive"
+steps = ["{{CART}}", "ดูสรุป: คะแนนที่จะได้, ความคืบหน้า MedEx Pro"]
+expected = "แสดงคะแนนที่จะได้และ progress ระดับจาก API"
+[[tc]]
+id = "TC-MXV2-121"
+module = "09. ตะกร้า"
+req = "P1.A.09"
+priority = "Medium"
+type = "Positive"
+steps = ["{{CART}}", "♥ ในบรรทัดตะกร้า"]
+expected = "สถานะหัวใจตรงกับรายการโปรด กดแล้วเพิ่ม/เอาออกได้"
+notes = "cleanup หัวใจ"
+
+# ================================================================ 10 Countdown & กู้ตะกร้า
+[[tc]]
+id = "TC-MXV2-122"
+module = "10. Countdown & กู้ตะกร้า"
+req = "P1.A.10"
+priority = "High"
+type = "Positive"
+steps = ["{{CART}} เวลา hh:mm", "ปล่อย tab sleep 10 นาทีแล้วกลับมา"]
+expected = ["status \"ทุกตะกร้าหมดอายุ 02:00 คืนนี้ · อีก HH:MM:SS\" ตรงกับเวลาถึง 02:00 Asia/Bangkok", "ไม่ drift หลัง tab sleep"]
+[[tc]]
+id = "TC-MXV2-123"
+module = "10. Countdown & กู้ตะกร้า"
+req = "P1.A.10"
+priority = "High"
+type = "Positive"
+pre = "ตะกร้าหมดอายุ (LC-261223-LIJLU) และไม่มีตะกร้า active"
+steps = ["{{HOME}}"]
+expected = ["modal แยกร้าน + ยอด", "กู้ร้านที่เลือกกลับเป็นตะกร้าปัจจุบัน", "ไม่กู้ = ตะกร้าใหม่"]
+notes = "OI-6 · ทดสอบกับ LIJLU ตามที่ผู้ใช้เก็บไว้"
+[[tc]]
+id = "TC-MXV2-124"
+module = "10. Countdown & กู้ตะกร้า"
+req = "P1.A.10, P1.C.02"
+priority = "High"
+type = "Positive"
+steps = ["{{CARTS}}", "ตะกร้าที่ยังไม่ชำระ → กู้คืน", "เปิด /cart"]
+expected = ["สินค้า/จำนวนกลับครบ ราคาเป็นปัจจุบัน", "สินค้าใหม่เข้าตะกร้าที่กู้"]
+[[tc]]
+id = "TC-MXV2-125"
+module = "10. Countdown & กู้ตะกร้า"
+req = "P1.A.10"
+priority = "Medium"
+type = "Negative"
+pre = "มีตะกร้า active อยู่"
+steps = ["{{HOME}}"]
+expected = "ไม่แสดง modal กู้ตะกร้า (กู้ไม่ได้ถ้ามีตะกร้าใหม่)"
+notes = "OI-6"
+[[tc]]
+id = "TC-MXV2-126"
+module = "10. Countdown & กู้ตะกร้า"
+req = "P1.A.10"
+priority = "Medium"
+type = "E2E"
+steps = ["หยิบของก่อน 02:00", "{{SQL}}: link_carts.expired_at", "หลัง 02:00 เปิดเว็บ"]
+expected = ["expired_at = 02:00 ของคืนนั้น", "ตะกร้าหมดอายุ และกู้ได้ตาม TC-MXV2-123"]
+notes = "ข้ามวัน — นัดเวลาเทส หรือใช้วิธี expire ตาม memory reference-medex-cart-expire (ต้องอนุมัติ)"
+
+# ================================================================ 11 ชำระเงิน
+[[tc]]
+id = "TC-MXV2-130"
+module = "11. ชำระเงิน & สั่งซื้อสำเร็จ"
+req = "P1.A.14"
+priority = "High"
+type = "Positive"
+steps = ["{{CART}}", "ติ๊ก ARINCARE SHOP → \"ชำระเงิน 1 ร้าน · N รายการ\""]
+expected = ["ไป /payment?c=<cart>&o=<order>", "stepper 3 ขั้น + \"รอการชำระ · ตรวจสอบสถานะ · ชำระเรียบร้อย\"", "\"รายการที่ต้องชำระ\": เลขที่ใบสั่งซื้อ, ผู้ขาย, วันที่, ผู้ซื้อ", "\"รายละเอียดสินค้า\" ตรงกับตะกร้า รวมโปรท้ายบิล/ของแถม", "\"สแกน QR Code\""]
+[[tc]]
+id = "TC-MXV2-131"
+module = "11. ชำระเงิน & สั่งซื้อสำเร็จ"
+req = "P1.A.14"
+priority = "High"
+type = "Positive"
+steps = ["หน้า /payment ตรวจยอด"]
+expected = "ยอดสุทธิ/VAT/ส่วนลด/ค่าส่ง เท่ากับตะกร้าและ link_orders (net_amount, tax_amount)"
+[[tc]]
+id = "TC-MXV2-132"
+module = "11. ชำระเงิน & สั่งซื้อสำเร็จ"
+req = "P1.A.14"
+priority = "High"
+type = "Positive"
+steps = ["ติ๊ก 2 ร้าน → ชำระ"]
+expected = "โอนรวมครั้งเดียว ระบบแยกออเดอร์ทีละร้าน"
+notes = "OI-10 (ตะกร้าหลายผู้ขาย 422)"
+[[tc]]
+id = "TC-MXV2-133"
+module = "11. ชำระเงิน & สั่งซื้อสำเร็จ"
+req = "P1.A.14"
+priority = "Medium"
+type = "Positive"
+steps = ["หน้า /payment → \"<<< กลับหน้าสรุปรายการสั่งซื้อ\""]
+expected = "กลับตะกร้า ข้อมูลไม่หาย ไม่เกิดออเดอร์ซ้ำ"
+[[tc]]
+id = "TC-MXV2-134"
+module = "11. ชำระเงิน & สั่งซื้อสำเร็จ"
+req = "P1.A.14"
+priority = "High"
+type = "Positive"
+steps = ["ทดสอบทุกช่องทางชำระที่ร้านเปิด (QR / โอน / เครดิต ตามระบบเดิม)"]
+expected = "หน้าตาใหม่ logic เดิม สถานะชำระถูก"
+notes = "OI-9"
+[[tc]]
+id = "TC-MXV2-135"
+module = "11. ชำระเงิน & สั่งซื้อสำเร็จ"
+req = "P1.A.14"
+priority = "High"
+type = "E2E"
+steps = ["ชำระสำเร็จ"]
+expected = ["/payment/success: N ร้าน, ref, ETA, คะแนนที่ได้, ปุ่ม 3 ปุ่ม", "ออเดอร์ขึ้นใน /order-management/order สถานะชำระแล้ว", "ตะกร้าร้านนั้นหายจาก /cart"]
+notes = "Blocked: OI-9"
+[[tc]]
+id = "TC-MXV2-136"
+module = "11. ชำระเงิน & สั่งซื้อสำเร็จ"
+req = "P1.A.14, SEC"
+priority = "High"
+type = "Negative"
+steps = ["เปิด /payment?c=<cart ร้านอื่น>&o=<order ร้านอื่น>", "/payment ไม่มี parameter"]
+expected = "ไม่เห็นข้อมูลของบริษัทอื่น (403/404) และไม่ error 500"
+notes = "OI-9"
+
+# ================================================================ 12 ซื้ออีกครั้ง
+[[tc]]
+id = "TC-MXV2-140"
+module = "12. ซื้ออีกครั้ง"
+req = "P1.B.04"
+priority = "High"
+type = "Positive"
+steps = ["{{LOGIN}} → \"ซื้ออีกครั้ง\" (/buy-again)"]
+expected = ["\"สินค้าที่ร้านคุณซื้อประจำ (20)\" การ์ดพร้อมจำนวนประจำ", "ส่วนออเดอร์ล่าสุด + ปุ่มสั่งซ้ำ"]
+[[tc]]
+id = "TC-MXV2-141"
+module = "12. ซื้ออีกครั้ง"
+req = "P1.B.04"
+priority = "High"
+type = "Positive"
+steps = ["/buy-again → การ์ดสินค้าประจำ \"เพิ่มลงตะกร้า\" (คลิกเดียว)"]
+expected = "ลงตะกร้าตามจำนวนประจำ หน่วยถูก"
+notes = "cleanup ตะกร้า"
+[[tc]]
+id = "TC-MXV2-142"
+module = "12. ซื้ออีกครั้ง"
+req = "P1.B.04, P1.C.01"
+priority = "High"
+type = "Positive"
+pre = "ออเดอร์เก่าที่มีสินค้าหมด/ราคาเปลี่ยน"
+steps = ["สั่งซ้ำทั้งออเดอร์ (/buy-again หรือ \"สั่งซื้อซ้ำ\" ใน /order-management/order)"]
+expected = ["ใช้ราคา/สต็อกปัจจุบัน", "แจ้งรายการที่หมด/ราคาเปลี่ยน", "ไม่เพิ่มรายการที่หมด"]
+notes = "cleanup ตะกร้า"
+[[tc]]
+id = "TC-MXV2-143"
+module = "12. ซื้ออีกครั้ง"
+req = "P1.B.04"
+priority = "Low"
+type = "Boundary"
+pre = "ร้านใหม่ที่ไม่เคยสั่ง"
+steps = ["/buy-again"]
+expected = "empty state"
+
+# ================================================================ 13 บัญชี
+[[tc]]
+id = "TC-MXV2-145"
+module = "13. บัญชี: ภาพรวม / คำสั่งซื้อ / รายการตะกร้า"
+req = "P1.C.07"
+priority = "Medium"
+type = "Positive"
+steps = ["{{ACC}} → \"ภาพรวม\" (/order-management)"]
+expected = ["sidebar: ชื่อร้าน, รหัสลูกค้า COM00003, ระดับ, เมนู 8 รายการ", "\"สรุปยอดสั่งซื้อประจำเดือน\", \"คำสั่งซื้อที่กำลังดำเนินการ\", \"ที่อยู่จัดส่งเริ่มต้น\", \"เมนูลัด\" ข้อมูลถูก"]
+[[tc]]
+id = "TC-MXV2-146"
+module = "13. บัญชี: ภาพรวม / คำสั่งซื้อ / รายการตะกร้า"
+req = "P1.C.01"
+priority = "High"
+type = "Positive"
+steps = ["{{ORDERS}}", "ช่วงเวลา \"30 วัน\" / \"3 เดือน\" / \"6 เดือน\" / \"12 เดือน\" / \"ทั้งหมด\" / \"กำหนดเอง\""]
+expected = ["ค่าเริ่มต้น 3 เดือน", "ออเดอร์ที่ยังไม่จบแสดงเสมอไม่ขึ้นกับช่วง", "ที่จบแล้วกรองตามช่วงถูก แบ่งเดือน + \"ยอดรวมรายเดือน\""]
+[[tc]]
+id = "TC-MXV2-147"
+module = "13. บัญชี: ภาพรวม / คำสั่งซื้อ / รายการตะกร้า"
+req = "P1.C.01"
+priority = "High"
+type = "Positive"
+steps = ["{{ORDERS}}", "แท็บสถานะ \"ทั้งหมด / รอชำระเงิน / กำลังดำเนินการ / กำลังจัดส่ง / สำเร็จแล้ว / ยกเลิก\"", "\"การชำระเงิน: ทั้งหมด\" → รอชำระเงิน / ชำระเงินแล้ว / ยกเลิก"]
+expected = "ผลตรงสถานะ จำนวนบนหัวข้อ (เช่น \"กำลังดำเนินการ (50)\") ถูก"
+[[tc]]
+id = "TC-MXV2-148"
+module = "13. บัญชี: ภาพรวม / คำสั่งซื้อ / รายการตะกร้า"
+req = "P1.C.01"
+priority = "Medium"
+type = "Positive"
+steps = ["{{ORDERS}}", "\"ค้นหาคำสั่งซื้อ\": เลข ref (MOR-261217-0006) / ชื่อสินค้า / ชื่อร้าน", "ค้นอักขระพิเศษ/ยาวเกิน"]
+expected = ["เจอตรง", "ไม่ error"]
+[[tc]]
+id = "TC-MXV2-149"
+module = "13. บัญชี: ภาพรวม / คำสั่งซื้อ / รายการตะกร้า"
+req = "P1.C.01"
+priority = "Medium"
+type = "Positive"
+steps = ["{{ORDERS}}", "เลื่อน/โหลดเพิ่ม", "\"ส่งออก Excel\""]
+expected = ["ทีละ 10 รายการ", "ไฟล์ medex-orders-<วันเวลา>.xlsx คอลัมน์: เลขที่คำสั่งซื้อ, วันที่สั่ง/ชำระ, ผู้ขาย, ร้านค้า, จำนวนรายการ, ยอดก่อนส่วนลด, ส่วนลด, ค่าจัดส่ง, VAT, ยอดสุทธิ, สถานะ ตรงกับหน้าจอและตัวกรอง"]
+[[tc]]
+id = "TC-MXV2-150"
+module = "13. บัญชี: ภาพรวม / คำสั่งซื้อ / รายการตะกร้า"
+req = "P1.C.01"
+priority = "High"
+type = "Positive"
+steps = ["{{ORDERS}} → MOR-261217-0006 (/order-management/order/4761)"]
+expected = ["stepper 5 ขั้น + AUTO GR note (ถ้าร้าน AUTO GR)", "ตาราง สินค้า/จำนวน/ราคาต่อหน่วย/ยอดรวม + รหัสสินค้า PCO", "ยอดรวม 2,031 − คูปอง 90 + ค่าส่ง 0 = 1,941 (ก่อน VAT 1,814.02 + VAT 126.98)", "\"แจ้งปัญหาออเดอร์นี้ผ่าน LINE OA พร้อมระบุรหัส MOR-261217-0006\"", "ลิงก์ \"ใบส่งของ\" ซ่อนถ้าไม่มีไฟล์"]
+[[tc]]
+id = "TC-MXV2-151"
+module = "13. บัญชี: ภาพรวม / คำสั่งซื้อ / รายการตะกร้า"
+req = "P1.C.01"
+priority = "Medium"
+type = "Positive"
+steps = ["{{ORDERS}}", "\"พิมพ์ใบสั่งซื้อ\" / \"สั่งซื้อซ้ำ\" / \"พิมพ์ ขย.9\" (ออเดอร์สำเร็จ)"]
+expected = ["ได้เอกสารใบสั่งซื้อ", "สั่งซ้ำเข้าตะกร้า (ดู TC-MXV2-142)", "ขย.9 ตาม TC-MXV2-160"]
+[[tc]]
+id = "TC-MXV2-152"
+module = "13. บัญชี: ภาพรวม / คำสั่งซื้อ / รายการตะกร้า"
+req = "P1.C.02"
+priority = "Medium"
+type = "Positive"
+steps = ["{{CARTS}}", "แท็บ \"ทั้งหมด / รอชำระ / ชำระแล้ว / ยกเลิก\"", "\"ค้นหาประวัติตะกร้าสินค้า\" ด้วยเลข LC-…", "\"ดูเพิ่มเติม\""]
+expected = "กรอง/ค้นถูก แสดงอายุตะกร้า ปุ่มกู้คืนเฉพาะตะกร้าที่ยังไม่ชำระ"
+[[tc]]
+id = "TC-MXV2-153"
+module = "13. บัญชี: ภาพรวม / คำสั่งซื้อ / รายการตะกร้า"
+req = "P1.C.01, SEC"
+priority = "Medium"
+type = "Negative"
+steps = ["เปิด /order-management/order/<id ของบริษัทอื่น>", "/order-management/order/abc", "?page=-1&limit=10000"]
+expected = "ไม่เห็นข้อมูลบริษัทอื่น, id ไม่ใช่ตัวเลข → 404, limit/page ถูก validate"
+
+# ================================================================ 14 รายการโปรด
+[[tc]]
+id = "TC-MXV2-154"
+module = "14. รายการโปรด"
+req = "P1.C.03"
+priority = "High"
+type = "Positive"
+steps = ["{{FAV}}", "\"รายการโปรด 12 รายการ รายการหลัก\" → ขยาย"]
+expected = ["หัว \"รายการโปรดของฉัน (N/5)\"", "ตาราง: เลือก / ร้าน / รหัสสินค้า / ชื่อสินค้า / ราคา/หน่วย / สถานะ / สต็อกคงเหลือ / เพิ่มโดย / ซื้อล่าสุด", "\"ย่อรายการ\" / \"ขยายรายการ\" ทำงาน"]
+[[tc]]
+id = "TC-MXV2-155"
+module = "14. รายการโปรด"
+req = "P1.C.03"
+priority = "High"
+type = "Positive"
+steps = ["{{FAV}}", "\"สร้างรายการ\" → ชื่อ QA-MXV2-LIST", "\"แก้ชื่อรายการ\" → QA-MXV2-LIST2", "\"ลบรายการ\" → ยืนยัน"]
+expected = ["toast \"สร้างรายการ … แล้ว\" / \"เปลี่ยนชื่อรายการเป็น … แล้ว\" / \"ลบรายการ … แล้ว\"", "ตัวนับ N/5 เปลี่ยนตาม", "{{SQL}}: แถวใหม่ default_company_id = NULL"]
+[[tc]]
+id = "TC-MXV2-156"
+module = "14. รายการโปรด"
+req = "P1.C.03"
+priority = "High"
+type = "Boundary"
+steps = ["{{FAV}}", "สร้างจนครบ 5 รายการ", "สร้างรายการที่ 6", "ชื่อว่าง / ชื่อซ้ำ / ชื่อยาวมาก"]
+expected = ["ครบ 5 แล้วสร้างไม่ได้ พร้อมข้อความ", "validate ชื่อ"]
+notes = "cleanup: ลบ QA-MXV2-*"
+[[tc]]
+id = "TC-MXV2-157"
+module = "14. รายการโปรด"
+req = "P1.C.03"
+priority = "High"
+type = "Positive"
+steps = ["{{FAV}}", "ติ๊กหลายรายการ → \"เพิ่มลงตะกร้า (N)\""]
+expected = ["ตัวเลขบนปุ่มตรงกับที่ติ๊ก", "ทุกชิ้นลงตะกร้าร้านเจ้าของ", "ชิ้นที่หมดไม่ถูกเพิ่มและแจ้ง"]
+notes = "cleanup ตะกร้า"
+[[tc]]
+id = "TC-MXV2-158"
+module = "14. รายการโปรด"
+req = "P1.C.03, DB-5"
+priority = "Medium"
+type = "Positive"
+steps = ["หน้าใดก็ได้ กด ♥ บนการ์ด", "toast → \"เปลี่ยน\" เลือกรายการอื่น", "กด ♥ ที่ active อีกครั้ง"]
+notes = "OI-12"
+expected = ["toast \"เพิ่มในรายการโปรดแล้ว\" + ลิงก์เปลี่ยนรายการ", "ย้ายรายการได้", "กดซ้ำ → \"ลบออกจากรายการโปรดแล้ว\"", "{{SQL}}: is_default=1 มีแถวเดียวต่อบริษัท"]
+[[tc]]
+id = "TC-MXV2-159"
+module = "14. รายการโปรด"
+req = "P1.C.03"
+priority = "Low"
+type = "Boundary"
+steps = ["เปิดรายการ \"ทดสอบ Auto GR 300 รายการ\" (1,337 รายการ)"]
+expected = "โหลดได้ < 5 วิ แบ่งหน้า/scroll ลื่น ไม่ค้าง"
+
+[[tc]]
+id = "TC-MXV2-195"
+module = "14. รายการโปรด"
+req = "DB-5"
+priority = "Medium"
+type = "Negative"
+steps = ["{{SQL}}: SELECT id,is_default,default_company_id FROM favorite_product_lists WHERE company_id=1469", "Dev: INSERT favorite_product_lists (company_id=1469, name='QA_MXV2_DUP_DEFAULT', is_default=1)", "กด ♥ พร้อมกัน 2 แท็บ (race) บนร้านที่ยังไม่มีรายการหลัก"]
+expected = ["is_default=1 → default_company_id = 1469 (แถวเดียว), is_default=0 → NULL", "INSERT ถูกปฏิเสธ Error 1062 Duplicate entry for key idx_favorite_product_lists_default_company", "race ไม่เกิดรายการหลักซ้ำ"]
+notes = "OI-2"
+
+# ================================================================ 15 ที่อยู่ & ใบกำกับภาษี
+[[tc]]
+id = "TC-MXV2-161"
+module = "15. ที่อยู่ & ใบกำกับภาษี"
+req = "P1.C.04"
+priority = "High"
+type = "Positive"
+steps = ["{{ADDR}}", "\"เพิ่มที่อยู่\" กรอกครบ (ที่อยู่ 1 ขึ้นต้น QA-MXV2) → บันทึก", "\"ตั้งเป็นที่อยู่จัดส่งหลัก\" / \"ตั้งเป็นที่อยู่วางบิล\" / \"ตั้งเป็นที่อยู่ใบกำกับภาษี\"", "ลบที่อยู่ QA-MXV2"]
+expected = ["ที่อยู่ใหม่แสดงในรายการ", "ป้ายหลัก/วางบิล/ใบกำกับย้ายไปที่อยู่ที่เลือก, แถบ \"จัดส่งที่\" บน header เปลี่ยน", "ลบได้ (ห้ามลบที่อยู่หลักที่ใช้อยู่ หรือมีข้อความ)"]
+notes = "คืนค่าที่อยู่หลักเดิม (12 เลียบทางด่วนดาวคะนอง)"
+[[tc]]
+id = "TC-MXV2-162"
+module = "15. ที่อยู่ & ใบกำกับภาษี"
+req = "P1.C.04"
+priority = "Medium"
+type = "Negative"
+steps = ["{{ADDR}}", "\"เพิ่มที่อยู่\" → กดบันทึกโดยไม่กรอก", "ที่อยู่ 1 เกิน 50 ตัวอักษร, เบอร์โทรไม่ครบ 10 หลัก, ไม่เลือกจังหวัด/อำเภอ/ตำบล"]
+expected = "แจ้งช่องที่ผิด ไม่บันทึก ตัวนับ (0/50) ทำงาน"
+[[tc]]
+id = "TC-MXV2-163"
+module = "15. ที่อยู่ & ใบกำกับภาษี"
+req = "P1.C.04"
+priority = "Medium"
+type = "Positive"
+steps = ["{{ADDR}}", "\"แก้ไขที่อยู่ …\" แก้เบอร์ → บันทึก → แก้คืน"]
+expected = "แก้ได้ ข้อมูลคงอยู่หลัง refresh และตะกร้าใช้ค่าใหม่"
+[[tc]]
+id = "TC-MXV2-164"
+module = "15. ที่อยู่ & ใบกำกับภาษี"
+req = "P1.C.04"
+priority = "High"
+type = "Negative"
+steps = ["{{TAX}}", "\"แก้ไขข้อมูล\" → เลขประจำตัวผู้เสียภาษี: 123 / 13 หลักผิด checksum / ตัวอักษร → บันทึก"]
+expected = "แจ้ง \"เลขผู้เสียภาษีต้องเป็น 13 หลัก\" (หรือข้อความเดิม) ไม่บันทึก"
+notes = "BUG-4"
+[[tc]]
+id = "TC-MXV2-165"
+module = "15. ที่อยู่ & ใบกำกับภาษี"
+req = "P1.C.04"
+priority = "Medium"
+type = "Positive"
+steps = ["{{TAX}}", "\"แก้ไขข้อมูล\": ชื่อนิติบุคคล, เลข 13 หลักที่ถูกต้อง, สาขา, ที่อยู่ → บันทึก", "คืนค่าเดิม"]
+expected = "หน้า \"ข้อมูลสำหรับใบกำกับภาษี\" แสดงค่าใหม่ และใช้ในตะกร้าเมื่อติ๊กที่อยู่ใบกำกับ"
+notes = "Q-DEV-22: ที่อยู่ standard ติด is_tax_invoice แต่เลขภาษีเสีย"
+
+# ================================================================ 16 เอกสาร ขย.
+[[tc]]
+id = "TC-MXV2-160"
+module = "16. เอกสาร ขย."
+req = "P1.C.05"
+priority = "High"
+type = "Positive"
+steps = ["{{ORDERS}}", "ออเดอร์สำเร็จ → \"พิมพ์ ขย.9\""]
+expected = "ได้เอกสาร ขย.9 ของออเดอร์นั้น ภาษาไทยครบ (ไม่เป็น □□□) ข้อมูลตรงออเดอร์"
+notes = "BUG-2 · OI-11"
+[[tc]]
+id = "TC-MXV2-166"
+module = "16. เอกสาร ขย."
+req = "P1.C.05"
+priority = "High"
+type = "Positive"
+steps = ["{{DOCS}}", "ดูการ์ด \"ข้อมูลใบอนุญาตขายยาและเภสัชกรผู้มีหน้าที่ปฏิบัติการ\""]
+expected = "แสดง companies.license_number + เภสัชกรจาก employees (อ่านอย่างเดียว)"
+[[tc]]
+id = "TC-MXV2-167"
+module = "16. เอกสาร ขย."
+req = "P1.C.05"
+priority = "High"
+type = "Positive"
+steps = ["{{DOCS}}", "\"ประจำเดือน\" เลือกเดือนต่าง ๆ", "\"พิมพ์เอกสาร\"", "\"ส่งออกไฟล์\""]
+expected = ["ตาราง ออเดอร์ / สินค้า / จำนวน / หน่วย / Lot / EXP ตามเดือน", "ชื่อเดือนภาษาไทย", "พิมพ์ภาษาไทยครบ", "ไฟล์ medex-khy-YYYY-MM.xlsx ตรงกับตาราง"]
+[[tc]]
+id = "TC-MXV2-169"
+module = "16. เอกสาร ขย."
+req = "P1.C.05"
+priority = "Medium"
+type = "Positive"
+steps = ["{{DOCS}} → \"ส่งออกไฟล์\" เดือนปัจจุบัน", "เปิดไฟล์ตรวจคอลัมน์ เลข Lot / วันหมดอายุ"]
+expected = "Lot และ EXP มีค่าตามออเดอร์ (ไม่เป็น \"-\" เมื่อออเดอร์มีข้อมูล lot)"
+notes = "BUG-6"
+[[tc]]
+id = "TC-MXV2-168"
+module = "16. เอกสาร ขย."
+req = "P1.C.05"
+priority = "Low"
+type = "Boundary"
+steps = ["{{DOCS}} เลือกเดือนที่ไม่มีออเดอร์"]
+expected = "empty state, ส่งออกได้ไฟล์ว่างมีหัวคอลัมน์ หรือปุ่ม disabled"
+
+# ================================================================ 17 Rewards
+[[tc]]
+id = "TC-MXV2-172"
+module = "17. MedEx Rewards"
+req = "P1.C.06"
+priority = "Medium"
+type = "Positive"
+steps = ["{{REWARDS}}"]
+expected = ["ชิป header ไปหน้านี้ คะแนนตรงกัน (39,322.5 pt)", "การ์ดระดับ + progress", "\"สรุปยอดสะสมของร้านคุณ\" 4 ช่อง + ช่วงวันที่", "\"ประวัติคะแนนและระดับ\" (วันที่/รายการ/คะแนน) + \"ก่อนหน้า\"/\"ถัดไป\"", "\"เกณฑ์ระดับสมาชิก\" (ระดับ/เงื่อนไข/อัตราคะแนน/สิทธิประโยชน์)", "\"คูปองส่วนลด\""]
+notes = "OI-5"
+[[tc]]
+id = "TC-MXV2-173"
+module = "17. MedEx Rewards"
+req = "P1.C.06"
+priority = "Low"
+type = "Positive"
+steps = ["{{REWARDS}}", "\"แลกของผ่านเจ้าหน้าที่\""]
+expected = "แสดงช่องทางติดต่อเจ้าหน้าที่ (ระบบเดิม) ไม่หักคะแนนเอง"
+[[tc]]
+id = "TC-MXV2-174"
+module = "17. MedEx Rewards"
+req = "P1.C.06"
+priority = "Medium"
+type = "E2E"
+pre = "ออเดอร์ชำระสำเร็จ (TC-MXV2-135)"
+steps = ["{{REWARDS}}"]
+expected = "คะแนน = คะแนนที่หน้าตะกร้า/หน้าสำเร็จบอก และมีบรรทัดในประวัติ"
+notes = "Blocked: OI-9"
+
+# ================================================================ 18 Backoffice: link_shop_profiles
+[[tc]]
+id = "TC-MXV2-180"
+module = "18. Backoffice: โปรไฟล์ร้าน & ค่าส่ง (link_shop_profiles)"
+req = "DB-1"
+priority = "High"
+type = "Positive"
+steps = ["{{SQL}}: SELECT migration FROM migrations WHERE migration LIKE '2026_12_%' (5 ไฟล์ MedEx)", "SELECT COUNT(*) FROM link_shop_profiles"]
+expected = ["มีครบ 5 migration (link_shop_profiles, search_logs, recommend_reason, default_company_id, is_ordering_locked)", "seeder สร้างโปรไฟล์ให้ร้านผู้ขาย"]
+notes = "23/12: ครบ 5 · 18 แถว"
+[[tc]]
+id = "TC-MXV2-181"
+module = "18. Backoffice: โปรไฟล์ร้าน & ค่าส่ง (link_shop_profiles)"
+req = "DB-1"
+priority = "High"
+type = "Positive"
+steps = ["{{LINK_ORDER}}", "ส่งฟรีเมื่อซื้อครบ 3000, ค่าจัดส่งเมื่อไม่ถึงเกณฑ์ 150, เวลาตัดรอบส่ง 15:00, วันจัดส่ง จ.-ส., ETA \"1-2 วันทำการ\" → บันทึก", "บันทึกซ้ำอีกครั้ง"]
+expected = ["{{SQL}}: link_shop_profiles company 1309 ค่าตรง, updated_at ใหม่", "บันทึกซ้ำ = อัปเดตแถวเดิม (ไม่มีแถวซ้ำ)"]
+notes = "OI-3"
+[[tc]]
+id = "TC-MXV2-182"
+module = "18. Backoffice: โปรไฟล์ร้าน & ค่าส่ง (link_shop_profiles)"
+req = "DB-1"
+priority = "Medium"
+type = "Negative"
+steps = ["{{LINK_ORDER}}", "ค่าติดลบ / ตัวอักษร / ว่างทั้งหมด / ETA ยาวเกิน 100 ตัวอักษร"]
+expected = "validate ไม่บันทึกค่าที่ผิด; ว่าง = NULL → หน้าเว็บแสดง \"—\" และค่าส่งคงเดิม"
+[[tc]]
+id = "TC-MXV2-183"
+module = "18. Backoffice: โปรไฟล์ร้าน & ค่าส่ง (link_shop_profiles)"
+req = "DB-1, P1.B.06"
+priority = "High"
+type = "Positive"
+steps = ["{{ADMIN_BILL}}", "สีร้าน #16A34A (color picker + ช่อง hex), อักษรย่อร้าน PB → \"บันทึก\"", "{{SHOPS}} และหน้าร้าน ARINCARE SHOP"]
+expected = ["{{SQL}}: color=#16A34A, initials=PB", "การ์ดร้าน/หัวร้าน/ป้ายในตะกร้าเป็นสีเขียว อักษรย่อ PB (ร้านไม่มีโลโก้)", "หน้าร้านแสดงเกณฑ์ส่งฟรี ฿3,000 ตัดรอบ 15:00 ตามที่ตั้ง"]
+notes = "OI-3 · คืนค่าเดิมหลังเทส"
+[[tc]]
+id = "TC-MXV2-184"
+module = "18. Backoffice: โปรไฟล์ร้าน & ค่าส่ง (link_shop_profiles)"
+req = "DB-1"
+priority = "High"
+type = "Boundary"
+pre = "TC-MXV2-181"
+steps = ["{{CART}}", "ยอดร้าน ARINCARE SHOP หลังหักส่วนลด 2,999.99 / 3,000 / ยอดก่อนส่วนลด ≥ 3,000 แต่หลังคูปอง < 3,000"]
+expected = ["< 3,000 ค่าส่ง ฿150", "= 3,000 ค่าส่ง ฿0", "คิดจาก net_amount หลังส่วนลด/คูปอง → กรณีสุดท้ายค่าส่ง ฿150"]
+notes = "OI-3"
+[[tc]]
+id = "TC-MXV2-185"
+module = "18. Backoffice: โปรไฟล์ร้าน & ค่าส่ง (link_shop_profiles)"
+req = "DB-1"
+priority = "Medium"
+type = "Positive"
+steps = ["ผู้ขายเปิด SaleManageOrder (arinlink) ของออเดอร์ร้าน 1309 ที่ยอด < 3,000"]
+expected = "ค่าส่งใน arinlink = ฿150 ตรงกับ MedEx"
+notes = "OI-3"
+[[tc]]
+id = "TC-MXV2-186"
+module = "18. Backoffice: โปรไฟล์ร้าน & ค่าส่ง (link_shop_profiles)"
+req = "DB-1"
+priority = "Low"
+type = "Negative"
+steps = ["{{ADMIN_BILL}}", "สี hex ผิด (#GGGGGG, 123) / อักษรย่อเกิน 8 ตัว"]
+expected = "validate ไม่บันทึก"
+
+# ================================================================ 19 search_logs & จัดอันดับหมวด
+[[tc]]
+id = "TC-MXV2-190"
+module = "19. search_logs & จัดอันดับหมวด"
+req = "DB-2"
+priority = "High"
+type = "Positive"
+steps = ["{{SEARCH}}", "{{SQL}}: SELECT * FROM search_logs WHERE company_id=1469 ORDER BY id DESC LIMIT 5"]
+expected = "แถวใหม่ query='para', result_count > 0, link_catalog_group_id NULL"
+[[tc]]
+id = "TC-MXV2-191"
+module = "19. search_logs & จัดอันดับหมวด"
+req = "DB-2"
+priority = "High"
+type = "Negative"
+steps = ["{{SEARCH}} → หน้า 2", "refresh คำเดิมภายใน 60 วิ", "ติ๊กกลุ่มยา หรือ ผู้ผลิต"]
+expected = "ไม่มีแถวใหม่ทั้ง 3 กรณี"
+[[tc]]
+id = "TC-MXV2-192"
+module = "19. search_logs & จัดอันดับหมวด"
+req = "DB-2"
+priority = "Medium"
+type = "Positive"
+steps = ["{{SEARCH}} → ติ๊กหมวด 1 หมวด", "ติ๊ก 2 หมวด"]
+expected = ["1 หมวด: link_catalog_group_id = id หมวดนั้น", "2 หมวด: NULL"]
+[[tc]]
+id = "TC-MXV2-193"
+module = "19. search_logs & จัดอันดับหมวด"
+req = "DB-2"
+priority = "Low"
+type = "Positive"
+steps = ["ค้นคำเดิมหลังผ่าน 60 วิ"]
+expected = "บันทึกแถวใหม่"
+[[tc]]
+id = "TC-MXV2-199"
+module = "19. search_logs & จัดอันดับหมวด"
+req = "DB-2"
+priority = "Medium"
+type = "Positive"
+steps = ["Dev: INSERT search_logs query='QA_MXV2_OLD_90D' created_at = NOW() - 100 วัน", "รัน php artisan medex:purge-search-logs --days=90"]
+expected = "แถว 100 วันถูกลบ แถววันนี้ยังอยู่ครบ"
+notes = "OI-2"
+[[tc]]
+id = "TC-MXV2-200"
+module = "19. search_logs & จัดอันดับหมวด"
+req = "DB-3"
+priority = "Medium"
+type = "Positive"
+steps = ["{{ADMIN_GRP}}"]
+expected = "ตารางคอลัมน์ # / หมวดหมู่สินค้า / แสดงลำดับที่ / ยอดค้นหา (30 วัน) / ล็อกลำดับ (กัน Cron ทับ) / จัดการ — ยอดค้นตรงกับ search_logs 30 วัน"
+[[tc]]
+id = "TC-MXV2-201"
+module = "19. search_logs & จัดอันดับหมวด"
+req = "DB-3"
+priority = "High"
+type = "Positive"
+steps = ["ค้นโดยกรองหมวด X ซ้ำหลายครั้ง (เว้น > 60 วิ)", "Dev รัน medex:compute-category-ranks --days=30", "รอ cache 5 นาที → refresh หน้าแรก"]
+expected = ["{{SQL}}: หมวด X ordering = 1 (ถ้าไม่มีหมวดล็อกที่ 1)", "แถบเมนูหมวดบน header เรียงตาม ordering"]
+notes = "OI-2"
+[[tc]]
+id = "TC-MXV2-202"
+module = "19. search_logs & จัดอันดับหมวด"
+req = "DB-3"
+priority = "High"
+type = "Positive"
+steps = ["{{ADMIN_GRP}} → \"แก้ไข\" หมวด Y: แสดงลำดับที่ = 1 + ติ๊ก ล็อกลำดับ → บันทึก", "Dev รัน compute-category-ranks ซ้ำ"]
+expected = "หมวด Y คงอยู่ลำดับ 1 หมวดอื่นเรียง 2, 3, … ตามยอดค้น"
+notes = "OI-2 · คืนค่าเดิมหลังเทส"
+[[tc]]
+id = "TC-MXV2-203"
+module = "19. search_logs & จัดอันดับหมวด"
+req = "DB-3"
+priority = "Low"
+type = "Negative"
+steps = ["{{ADMIN_GRP}} → แสดงลำดับที่ = 0 / ติดลบ / ว่าง / ตัวอักษร"]
+expected = "validate ไม่บันทึก"
+
+# ================================================================ 20 recommend_reason
+[[tc]]
+id = "TC-MXV2-205"
+module = "20. สินค้าปักตะกร้า: เหตุผล & ลำดับ (recommend_reason)"
+req = "DB-4"
+priority = "High"
+type = "Positive"
+steps = ["{{ADMIN_CAT}} → แท็บ \"สินค้าแนะนำ\"", "สินค้า 1384 ช่อง \"เช่น ขายดีหน้าฝน\" = \"🔥 ขายดีอันดับ 1 ประจำสัปดาห์ ⭐\" → บันทึก", "{{HOME}} แท็บปักตะกร้า + /promotion?tab=pin"]
+expected = ["{{SQL}}: recommend_reason เก็บไทย+emoji ครบ, collation utf8mb4_unicode_ci", "การ์ดแสดง \"📌 🔥 ขายดีอันดับ 1…\" ไม่เป็น ???"]
+notes = "OI-8 · ลบข้อความหลังเทส"
+[[tc]]
+id = "TC-MXV2-206"
+module = "20. สินค้าปักตะกร้า: เหตุผล & ลำดับ (recommend_reason)"
+req = "DB-4"
+priority = "Medium"
+type = "Boundary"
+steps = ["{{ADMIN_CAT}} → ลบเหตุผลให้ว่าง → บันทึก", "ใส่ 255 / 256 ตัวอักษร", "ใส่ <script>alert(1)</script>"]
+expected = ["ว่าง → ป้ายเหตุผลหายไม่เหลือกล่องว่าง", "เกิน 255 ถูกปฏิเสธ/ตัด", "แสดงเป็นข้อความ ไม่รัน script"]
+[[tc]]
+id = "TC-MXV2-207"
+module = "20. สินค้าปักตะกร้า: เหตุผล & ลำดับ (recommend_reason)"
+req = "DB-4"
+priority = "High"
+type = "Positive"
+steps = ["{{ADMIN_CAT}} → แท็บ \"สินค้าแนะนำ\" → สินค้าในหน้า 3 แก้ช่องตำแหน่งเป็น 1"]
+expected = ["สินค้านั้นย้ายไปหน้า 1 ทันที ไม่ต้องรีเฟรช + toast", "{{SQL}}: is_recommend_priority ของสินค้าแนะนำทั้งหมด 1..n ต่อเนื่อง (GROUP BY HAVING cnt>1 ไม่คืนแถว)"]
+notes = "OI-8"
+[[tc]]
+id = "TC-MXV2-208"
+module = "20. สินค้าปักตะกร้า: เหตุผล & ลำดับ (recommend_reason)"
+req = "DB-4"
+priority = "Medium"
+type = "Boundary"
+steps = ["{{ADMIN_CAT}} → ตำแหน่ง 50 (เกินจำนวน)", "scroll mouse บนช่องตัวเลข", "ตำแหน่ง 0 / ติดลบ"]
+expected = ["ถูกจัดไว้ท้ายสุด", "scroll ไม่เปลี่ยนค่าและไม่ยิงบันทึก", "ค่าผิด validate"]
+[[tc]]
+id = "TC-MXV2-209"
+module = "20. สินค้าปักตะกร้า: เหตุผล & ลำดับ (recommend_reason)"
+req = "DB-4"
+priority = "Medium"
+type = "Positive"
+steps = ["{{ADMIN_CAT}} → เอาติ๊ก \"สินค้าแนะนำ\" ออก 1 ตัว → ติ๊กกลับ"]
+expected = ["หายจากแท็บปักตะกร้าฝั่งผู้ซื้อ (สูงสุด 10)", "ลำดับที่เหลือจัดใหม่ไม่ซ้ำ"]
+notes = "OI-8 · คืนค่าเดิม"
+
+# ================================================================ 21 Security
+[[tc]]
+id = "TC-MXV2-212"
+module = "21. Security & สิทธิ์ข้ามบริษัท"
+req = "SEC"
+priority = "High"
+type = "Negative"
+steps = ["Login ร้าน A → เปลี่ยน cookie/param company เป็นบริษัทอื่น (ARINLINK type)", "เรียก API ออเดอร์/ตะกร้า/ที่อยู่/รายการโปรด/ลูกค้า"]
+expected = "403 NoCompanyPermission ทุก endpoint ไม่คืนข้อมูลบริษัทอื่น"
+[[tc]]
+id = "TC-MXV2-213"
+module = "21. Security & สิทธิ์ข้ามบริษัท"
+req = "SEC"
+priority = "High"
+type = "Negative"
+steps = ["{{PDP}} → ดัก request เพิ่มลงตะกร้า (addCartItemAction) → แก้ price / price_per_unit / quantity_of_smallest_unit เป็น 0.01 → ส่ง", "{{CART}} → ชำระ"]
+expected = "BE คำนวณราคาใหม่จาก catalog — ตะกร้า/ออเดอร์ใช้ราคาจริง"
+notes = "Q-DEV-19 · cleanup ตะกร้า"
+[[tc]]
+id = "TC-MXV2-214"
+module = "21. Security & สิทธิ์ข้ามบริษัท"
+req = "SEC"
+priority = "Medium"
+type = "Negative"
+steps = ["เรียก server action ค้นหา/รายการสินค้า ด้วย perPage=10000, q ยาว 10,000 ตัว, q เป็น array"]
+expected = "ถูก clamp/validate ไม่ 500 ไม่ช้าเกิน"
+[[tc]]
+id = "TC-MXV2-215"
+module = "21. Security & สิทธิ์ข้ามบริษัท"
+req = "SEC"
+priority = "Medium"
+type = "Negative"
+steps = ["เรียก shopinfo / รายชื่อผู้ขาย"]
+expected = "คืนเฉพาะข้อมูลสาธารณะ (ไม่มีเบอร์/อีเมล/ข้อมูลภายใน)"
+[[tc]]
+id = "TC-MXV2-216"
+module = "21. Security & สิทธิ์ข้ามบริษัท"
+req = "SEC"
+priority = "High"
+type = "Negative"
+steps = ["ยิง QR callback ปลอม (ไม่มีรายการจริงจากธนาคาร) ให้ตะกร้าที่รอชำระ"]
+expected = "ตะกร้าไม่เปลี่ยนเป็นชำระแล้ว"
+notes = "OI-10"
+[[tc]]
+id = "TC-MXV2-217"
+module = "21. Security & สิทธิ์ข้ามบริษัท"
+req = "SEC"
+priority = "Medium"
+type = "Negative"
+steps = ["พนักงานที่ถูกปิดใช้งาน login/เรียก API", "พนักงาน role ไม่มีสิทธิ์แก้ข้อมูลพนักงาน"]
+expected = "ถูกปฏิเสธทั้งสองกรณี"
+notes = "OI-10"
+[[tc]]
+id = "TC-MXV2-218"
+module = "21. Security & สิทธิ์ข้ามบริษัท"
+req = "SEC"
+priority = "Medium"
+type = "Negative"
+steps = ["ใส่ <img src=x onerror=alert(1)> ในช่องค้นหา, ชื่อรายการโปรด, ที่อยู่, ค้นในร้าน"]
+expected = "แสดงเป็นข้อความ ไม่รัน script"
+notes = "cleanup ข้อมูล QA-MXV2"
+
+# ================================================================ 22 Responsive / Non-functional
+[[tc]]
+id = "TC-MXV2-220"
+module = "22. Responsive / Non-functional"
+req = "NFR"
+priority = "High"
+type = "Positive"
+steps = ["viewport 390×844 เปิดทุกหน้า: /, /?q=para, /promotion, /shops, หน้าร้าน, PDP, /cart, /payment, /buy-again, บัญชีทุกเมนู, /rewards, /coupons"]
+expected = ["ไม่มี scroll แนวนอน (document.scrollWidth ≤ 390)", "ปุ่มกดได้ ข้อความไม่ทับกัน", "ตัวกรองค้นหาเป็นแบบพับ/drawer"]
+[[tc]]
+id = "TC-MXV2-221"
+module = "22. Responsive / Non-functional"
+req = "NFR"
+priority = "Medium"
+type = "Positive"
+steps = ["viewport 900px หน้าเดียวกับ TC-MXV2-220"]
+expected = "layout ไม่แตก การ์ดโฆษณาใต้ตัวกรองซ่อน (< 1000px)"
+[[tc]]
+id = "TC-MXV2-222"
+module = "22. Responsive / Non-functional"
+req = "NFR"
+priority = "High"
+type = "Positive"
+steps = ["เปิดทุกหน้าหลักพร้อมดู console และ network"]
+expected = "console error / pageerror = 0, ไม่มี response ≥ 400 (ยกเว้นที่ตั้งใจ)"
+[[tc]]
+id = "TC-MXV2-223"
+module = "22. Responsive / Non-functional"
+req = "P1.X.01"
+priority = "Low"
+type = "Positive"
+steps = ["DevTools ตรวจ font-family และ contrast (Lighthouse a11y) หน้าหลัก"]
+expected = ["IBM Plex Sans Thai ทั้งเว็บ", "contrast ผ่าน AA", "CTA หลักใช้สีแดงสีเดียว"]
+[[tc]]
+id = "TC-MXV2-224"
+module = "22. Responsive / Non-functional"
+req = "P1.X.05, NFR"
+priority = "Medium"
+type = "Positive"
+steps = ["ใช้แต่คีย์บอร์ด: Tab ผ่าน header → ค้นหา → ตัวกรอง → การ์ด → เพิ่มลงตะกร้า", "เปิด/ปิด dialog ด้วย Enter/Esc"]
+expected = "focus มองเห็น ลำดับสมเหตุสมผล ทุก action ทำได้ด้วยคีย์บอร์ด dialog คืน focus"
+[[tc]]
+id = "TC-MXV2-225"
+module = "22. Responsive / Non-functional"
+req = "P1.X.06"
+priority = "Low"
+type = "Positive"
+steps = ["เปิด network/analytics debugger", "ค้นหา, เข้าร้าน (shop_enter), เปลี่ยนแท็บโปร (promo_tab_view), add_to_cart จากหน้าโปร (source=promo), กู้ตะกร้า"]
+expected = "event ยิงครั้งเดียวต่อ action พร้อม release + source ไม่มี orderRef/ข้อมูลส่วนตัว"
+[[tc]]
+id = "TC-MXV2-226"
+module = "22. Responsive / Non-functional"
+req = "NFR"
+priority = "Low"
+type = "Positive"
+steps = ["วัดเวลาโหลด (LCP) หน้าแรก, ผลค้นหา, PDP, ตะกร้า บน stg"]
+expected = "ไม่เกิน baseline P0.C (บันทึกตัวเลขจริง)"
+
+# ================================================================ 23–25 เพิ่ม 24/12/2026: E2E ข้ามระบบ + โปร/คูปองทุกรูปแบบ
+[[req]]
+id = "E2E-1"
+desc = "ออเดอร์จาก MedEx V2 ไปถึง admin-stg (Cart/Order) และ Arinlink ร้านผู้ขาย ครบ — รายการ จำนวน ราคา ส่วนลด ค่าส่ง VAT ยอดสุทธิ ตรงกันทุกระบบ + DB link_orders"
+priority = "P0"
+[[req]]
+id = "E2E-2"
+desc = "สถานะที่ admin/ผู้ขายเปลี่ยน (ชำระ/ยืนยัน/จัดส่ง/สำเร็จ/ยกเลิก/ปฏิเสธ) สะท้อนกลับ MedEx (stepper, ขย., Rewards) + สต็อก + Auto GR ร้านผู้ซื้อ"
+priority = "P0"
+[[req]]
+id = "PROMO"
+desc = "โปรโมชั่นทุกประเภทใน promotions_list (ส่วนลดทั้งออเดอร์/รายตัว ฿/%, แถมทุกออเดอร์/รายตัว/ทวีคูณ/คละ) คำนวณถูก แสดงตรงกันทุกหน้า และซ้อนกันตามกติกา"
+priority = "P0"
+[[req]]
+id = "COUPON"
+desc = "คูปองทุกรูปแบบ (ARINLINK/ARINCARE, ฿/% + เพดาน, ขั้นต่ำ, ต่อผู้ใช้, โควต้า, ราคาปกติเท่านั้น, ตามพื้นที่, ครั้งแรก, จำกัดสินค้า/ร้าน, ลดค่าส่ง, Extra Points) + ใช้ร่วมกับโปร"
+priority = "P0"
+
+[[issue]]
+id = "OI-13"
+title = "staging ไม่มีวิธีชำระจริง: หน้า /payment แสดง QR แต่ไม่มี mock callback — เคส E2E หลังชำระทำต่อไม่ได้"
+req = "E2E-1, E2E-2"
+impact = "TC-MXV2-229 ถึง 234 และเคสคูปอง/แต้มที่ต้องมีออเดอร์สำเร็จ Blocked"
+tcs = "TC-MXV2-229, TC-MXV2-231, TC-MXV2-232, TC-MXV2-233, TC-MXV2-234, TC-MXV2-281"
+action = "ถาม Dev: V2 ยังมีโอน+แนบสลิปแบบ V1 ไหม หรือให้ admin เปลี่ยนสถานะชำระ / ยิง webhook mock บน stg"
+[[issue]]
+id = "OI-14"
+title = "ข้อมูลโปร/คูปองบน stg ไม่ครบรูปแบบ: ร้าน 1354 (MKPv2 B) โปร 130 ตัว หมดอายุแล้ว 108 (รวม PROMO-B-*) ที่เหลือ active มีแค่ \"แถมคละ\" 17 ตัว หมด 30/12, ไม่มีคูปองที่ใช้งานได้ (active) แบบครั้งแรก / ลดค่าส่ง / Extra Points"
+req = "PROMO, COUPON"
+impact = "ต้องสร้างโปร QA-MXV2-PR-* (Arinlink 1354) และคูปอง QA-MXV2-CP-* (admin) ก่อนรันโมดูล 24–25"
+tcs = "TC-MXV2-267, TC-MXV2-279, TC-MXV2-280, TC-MXV2-294"
+action = "อนุมัติแล้ว 24/12 — สร้างโปร 10 ตัว (443–452) + คูปอง 15 ใบ (19492–19506) แล้ว ดูชีต README; ที่ยังขาด: Extra Points / แลกแต้ม (OI-18)"
+[[issue]]
+id = "OI-15"
+title = "V2 ยังใช้กติกาเดิมของ V1 ไหม: ลำดับหัก รายตัว → โปรท้ายบิล → คูปอง → VAT, เกณฑ์ขั้นต่ำนับ net_amount, โปรท้ายบิลหลายตัวในร้านเดียวใช้ได้ตัวเดียว (V1 BUG-001 ซ้อนกัน)"
+req = "PROMO, COUPON"
+impact = "ค่าคาดหวังของเคสซ้อนโปร/คูปองและเคสขอบเขตขั้นต่ำ"
+tcs = "TC-MXV2-250, TC-MXV2-259, TC-MXV2-260, TC-MXV2-272, TC-MXV2-286"
+action = "ยืนยันกติกากับ Dev/PO"
+[[issue]]
+id = "OI-16"
+title = "คูปองแพลตฟอร์มกับตะกร้าหลายร้าน: หักร้านไหน หรือเฉลี่ย (prorate) ให้ทุกร้าน และคูปอง Type ARINCARE (Owner HATO/OLI) ต้องแสดงใน MedEx หรือไม่"
+req = "COUPON"
+impact = "ค่าคาดหวังของ coupon_discount_amount ต่อออเดอร์ และยอดที่ผู้ขายแต่ละร้านเห็น"
+tcs = "TC-MXV2-282, TC-MXV2-287"
+action = "ถาม Dev/PO"
+
+# ---------------------------------------------------------------- 23. E2E ข้ามระบบ
+[[tc]]
+id = "TC-MXV2-227"
+module = "23. E2E ข้ามระบบ: MedEx → Admin → Arinlink"
+req = "E2E-1"
+priority = "High"
+type = "E2E"
+pre = "ตะกร้ามีเฉพาะ บริษัททดสอบการซื้อสินค้า B (MKPv2) และถึงยอดขั้นต่ำ"
+data = "ACCUPRIL 10MG catalog 2580 ×2 + CARDURA 1MG 3332"
+steps = ["{{CART}} → ติ๊กร้าน MKPv2 B → \"ชำระเงิน 1 ร้าน\"", "เลือกที่อยู่และวิธีชำระ → ยืนยัน", "จดเลข LC-/MOR-, ยอดสินค้า, ส่วนลด, ค่าส่ง, VAT, ยอดสุทธิ", "{{ORDERS}} → เปิดออเดอร์"]
+expected = ["มีออเดอร์ใหม่ในแท็บที่ถูกต้อง สถานะ \"รอชำระ\"", "ยอดในหน้ารายละเอียดตรงกับหน้า payment ทุกบรรทัด", "สินค้าที่ชำระแล้วหายจากตะกร้า ร้านอื่นยังอยู่"]
+[[tc]]
+id = "TC-MXV2-228"
+module = "23. E2E ข้ามระบบ: MedEx → Admin → Arinlink"
+req = "E2E-1"
+priority = "High"
+type = "E2E"
+pre = "ทำ TC-MXV2-227 แล้ว"
+steps = ["{{ADMIN_CART}} → ค้นเลข LC- ที่จด", "เปิดรายละเอียด"]
+expected = ["พบตะกร้า ผู้ซื้อ Watcharin TestTest สถานะชำระตรงกับ MedEx", "สินค้า จำนวน ราคา ส่วนลดโปร ส่วนลดคูปอง ค่าส่ง VAT ยอดสุทธิ ตรงกับ MedEx"]
+[[tc]]
+id = "TC-MXV2-229"
+module = "23. E2E ข้ามระบบ: MedEx → Admin → Arinlink"
+req = "E2E-1, E2E-2"
+priority = "High"
+type = "E2E"
+pre = "ทำ TC-MXV2-227 แล้ว"
+steps = ["ชำระด้วยวิธีที่ stg รองรับ (ดู OI-13)", "{{ADMIN_CART}} → ตรวจหลักฐาน → ยืนยันการชำระ", "{{ORDERS}} refresh"]
+expected = ["admin: สถานะชำระเป็น PAID", "MedEx: ออเดอร์ย้ายไปแท็บที่ชำระแล้ว stepper ขั้นถัดไป", "DB link_orders.payment_status = PAID"]
+notes = "Blocked จน OI-13 ได้คำตอบ"
+[[tc]]
+id = "TC-MXV2-230"
+module = "23. E2E ข้ามระบบ: MedEx → Admin → Arinlink"
+req = "E2E-1"
+priority = "High"
+type = "E2E"
+pre = "ทำ TC-MXV2-229 แล้ว"
+steps = ["{{LINK_ORDERS}} → กรองสถานะ/ค้นเลข order", "เปิดรายละเอียดออเดอร์", "{{ADMIN_ORD}} → ค้นเลขเดียวกัน"]
+expected = ["Arinlink: แถวมีรายชื่อลูกค้า Watcharin TestTest, เลขที่ order, ยอดรวม, สถานะปัจจุบัน, สถานะการชำระเงิน, Auto GR ถูกต้อง", "รายละเอียดสินค้า/ของแถม/ส่วนลด/ค่าส่ง ตรงกับ MedEx และ admin", "ที่อยู่จัดส่ง เบอร์โทร ตรงกับที่ผู้ซื้อเลือก"]
+[[tc]]
+id = "TC-MXV2-231"
+module = "23. E2E ข้ามระบบ: MedEx → Admin → Arinlink"
+req = "E2E-2"
+priority = "High"
+type = "E2E"
+pre = "ออเดอร์ PAID จาก TC-MXV2-229"
+steps = ["Arinlink ผู้ขาย: ยืนยันออเดอร์ → เปลี่ยนเป็นจัดส่ง ใส่ขนส่ง+เลขพัสดุ", "{{ORDERS}} เปิดออเดอร์", "{{SQL}}: link_orders.current_status_id, link_order_shipment_histories"]
+expected = ["MedEx stepper แสดง ยืนยันแล้ว → กำลังจัดส่ง พร้อมเวลาและเลขพัสดุ", "admin Order list สถานะตรงกัน", "DB: current_status_id 3 → 4 และมีแถว shipment history"]
+notes = "Blocked จน OI-13 ได้คำตอบ"
+[[tc]]
+id = "TC-MXV2-232"
+module = "23. E2E ข้ามระบบ: MedEx → Admin → Arinlink"
+req = "E2E-2"
+priority = "High"
+type = "E2E"
+pre = "ออเดอร์สถานะจัดส่งจาก TC-MXV2-231"
+steps = ["ผู้ซื้อกด \"ได้รับสินค้าแล้ว\" หรือผู้ขายปิดออเดอร์เป็นสำเร็จ", "{{ORDERS}}, {{REWARDS}}, {{DOCS}}"]
+expected = ["MedEx สถานะสำเร็จ (current_status_id 5) ทุกระบบ", "Rewards ได้แต้มตามยอดสุทธิ มีประวัติอ้างเลขออเดอร์", "ดาวน์โหลด ขย.9 ของออเดอร์นี้ได้ (ดู BUG-2)"]
+notes = "Blocked จน OI-13 ได้คำตอบ; ดู BUG-2"
+[[tc]]
+id = "TC-MXV2-233"
+module = "23. E2E ข้ามระบบ: MedEx → Admin → Arinlink"
+req = "E2E-2"
+priority = "High"
+type = "E2E"
+pre = "ออเดอร์สำเร็จจาก TC-MXV2-232"
+steps = ["Arinlink ดูคอลัมน์ Auto GR ของออเดอร์", "app-stg ร้าน Watcharin TestTest → ใบรับสินค้า (GR)"]
+expected = ["Auto GR สำเร็จ", "มี GR จากผู้ขาย MKPv2 B สินค้า จำนวน ราคาทุน Lot/Exp ตรงกับออเดอร์ ของแถมราคา 0", "สต็อกร้านผู้ซื้อเพิ่มตามจำนวน"]
+notes = "Blocked จน OI-13 ได้คำตอบ"
+[[tc]]
+id = "TC-MXV2-234"
+module = "23. E2E ข้ามระบบ: MedEx → Admin → Arinlink"
+req = "E2E-2"
+priority = "High"
+type = "Negative"
+pre = "ออเดอร์ PAID ใหม่ที่ใช้คูปองและมีโปร"
+steps = ["Arinlink ผู้ขายยกเลิกออเดอร์พร้อมเหตุผล", "{{ORDERS}}, {{ADMIN_ORD}}, {{SQL}}"]
+expected = ["MedEx แสดง \"ยกเลิก\" + เหตุผล ทุกระบบสถานะตรงกัน (current_status_id 6, payment_status CANCEL)", "สต็อกผู้ขายคืนรวมของแถม", "ไม่สร้าง GR; แต้ม Rewards ของออเดอร์นี้ระบบไม่หักเอง — admin ต้องหักแมนนวล (ดู TC-MXV2-340)", "สิทธิ์คูปองคืนตามกติกา (ดู TC-MXV2-290)"]
+notes = "Blocked จน OI-13 ได้คำตอบ"
+[[tc]]
+id = "TC-MXV2-235"
+module = "23. E2E ข้ามระบบ: MedEx → Admin → Arinlink"
+req = "E2E-2"
+priority = "Medium"
+type = "Negative"
+steps = ["ผู้ซื้อส่งหลักฐานชำระที่ผิด", "{{ADMIN_CART}} → ปฏิเสธหลักฐาน", "{{ORDERS}}"]
+expected = ["MedEx แจ้งว่าหลักฐานถูกปฏิเสธ ส่งใหม่ได้", "Arinlink ยังไม่เห็นออเดอร์เป็นชำระแล้ว"]
+notes = "ทำได้ถ้า V2 ยังมีโอน+แนบสลิป (OI-13)"
+[[tc]]
+id = "TC-MXV2-236"
+module = "23. E2E ข้ามระบบ: MedEx → Admin → Arinlink"
+req = "E2E-1"
+priority = "High"
+type = "E2E"
+pre = "ตะกร้ามี 2 ร้าน (MKPv2 B + ARINCARE SHOP (For Test)) ถึงขั้นต่ำทั้งคู่"
+steps = ["{{CART}} → ติ๊กทั้ง 2 ร้าน → \"ชำระเงิน 2 ร้าน\"", "ทำจนสร้างออเดอร์", "เปิดออเดอร์ใน MedEx, admin, Arinlink ของแต่ละร้าน"]
+expected = ["แยกออเดอร์ต่อร้าน เลขไม่ซ้ำ ยอดต่อร้านถูก", "ผู้ขายแต่ละร้านเห็นเฉพาะออเดอร์ของตัวเอง", "ยอดรวมทุกออเดอร์ = ยอดที่จ่ายในหน้า payment"]
+[[tc]]
+id = "TC-MXV2-237"
+module = "23. E2E ข้ามระบบ: MedEx → Admin → Arinlink"
+req = "E2E-1, SEC"
+priority = "High"
+type = "Negative"
+steps = ["login Arinlink ด้วยผู้ขายร้านอื่น", "เปิด URL รายละเอียดออเดอร์ของ MKPv2 B ตรง ๆ"]
+expected = "ถูกปฏิเสธ (403/ไม่พบ) ไม่เห็นข้อมูลผู้ซื้อ"
+[[tc]]
+id = "TC-MXV2-238"
+module = "23. E2E ข้ามระบบ: MedEx → Admin → Arinlink"
+req = "E2E-2"
+priority = "Medium"
+type = "E2E"
+steps = ["จดคงเหลือ 2580 ที่ PDP และ Arinlink catalog", "สั่ง qty N จนชำระ", "ยกเลิกออเดอร์"]
+expected = ["หลังชำระ คงเหลือลด N ทั้ง PDP และ Arinlink", "หลังยกเลิก คืน N"]
+notes = "จุดที่ตัดสต็อก (ตอนสั่งหรือตอนชำระ) ยืนยันกับ Dev"
+[[tc]]
+id = "TC-MXV2-239"
+module = "23. E2E ข้ามระบบ: MedEx → Admin → Arinlink"
+req = "E2E-1"
+priority = "Medium"
+type = "Boundary"
+data = "Test Product 6 catalog 2400 (is_quantity_limited) — ดูจำนวนจำกัดที่ Arinlink ก่อน"
+steps = ["สั่งเท่าจำนวนจำกัด → ชำระ", "สั่งเกินจำนวนจำกัด", "สั่งอีกบิลทันที"]
+expected = "ออเดอร์ Arinlink/admin ไม่เกินจำนวนจำกัดต่อบิล; MedEx ห้ามเกินทุกทาง (ตะกร้า, ซื้ออีกครั้ง, กู้ตะกร้า)"
+[[tc]]
+id = "TC-MXV2-240"
+module = "23. E2E ข้ามระบบ: MedEx → Admin → Arinlink"
+req = "E2E-1"
+priority = "Medium"
+type = "E2E"
+steps = ["ตอนชำระเลือกที่อยู่ QA-MXV2-ADDR และขอใบกำกับภาษีพร้อมเลขผู้เสียภาษี", "เปิดออเดอร์ใน admin และ Arinlink"]
+expected = "ที่อยู่จัดส่ง/วางบิล ชื่อ เลขผู้เสียภาษี ตรงทุกระบบ ผู้ขายออกใบกำกับได้"
+[[tc]]
+id = "TC-MXV2-241"
+module = "23. E2E ข้ามระบบ: MedEx → Admin → Arinlink"
+req = "E2E-1"
+priority = "Low"
+type = "E2E"
+steps = ["{{LINK_ORDER_B}} → ใส่ \"หมายเหตุกำกับการสั่งซื้อ\" QA-MXV2-NOTE", "MedEx ไปหน้าชำระของร้านนี้", "ลบหมายเหตุหลังเทส"]
+expected = "MedEx แสดงหมายเหตุก่อนยืนยันการสั่งซื้อ ตรงกับที่ตั้ง"
+[[tc]]
+id = "TC-MXV2-242"
+module = "23. E2E ข้ามระบบ: MedEx → Admin → Arinlink"
+req = "E2E-1"
+priority = "Medium"
+type = "E2E"
+steps = ["Arinlink → รายงาน: reports/order, sales-summary-report, account-receivable วันที่วันนี้", "export xlsx"]
+expected = "ออเดอร์จาก V2 อยู่ในรายงานทุกตัว ยอดก่อนลด ส่วนลดรายตัว ส่วนลดท้ายบิล ยอดหลังลด ตรงกับออเดอร์"
+[[tc]]
+id = "TC-MXV2-243"
+module = "23. E2E ข้ามระบบ: MedEx → Admin → Arinlink"
+req = "E2E-1"
+priority = "Medium"
+type = "Negative"
+pre = "ตะกร้าใหม่ที่สร้างวันนี้ (ห้ามใช้ LC-261223-LIJLU)"
+steps = ["สร้าง draft order แล้วไม่ชำระ รอผ่าน 02:00", "{{ADMIN_CART}}, {{LINK_ORDERS}}, {{CARTS}}"]
+expected = "admin ตะกร้าเป็น EXPIRED, Arinlink ไม่มีออเดอร์, MedEx ขึ้นในรายการตะกร้าหมดอายุ"
+[[tc]]
+id = "TC-MXV2-244"
+module = "23. E2E ข้ามระบบ: MedEx → Admin → Arinlink"
+req = "E2E-1"
+priority = "Low"
+type = "E2E"
+steps = ["ผู้ขายแก้ราคา 2580 ใน Arinlink (จดราคาเดิม)", "MedEx ออเดอร์สำเร็จที่มี 2580 → \"ซื้ออีกครั้ง\"", "คืนราคาเดิม"]
+expected = "ตะกร้าใช้ราคาปัจจุบัน ไม่ใช่ราคาในออเดอร์เก่า"
+[[tc]]
+id = "TC-MXV2-245"
+module = "23. E2E ข้ามระบบ: MedEx → Admin → Arinlink"
+req = "E2E-1"
+priority = "Medium"
+type = "E2E"
+steps = ["{{SQL}}: SELECT gross_amount, promotion_discount_amount, coupon_discount_amount, total_discount_amount, total_shipping_fee, payment_status, current_status_id FROM link_orders WHERE order ที่สร้าง + link_order_details"]
+expected = "ทุกค่าตรงกับ MedEx, admin, Arinlink; total_discount = โปร + คูปอง; ของแถมเป็นแถวราคา 0"
+[[tc]]
+id = "TC-MXV2-246"
+module = "23. E2E ข้ามระบบ: MedEx → Admin → Arinlink"
+req = "E2E-1"
+priority = "Low"
+type = "E2E"
+steps = ["{{ADMIN_ORD}} export", "{{LINK_ORDERS}} export"]
+expected = "ไฟล์มีออเดอร์จาก V2 ยอด/สถานะตรงกับหน้าจอ ภาษาไทยไม่เพี้ยน"
+[[tc]]
+id = "TC-MXV2-247"
+module = "23. E2E ข้ามระบบ: MedEx → Admin → Arinlink"
+req = "E2E-2"
+priority = "Low"
+type = "E2E"
+steps = ["เปลี่ยนสถานะออเดอร์ทีละขั้นฝั่งผู้ขาย", "ดูการแจ้งเตือนผู้ซื้อ (กระดิ่ง MedEx / LINE / อีเมล) และผู้ขาย (ออเดอร์ใหม่)"]
+expected = "แจ้งครั้งเดียวต่อการเปลี่ยนสถานะ ข้อความ/ลิงก์ถูกออเดอร์"
+
+# ---------------------------------------------------------------- 24. โปรโมชั่นทุกรูปแบบ
+[[tc]]
+id = "TC-MXV2-248"
+module = "24. โปรโมชั่นทุกรูปแบบ"
+req = "PROMO, E2E-1"
+priority = "High"
+type = "Positive"
+data = "QA-MXV2-PR-ORDB (443) ท้ายบิล −฿100 ขั้นต่ำ ฿1,000"
+steps = ["หยิบสินค้าร้าน 1354 ให้ถึง ฿1,000", "{{CART}} → ชำระ → ดู admin/Arinlink"]
+expected = ["ตะกร้าและ payment หัก ฿100 ชื่อโปรถูก", "promotion_discount_amount = 100 ใน admin/Arinlink/DB"]
+[[tc]]
+id = "TC-MXV2-249"
+module = "24. โปรโมชั่นทุกรูปแบบ"
+req = "PROMO"
+priority = "High"
+type = "Boundary"
+data = "QA-MXV2-PR-ORDP (444) −10% สูงสุด ฿200 — เปิดใน link-stg ก่อนเทส และปิด ORDB ชั่วคราว แล้วคืนค่า"
+steps = ["ยอด ฿1,500 → ดูส่วนลด", "ยอด ฿5,000 → ดูส่วนลด"]
+expected = ["฿1,500 → ลด ฿150", "฿5,000 → ลด ฿200 (ชนเพดาน)"]
+[[tc]]
+id = "TC-MXV2-250"
+module = "24. โปรโมชั่นทุกรูปแบบ"
+req = "PROMO"
+priority = "High"
+type = "Boundary"
+data = "โปรท้ายบิลขั้นต่ำ ฿1,000 + สินค้ามีส่วนลดรายตัว"
+steps = ["ปรับยอดให้ net (หลังส่วนลดรายตัว) = 999.99 / 1,000.00 / 1,000.01", "ปรับให้ยอดก่อนลด ≥ 1,000 แต่ net < 1,000"]
+expected = ["999.99 ไม่ได้โปร แสดง \"อีก ฿0.01\"; 1,000.00 และ 1,000.01 ได้", "ยอดก่อนลดถึงแต่ net ไม่ถึง → ไม่ได้ (ถ้ายังยึด net_amount แบบ V1)"]
+notes = "ค่าคาดหวังรอ OI-15"
+[[tc]]
+id = "TC-MXV2-251"
+module = "24. โปรโมชั่นทุกรูปแบบ"
+req = "PROMO"
+priority = "High"
+type = "Positive"
+data = "QA-MXV2-PR-AMTB (445) STERON 5MG ครบ 3 ลด ฿20 → X = 3"
+steps = ["qty = X−1, X, 2X ในตะกร้า", "ดูการ์ด, PDP, ตะกร้า, payment, Arinlink (Line discount)"]
+expected = ["X−1 ไม่ลด; X และ 2X ลดตามสูตร", "ป้ายโปรที่การ์ด/PDP ข้อความตรงเงื่อนไข", "Line discount ใน Arinlink ตรงกับ MedEx"]
+[[tc]]
+id = "TC-MXV2-252"
+module = "24. โปรโมชั่นทุกรูปแบบ"
+req = "PROMO"
+priority = "High"
+type = "Positive"
+data = "QA-MXV2-PR-AMTP (446) PROPRANOLOL GPO ครบ 3 ลด 5%"
+steps = ["ซื้อครบจำนวน → ดูส่วนลดต่อบรรทัด และปัดเศษ"]
+expected = "ลด % ของราคาบรรทัด ปัด 2 ตำแหน่ง ตรงกันทุกระบบ ถ้ามี max_amount ไม่เกินเพดาน"
+[[tc]]
+id = "TC-MXV2-253"
+module = "24. โปรโมชั่นทุกรูปแบบ"
+req = "PROMO"
+priority = "High"
+type = "Boundary"
+data = "QA-MXV2-PR-VALB (447) CEE-500 ครบ ฿1,000 ลด ฿50 · QA-MXV2-PR-VALP (448) GOLDEN CUP ครบ ฿1,000 ลด 7% สูงสุด ฿100"
+steps = ["มูลค่าบรรทัดต่ำกว่าเกณฑ์ ฿0.01 / เท่ากับ / มากกว่า"]
+expected = "ลดเมื่อถึงเกณฑ์มูลค่าเท่านั้น ใช้มูลค่าก่อนลดของบรรทัด"
+[[tc]]
+id = "TC-MXV2-254"
+module = "24. โปรโมชั่นทุกรูปแบบ"
+req = "PROMO"
+priority = "High"
+type = "Boundary"
+data = "QA-MXV2-PR-GSTEP (451) TIFFY DEY SYRUP ทุก 2 แถม CARDURA 1MG 1 (is_step_tier = ทวีคูณ)"
+steps = ["qty 1, 2, 3, 4, 7, 10", "ลด qty จาก 10 → 3"]
+expected = ["ของแถม 0, 1, 1, 2, 3, 5 ตามลำดับ", "ลด qty แล้วของแถมลดตามทันที (เหลือ 1)", "ป้ายโปรบอกว่าเป็นแบบทวีคูณ"]
+notes = "is_step_tier ใน Arinlink = แถมทวีคูณ ไม่ใช่ส่วนลดหลายขั้น (ส่วนลดรายตัวไม่มี step tier)"
+[[tc]]
+id = "TC-MXV2-255"
+module = "24. โปรโมชั่นทุกรูปแบบ"
+req = "PROMO, E2E-1"
+priority = "High"
+type = "Positive"
+data = "QA-MXV2-PR-GORD (449) ครบ ฿2,000 แถม ASMASOLONE 1"
+steps = ["ยอดถึงเงื่อนไข → ดูตะกร้า/payment", "ชำระ → admin/Arinlink/GR"]
+expected = ["ของแถมเป็นบรรทัดแยก ราคา ฿0 ระบุ \"ของแถม\"", "ไปถึง admin/Arinlink เป็นรายการแถม สต็อกของแถมลด", "GR ร้านผู้ซื้อมีของแถมราคา 0"]
+[[tc]]
+id = "TC-MXV2-256"
+module = "24. โปรโมชั่นทุกรูปแบบ"
+req = "PROMO"
+priority = "High"
+type = "Boundary"
+data = "QA-MXV2-PR-GITEM (450) VITAMIN C ครบ 3 แถม ASPILETS 1 (ไม่ทวีคูณ) → X = 3, Y = 1"
+steps = ["qty X−1, X, 2X, 2X+1"]
+expected = "X−1 ไม่แถม; X, 2X, 2X+1 แถม Y ครั้งเดียว (โปรนี้ไม่ทวีคูณ)"
+[[tc]]
+id = "TC-MXV2-257"
+module = "24. โปรโมชั่นทุกรูปแบบ"
+req = "PROMO"
+priority = "High"
+type = "Positive"
+data = "QA-MXV2-PR-MIX (452) คละ CARDURA 2MG (บังคับ) / 4MG / XL ครบ ฿300 แถม CARDURA 1MG 1 · ของเดิม 1354 อีก 17 ตัว หมด 30/12"
+steps = ["คละ CARDURA 2MG + 4MG ให้ครบ ฿300", "คละ 4MG + XL ครบ ฿300 แต่ไม่มี 2MG (สินค้าบังคับ)", "มีสินค้านอกกลุ่มรวมเข้ามา", "ยอดในกลุ่ม ฿290"]
+expected = ["ครบ + มีสินค้าบังคับ → แถม", "ไม่มีสินค้าบังคับ → ไม่แถม", "สินค้านอกกลุ่มไม่นับยอด", "ไม่ครบ → ไม่แถม และแจ้งยอดที่ขาด"]
+[[tc]]
+id = "TC-MXV2-258"
+module = "24. โปรโมชั่นทุกรูปแบบ"
+req = "PROMO"
+priority = "Medium"
+type = "Negative"
+steps = ["ปรับสต็อก ASMASOLONE (ของแถมของ GORD) ใน Arinlink ให้เหลือ 0 (จดค่าเดิม)", "ซื้อครบ ฿2,000", "คืนสต็อก"]
+expected = "แจ้งว่าของแถมหมด ไม่สร้างบรรทัดแถมติดลบ ออเดอร์ไม่พัง"
+[[tc]]
+id = "TC-MXV2-259"
+module = "24. โปรโมชั่นทุกรูปแบบ"
+req = "PROMO"
+priority = "High"
+type = "E2E"
+steps = ["ตะกร้าเดียวมี: ส่วนลดรายตัว + ส่วนลดทั้งออเดอร์ + ของแถม", "เทียบสูตร: รายตัว → ท้ายบิล → (คูปอง) → VAT"]
+expected = "ยอดแต่ละขั้นถูกตามลำดับ และตรงกันใน MedEx/admin/Arinlink/DB"
+notes = "รอ OI-15"
+[[tc]]
+id = "TC-MXV2-260"
+module = "24. โปรโมชั่นทุกรูปแบบ"
+req = "PROMO"
+priority = "High"
+type = "Negative"
+data = "เปิด QA-MXV2-PR-ORDP (444) พร้อม ORDB (443) แล้วปิด ORDP คืน"
+steps = ["ยอดถึงเกณฑ์ของทุกโปรท้ายบิลพร้อมกัน"]
+expected = "ใช้ตามกติกา (ตัวเดียว/ดีที่สุด) ไม่หักซ้อนทุกตัวแบบ V1 BUG-001"
+notes = "รอ OI-15"
+[[tc]]
+id = "TC-MXV2-261"
+module = "24. โปรโมชั่นทุกรูปแบบ"
+req = "PROMO"
+priority = "Medium"
+type = "Boundary"
+steps = ["แก้ from_date ของ QA-MXV2-PR-AMTB เป็นพรุ่งนี้ → ดูการ์ด/ตะกร้า", "แก้ to_date เป็นเมื่อวาน ระหว่างที่ STERON อยู่ในตะกร้า → เปิดตะกร้าใหม่", "คืนช่วงวันที่เดิม"]
+expected = ["โปรที่ยังไม่เริ่มไม่แสดง ไม่หัก", "โปรหมดอายุหายจากป้ายและยอดตะกร้าคำนวณใหม่ มีข้อความแจ้ง"]
+[[tc]]
+id = "TC-MXV2-262"
+module = "24. โปรโมชั่นทุกรูปแบบ"
+req = "PROMO"
+priority = "Medium"
+type = "Negative"
+steps = ["สินค้าที่ได้โปรอยู่ในตะกร้า", "{{LINK_PROMO}} → ปิดโปรนั้น", "MedEx refresh ตะกร้า / ไปหน้าชำระ"]
+expected = "ยอดคำนวณใหม่ก่อนชำระ ไม่ชำระด้วยราคาโปรที่ปิดแล้ว"
+[[tc]]
+id = "TC-MXV2-263"
+module = "24. โปรโมชั่นทุกรูปแบบ"
+req = "PROMO, P1.B.01"
+priority = "Medium"
+type = "Positive"
+steps = ["{{PROMO}} ดูทุกแท็บ", "เปิดการ์ด/PDP/หน้าร้าน ของสินค้าแต่ละประเภทโปร"]
+expected = "ป้ายโปรตรงประเภทและเงื่อนไขใน Arinlink ทุกที่ (ส่วนลด ฿/%, แถม, คละ, tier) และโปรที่ไม่ active ไม่แสดง"
+[[tc]]
+id = "TC-MXV2-264"
+module = "24. โปรโมชั่นทุกรูปแบบ"
+req = "PROMO"
+priority = "Medium"
+type = "Positive"
+steps = ["ตะกร้ามีร้าน 1354 + 1309 + 1443 ที่มีโปรต่างกัน"]
+expected = "โปรคำนวณแยกต่อร้าน ยอดขั้นต่ำร้านหนึ่งไม่นับยอดอีกร้าน"
+[[tc]]
+id = "TC-MXV2-265"
+module = "24. โปรโมชั่นทุกรูปแบบ"
+req = "PROMO"
+priority = "Medium"
+type = "Positive"
+steps = ["ตะกร้ามีสินค้า VAT + ไม่มี VAT + โปรท้ายบิล %"]
+expected = "ฐาน VAT หลังส่วนลด การเฉลี่ยส่วนลดท้ายบิลลงบรรทัดถูก ปัดเศษตรงทุกระบบ"
+[[tc]]
+id = "TC-MXV2-266"
+module = "24. โปรโมชั่นทุกรูปแบบ"
+req = "PROMO"
+priority = "Medium"
+type = "Negative"
+steps = ["ได้โปร + ของแถมแล้ว", "ลด qty / ลบสินค้าที่เป็นเงื่อนไข"]
+expected = "ส่วนลดและของแถมหายทันที แถบ \"อีก ฿x จะได้รับ…\" กลับมา"
+[[tc]]
+id = "TC-MXV2-267"
+module = "24. โปรโมชั่นทุกรูปแบบ"
+req = "PROMO"
+priority = "Low"
+type = "Positive"
+steps = ["{{LINK_PROMO}} → สร้างโปร QA-MXV2-PR-TMP ผ่าน UI โดยเอาติ๊ก \"เปิดใช้งานโปรโมชั่น\" ออก → บันทึก", "ดูสถานะในรายการโปร + MedEx + {{SQL}} promotions.active", "สร้างอีกตัวแบบเปิดใช้งาน → จับเวลาจนขึ้นใน MedEx V2", "ลบโปร TMP"]
+expected = "โปรที่ไม่ติ๊กเปิดใช้งานต้อง active = 0 และไม่ขึ้นใน MedEx; โปรที่เปิดขึ้นใน MedEx (จดเวลา cache)"
+notes = "ดู BUG-7"
+[[tc]]
+id = "TC-MXV2-268"
+module = "24. โปรโมชั่นทุกรูปแบบ"
+req = "PROMO, P1.B.05"
+priority = "Low"
+type = "Positive"
+steps = ["ยอดต่ำกว่าเกณฑ์โปร/ส่งฟรี ในตะกร้าและหน้าโปร"]
+expected = "แถบ/ข้อความ \"อีก ฿x\" ถูกต้อง หายเมื่อถึงเกณฑ์ ไม่แสดงกับร้านที่ไม่ได้ติ๊ก"
+
+# ---------------------------------------------------------------- 25. คูปองทุกรูปแบบ
+[[tc]]
+id = "TC-MXV2-269"
+module = "25. คูปองทุกรูปแบบ"
+req = "COUPON, E2E-1"
+priority = "High"
+type = "E2E"
+data = "QA-RST-943973 ลด ฿90 ขั้นต่ำ ฿1"
+steps = ["{{CART}} → \"เลือกคูปอง\" → เก็บ/ใช้ QA-RST-943973", "ชำระ → admin, Arinlink, {{SQL}} coupons_redeems"]
+expected = ["payment หัก ฿90 แสดงชื่อคูปอง", "coupon_discount_amount = 90 ทุกระบบ", "มีแถว coupons_redeems ของ company 1469"]
+[[tc]]
+id = "TC-MXV2-270"
+module = "25. คูปองทุกรูปแบบ"
+req = "COUPON"
+priority = "High"
+type = "Boundary"
+data = "QA-MXV2-CP-PCT (19500) −10% สูงสุด ฿100"
+steps = ["ยอด ฿800", "ยอด ฿1,000", "ยอด ฿3,000"]
+expected = "ลด ฿80 / ฿100 / ฿100 (ชนเพดาน)"
+[[tc]]
+id = "TC-MXV2-271"
+module = "25. คูปองทุกรูปแบบ"
+req = "COUPON"
+priority = "High"
+type = "Boundary"
+data = "QA-MXV2-CP-MIN (19492) −฿50 ขั้นต่ำ ฿500"
+steps = ["ยอด 499.99 / 500.00 / 500.01 → เปิด dialog คูปอง"]
+expected = "499.99 กดใช้ไม่ได้ พร้อมข้อความขาดอีกเท่าไร; 500.00 และ 500.01 ใช้ได้"
+[[tc]]
+id = "TC-MXV2-272"
+module = "25. คูปองทุกรูปแบบ"
+req = "COUPON"
+priority = "High"
+type = "Boundary"
+steps = ["ยอดก่อนโปร ≥ ขั้นต่ำคูปอง แต่หลังหักโปรท้ายบิล < ขั้นต่ำ"]
+expected = "ใช้/ไม่ใช้ได้ตามกติกาที่ Dev ยืนยัน และตรงกับ V1"
+notes = "รอ OI-15"
+[[tc]]
+id = "TC-MXV2-273"
+module = "25. คูปองทุกรูปแบบ"
+req = "COUPON"
+priority = "High"
+type = "Negative"
+data = "QA-MXV2-CP-UPU (19505) −฿30 ใช้ 1 ครั้ง/ผู้ใช้"
+steps = ["ใช้คูปองจนออเดอร์สร้าง", "สร้างตะกร้าใหม่ → เปิด dialog คูปอง"]
+expected = "คูปองแสดงว่าใช้สิทธิ์ครบแล้ว / ไม่ให้เลือก"
+[[tc]]
+id = "TC-MXV2-274"
+module = "25. คูปองทุกรูปแบบ"
+req = "COUPON"
+priority = "High"
+type = "Negative"
+data = "QA-MXV2-CP-QTY (19501) มี 1 ใบ — ให้บัญชีผู้ซื้ออื่นใช้ไปก่อน"
+steps = ["ร้าน 1469 เปิด dialog คูปอง / พิมพ์โค้ด"]
+expected = "แจ้งคูปองหมด ใช้ไม่ได้"
+[[tc]]
+id = "TC-MXV2-275"
+module = "25. คูปองทุกรูปแบบ"
+req = "COUPON"
+priority = "High"
+type = "Positive"
+data = "QA-MXV2-CP-REG (19502) −10% เฉพาะราคาปกติ สูงสุด ฿200 + สินค้าโปร STERON (AMTB)"
+steps = ["ตะกร้ามีสินค้าราคาปกติ + สินค้าที่มีโปร"]
+expected = "ส่วนลดคิดเฉพาะยอดสินค้าราคาปกติ ขั้นต่ำนับตามกติกา UI บอกว่าสินค้าโปรไม่ร่วม"
+[[tc]]
+id = "TC-MXV2-276"
+module = "25. คูปองทุกรูปแบบ"
+req = "COUPON"
+priority = "High"
+type = "Boundary"
+data = "QA-MXV2-CP-AREA (19506) −฿50 ขั้นต่ำ ฿500 ทั่วประเทศ / ภาคเหนือ ฿1,500 — อ้าง Arincare_Coupon_AreaBasedMinAmount_TestPlan.md"
+steps = ["ที่อยู่ กทม. ยอด ฿500 → ใช้คูปอง", "เปลี่ยนที่อยู่จัดส่งเป็นเชียงใหม่ (QA-MXV2-ADDR)", "เพิ่มยอดเป็น ฿1,500"]
+expected = "ขั้นต่ำเปลี่ยนตามพื้นที่ทันที คูปองที่ใช้อยู่ถูกถอดถ้าไม่ถึง พร้อมข้อความ"
+[[tc]]
+id = "TC-MXV2-277"
+module = "25. คูปองทุกรูปแบบ"
+req = "COUPON"
+priority = "High"
+type = "Positive"
+data = "QA-MXV2-CP-CAT (19494) −฿40 เฉพาะ ACCUPRIL 10MG (2580)"
+steps = ["ตะกร้ามีสินค้าที่อยู่และไม่อยู่ในรายการ"]
+expected = "ลดเฉพาะยอดสินค้าในรายการ; ไม่มีสินค้าในรายการ → ใช้ไม่ได้"
+[[tc]]
+id = "TC-MXV2-278"
+module = "25. คูปองทุกรูปแบบ"
+req = "COUPON, SEC"
+priority = "High"
+type = "Negative"
+data = "QA-MXV2-CP-OTH (19499) ใช้ได้เฉพาะร้าน ARINCARE SHOP 1309 — ลองกับตะกร้า MKPv2 B"
+steps = ["ใช้คูปองของร้าน A กับตะกร้าร้าน B", "ใช้คูปองที่จำกัดผู้ซื้อบริษัทอื่น (พิมพ์โค้ดตรง / เรียก server action ตรง)"]
+expected = "ใช้ไม่ได้ทั้ง UI และ API"
+[[tc]]
+id = "TC-MXV2-279"
+module = "25. คูปองทุกรูปแบบ"
+req = "COUPON"
+priority = "High"
+type = "Negative"
+data = "QA-MXV2-CP-FIRST (19497) −฿50 สั่งครั้งแรก"
+steps = ["ร้าน 1469 (เคยสั่งแล้ว) เปิด dialog คูปอง"]
+expected = "ใช้ไม่ได้ แจ้งว่าใช้ได้เฉพาะการสั่งซื้อครั้งแรก"
+notes = "ใช้ได้กับร้านผู้ซื้อที่ยังไม่เคยสั่งจาก MKPv2 B ด้วย (ถ้ามีบัญชี) เพื่อเทสด้านบวก"
+[[tc]]
+id = "TC-MXV2-280"
+module = "25. คูปองทุกรูปแบบ"
+req = "COUPON, P1.B.05"
+priority = "High"
+type = "Boundary"
+data = "QA-MXV2-CP-SHIP (19503) ลดค่าส่ง ฿100 · QA-MXV2-CP-SHIPF (19504) ส่งฟรี"
+steps = ["ร้านมีค่าส่ง ฿150 (OI-3) → ใช้คูปอง", "ร้านส่งฟรี (ถึงเกณฑ์) → ใช้คูปอง"]
+expected = ["ค่าส่งเหลือ ฿50 ส่วนลดสินค้าไม่เปลี่ยน", "ส่งฟรีแล้ว → ลดค่าส่งไม่เกินค่าส่งจริง (0) ยอดไม่ติดลบ", "total_shipping_fee/coupon_discount_amount ใน admin/Arinlink ถูก"]
+notes = "ต้องตั้งค่าส่งร้าน 1354 ก่อน (OI-3)"
+[[tc]]
+id = "TC-MXV2-281"
+module = "25. คูปองทุกรูปแบบ"
+req = "COUPON, P1.C.01"
+priority = "High"
+type = "E2E"
+data = "ยังไม่มี — wizard admin ขั้น 4 มีแค่ ส่วนลดมูลค่าออเดอร์ / ส่วนลดค่าส่ง"
+steps = ["ใช้คูปองกับออเดอร์ → ทำจนออเดอร์สำเร็จ", "{{REWARDS}}"]
+expected = "ไม่หักเงิน แต่ได้แต้มพิเศษตามคูปองเพิ่มจากแต้มปกติ ประวัติแต้มอ้างเลขออเดอร์"
+notes = "Blocked: OI-18 (สร้างคูปอง Extra Points ไม่ได้) และ OI-13"
+[[tc]]
+id = "TC-MXV2-282"
+module = "25. คูปองทุกรูปแบบ"
+req = "COUPON"
+priority = "Medium"
+type = "Negative"
+data = "คูปอง Type ARINCARE Owner HATO / OLI ที่ active"
+steps = ["เปิด dialog คูปองใน MedEx / พิมพ์โค้ด"]
+expected = "แสดง/ใช้ได้ตามที่ Dev ยืนยัน — ถ้าเป็นคูปองฝั่ง tele ต้องไม่ใช้ได้ใน MedEx"
+notes = "รอ OI-16"
+[[tc]]
+id = "TC-MXV2-283"
+module = "25. คูปองทุกรูปแบบ"
+req = "COUPON, P1.C.01"
+priority = "Medium"
+type = "E2E"
+data = "ยังไม่มี — admin ไม่มีช่อง coupon_point, คูปองทั้งระบบ coupon_point = NULL"
+steps = ["{{REWARDS}} → แลกคูปอง", "ใช้คูปองในตะกร้า"]
+expected = "แต้มลดตาม coupon_point คูปองเข้า \"คูปองของฉัน\" ใช้ได้ แต้มไม่พอ → แลกไม่ได้"
+[[tc]]
+id = "TC-MXV2-284"
+module = "25. คูปองทุกรูปแบบ"
+req = "COUPON"
+priority = "Medium"
+type = "Negative"
+steps = ["QA-MXV2-CP-DRAFT (19495)", "QA-MXV2-CP-EXP (19496) หมด 23/12", "QA-MXV2-CP-FUT (19498) เริ่ม 10/01/2027", "QA-MXV2-CP-BLOCK (19493) ถูกบล็อก"]
+expected = "ไม่แสดงใน dialog/หน้าโปร และพิมพ์โค้ดตรงก็ใช้ไม่ได้ พร้อมข้อความที่ถูก"
+[[tc]]
+id = "TC-MXV2-285"
+module = "25. คูปองทุกรูปแบบ"
+req = "COUPON"
+priority = "Medium"
+type = "Negative"
+steps = ["dialog คูปอง → ค้น/พิมพ์โค้ด: ถูก, ผิด, ตัวพิมพ์เล็ก, มีช่องว่างหน้า-หลัง, อักขระพิเศษ"]
+expected = "โค้ดถูกใช้ได้ (ไม่สนตัวพิมพ์/ช่องว่างถ้าเป็นกติกา) โค้ดผิดแจ้งชัดเจน ไม่มี \"Server Action not found\""
+notes = "ดู BUG-1"
+[[tc]]
+id = "TC-MXV2-286"
+module = "25. คูปองทุกรูปแบบ"
+req = "COUPON, PROMO, E2E-1"
+priority = "High"
+type = "E2E"
+steps = ["ตะกร้ามีส่วนลดรายตัว + โปรท้ายบิล + ของแถม + คูปอง ฿ → ชำระ", "เทียบ MedEx / admin / Arinlink / DB"]
+expected = "ลำดับหัก รายตัว → โปร → คูปอง → VAT ยอดทุกขั้นตรงกัน 4 ที่"
+notes = "รอ OI-15"
+[[tc]]
+id = "TC-MXV2-287"
+module = "25. คูปองทุกรูปแบบ"
+req = "COUPON, E2E-1"
+priority = "High"
+type = "E2E"
+steps = ["ตะกร้า 2 ร้าน + คูปองแพลตฟอร์ม (ARINLINK owner ARINCARE) → ชำระ 2 ร้าน", "ดู coupon_discount_amount ของแต่ละออเดอร์ใน admin/Arinlink"]
+expected = "ส่วนลดลงร้านตามกติกา (ร้านเดียว/เฉลี่ย) รวมแล้วเท่าคูปอง ผู้ขายแต่ละร้านเห็นยอดของตัวเองถูก"
+notes = "รอ OI-16"
+[[tc]]
+id = "TC-MXV2-288"
+module = "25. คูปองทุกรูปแบบ"
+req = "COUPON"
+priority = "Medium"
+type = "Negative"
+steps = ["ใช้คูปองขั้นต่ำ ฿500 แล้ว", "ลด qty ให้ยอดต่ำกว่า ฿500"]
+expected = "คูปองถูกถอดอัตโนมัติ พร้อมข้อความ ยอดคำนวณใหม่ (ไม่ไปถึงหน้าชำระพร้อมคูปองที่ไม่ผ่าน)"
+[[tc]]
+id = "TC-MXV2-289"
+module = "25. คูปองทุกรูปแบบ"
+req = "COUPON"
+priority = "Medium"
+type = "Boundary"
+steps = ["คูปอง ฿90 กับตะกร้ายอดหลังโปร ฿50"]
+expected = "ยอดสินค้าไม่ติดลบ (ต่ำสุด 0) ค่าส่ง/VAT ถูก"
+[[tc]]
+id = "TC-MXV2-290"
+module = "25. คูปองทุกรูปแบบ"
+req = "COUPON, E2E-2"
+priority = "High"
+type = "E2E"
+steps = ["ใช้คูปอง use_per_user = 1 → ออเดอร์ถูกยกเลิก/ตะกร้าหมดอายุ", "{{SQL}} coupons_redeems + เปิด dialog คูปองอีกครั้ง"]
+expected = "สิทธิ์คืนหรือไม่คืนตามกติกา (ยืนยัน Dev) และ coupon_amount ที่เหลือสอดคล้อง"
+notes = "Blocked จน OI-13 ได้คำตอบ (กรณียกเลิกหลังชำระ)"
+[[tc]]
+id = "TC-MXV2-291"
+module = "25. คูปองทุกรูปแบบ"
+req = "COUPON, P1.A.10"
+priority = "Medium"
+type = "E2E"
+pre = "ตะกร้าหมดอายุที่ใช้คูปองไว้ (ตะกร้าใหม่ หรือ LC-261223-LIJLU ตอนถึงเคสกู้ตะกร้า)"
+steps = ["กู้ตะกร้า", "ดูยอดและคูปองหลังกู้"]
+expected = "คูปองที่ยังใช้ได้กลับมาพร้อมยอดถูก (ไม่ prorate ผิดแบบบัค 14ynekytzy0); คูปองหมดอายุ → ถอดพร้อมแจ้ง"
+[[tc]]
+id = "TC-MXV2-292"
+module = "25. คูปองทุกรูปแบบ"
+req = "COUPON"
+priority = "Medium"
+type = "E2E"
+steps = ["{{ADMIN_COUPON}} → เปิดคูปองที่ใช้ → ประวัติการใช้/รายงาน + export"]
+expected = "มีการใช้ของ Watcharin TestTest เลขออเดอร์ ยอดส่วนลด ตรงกับ MedEx; จำนวนคงเหลือลด"
+[[tc]]
+id = "TC-MXV2-293"
+module = "25. คูปองทุกรูปแบบ"
+req = "COUPON"
+priority = "Medium"
+type = "Negative"
+data = "QA-MXV2-CP-QTY (19501) มี 1 ใบ — ถ้าใช้ไปแล้วใน TC-274 ให้ admin เพิ่มโควต้าเป็นใบถัดไปก่อน"
+steps = ["เปิด 2 แท็บ/2 บัญชี ใช้คูปองสิทธิ์สุดท้ายแล้วกดชำระพร้อมกัน"]
+expected = "สำเร็จแค่ 1 ออเดอร์ อีกฝั่งแจ้งคูปองหมด ไม่ redeem เกินโควต้า"
+[[tc]]
+id = "TC-MXV2-294"
+module = "25. คูปองทุกรูปแบบ"
+req = "COUPON"
+priority = "Low"
+type = "Positive"
+steps = ["{{ADMIN_COUPON}} → ตรวจคูปอง QA-MXV2-CP-* 15 ใบ (สร้าง 24/12) ว่าค่าในหน้า Summary ตรงกับที่ตั้ง", "MedEx: dialog คูปองของตะกร้า MKPv2 B"]
+expected = "เห็นเฉพาะคูปองที่ใช้ได้ (ไม่เห็น DRAFT/EXP/FUT/BLOCK/OTH) ข้อความเงื่อนไขตรงกับที่ตั้ง"
+
+# --- คูปองขั้นต่ำตามพื้นที่จัดส่ง (Area-Based) บน V2 — regression จาก Arincare_Coupon_AreaBasedMinAmount_TestPlan.md (เพิ่ม 24/12/2026)
+[[tc]]
+id = "TC-MXV2-382"
+module = "25. คูปองทุกรูปแบบ"
+req = "COUPON"
+priority = "High"
+type = "Boundary"
+data = "QA-MXV2-CP-AREA (19506) −฿50 ขั้นต่ำ ฿500 ทั่วประเทศ / ภาคเหนือ ฿1,500 · ที่อยู่ กทม."
+steps = ["{{CART}} ร้าน MKPv2 B ที่อยู่จัดส่ง กทม.", "ยอดสินค้า ฿499 → เลือกคูปอง AREA", "เพิ่มยอดเป็น ฿500 → เลือกคูปอง AREA"]
+expected = "฿499: ใช้ไม่ได้ ข้อความบอกยอดขั้นต่ำ ฿500 / ฿500: ใช้ได้ ลด ฿50 ยอดสุทธิถูก"
+[[tc]]
+id = "TC-MXV2-383"
+module = "25. คูปองทุกรูปแบบ"
+req = "COUPON"
+priority = "High"
+type = "Boundary"
+data = "QA-MXV2-CP-AREA (19506) −฿50 ขั้นต่ำ ฿500 ทั่วประเทศ / ภาคเหนือ ฿1,500 · ที่อยู่เชียงใหม่ (QA-MXV2-ADDR)"
+steps = ["{{CART}} ร้าน MKPv2 B ที่อยู่จัดส่งเชียงใหม่", "ยอด ฿1,499 → เลือกคูปอง AREA", "เพิ่มยอดเป็น ฿1,500 → เลือกคูปอง AREA"]
+expected = "฿1,499: ใช้ไม่ได้ ข้อความบอกขั้นต่ำ ฿1,500 (ไม่ใช่ ฿500) / ฿1,500: ใช้ได้ ลด ฿50"
+[[tc]]
+id = "TC-MXV2-384"
+module = "25. คูปองทุกรูปแบบ"
+req = "COUPON"
+priority = "High"
+type = "Positive"
+data = "QA-MXV2-CP-AREA (19506) −฿50 ขั้นต่ำ ฿500 ทั่วประเทศ / ภาคเหนือ ฿1,500 · ที่อยู่จังหวัดที่ไม่มีกฎ เช่น ขอนแก่น/ภูเก็ต"
+steps = ["{{CART}} ร้าน MKPv2 B เปลี่ยนที่อยู่จัดส่งเป็นจังหวัดนอกภาคเหนือ", "ยอด ฿500 → ใช้คูปอง AREA"]
+expected = "ใช้ค่าขั้นต่ำทั่วประเทศ ฿500 ใช้คูปองได้"
+[[tc]]
+id = "TC-MXV2-385"
+module = "25. คูปองทุกรูปแบบ"
+req = "COUPON"
+priority = "Medium"
+type = "Positive"
+data = "คูปอง AREA ต้องเพิ่มกฎระดับจังหวัด เช่น เชียงใหม่ ฿1,000 (ภาคเหนือ ฿1,500) — แก้ 19506 บน staging ต้องขออนุมัติก่อน"
+steps = ["{{ADMIN_COUPON}} → แก้คูปอง AREA เพิ่มกฎจังหวัดเชียงใหม่ ฿1,000", "MedEx: ที่อยู่เชียงใหม่ ยอด ฿1,000 → ใช้คูปอง", "เปลี่ยนเป็นที่อยู่ลำปาง (ภาคเหนือ) ยอด ฿1,000"]
+expected = "ลำดับจับคู่ จังหวัด > ภาค > ทั่วประเทศ: เชียงใหม่ใช้ได้ที่ ฿1,000 / ลำปางใช้ไม่ได้ ต้องถึง ฿1,500"
+[[tc]]
+id = "TC-MXV2-386"
+module = "25. คูปองทุกรูปแบบ"
+req = "COUPON"
+priority = "High"
+type = "Negative"
+data = "QA-MXV2-CP-AREA (19506) −฿50 ขั้นต่ำ ฿500 ทั่วประเทศ / ภาคเหนือ ฿1,500"
+steps = ["{{CART}} ที่อยู่ กทม. ยอด ฿800 ใช้คูปอง AREA แล้ว", "เปลี่ยนที่อยู่จัดส่งในตะกร้า/หน้าชำระเงินเป็นเชียงใหม่"]
+expected = "ขึ้น modal เตือนว่ายอดไม่ถึงขั้นต่ำของพื้นที่ใหม่ (฿1,500) คูปองถูกถอดออก ยอดสุทธิคำนวณใหม่ ไม่ส่งออเดอร์ด้วยส่วนลดเดิม"
+[[tc]]
+id = "TC-MXV2-387"
+module = "25. คูปองทุกรูปแบบ"
+req = "COUPON"
+priority = "Medium"
+type = "Positive"
+data = "QA-MXV2-CP-AREA (19506) −฿50 ขั้นต่ำ ฿500 ทั่วประเทศ / ภาคเหนือ ฿1,500"
+steps = ["{{CART}} ร้าน MKPv2 B เปิด dialog คูปอง ด้วยที่อยู่ กทม. แล้วเปลี่ยนเป็นเชียงใหม่"]
+expected = "เงื่อนไขขั้นต่ำบนการ์ดคูปองแสดงตามพื้นที่จัดส่งปัจจุบัน (฿500 → ฿1,500) ข้อความ/ปุ่มใช้ไม่ได้ถูกต้อง"
+[[tc]]
+id = "TC-MXV2-388"
+module = "25. คูปองทุกรูปแบบ"
+req = "COUPON"
+priority = "Medium"
+type = "Negative"
+data = "QA-MXV2-CP-AREA (19506) −฿50 ขั้นต่ำ ฿500 ทั่วประเทศ / ภาคเหนือ ฿1,500 · ตะกร้าที่ถูกพัก/หมดเวลา (ห้ามใช้ LC-261223-LIJLU)"
+steps = ["ใช้คูปอง AREA ด้วยที่อยู่ กทม. ยอด ฿800", "ปล่อยให้ตะกร้าหมดเวลา → เปลี่ยนที่อยู่หลักของบริษัทเป็นเชียงใหม่", "{{CARTS}} → กู้ตะกร้า"]
+expected = "ตอนกู้ตะกร้าระบบตรวจขั้นต่ำตามที่อยู่ปัจจุบันใหม่ คูปองที่ไม่ผ่านเงื่อนไขถูกถอดพร้อมข้อความ"
+[[tc]]
+id = "TC-MXV2-389"
+module = "25. คูปองทุกรูปแบบ"
+req = "COUPON"
+priority = "High"
+type = "E2E"
+data = "QA-MXV2-CP-AREA (19506) −฿50 ขั้นต่ำ ฿500 ทั่วประเทศ / ภาคเหนือ ฿1,500 · ที่อยู่เชียงใหม่ ยอด ≥ ฿1,500"
+steps = ["{{CART}} ใช้คูปอง AREA → ชำระเงิน", "{{ADMIN_ORD}} → เปิดออเดอร์", "{{LINK_ORDERS}} → เปิดออเดอร์เดียวกัน", "DB: link_carts/link_orders ส่วนลดคูปอง + coupon_redeems"]
+expected = "ส่วนลด ฿50 ตรงกันทั้ง MedEx / admin / Arinlink ที่อยู่จัดส่งเชียงใหม่ บันทึกการใช้คูปอง 1 ครั้ง"
+[[tc]]
+id = "TC-MXV2-390"
+module = "25. คูปองทุกรูปแบบ"
+req = "COUPON"
+priority = "Medium"
+type = "Positive"
+data = "QA-MXV2-CP-MIN (19492) −฿50 ขั้นต่ำ ฿500 (ไม่เปิดตามพื้นที่)"
+steps = ["{{CART}} ที่อยู่เชียงใหม่ ยอด ฿500 → ใช้คูปอง MIN", "เปลี่ยนเป็นที่อยู่ กทม."]
+expected = "คูปองปกติใช้ขั้นต่ำ ฿500 ทุกพื้นที่ ไม่เปลี่ยนตามที่อยู่ ไม่ขึ้น modal เตือน"
+[[tc]]
+id = "TC-MXV2-391"
+module = "25. คูปองทุกรูปแบบ"
+req = "COUPON"
+priority = "Low"
+type = "Positive"
+data = "QA-MXV2-CP-AREA (19506) −฿50 ขั้นต่ำ ฿500 ทั่วประเทศ / ภาคเหนือ ฿1,500"
+steps = ["{{ADMIN_COUPON}} → เปิดคูปอง AREA (19506) หน้าแก้ไข/Summary"]
+expected = "เห็นสวิตช์ขั้นต่ำตามพื้นที่เปิดอยู่ ตารางกฎ ภาคเหนือ ฿1,500 + ค่าเริ่มต้น ฿500 ตรงกับข้อมูลใน DB (location_rules)"
+
+# ================================================================ 26. ผู้ขาย Arinlink ปรับข้อมูล → MedEx (เพิ่ม 24/12/2026)
+# ทุกเคส: จดค่าเดิมก่อนแก้ และคืนค่าเดิมหลังเทส (สินค้าเทส ACCUPRIL 10MG catalog 2580 ของ บริษัททดสอบการซื้อสินค้า B (MKPv2))
+[[req]]
+id = "SELLER"
+desc = "สิ่งที่ผู้ขายแก้ใน Arinlink (ราคา, ราคาพิเศษ/ส่วนลดตามช่วงวัน, รูป, สต็อกเพิ่ม/ลด, เปิด/ปิดสินค้า, โปรโมชั่น, ยอดสั่งซื้อขั้นต่ำ, หมายเหตุ/ข้อความแจ้งเตือน, ขนส่ง, เอกสารที่ต้องใช้) แสดงผลถูกใน MedEx V2 ทุกหน้า และมีผลกับตะกร้าที่ค้างอยู่"
+priority = "P0"
+
+[[issue]]
+id = "OI-17"
+title = "หน้าแก้สินค้า Arinlink (/product/:id) ไม่มีช่องอัปโหลดรูป — รูปสินค้าแก้ที่ไหน (Arinlink / admin catalog / master PCO) และ \"สินค้าราคาพิเศษ\" หมายถึงปุ่ม \"เพิ่มส่วนลด\" (มีวันเริ่ม–สิ้นสุด) หรือราคาเฉพาะลูกค้า (/customers/list → แก้ไข)"
+req = "SELLER"
+impact = "ขั้นตอนของเคสเปลี่ยนรูปและราคาพิเศษ"
+tcs = "TC-MXV2-300, TC-MXV2-301, TC-MXV2-302, TC-MXV2-303, TC-MXV2-304"
+action = "ถาม Dev/PO ว่าแก้รูปและราคาเฉพาะลูกค้าได้ที่ไหน"
+
+[[tc]]
+id = "TC-MXV2-295"
+module = "26. ผู้ขาย Arinlink ปรับข้อมูล → MedEx"
+req = "SELLER"
+priority = "High"
+type = "E2E"
+steps = ["{{LINK_PROD}} 2580 → แก้ราคาหน่วยขายจาก A เป็น B → \"บันทึก\"", "MedEx: การ์ดหน้าแรก/ค้นหา/หน้าร้าน/PDP/รายการโปรด", "จับเวลาจนราคาใหม่ขึ้น"]
+expected = "ราคา B ขึ้นทุกหน้าตรงกัน (จดเวลา cache) ไม่มีหน้าที่ยังโชว์ A"
+[[tc]]
+id = "TC-MXV2-296"
+module = "26. ผู้ขาย Arinlink ปรับข้อมูล → MedEx"
+req = "SELLER"
+priority = "High"
+type = "E2E"
+pre = "2580 อยู่ในตะกร้าที่ราคา A"
+steps = ["ผู้ขายแก้ราคาเป็น B (ขึ้น/ลง)", "MedEx เปิดตะกร้า → ไปหน้าชำระ"]
+expected = "ตะกร้าคำนวณราคา B พร้อมแจ้งราคามีการเปลี่ยนแปลง ไม่ชำระด้วยราคา A; ออเดอร์ใน Arinlink ใช้ราคา B"
+[[tc]]
+id = "TC-MXV2-297"
+module = "26. ผู้ขาย Arinlink ปรับข้อมูล → MedEx"
+req = "SELLER"
+priority = "Medium"
+type = "Negative"
+steps = ["{{LINK_PROD}} → ใส่ราคา 0, ติดลบ, ทศนิยม 3 ตำแหน่ง, ว่าง → \"บันทึก\""]
+expected = "Arinlink ไม่ยอมบันทึกค่าผิด; ถ้าราคา 0 บันทึกได้ MedEx ต้องไม่ขายเป็นของฟรีโดยไม่ตั้งใจ"
+[[tc]]
+id = "TC-MXV2-298"
+module = "26. ผู้ขาย Arinlink ปรับข้อมูล → MedEx"
+req = "SELLER"
+priority = "Medium"
+type = "Positive"
+steps = ["{{LINK_PROD}} → สินค้าที่มีหลายหน่วย (กล่อง/แผง) → แก้ราคาเฉพาะหน่วยหนึ่ง"]
+expected = "MedEx ตัวเลือกหน่วยใน PDP/การ์ด แสดงราคาต่อหน่วยถูก หน่วยอื่นไม่เปลี่ยน"
+[[tc]]
+id = "TC-MXV2-299"
+module = "26. ผู้ขาย Arinlink ปรับข้อมูล → MedEx"
+req = "SELLER, PROMO"
+priority = "High"
+type = "E2E"
+data = "ราคาพิเศษ QA: \"เพิ่มส่วนลด\" ที่หน่วยขาย ลด ฿X วันนี้–พรุ่งนี้"
+steps = ["{{LINK_PROD}} → \"เพิ่มส่วนลด\" → ใส่ส่วนลด + \"วันที่เริ่มต้น\" + \"ถึงวันที่\" → \"บันทึก\"", "MedEx การ์ด/PDP/ตะกร้า/ชำระ → ออเดอร์ใน Arinlink"]
+expected = ["แสดงราคาพิเศษคู่ราคาเดิมขีดฆ่า ป้ายส่วนลดถูก", "ตะกร้าและออเดอร์ใช้ราคาพิเศษ Line discount ตรง"]
+notes = "ความหมายราคาพิเศษรอ OI-17"
+[[tc]]
+id = "TC-MXV2-300"
+module = "26. ผู้ขาย Arinlink ปรับข้อมูล → MedEx"
+req = "SELLER"
+priority = "High"
+type = "Boundary"
+steps = ["ราคาพิเศษ วันที่เริ่มต้น = พรุ่งนี้", "ราคาพิเศษ ถึงวันที่ = เมื่อวาน", "ราคาพิเศษสิ้นสุดระหว่างที่สินค้าค้างในตะกร้า (ข้าม 00:00)"]
+expected = "ยังไม่เริ่ม/หมดแล้ว → ราคาปกติ; ตะกร้าคำนวณใหม่ทันทีที่หมดช่วง"
+notes = "รอ OI-17"
+[[tc]]
+id = "TC-MXV2-301"
+module = "26. ผู้ขาย Arinlink ปรับข้อมูล → MedEx"
+req = "SELLER, COUPON"
+priority = "Medium"
+type = "Positive"
+steps = ["สินค้าราคาพิเศษ + คูปองราคาปกติเท่านั้น", "สินค้าราคาพิเศษ + โปรส่วนลดรายตัว/ท้ายบิล"]
+expected = "คูปองไม่ลดสินค้าราคาพิเศษ; การซ้อนกับโปรเป็นไปตามกติกา (OI-15)"
+notes = "รอ OI-15, OI-17"
+[[tc]]
+id = "TC-MXV2-302"
+module = "26. ผู้ขาย Arinlink ปรับข้อมูล → MedEx"
+req = "SELLER, SEC"
+priority = "Medium"
+type = "Positive"
+steps = ["ตั้งราคาเฉพาะลูกค้า Watcharin TestTest (ถ้ามี)", "MedEx บัญชี 1469 และบัญชีร้านอื่น เปิด PDP เดียวกัน"]
+expected = "เฉพาะ 1469 เห็นและได้ราคาพิเศษ ร้านอื่นเห็นราคาปกติ"
+notes = "รอ OI-17"
+[[tc]]
+id = "TC-MXV2-303"
+module = "26. ผู้ขาย Arinlink ปรับข้อมูล → MedEx"
+req = "SELLER"
+priority = "Medium"
+type = "E2E"
+steps = ["เปลี่ยนรูปสินค้า 2580 (ตามช่องทางใน OI-17) เป็นรูป QA", "MedEx การ์ด/PDP (แกลเลอรี)/ตะกร้า/ออเดอร์/รายการโปรด", "คืนรูปเดิม"]
+expected = "รูปใหม่ขึ้นทุกหน้า ไม่ค้าง cache เกินเวลาที่กำหนด สัดส่วนไม่เพี้ยน; mobile 390 แสดงถูก"
+notes = "รอ OI-17"
+[[tc]]
+id = "TC-MXV2-304"
+module = "26. ผู้ขาย Arinlink ปรับข้อมูล → MedEx"
+req = "SELLER"
+priority = "Low"
+type = "Negative"
+steps = ["ลบรูปสินค้า / ใช้รูปไฟล์ใหญ่ / ใช้รูปแนวตั้งมาก"]
+expected = "MedEx แสดงรูป placeholder เมื่อไม่มีรูป ไม่มีรูปแตก/layout shift"
+notes = "รอ OI-17"
+[[tc]]
+id = "TC-MXV2-305"
+module = "26. ผู้ขาย Arinlink ปรับข้อมูล → MedEx"
+req = "SELLER"
+priority = "High"
+type = "E2E"
+steps = ["{{LINK_PROD}} → \"ปรับ STOCK สินค้า\" เพิ่ม +N (จดคงเหลือเดิม)", "MedEx PDP/การ์ด ดูคงเหลือ", "Arinlink รายงาน product-movement"]
+expected = "คงเหลือ MedEx = เดิม + N; ขีดจำกัด qty ในตะกร้าขยายตาม; มีบรรทัดเคลื่อนไหวใน product-movement"
+[[tc]]
+id = "TC-MXV2-306"
+module = "26. ผู้ขาย Arinlink ปรับข้อมูล → MedEx"
+req = "SELLER"
+priority = "High"
+type = "Boundary"
+pre = "2580 อยู่ในตะกร้า qty 10"
+steps = ["ผู้ขายลดสต็อกเหลือ 5", "MedEx เปิดตะกร้า → ชำระ"]
+expected = "แจ้งสินค้าไม่พอ ปรับ/ให้แก้ qty ≤ 5 ก่อนชำระ ไม่สร้างออเดอร์เกินสต็อก"
+[[tc]]
+id = "TC-MXV2-307"
+module = "26. ผู้ขาย Arinlink ปรับข้อมูล → MedEx"
+req = "SELLER, P1.A.06"
+priority = "High"
+type = "E2E"
+steps = ["ผู้ขายลดสต็อกเป็น 0", "MedEx การ์ด/PDP/ตะกร้า", "ผู้ซื้อกด \"แจ้งเตือนเมื่อมีสินค้า\" → ผู้ขายเพิ่มสต็อกกลับ"]
+expected = ["สถานะ \"สินค้าหมดชั่วคราว\" ปุ่มเพิ่มลงตะกร้าปิด แสดงสินค้าใช้แทนได้", "เพิ่มสต็อกแล้วกลับมาสั่งได้ และส่งแจ้งเตือนผู้ที่กดไว้"]
+notes = "ดู BUG-3"
+[[tc]]
+id = "TC-MXV2-308"
+module = "26. ผู้ขาย Arinlink ปรับข้อมูล → MedEx"
+req = "SELLER"
+priority = "Medium"
+type = "Negative"
+steps = ["\"ปรับ STOCK สินค้า\" ลดเกินคงเหลือ / ใส่ค่าติดลบ / ทศนิยม"]
+expected = "Arinlink ไม่ยอมให้คงเหลือติดลบ MedEx ไม่แสดงคงเหลือติดลบ"
+[[tc]]
+id = "TC-MXV2-309"
+module = "26. ผู้ขาย Arinlink ปรับข้อมูล → MedEx"
+req = "SELLER"
+priority = "High"
+type = "E2E"
+steps = ["{{LINK_PROD}} → \"ปิดใช้งานสินค้า\" 2580", "MedEx ค้นหา/หน้าร้าน/PDP URL ตรง/ตะกร้าที่มี 2580/รายการโปรด", "\"เปิดใช้งานสินค้า\" กลับ"]
+expected = "สินค้าหายจากค้นหา/หน้าร้าน, PDP แจ้งไม่พร้อมขาย, ตะกร้าแจ้งและชำระไม่ได้, รายการโปรดแสดงสถานะไม่พร้อมขาย; เปิดกลับแล้วสั่งได้"
+[[tc]]
+id = "TC-MXV2-310"
+module = "26. ผู้ขาย Arinlink ปรับข้อมูล → MedEx"
+req = "SELLER, PROMO"
+priority = "High"
+type = "E2E"
+steps = ["{{LINK_PROMO}} → สร้างโปร QA-MXV2-PR-* (เลือกสินค้า → ตั้งเงื่อนไข → ช่วงวันที่ → บันทึก)", "แก้เงื่อนไขโปร (เช่นเปลี่ยนส่วนลด ฿50 → ฿80)", "ปิดโปร / ลบโปร"]
+expected = "MedEx ป้ายโปร หน้าโปรโมชั่น และยอดตะกร้า เปลี่ยนตามแต่ละขั้น ไม่ค้างค่าเก่า"
+notes = "ครอบคลุมทุกประเภทโปรใน TC-MXV2-248 ถึง 267"
+[[tc]]
+id = "TC-MXV2-311"
+module = "26. ผู้ขาย Arinlink ปรับข้อมูล → MedEx"
+req = "SELLER, P1.B.05"
+priority = "High"
+type = "Boundary"
+data = "ยอดสั่งซื้อขั้นต่ำ ฿1,500 (คืนค่าเดิมหลังเทส)"
+steps = ["{{LINK_ORDER_B}} → \"ยอดสั่งซื้อขั้นต่ำต่อหนึ่งออเดอร์\" = 1500 → \"บันทึก\"", "MedEx ตะกร้าร้านนี้ ยอด 1,499.99 / 1,500.00 / 1,500.01"]
+expected = ["1,499.99 แจ้ง \"ไม่ถึงยอดขั้นต่ำ\" + ขาดอีกเท่าไร ปุ่มชำระร้านนี้ใช้ไม่ได้", "1,500.00 และ 1,500.01 ชำระได้", "หน้าร้าน/การ์ดร้านแสดงขั้นต่ำใหม่"]
+[[tc]]
+id = "TC-MXV2-312"
+module = "26. ผู้ขาย Arinlink ปรับข้อมูล → MedEx"
+req = "SELLER"
+priority = "Medium"
+type = "Boundary"
+steps = ["ขั้นต่ำนับยอดก่อนหรือหลังส่วนลดโปร/คูปอง — ทำยอดก่อนลด ≥ ขั้นต่ำ แต่หลังลด < ขั้นต่ำ", "ขั้นต่ำ = 0 / ว่าง"]
+expected = "ใช้ยอดตามกติกาที่ Dev ยืนยัน; 0/ว่าง = ไม่มีขั้นต่ำ"
+notes = "รอ OI-15"
+[[tc]]
+id = "TC-MXV2-313"
+module = "26. ผู้ขาย Arinlink ปรับข้อมูล → MedEx"
+req = "SELLER"
+priority = "Medium"
+type = "E2E"
+pre = "ตะกร้ามียอด ฿1,000 ถึงขั้นต่ำเดิม"
+steps = ["ผู้ขายเพิ่มขั้นต่ำเป็น ฿1,500 ระหว่างที่ผู้ซื้ออยู่หน้าชำระ", "ผู้ซื้อกดยืนยัน"]
+expected = "ระบบตรวจซ้ำตอนยืนยัน ไม่สร้างออเดอร์ต่ำกว่าขั้นต่ำใหม่ แจ้งผู้ซื้อ"
+[[tc]]
+id = "TC-MXV2-314"
+module = "26. ผู้ขาย Arinlink ปรับข้อมูล → MedEx"
+req = "SELLER"
+priority = "Low"
+type = "Positive"
+steps = ["{{LINK_PROD}} → ใส่ \"ข้อความแจ้งเตือน\" และ \"คำอธิบายเพิ่มเติม\" QA-MXV2-*", "MedEx PDP / ตอนเพิ่มลงตะกร้า"]
+expected = "ข้อความแสดงตรงที่ถูก ไม่หลุด HTML; ลบแล้วหาย"
+[[tc]]
+id = "TC-MXV2-315"
+module = "26. ผู้ขาย Arinlink ปรับข้อมูล → MedEx"
+req = "SELLER, DB-4"
+priority = "Low"
+type = "Positive"
+steps = ["{{LINK_PROD}} → \"ลำดับในการแสดงสินค้าบน Catalog\" = 1 และติ๊ก \"ไม่แสดงใน product recommend\" กับอีกสินค้า", "MedEx หน้าร้าน/สินค้าแนะนำ"]
+expected = "ลำดับในหน้าร้านเปลี่ยนตาม สินค้าที่ติ๊กไม่ขึ้นในสินค้าแนะนำ"
+[[tc]]
+id = "TC-MXV2-316"
+module = "26. ผู้ขาย Arinlink ปรับข้อมูล → MedEx"
+req = "SELLER"
+priority = "Low"
+type = "Positive"
+steps = ["{{LINK_ORDER_B}} → เปลี่ยนขนส่งที่รองรับ (เช่นเอา KERRY ออก)", "MedEx หน้าชำระร้านนี้ → ออเดอร์ใหม่ใน Arinlink"]
+expected = "ตัวเลือกขนส่ง/ข้อมูลจัดส่งตรงกับที่ตั้ง (ถ้า V2 แสดง)"
+[[tc]]
+id = "TC-MXV2-317"
+module = "26. ผู้ขาย Arinlink ปรับข้อมูล → MedEx"
+req = "SELLER"
+priority = "Medium"
+type = "Negative"
+steps = ["{{LINK_PROD}} → ติ๊กเอกสารที่ต้องใช้ (เช่น \"ใบอนุญาตขายยาแผนปัจจุบัน (ขย ๕)\")", "MedEx ร้านผู้ซื้อที่ยังไม่ส่งเอกสารนั้น → เพิ่มลงตะกร้า/ชำระ"]
+expected = "MedEx แจ้งให้ส่งเอกสารก่อน และสั่งไม่ได้จนส่งเอกสาร (ตามกติกา V1)"
+[[tc]]
+id = "TC-MXV2-318"
+module = "26. ผู้ขาย Arinlink ปรับข้อมูล → MedEx"
+req = "SELLER, SEC"
+priority = "Medium"
+type = "Negative"
+steps = ["ผู้ขายบัญชีที่ไม่มีสิทธิ์ (user-management) แก้ราคา/สต็อก/โปร", "ผู้ขายร้าน A แก้สินค้าร้าน B ผ่าน URL ตรง"]
+expected = "ถูกปฏิเสธ ข้อมูลไม่เปลี่ยน MedEx ไม่ได้รับผล"
+
+[[issue]]
+id = "OI-18"
+title = "คูปอง Extra Points และคูปองแลกแต้ม (coupon_point) สร้างใน admin ไม่ได้ — wizard ขั้น 4 มีแค่ \"ส่วนลดมูลค่าออเดอร์\" / \"ส่วนลดค่าส่งสินค้า\" และคูปองทั้งระบบ coupon_point = NULL"
+req = "COUPON, P1.C.01"
+impact = "TC-MXV2-281, TC-MXV2-283 Blocked"
+tcs = "TC-MXV2-281, TC-MXV2-283"
+action = "ถาม Dev/PO ว่ายังอยู่ในขอบเขต V2 ไหม และสร้างข้อมูลทางไหน"
+[[issue]]
+id = "BUG-7"
+title = "[Medium] Arinlink สร้างโปรโมชั่นแบบไม่ติ๊ก \"เปิดใช้งานโปรโมชั่น\" แล้วโปรยังเปิดใช้งาน (active = 1)"
+req = "SELLER, PROMO"
+impact = "ผู้ขายตั้งโปรไว้ล่วงหน้าแบบปิด แต่โปรมีผลกับผู้ซื้อทันที — ลดราคา/แถมของโดยไม่ตั้งใจ"
+tcs = "TC-MXV2-267"
+action = "พบ 24/12 ตอนสร้าง QA-MXV2-PR-ORDP (id 444): POST /v3/companies/FcHqAvszFm/arinlink/promotions ส่ง general.active = false (payload เดียวกับ UI) → DB promotions.active = 1; แก้ไขผ่านหน้าแก้ไข (PUT …/444/update active=false) แล้วได้ 0 — ต้องยืนยันซ้ำด้วยการสร้างผ่าน UI (TC-MXV2-267)"
+
+# ================================================================ 27. MedEx Rewards: ตั้งค่า admin & ความถูกต้องคะแนน (เพิ่ม 24/12/2026)
+# สำรวจ: docs/medex-v2-discovery/admin-rewards/ · ห้ามแก้ tier/รอบที่มีร้านจริงอยู่ ยกเว้น MedEx Super (มีแค่ 1469) และต้องคืนค่า
+[[req]]
+id = "RWD-ADMIN"
+desc = "Web-Admin ตั้งค่า MedEx Rewards: Tier Setup (รอบคำนวณ tier, รอบสะสม Rebate, เพิ่ม/แก้/ลบ tier, เงื่อนไข OR/AND, อัตราคะแนน), Reward Catalog (เพิ่ม/แก้/ลบ/สถานะ/ลำดับ), Calculate Rebate (ยอดสะสม, คะแนนคงเหลือ, ปรับคะแนน, ประวัติ, Export) และผลสะท้อนไปหน้า MedEx /rewards"
+priority = "P0"
+[[req]]
+id = "RWD-PTS"
+desc = "คะแนนถูกต้อง: ได้แต้มตามอัตรา tier ณ เวลาสั่ง (floor(ยอด/ฐาน) × อัตรา), ยกเลิกแล้วระบบไม่หักแต้มเอง admin หักคืนแมนนวลผ่าน \"ปรับคะแนน\", ยอดสะสม/tier ตรงกติกา, คงเหลือ = Σ ledger ตรงกันทุกหน้า (MedEx header, /rewards, admin, DB)"
+priority = "P0"
+
+[[issue]]
+id = "OI-19"
+title = "ฐานคำนวณคะแนนและยอด tier ใช้ยอดก่อนหักส่วนลด (link_carts.gross_amount) แต่รอบ Rebate ตั้ง eligible_purchase_basis = net_paid — ฐานที่ถูกคืออะไร (ก่อน/หลังส่วนลด, รวมค่าส่ง/VAT ไหม)"
+req = "RWD-PTS"
+impact = "ตัวอย่าง MLC-261117-MGHI: ชำระหลังส่วนลด 3,748.18 แต่ได้ 159 แต้ม (= floor(5,389.59/100) × 3) ถ้าคิดหลังส่วนลดจะได้ 111; ยอดรอบ 16 ของ 1469 = 114,254.99 = Σ gross ของ cart PAID"
+tcs = "TC-MXV2-339, TC-MXV2-341"
+action = "ยืนยันกติกากับ PO/Dev"
+[[issue]]
+id = "OI-20"
+title = "Calculate Rebate: \"ยอดสะสมปีนี้\" ของ Watcharin TestTest = 1,965,364.38 แต่ Σ gross ของ cart PAID ปี 2026 = 1,965,289.38 (ต่าง ฿75); ยอดเดือนนี้ 17,289 และยอดรอบนี้ 73,501.25 ตรงกับ DB"
+req = "RWD-ADMIN"
+impact = "ตัวเลขปีนี้อาจรวม cart ที่ไม่ควรนับ หรือขอบเวลาปีผิด timezone"
+tcs = "TC-MXV2-332"
+action = "ขอสูตร/query ยอดปีนี้จาก Dev แล้วหาที่มา ฿75"
+[[tc]]
+id = "TC-MXV2-319"
+module = "27. MedEx Rewards: ตั้งค่า admin & ความถูกต้องคะแนน"
+req = "RWD-ADMIN"
+priority = "High"
+type = "Positive"
+steps = ["{{ADMIN_TIER}}", "เทียบตาราง Tier Conditions กับ {{SQL}} loyalty_tiers (deleted_at IS NULL)", "กดตัวเลข \"จำนวนร้านค้าในระดับนี้\" ของ MedEx Starter"]
+expected = ["แสดง 7 tier (LEVEL 0–6) ชื่อ รูปบัตร เงื่อนไข OR ยอดขั้นต่ำ ออเดอร์ขั้นต่ำ อัตรา \"ทุก 100 บาท = n คะแนน\" สถานะ ตรง DB", "จำนวนร้านต่อ tier ตรงกับผลรอบล่าสุด (company_loyalty_tier_results) และรวม = \"รวมร้านค้าในระบบทั้งหมด\"", "กดตัวเลขแล้วเห็นรายชื่อร้านใน tier นั้น"]
+[[tc]]
+id = "TC-MXV2-320"
+module = "27. MedEx Rewards: ตั้งค่า admin & ความถูกต้องคะแนน"
+req = "RWD-ADMIN"
+priority = "Medium"
+type = "Positive"
+pre = "ตกลงกับ Dev ก่อน — เป็นค่าระดับระบบ กระทบทุกร้าน"
+steps = ["{{ADMIN_TIER}} → \"รอบคำนวณระดับ Tier\" เปลี่ยน 2 เดือน → 3 เดือน → \"บันทึก\"", "ดู \"อัปเดตล่าสุด\" + {{SQL}} loyalty_tier_cycles รอบถัดไป", "คืนเป็น \"2 เดือน (Default)\""]
+expected = "บันทึกได้ วันเวลา/ผู้แก้อัปเดต รอบถัดไปใช้ช่วงใหม่ คืนค่าได้"
+[[tc]]
+id = "TC-MXV2-321"
+module = "27. MedEx Rewards: ตั้งค่า admin & ความถูกต้องคะแนน"
+req = "RWD-ADMIN"
+priority = "Medium"
+type = "Positive"
+pre = "ตกลงกับ Dev ก่อน — กระทบทุกร้าน"
+steps = ["{{ADMIN_TIER}} → \"รอบสะสมยอดซื้อเพื่อพิจารณา Rebate\" เปลี่ยน รายครึ่งปี → รายปี → \"บันทึก\"", "ดู {{SQL}} loyalty_rebate_periods", "คืนเป็น \"รายครึ่งปี (6 เดือน)\""]
+expected = "บันทึกได้ ไม่สร้างแถว period ซ้ำซ้อนทุกครั้งที่กดบันทึก (ปัจจุบันมีแถว open ซ้ำ 6/12 เดือนหลายแถว — สังเกต) คืนค่าได้"
+[[tc]]
+id = "TC-MXV2-322"
+module = "27. MedEx Rewards: ตั้งค่า admin & ความถูกต้องคะแนน"
+req = "RWD-ADMIN, P1.C.06"
+priority = "High"
+type = "Positive"
+data = "QA-MXV2-TIER: level 7, ยอดขั้นต่ำ 999,999,999 (ไม่มีร้านถึง), ทุก 100 บาท = 4 คะแนน, Active"
+steps = ["{{ADMIN_TIER}} → \"เพิ่ม Tier\" → กรอก \"ชื่อ Tier Name\", \"คำอธิบาย/สิทธิประโยชน์เบื้องต้น\", เงื่อนไข \"OR — อย่างใดอย่างหนึ่ง\", \"ยอดซื้อสะสมขั้นต่ำ (บาท)\", อัตราคะแนน, รูปบัตร → บันทึก", "{{REWARDS}} ดูเกณฑ์ระดับ/progress", "ลบ tier QA"]
+expected = ["tier ใหม่ขึ้นในตาราง จำนวนร้าน 0", "MedEx แสดง tier ใหม่เป็นขั้นถัดไปของ Super พร้อมยอดที่ขาด", "ลบแล้วหายทั้ง admin และ MedEx (soft delete)"]
+[[tc]]
+id = "TC-MXV2-323"
+module = "27. MedEx Rewards: ตั้งค่า admin & ความถูกต้องคะแนน"
+req = "RWD-ADMIN"
+priority = "High"
+type = "Negative"
+steps = ["\"เพิ่ม Tier\" แล้วลอง: ชื่อว่าง, ยอดติดลบ, ออเดอร์ติดลบ/ทศนิยม, อัตรา 0 หรือติดลบ, ฐานบาท 0, ยอดน้อยกว่า tier ระดับล่าง, ชื่อ/level ซ้ำ"]
+expected = "บันทึกไม่ได้ แจ้ง error ที่ช่อง ไม่มีแถวขยะใน loyalty_tiers"
+notes = "เคยมี tier ทดสอบ AutoTest/Dup Test ค้างใน DB (ลบแล้ว)"
+[[tc]]
+id = "TC-MXV2-324"
+module = "27. MedEx Rewards: ตั้งค่า admin & ความถูกต้องคะแนน"
+req = "RWD-ADMIN, RWD-PTS"
+priority = "High"
+type = "E2E"
+pre = "MedEx Super มีร้านเดียวคือ 1469"
+steps = ["{{ADMIN_TIER}} → แก้ MedEx Super อัตรา 3 → 3.5 → \"บันทึกการเปลี่ยนแปลง\"", "สั่งออเดอร์ใหม่จาก 1469 ยอด ฿1,000 จนชำระ", "{{SQL}} company_point_ledger แถวล่าสุด", "คืนอัตราเป็น 3"]
+expected = ["ได้ 35 แต้ม point_rate_snapshot = 3.5", "ออเดอร์ก่อนแก้ยังคงแต้มเดิม (ไม่คำนวณย้อนหลัง)", "MedEx การ์ดระดับแสดงอัตราใหม่"]
+notes = "Blocked จน OI-13 ได้คำตอบ (ต้องชำระได้)"
+[[tc]]
+id = "TC-MXV2-325"
+module = "27. MedEx Rewards: ตั้งค่า admin & ความถูกต้องคะแนน"
+req = "RWD-ADMIN, RWD-PTS"
+priority = "Medium"
+type = "Boundary"
+steps = ["{{SQL}}: ผลรอบล่าสุดทุกร้าน — assigned_tier_id = tier สูงสุดที่ (ออเดอร์ ≥ เกณฑ์ OR ยอด ≥ เกณฑ์)", "ตั้ง QA-MXV2-TIER เป็น \"AND — ต้องผ่านทั้ง 2 เงื่อนไข\" แล้วให้ Dev รันคำนวณรอบ (ร้านที่ผ่านแค่เงื่อนไขเดียวต้องไม่ขึ้น)", "ร้านที่ยอด = เกณฑ์พอดี / ต่ำกว่า 0.01"]
+expected = ["24/12 ตรวจรอบ 13–16: 0 ร้านไม่ตรง (ผ่าน)", "AND ต้องผ่านทั้งคู่, OR ผ่านอย่างเดียวพอ", "ยอดเท่าเกณฑ์ขึ้น tier, ต่ำกว่า 0.01 ไม่ขึ้น"]
+notes = "ข้อ 2–3 ต้องรันคำนวณรอบ (OI-2)"
+[[tc]]
+id = "TC-MXV2-326"
+module = "27. MedEx Rewards: ตั้งค่า admin & ความถูกต้องคะแนน"
+req = "RWD-ADMIN"
+priority = "Medium"
+type = "Negative"
+steps = ["QA-MXV2-TIER เปลี่ยน \"สถานะการใช้งาน (Status)\" เป็น Inactive → MedEx", "กด \"ลบ\" tier ที่มีร้านอยู่ (เช่น MedEx Starter) → ดูข้อความ แล้วกดยกเลิก"]
+expected = ["tier Inactive ไม่แสดงใน MedEx และไม่ถูกใช้ตอนคำนวณ", "ลบ tier ที่มีร้านต้องเตือนชัดเจนหรือห้ามลบ (ห้ามกดยืนยันจริง)"]
+[[tc]]
+id = "TC-MXV2-327"
+module = "27. MedEx Rewards: ตั้งค่า admin & ความถูกต้องคะแนน"
+req = "RWD-ADMIN, P1.C.06"
+priority = "Low"
+type = "Positive"
+steps = ["QA-MXV2-TIER อัปโหลดรูปบัตรใหม่ (ภาพ / ไฟล์ไม่ใช่ภาพ / ไฟล์ใหญ่)", "ดู MedEx การ์ดระดับ"]
+expected = "ภาพถูกต้องแสดงบน MedEx ไม่ใช่ภาพ/ใหญ่เกินถูกปฏิเสธพร้อมข้อความ"
+[[tc]]
+id = "TC-MXV2-328"
+module = "27. MedEx Rewards: ตั้งค่า admin & ความถูกต้องคะแนน"
+req = "RWD-ADMIN, P1.C.06"
+priority = "High"
+type = "Positive"
+data = "QA-MXV2-RW แต้ม 500 ลำดับ 0 Active"
+steps = ["{{ADMIN_REWARD}} → \"เพิ่มรางวัล\" → \"ชื่อรางวัล *\", \"คำอธิบาย\", \"แต้มที่ต้องใช้ *\", \"ลำดับการแสดง\", สถานะ, รูป → \"สร้างรางวัล\"", "{{REWARDS}}", "แก้แต้มเป็น 600 → MedEx", "เปลี่ยนสถานะ Inactive → MedEx", "ลบ"]
+expected = ["แสดงใน admin และ MedEx เรียงตามลำดับ (0 มาก่อน 1)", "MedEx เห็นแต้มใหม่ และบอกว่าแต้มคงเหลือพอแลกไหม", "Inactive ไม่แสดงใน MedEx", "ลบแล้วหาย \"แก้ไขล่าสุด\" อัปเดต"]
+[[tc]]
+id = "TC-MXV2-329"
+module = "27. MedEx Rewards: ตั้งค่า admin & ความถูกต้องคะแนน"
+req = "RWD-ADMIN"
+priority = "Medium"
+type = "Negative"
+steps = ["\"เพิ่มรางวัล\" ลอง: ชื่อว่าง, ชื่อยาว 300 ตัว/emoji, แต้ม 0/ติดลบ/ทศนิยม/ว่าง, ลำดับติดลบ, รูปไม่ใช่ภาพ"]
+expected = "ช่องบังคับ (*) ต้องกรอก ค่าผิดบันทึกไม่ได้ ข้อความ error ชัดเจน emoji ไม่เพี้ยน"
+[[tc]]
+id = "TC-MXV2-330"
+module = "27. MedEx Rewards: ตั้งค่า admin & ความถูกต้องคะแนน"
+req = "RWD-ADMIN, RWD-PTS"
+priority = "High"
+type = "Positive"
+steps = ["{{ADMIN_REBATE}} → ค้น \"Watcharin TestTest\"", "เทียบ ยอดสะสมเดือนนี้ / รอบนี้ / ปีนี้ / คะแนนคงเหลือ กับ {{SQL}} (Σ link_carts.gross_amount ที่ PAID ตามช่วง, company_point_balances.balance)"]
+expected = ["เดือนนี้ = ตั้งแต่วันที่ 1 (24/12: 17,289.00 ตรง)", "รอบนี้ = 2 เดือนล่าสุดแบบ rolling ตามรอบ tier (24/12: 73,501.25 ตั้งแต่ 1/11 ตรง)", "ปีนี้ = ตั้งแต่ 1/1 (24/12: ต่าง ฿75 ดู OI-20)", "คงเหลือ = MedEx header = /rewards (39,322.50)"]
+notes = "ดู OI-20"
+[[tc]]
+id = "TC-MXV2-331"
+module = "27. MedEx Rewards: ตั้งค่า admin & ความถูกต้องคะแนน"
+req = "RWD-ADMIN"
+priority = "Medium"
+type = "Positive"
+steps = ["{{ADMIN_REBATE}} → ค้นชื่อ/รหัสร้าน (ARC1258, ชื่อบางส่วน, ไม่พบ)", "กรอง \"ระดับสมาชิก (Tier)\" ทีละระดับ", "\"ล้างค่า\", เปลี่ยนหน้า", "\"Export Excel\""]
+expected = "ผลค้น/กรองถูก จำนวนต่อ tier ตรงกับ Tier Setup, ล้างค่ากลับ 580 รายการ, Excel ตรงหน้าจอทุกคอลัมน์ ภาษาไทยไม่เพี้ยน"
+[[tc]]
+id = "TC-MXV2-332"
+module = "27. MedEx Rewards: ตั้งค่า admin & ความถูกต้องคะแนน"
+req = "RWD-ADMIN, RWD-PTS"
+priority = "High"
+type = "E2E"
+steps = ["{{ADMIN_REBATE}} → แถว Watcharin TestTest → \"ปรับคะแนน\" → \"เพิ่มคะแนน (Add)\" 10.50 + \"เหตุผลการปรับปรุง *\" QA-MXV2 → \"ยืนยันการทำรายการ\"", "MedEx header chip + {{REWARDS}} ประวัติคะแนน", "\"ดูประวัติ\" ใน admin + {{SQL}} company_point_ledger/balances", "\"หักคะแนน (Deduct)\" 10.50 คืน"]
+expected = ["คงเหลือ +10.50 ทุกที่ (admin, MedEx header, /rewards, DB)", "ledger มี adjust balance_before/after ถูก เหตุผล ผู้ทำ เวลา", "หักคืนแล้วกลับค่าเดิม 39,322.50", "lifetime_earned/redeemed และ monthly summary อัปเดตตามชนิดรายการ"]
+[[tc]]
+id = "TC-MXV2-333"
+module = "27. MedEx Rewards: ตั้งค่า admin & ความถูกต้องคะแนน"
+req = "RWD-ADMIN, RWD-PTS"
+priority = "High"
+type = "Negative"
+steps = ["\"ปรับคะแนน\" ลอง: หักเกินคงเหลือ, 0, ติดลบ, ทศนิยม 3 ตำแหน่ง, ตัวอักษร, เหตุผลว่าง, กดยืนยันซ้ำเร็ว ๆ 2 ครั้ง"]
+expected = "บันทึกไม่ได้และแจ้งเหตุผล คงเหลือไม่ติดลบ กดซ้ำไม่เกิดรายการซ้ำ"
+[[tc]]
+id = "TC-MXV2-334"
+module = "27. MedEx Rewards: ตั้งค่า admin & ความถูกต้องคะแนน"
+req = "RWD-ADMIN, P1.C.06"
+priority = "Medium"
+type = "Positive"
+steps = ["{{ADMIN_REBATE}} → \"ดูประวัติ\" ของ Watcharin TestTest + เปลี่ยนหน้า", "{{REWARDS}} \"ประวัติคะแนนและระดับ\""]
+expected = "รายการ earn/adjust ตรงกับ ledger (วันที่ แต้ม ก่อน/หลัง เหตุผล อ้างอิง cart) และตรงกันระหว่าง admin กับ MedEx"
+[[tc]]
+id = "TC-MXV2-335"
+module = "27. MedEx Rewards: ตั้งค่า admin & ความถูกต้องคะแนน"
+req = "RWD-ADMIN, SEC"
+priority = "Medium"
+type = "Negative"
+steps = ["login admin ด้วยบัญชีที่ไม่มีสิทธิ์ Arinlink/Rewards → เปิด 3 หน้า และยิง API ปรับคะแนนตรง", "MedEx: เรียก server action/API ปรับคะแนนหรืออ่านคะแนนของบริษัทอื่น"]
+expected = "ถูกปฏิเสธ (403) ไม่มีรายการใน ledger"
+[[tc]]
+id = "TC-MXV2-336"
+module = "27. MedEx Rewards: ตั้งค่า admin & ความถูกต้องคะแนน"
+req = "RWD-PTS, E2E-2"
+priority = "High"
+type = "Boundary"
+data = "1469 MedEx Super: ทุก ฿100 = 3 แต้ม"
+steps = ["สั่งออเดอร์ยอด ฿99.99, ฿100.00, ฿199.99, ฿1,000.50 จนชำระ (ไม่มีส่วนลด)", "{{SQL}} ledger + MedEx หน้าสำเร็จ / /rewards"]
+expected = ["ได้ 0 / 3 / 3 / 30 แต้ม (floor(ยอด/100) × 3)", "แต้มเข้าเมื่อสถานะตาม OI-19 กำหนด (ปัจจุบันเข้าเมื่อ cart ACCEPTED + PAID)", "ตัวเลขที่ MedEx บอกก่อนสั่ง = ที่ได้จริง"]
+notes = "Blocked จน OI-13 ได้คำตอบ"
+[[tc]]
+id = "TC-MXV2-337"
+module = "27. MedEx Rewards: ตั้งค่า admin & ความถูกต้องคะแนน"
+req = "RWD-PTS"
+priority = "High"
+type = "Boundary"
+steps = ["ตะกร้าเดียว 2 ร้าน ร้านละ ฿150 ชำระพร้อมกัน", "ชำระแยกทีละร้าน ร้านละ ฿150"]
+expected = "จำนวนแต้มเป็นไปตามกติกาเดียวกันทั้ง 2 แบบ (ระบบคิดต่อ cart: floor(300/100)=9 แต้ม vs ต่อออเดอร์ 3+3=6 แต้ม — ยืนยันกติกา)"
+notes = "ledger อ้าง reference_type 'order' แต่ reference_id เป็น link_carts.id"
+[[tc]]
+id = "TC-MXV2-338"
+module = "27. MedEx Rewards: ตั้งค่า admin & ความถูกต้องคะแนน"
+req = "RWD-PTS"
+priority = "Medium"
+type = "E2E"
+steps = ["ร้านที่ใกล้ขึ้น tier (ยอดรอบนี้ขาดไม่มาก) สั่งจนผ่านเกณฑ์", "ดู company_loyalty_tier_results source = realtime, MedEx การ์ดระดับ", "สั่งออเดอร์ถัดไป"]
+expected = "ขึ้น tier ทันที (realtime) หรือรอรอบตามกติกา; ออเดอร์ถัดไปใช้อัตราใหม่ (point_rate_snapshot) ออเดอร์ก่อนหน้าไม่เปลี่ยน"
+[[tc]]
+id = "TC-MXV2-339"
+module = "27. MedEx Rewards: ตั้งค่า admin & ความถูกต้องคะแนน"
+req = "RWD-PTS, PROMO, COUPON"
+priority = "High"
+type = "E2E"
+steps = ["สั่งจาก MKPv2 B ยอดก่อนลด ฿2,000 + QA-MXV2-PR-ORDB (−฿100) + QA-MXV2-CP-MIN (−฿50) + ค่าส่ง", "ดูแต้มที่ได้"]
+expected = "แต้มคิดจากฐานที่ PO ยืนยัน (OI-19) — ปัจจุบันระบบใช้ยอดก่อนลด (60 แต้ม) ถ้าคิดหลังลดควรได้ 54"
+notes = "รอ OI-19; Blocked จน OI-13 ได้คำตอบ"
+[[tc]]
+id = "TC-MXV2-340"
+module = "27. MedEx Rewards: ตั้งค่า admin & ความถูกต้องคะแนน"
+req = "RWD-PTS, RWD-ADMIN, E2E-2"
+priority = "High"
+type = "E2E"
+pre = "ออเดอร์ที่ได้แต้มแล้วถูกยกเลิก — กติกา (ผู้ใช้ยืนยัน 24/12): ระบบไม่หักแต้มอัตโนมัติ admin หักแมนนวล"
+steps = ["ผู้ขาย/admin ยกเลิกออเดอร์ที่ได้แต้มแล้ว", "{{SQL}} ledger ของ cart นั้น + balance → ยืนยันว่าแต้มยังไม่ถูกหัก", "{{ADMIN_REBATE}} → ร้านนั้น → \"ปรับคะแนน\" → \"หักคะแนน (Deduct)\" เท่ากับแต้มที่ได้จาก cart นั้น + เหตุผล \"ยกเลิกออเดอร์ <เลข cart>\" → \"ยืนยันการทำรายการ\"", "MedEx header + {{REWARDS}} ประวัติ, admin \"ดูประวัติ\""]
+expected = ["หลังยกเลิก แต้มยังอยู่ (ไม่มี ledger อัตโนมัติ) — ตามกติกา", "หักแมนนวลแล้ว คงเหลือลดตรงจำนวน ledger เป็น adjust พร้อมเหตุผล/ผู้ทำ ทุกหน้าตรงกัน", "ยอดสะสมรอบ/ปี ไม่นับ cart ที่ยกเลิกอยู่แล้ว (ไม่ต้องปรับ)"]
+notes = "ข้อสังเกตข้อมูล stg 24/12: cart ยกเลิก 5 ใบยังไม่ถูกหักแมนนวล รวม 2,668 แต้ม (1469: LC-260901-LHVEK 609, LC-260710-EQTQQ 192.5, LC-260901-KEBNW 94.5 · 1468: LC-260715-ZWDMQ 1,370, LC-260715-RSBAY 402) — ใช้ตรวจขั้นตอนแมนนวลได้ ไม่ใช่บั๊ก"
+[[tc]]
+id = "TC-MXV2-341"
+module = "27. MedEx Rewards: ตั้งค่า admin & ความถูกต้องคะแนน"
+req = "RWD-PTS"
+priority = "Medium"
+type = "Boundary"
+steps = ["ออเดอร์ที่มีค่าส่ง ฿150 + สินค้า VAT / ไม่มี VAT + ของแถม ฿0"]
+expected = "ค่าส่ง/VAT/ของแถม นับหรือไม่นับในฐานแต้มตามกติกา (OI-19) และตรงกันระหว่างแต้ม ยอดรอบ tier ยอด Rebate"
+notes = "รอ OI-19"
+[[tc]]
+id = "TC-MXV2-342"
+module = "27. MedEx Rewards: ตั้งค่า admin & ความถูกต้องคะแนน"
+req = "RWD-PTS"
+priority = "Medium"
+type = "Positive"
+steps = ["{{SQL}}: ทุกร้าน balance = Σ ledger.points = lifetime_earned − lifetime_redeemed", "monthly_earned / company_monthly_point_summaries เดือนนี้ = Σ ledger earn เดือนนี้"]
+expected = "ตรงทุกร้าน (24/12: 10 ร้านตรงทั้งหมด; 1469 monthly_earned 195 = 135 + 60)"
+[[tc]]
+id = "TC-MXV2-343"
+module = "27. MedEx Rewards: ตั้งค่า admin & ความถูกต้องคะแนน"
+req = "RWD-PTS, P1.C.06"
+priority = "Medium"
+type = "E2E"
+steps = ["{{REWARDS}} → \"แลกของผ่านเจ้าหน้าที่\" เลือกรางวัล 1,000 แต้ม", "admin \"ปรับคะแนน\" หัก 1,000 เหตุผล \"แลก reward_gift_box\" (QA) แล้วเพิ่มคืน"]
+expected = "แต้มลด/คืนถูกทุกหน้า ประวัติ MedEx แสดงรายการแลก — ถ้าควรบันทึกลง reward_redemptions (ตอนนี้ว่าง) ต้องมีแถว"
+notes = "ถามว่าการแลกต้องผ่าน reward_redemptions หรือใช้ปรับคะแนนอย่างเดียว"
+
+# ================================================================ 28. UI / Visual Testing (เพิ่ม 24/12/2026)
+# ค่าอ้างอิงวัดจาก medex-stg จริง 24/12 (measure.json) — ถ้ามี Figma/Design System ให้ยึดค่าจากดีไซน์ และค่าที่วัดได้เป็นค่าปัจจุบัน
+[[req]]
+id = "UI-VIS"
+desc = "UI / Visual: Layout, ตำแหน่ง/แนว, Typography, Spacing, Responsive (390/768/1440/1920), ความสม่ำเสมอ, ข้อความล้น/ตัดคำ, สีและ contrast (WCAG 2.1 AA) ทุกหน้า MedEx V2"
+priority = "P1"
+
+[[issue]]
+id = "BUG-9"
+title = "[Medium] จอมือถือ 390px: Banner หน้าแรกตัดข้อความด้านซ้าย และปุ่มลูกศรทับข้อความ/ปุ่ม CTA"
+req = "UI-VIS, P1.X.05"
+impact = "สาเหตุ: แบนเนอร์เป็นรูป 1800×304 จาก admin Banners (ข้อความอยู่ในรูป) แล้วถูกครอบตัดให้เต็มกรอบมือถือ — หัวข้อแสดงไม่ครบ เช่น \"…ซื้อยาและเวชภัณฑ์ราคาส่ง\" (ขาด \"สั่ง\"), ป้าย \"dEx Exclusive Deal\", \"สมแต้ม MedEx Rewards…\"; ปุ่ม \"ดูสินค้าโปรโมชั่น ->\" ถูกตัดและลูกศรซ้ายทับ — เป็นทุกสไลด์ (ภาพ docs/medex-v2-discovery/ui-visual/hero-390-*.png) ส่วน 1440 ปกติ"
+tcs = "TC-MXV2-354, TC-MXV2-376"
+action = "แจ้ง Dev หลังผู้ใช้ตรวจ — แนวทาง: แสดงรูปเต็มไม่ครอบ หรือเพิ่มรูปสำหรับมือถือใน admin"
+[[issue]]
+id = "BUG-10"
+title = "[Low] จอมือถือ 390px หน้าตะกร้า: ปุ่ม \"เปลี่ยนที่อยู่\" ขึ้นบรรทัดใหม่กลางคำ (\"เปลี่ยนที่ / อยู่\") และ \"แก้ไขที่อยู่ >\" ตกบรรทัด"
+req = "UI-VIS"
+impact = "อ่านยาก ดูไม่เรียบร้อย (ภาพ docs/medex-v2-discovery/ui-visual/390_cart.png)"
+tcs = "TC-MXV2-362"
+action = "แจ้ง Dev หลังผู้ใช้ตรวจ"
+
+[[tc]]
+id = "TC-MXV2-344"
+module = "28. UI / Visual Testing"
+req = "UI-VIS, P1.X.05"
+priority = "High"
+type = "Positive"
+steps = ["Layout Verification: {{HOME}} ที่ 1440×900", "ตรวจโครงหน้าเทียบดีไซน์"]
+expected = ["แถบที่อยู่จัดส่งพื้นเข้มบนสุด", "แถว header: โลโก้ MedEx ซ้าย → ช่องค้นหา + ปุ่ม \"ค้นหา\" → ชิป \"MedEx Super · xx pt\" → ซื้ออีกครั้ง / บัญชี / ตะกร้า (badge จำนวน)", "เมนูแถว 2: หน้าแรก / หมวดหมู่ / Exclusive Shops / หมวดยา ชิดซ้าย และ การซื้อของฉัน / โปรโมชั่น / คูปอง & Rewards ชิดขวา", "Banner เต็มความกว้าง container มุมโค้ง จุดบอกสไลด์ + ลูกศร 2 ข้าง", "กล่องสินค้า: แท็บ ปักตะกร้า / โปรโมชั่น / แนะนำโดย Nicha AI + \"ดูทั้งหมด →\" ขวา", "ไม่มีองค์ประกอบทับกัน/หาย"]
+[[tc]]
+id = "TC-MXV2-345"
+module = "28. UI / Visual Testing"
+req = "UI-VIS"
+priority = "High"
+type = "Positive"
+steps = ["Layout Verification: {{PDP}}, {{SHOP}}, {{CART}}, {{PROMO}}, {{SEARCH}} ที่ 1440"]
+expected = ["PDP: แกลเลอรีซ้าย ข้อมูล/ราคา/หน่วย/จำนวน/ปุ่มขวา, แท็บรายละเอียดด้านล่าง, สินค้าใช้แทนได้", "ตะกร้า: stepper 1 ตะกร้า → 2 ชำระเงิน → 3 เสร็จสิ้น, แถบ countdown, ที่อยู่, ใบกำกับ, การ์ดต่อร้าน, สรุปยอดคงอยู่ขณะเลื่อน (sticky)", "ค้นหา: ตัวกรองซ้าย ผลลัพธ์ขวา จำนวนผลลัพธ์ชัด", "ทุกหน้ามี breadcrumb ตำแหน่งเดียวกัน"]
+[[tc]]
+id = "TC-MXV2-346"
+module = "28. UI / Visual Testing"
+req = "UI-VIS"
+priority = "Medium"
+type = "Positive"
+steps = ["Layout Verification: {{ACC}} ทุกเมนู sidebar, {{REWARDS}}", "สถานะพิเศษ: โหลด (skeleton), ไม่มีข้อมูล (ค้น xyz_no_drug_999, รายการโปรดว่าง), error (ออฟไลน์)"]
+expected = "sidebar ตำแหน่ง/ไฮไลต์เมนูปัจจุบันถูก, การ์ดระดับ Rewards ครบ, skeleton ขนาดใกล้เคียงเนื้อหาจริง (ไม่กระตุก), empty/error state มีภาพ + ข้อความ + ปุ่มไปต่อ"
+[[tc]]
+id = "TC-MXV2-347"
+module = "28. UI / Visual Testing"
+req = "UI-VIS, P1.X.05"
+priority = "Medium"
+type = "Boundary"
+steps = ["Position Alignment: หน้าแรก/ค้นหา/หน้าร้าน — การ์ดในแถวเดียวกันที่ชื่อยาว 1 และ 2 บรรทัด", "วัดตำแหน่ง y ของราคาและปุ่ม \"เพิ่มลงตะกร้า\" ในแถวเดียวกัน (DevTools)"]
+expected = ["รูป ชื่อ ราคา ปุ่ม ของทุกการ์ดในแถวอยู่แนวเดียวกัน (ต่างไม่เกิน 1px) การ์ดสูงเท่ากัน", "24/12 ที่ 1440: ราคาการ์ดชื่อ 2 บรรทัด (PROPRANOLOL) ต่ำกว่าการ์ดอื่น ~3px — ตรวจกับดีไซน์"]
+[[tc]]
+id = "TC-MXV2-348"
+module = "28. UI / Visual Testing"
+req = "UI-VIS"
+priority = "Medium"
+type = "Positive"
+steps = ["Position Alignment: ป้ายบนรูปสินค้า (EXP ซ้ายบน, หัวใจขวาบน, เลขลำดับปักตะกร้าซ้ายล่าง, overlay \"สินค้าหมด\")", "ตัวเลขเงินในสรุปยอดตะกร้า / ตารางคำสั่งซื้อ / Rewards"]
+expected = "ป้ายอยู่ตำแหน่งเดิมทุกการ์ด ไม่ทับชื่อยาบนรูปจนอ่านไม่ได้; ตัวเลขเงินชิดขวาและทศนิยมตรงกันในคอลัมน์"
+[[tc]]
+id = "TC-MXV2-349"
+module = "28. UI / Visual Testing"
+req = "UI-VIS, P1.X.05"
+priority = "High"
+type = "Positive"
+steps = ["Font Size & Typography: DevTools → Computed font-family ทุกหน้า (login, หน้าแรก, ค้นหา, PDP, ตะกร้า, shops, โปร, คำสั่งซื้อ, Rewards, รายการโปรด) ที่ 390/768/1440", "ข้อความไทยที่มีสระบน/ล่าง+วรรณยุกต์ (เช่น \"ผู้ซื้อ\", \"สั่งซื้อ\", \"ปู่\") ในหัวข้อ ปุ่ม ป้าย"]
+expected = ["IBM Plex Sans Thai ทุกหน้า ไม่มี fallback serif/Arial (24/12: ผ่านครบ 30 หน้า×ขนาด)", "สระ/วรรณยุกต์ไม่ถูกตัดหัว-ท้ายในปุ่ม ป้าย badge (line-height พอ)"]
+[[tc]]
+id = "TC-MXV2-350"
+module = "28. UI / Visual Testing"
+req = "UI-VIS"
+priority = "Medium"
+type = "Positive"
+steps = ["Font Size & Typography: วัดขนาด/น้ำหนัก/สีของ ราคา, ชื่อสินค้า, ชื่อสามัญ, ปุ่มหลัก, หัวข้อหน้า (h1) ทุกหน้า แล้วเทียบดีไซน์"]
+expected = ["ค่าปัจจุบัน 24/12: ราคา 19px ตัวหนา 700 สีแดง #E31E24, ชื่อสินค้า 15px, ปุ่ม \"เพิ่มลงตะกร้า\" 16px — เหมือนกันทุกหน้าและทุกขนาดจอ", "หัวข้อหน้า (h1) ควรใช้ขนาดเดียวกัน — ตอนนี้ต่างกัน: ค้นหา 18px, Rewards 20px, Shops 22px, โปรโมชั่น 24px, PDP 26px, ตะกร้า 16px (ยืนยันกับดีไซน์)"]
+[[tc]]
+id = "TC-MXV2-351"
+module = "28. UI / Visual Testing"
+req = "UI-VIS"
+priority = "Low"
+type = "Positive"
+steps = ["Typography/รูปแบบตัวเลข: เทียบรูปแบบ ราคา, คะแนน, วันที่ ทุกหน้า"]
+expected = ["ราคา ฿ + คั่นหลักพัน + ทศนิยมแบบเดียวกันทุกหน้า", "คะแนนทศนิยมเท่ากันทุกที่ — ตอนนี้ MedEx \"39,322.5 pt\" แต่ admin \"39,322.50\"", "ปีแบบเดียวกันทั้งเว็บ — ตอนนี้ปน: ป้าย EXP 25/04/2029 (ค.ศ.) แต่ Rewards \"31 ธ.ค. 2569\" (พ.ศ.)"]
+[[tc]]
+id = "TC-MXV2-352"
+module = "28. UI / Visual Testing"
+req = "UI-VIS"
+priority = "Medium"
+type = "Positive"
+steps = ["Spacing & Padding: DevTools วัด gap ระหว่างการ์ดในแถว/ระหว่างแถว, padding ในการ์ด, margin ระหว่าง section ในหน้าแรก, PDP, ตะกร้า, Rewards ที่ 1440 และ 390"]
+expected = "ระยะเท่ากันตาม spacing token ของดีไซน์ (เช่น ทวีคูณของ 4/8px) gap ทุกแถวเท่ากัน ไม่มีช่องว่างแปลก ๆ ท้าย section หรือเนื้อหาชิดขอบจอ (มือถือ padding ซ้าย-ขวาเท่ากัน)"
+[[tc]]
+id = "TC-MXV2-353"
+module = "28. UI / Visual Testing"
+req = "UI-VIS"
+priority = "Low"
+type = "Positive"
+steps = ["Spacing: ไอคอน header (ซื้ออีกครั้ง / บัญชี / ตะกร้า), ปุ่ม +/− จำนวน, ปุ่มหัวใจ, ปุ่มลบในตะกร้า ที่ 390"]
+expected = "ระยะห่างระหว่างปุ่มพอไม่ให้กดผิด (≥ 8px) และ badge ตัวเลขตะกร้าไม่ทับไอคอนอื่น"
+[[tc]]
+id = "TC-MXV2-354"
+module = "28. UI / Visual Testing"
+req = "UI-VIS, P1.X.05"
+priority = "High"
+type = "Negative"
+steps = ["Responsive Design: {{HOME}} ที่ 390×844 รอดูทุกสไลด์ของ Banner", "ทำซ้ำที่ 360 และ 768"]
+expected = "หัวข้อ ป้าย ปุ่ม CTA แสดงครบในกรอบ ไม่ถูกตัด ลูกศรไม่ทับข้อความ (หรือซ่อนลูกศรบนมือถือแล้วใช้ปัด)"
+notes = "ดู BUG-9"
+[[tc]]
+id = "TC-MXV2-355"
+module = "28. UI / Visual Testing"
+req = "UI-VIS, NFR"
+priority = "High"
+type = "Boundary"
+steps = ["Responsive Design: เปิด 10 หน้าหลัก ที่ 360, 390, 768, 1024, 1280, 1440, 1920", "ตรวจ document.scrollWidth เทียบ clientWidth และ header ขณะเลื่อน"]
+expected = ["ไม่มี scroll แนวนอนทั้งหน้า (24/12: ผ่าน 390/768/1440 ทั้ง 10 หน้า)", "header ติดบน (sticky) ทุกขนาด — ความสูง 111px (desktop/768) และ 157px (390 = 19% ของจอ) ตรวจกับดีไซน์ว่าไม่กินพื้นที่เกิน", "1920: เนื้อหาอยู่กลาง container ไม่ยืดเต็มจอจนอ่านยาก"]
+[[tc]]
+id = "TC-MXV2-356"
+module = "28. UI / Visual Testing"
+req = "UI-VIS, P1.X.05"
+priority = "Medium"
+type = "Positive"
+steps = ["Responsive: ที่ 390 ดูเมนูแถว 2 (หน้าแรก / หมวดหมู่ / Exclusive Shops / การซื้อของฉัน …)", "เปิด mega menu หมวดหมู่, dialog คูปอง, ตารางคำสั่งซื้อ, ตัวกรองค้นหา ที่ 390"]
+expected = ["เมนูเลื่อนแนวนอนได้และมีตัวบอกว่ายังมีต่อ (fade/ลูกศร) — ตอนนี้ตัดเป็น \"การซื้อข\" ที่ขอบจอโดยไม่มีตัวบอก", "dialog/เมนู/ตัวกรองเต็มจอหรือ bottom sheet ปิดได้ ตารางเปลี่ยนเป็นการ์ดหรือเลื่อนในกรอบ"]
+[[tc]]
+id = "TC-MXV2-357"
+module = "28. UI / Visual Testing"
+req = "UI-VIS, NFR"
+priority = "Medium"
+type = "Boundary"
+steps = ["Responsive/Touch target: ที่ 390 วัดขนาดปุ่มและลิงก์ที่กดได้ทุกหน้า"]
+expected = ["ปุ่มหลักสูง ≥ 44px ตามแนวทางมือถือ — ตอนนี้ \"เพิ่มลงตะกร้า\" สูง 36px", "ไม่มีเป้ากดเล็กกว่า 24×24px (WCAG 2.5.8) — 24/12 พบปุ่ม/ลิงก์ < 32px หลายจุด เช่น ตะกร้า 5 จุด, รายการโปรด 8 จุด, โปรโมชั่น 8 จุด"]
+[[tc]]
+id = "TC-MXV2-358"
+module = "28. UI / Visual Testing"
+req = "UI-VIS"
+priority = "Low"
+type = "Boundary"
+steps = ["Responsive: หมุนจอแนวนอน (844×390), ซูมเบราว์เซอร์ 200%, ขนาดตัวอักษรระบบใหญ่ (iOS Dynamic Type / Android font scale 1.3)"]
+expected = "เนื้อหาไม่ซ้อนทับ ไม่ถูกตัด ใช้งานได้ครบ (WCAG 1.4.4 / 1.4.10)"
+[[tc]]
+id = "TC-MXV2-359"
+module = "28. UI / Visual Testing"
+req = "UI-VIS"
+priority = "Medium"
+type = "Positive"
+steps = ["UI Consistency: เทียบปุ่มหลัก ปุ่มรอง ลิงก์ ป้าย (EXCLUSIVE, AUTO GR, โปรโมชั่น, ราคาพิเศษ, EXP, สินค้าหมด) ทุกหน้า"]
+expected = ["ปุ่มหลักสีแดง rgb(227,30,36) ขนาดตัวอักษร ความสูง มุมโค้งเท่ากันทุกหน้า (24/12: ปุ่มเพิ่มลงตะกร้า 16px/36px เหมือนกันทุกหน้า)", "ป้ายแต่ละชนิดสี/รูปทรง/ข้อความเหมือนกันทุกที่", "ไอคอนชุดเดียวกัน (เส้น/ทึบ ไม่ปน)"]
+[[tc]]
+id = "TC-MXV2-360"
+module = "28. UI / Visual Testing"
+req = "UI-VIS"
+priority = "Medium"
+type = "Positive"
+steps = ["UI Consistency: การ์ดสินค้าใน หน้าแรก, ค้นหา, หน้าร้าน, โปรโมชั่น, รายการโปรด, ซื้ออีกครั้ง, สินค้าใช้แทนได้", "คำเรียกเดียวกัน: ตะกร้า/ตะกร้าสินค้า, คำสั่งซื้อ/ออเดอร์, แต้ม/คะแนน"]
+expected = "การ์ดใช้ component เดียวกัน (ลำดับข้อมูล ขนาด ป้าย ปุ่ม) และใช้คำเรียกเดียวกันทั้งเว็บ"
+[[tc]]
+id = "TC-MXV2-361"
+module = "28. UI / Visual Testing"
+req = "UI-VIS"
+priority = "High"
+type = "Boundary"
+steps = ["Text Overflow: ชื่อสินค้ายาว (PROPRANOLOL GPO 10 MG TABLETS 10'S), ชื่อร้านยาว (บริษัททดสอบการซื้อสินค้า B (MKPv2)), ที่อยู่ยาวในแถบบน", "สร้างรายการโปรด/ที่อยู่ QA-MXV2-* ชื่อ 50+ ตัวอักษร", "ตัวเลขใหญ่: qty 99999, ยอด ฿9,999,999.99, คะแนน 9,999,999.99", "ลบข้อมูล QA หลังเทส"]
+expected = ["ชื่อสินค้าตัดที่ 2 บรรทัดด้วย \"…\" (ตอนนี้ line-clamp 2) และดูชื่อเต็มได้ (PDP/tooltip)", "ชื่อร้าน/ที่อยู่ตัด \"…\" ในบรรทัดเดียว ไม่ดันปุ่มข้างเคียง", "ตัวเลขใหญ่ไม่ล้นกล่อง ไม่ทับข้อความอื่น ทุกขนาดจอ"]
+[[tc]]
+id = "TC-MXV2-362"
+module = "28. UI / Visual Testing"
+req = "UI-VIS"
+priority = "Low"
+type = "Negative"
+steps = ["Text Overflow/ตัดคำไทย: ที่ 390 และ 360 ไล่ทุกหน้า ดูปุ่ม หัวข้อ ป้าย ที่ขึ้นบรรทัดใหม่"]
+expected = "ไม่ตัดกลางคำ (เช่น \"เปลี่ยนที่ / อยู่\") ปุ่มสั้นไม่ควรขึ้น 2 บรรทัด"
+notes = "ดู BUG-10"
+[[tc]]
+id = "TC-MXV2-363"
+module = "28. UI / Visual Testing"
+req = "UI-VIS, NFR"
+priority = "Medium"
+type = "Positive"
+steps = ["Color & Contrast: รัน axe DevTools / Lighthouse Accessibility ทุกหน้าหลัก", "ตรวจมือ: ข้อความรองบน Banner (ชมพูอ่อนบนแดง), ป้าย \"EXP ไม่ระบุ\", placeholder ช่องค้นหา, ข้อความสีเทา, ปุ่ม disabled"]
+expected = ["ข้อความปกติ contrast ≥ 4.5:1 ตัวใหญ่ ≥ 3:1 (WCAG 2.1 AA) — แดง #E31E24 บนขาว / ขาวบนแดง = 4.69:1 ผ่าน", "สถานะสำคัญ (หมด, ไม่ถึงขั้นต่ำ, error) ไม่สื่อด้วยสีอย่างเดียว มีข้อความ/ไอคอนด้วย"]
+[[tc]]
+id = "TC-MXV2-364"
+module = "28. UI / Visual Testing"
+req = "UI-VIS"
+priority = "Low"
+type = "Positive"
+steps = ["Color: สถานะ hover / focus / active / disabled ของปุ่ม ลิงก์ แท็บ checkbox", "overlay \"สินค้าหมด\" บนรูป"]
+expected = "ทุกสถานะเห็นชัดและต่างกัน focus ring มองเห็นบนพื้นทุกสี ข้อความบน overlay อ่านออก"
+[[tc]]
+id = "TC-MXV2-365"
+module = "28. UI / Visual Testing"
+req = "UI-VIS"
+priority = "Medium"
+type = "Positive"
+steps = ["Visual Regression: Playwright toHaveScreenshot() 10 หน้าหลัก × 390/768/1440 (mask ส่วนที่เปลี่ยนเอง: countdown, คะแนน, Banner, รูปสินค้า)", "เก็บ baseline รอบนี้ แล้วเทียบทุก release"]
+expected = "ต่างจาก baseline ไม่เกิน threshold (เช่น maxDiffPixelRatio 0.01) ทุกจุดที่ต่างต้องมีเหตุผลจากการเปลี่ยนดีไซน์"
+
+# ================================================================ 29. แบนเนอร์ / การ์ดโฆษณา (เพิ่ม 24/12/2026)
+# สำรวจ: docs/medex-v2-discovery/admin-banners/ · ฟอร์ม: Step 1 รูป (1800x304) → Step 2 Target URL (Arinlink Catalog item / Full URL) → Step 3 เริ่ม/สิ้นสุด → Step 4 ลำดับ 1–100 + ACTIVE/INACTIVE
+[[req]]
+id = "BANNER"
+desc = "แบนเนอร์หน้าแรก MedEx มาจาก admin Banners: แสดงเฉพาะ ACTIVE ในช่วงวันที่ เรียงตามลำดับ คลิกไป Target URL (สินค้าใน Catalog หรือ URL เต็ม) แสดงถูกทุกขนาดจอ และ carousel ใช้งานได้"
+priority = "P1"
+
+[[tc]]
+id = "TC-MXV2-366"
+module = "29. แบนเนอร์ / การ์ดโฆษณา (admin Banners → MedEx)"
+req = "BANNER"
+priority = "High"
+type = "Positive"
+steps = ["{{ADMIN_BANNER}} จดแบนเนอร์ที่ ACTIVE และอยู่ในช่วงวันที่", "{{HOME}} ดู region \"แบนเนอร์โปรโมชั่นหลัก\""]
+expected = ["จำนวนสไลด์/จุด = จำนวนแบนเนอร์ที่ใช้ได้ (24/12: 2)", "เรียงตามลำดับ (ลำดับ 1 → /promotion ก่อน, 2 → /shops)", "คลิกแต่ละสไลด์ไปตรง Target URL"]
+[[tc]]
+id = "TC-MXV2-367"
+module = "29. แบนเนอร์ / การ์ดโฆษณา (admin Banners → MedEx)"
+req = "BANNER"
+priority = "High"
+type = "E2E"
+data = "รูป QA-MXV2-BANNER 1800×304, Full URL https://medex-stg.arincare.com/shops, วันนี้–พรุ่งนี้, ลำดับ 1, ACTIVE"
+steps = ["{{ADMIN_BANNER}} → \"สร้างแบนเนอร์\" → กรอกครบ 4 ขั้น → \"บันทึก\"", "{{HOME}} (จับเวลาจนขึ้น)", "ตั้ง INACTIVE หลังเทส"]
+expected = ["admin แสดงแถวใหม่ วันที่ รูป ลิงก์ สถานะถูก \"สร้างโดย\" เป็นชื่อ admin (ตอนนี้แถวเดิมแสดง \"-\")", "MedEx แสดงแบนเนอร์ใหม่เป็นสไลด์แรก (จดเวลา cache)", "INACTIVE แล้วหายจาก MedEx"]
+[[tc]]
+id = "TC-MXV2-368"
+module = "29. แบนเนอร์ / การ์ดโฆษณา (admin Banners → MedEx)"
+req = "BANNER"
+priority = "High"
+type = "E2E"
+steps = ["แบนเนอร์ QA ตั้ง Target \"Arinlink Catalog item\" = slug สินค้าใน Catalog ที่เปิดขาย", "คลิกแบนเนอร์ใน MedEx", "เปลี่ยนเป็น slug ของสินค้าที่ปิดขาย / slug ที่ไม่มีจริง"]
+expected = ["เปิด PDP ของสินค้านั้นใน MedEx V2 (/suppliers/<code>/catalogs/<id>) ไม่ใช่ลิงก์เว็บเดิม", "slug ไม่มีจริง → admin ไม่ให้บันทึก; สินค้าปิดขาย → PDP แจ้งไม่พร้อมขาย ไม่เป็นหน้า error"]
+[[tc]]
+id = "TC-MXV2-369"
+module = "29. แบนเนอร์ / การ์ดโฆษณา (admin Banners → MedEx)"
+req = "BANNER, SEC"
+priority = "Medium"
+type = "Negative"
+steps = ["Full URL ภายนอก https://www.arincare.com", "Full URL ไม่ปลอดภัย: javascript:alert(1), data:text/html,…, http:// (ไม่ใช่ https)", "URL ว่าง / ข้อความไม่ใช่ URL"]
+expected = ["ลิงก์ภายนอกเปิดแท็บใหม่ พร้อม rel=\"noopener\"", "javascript:/data: ถูกปฏิเสธตอนบันทึก และไม่ถูก render เป็นลิงก์", "ค่าว่าง/ผิดรูปแบบ บันทึกไม่ได้"]
+[[tc]]
+id = "TC-MXV2-370"
+module = "29. แบนเนอร์ / การ์ดโฆษณา (admin Banners → MedEx)"
+req = "BANNER"
+priority = "High"
+type = "Boundary"
+steps = ["แบนเนอร์ QA: เริ่ม = พรุ่งนี้", "สิ้นสุด = เมื่อวาน", "เริ่ม = วันนี้ (ดูหลัง 00:00 เวลาไทย), สิ้นสุด = วันนี้ (ดูก่อนและหลัง 23:59)", "admin กรอง \"Expire\""]
+expected = ["ยังไม่เริ่ม/หมดแล้ว ไม่แสดงใน MedEx", "แสดงตลอดวันเริ่มและวันสิ้นสุดตามเวลาไทย (DB เก็บ UTC: from_date 17:00 ของวันก่อน)", "Expire แสดงเฉพาะที่หมดอายุ"]
+[[tc]]
+id = "TC-MXV2-371"
+module = "29. แบนเนอร์ / การ์ดโฆษณา (admin Banners → MedEx)"
+req = "BANNER"
+priority = "High"
+type = "Positive"
+steps = ["{{ADMIN_BANNER}} กดปุ่ม \"INACTIVE\" ที่แบนเนอร์ QA", "MedEx refresh", "เปิดกลับ ACTIVE"]
+expected = "หายจาก MedEx ภายในเวลา cache ที่กำหนด จำนวนจุดลดลง; กลับ ACTIVE แล้วแสดงตามลำดับเดิม"
+[[tc]]
+id = "TC-MXV2-372"
+module = "29. แบนเนอร์ / การ์ดโฆษณา (admin Banners → MedEx)"
+req = "BANNER"
+priority = "Medium"
+type = "Boundary"
+steps = ["\"ลำดับการแสดง\": 1, 100, 0, 101, -1, 1.5, ว่าง", "2 แบนเนอร์ลำดับเท่ากัน"]
+expected = "รับเฉพาะ 1–100 จำนวนเต็ม; ลำดับเท่ากันเรียงแบบคงที่ (เช่น วันที่สร้าง) ไม่สลับทุกครั้งที่โหลด"
+[[tc]]
+id = "TC-MXV2-373"
+module = "29. แบนเนอร์ / การ์ดโฆษณา (admin Banners → MedEx)"
+req = "BANNER"
+priority = "Medium"
+type = "Negative"
+steps = ["\"สร้างแบนเนอร์\" ลอง: ไม่เลือกรูป, ไฟล์ PDF/SVG, รูปขนาดไม่ใช่ 1800×304 (เช่น 1200×800), ไฟล์ > 5MB, ไม่เลือกชนิด Target, สิ้นสุดก่อนวันเริ่ม, ไม่เลือก ACTIVE/INACTIVE"]
+expected = "บันทึกไม่ได้และแจ้งเหตุผลที่ช่อง; ถ้ายอมรับรูปขนาดอื่น MedEx ต้องแสดงไม่บิด/ไม่ยืด"
+[[tc]]
+id = "TC-MXV2-374"
+module = "29. แบนเนอร์ / การ์ดโฆษณา (admin Banners → MedEx)"
+req = "BANNER"
+priority = "Medium"
+type = "Positive"
+steps = ["{{ADMIN_BANNER}} → \"แก้ไข\" แบนเนอร์ QA: เปลี่ยนรูป, Target, วันที่, ลำดับ → \"บันทึก\"", "MedEx"]
+expected = "MedEx แสดงรูป/ลิงก์/ลำดับใหม่ ไม่ค้างรูปเก่า (cache ภาพ) และ admin \"ดูรูปภาพ\"/\"ดูลิงก์ปลายทาง\" เปิดค่าใหม่"
+[[tc]]
+id = "TC-MXV2-375"
+module = "29. แบนเนอร์ / การ์ดโฆษณา (admin Banners → MedEx)"
+req = "BANNER"
+priority = "Medium"
+type = "Boundary"
+pre = "ทำในช่วงที่ตกลงกับทีม — ต้องปิดแบนเนอร์จริงชั่วคราว"
+steps = ["เหลือแบนเนอร์ ACTIVE 1 อัน → MedEx", "ไม่เหลือเลย → MedEx", "คืนสถานะเดิม"]
+expected = ["1 อัน: ไม่วนสไลด์ ซ่อนลูกศร/จุด หรือยังกดได้ไม่ error", "0 อัน: ซ่อน section ไม่มีกรอบว่าง/รูปแตก/layout เลื่อน"]
+[[tc]]
+id = "TC-MXV2-376"
+module = "29. แบนเนอร์ / การ์ดโฆษณา (admin Banners → MedEx)"
+req = "BANNER, UI-VIS, P1.X.05"
+priority = "High"
+type = "Negative"
+steps = ["{{HOME}} ที่ 1440, 1024, 768, 390, 360 ดูทุกสไลด์"]
+expected = "เห็นรูปแบนเนอร์ครบทั้งรูป ข้อความในรูปไม่ถูกครอบตัด สัดส่วนไม่บิด (หรือมีรูปสำหรับมือถือแยก)"
+notes = "ดู BUG-9 (390 ข้อความในรูปถูกตัด)"
+[[tc]]
+id = "TC-MXV2-377"
+module = "29. แบนเนอร์ / การ์ดโฆษณา (admin Banners → MedEx)"
+req = "BANNER"
+priority = "Medium"
+type = "Positive"
+steps = ["ดูการเลื่อนอัตโนมัติ (จับเวลา), hover/focus บนแบนเนอร์", "กด \"สไลด์ก่อนหน้า\"/\"สไลด์ถัดไป\", จุด \"ไปยังแบนเนอร์ที่ n\", ปัดบนมือถือ, วนจากสุดท้ายกลับแรก", "เปิด prefers-reduced-motion"]
+expected = "เลื่อนตามช่วงเวลาคงที่ หยุดเมื่อ hover/focus ปุ่ม/จุด/ปัดทำงาน วนกลับถูก จุดไฮไลต์ตรงสไลด์ปัจจุบัน reduced-motion ไม่เลื่อนเอง"
+[[tc]]
+id = "TC-MXV2-378"
+module = "29. แบนเนอร์ / การ์ดโฆษณา (admin Banners → MedEx)"
+req = "BANNER, NFR"
+priority = "Low"
+type = "Negative"
+steps = ["ตรวจ alt ของรูปและชื่อปุ่มจุดแต่ละสไลด์ (aria)"]
+expected = "alt/ชื่อปุ่มบอกเนื้อหาของแต่ละแบนเนอร์ต่างกัน — ตอนนี้ทั้ง 2 สไลด์ใช้ \"โปรโมชั่น MedEx\" แม้สไลด์ 2 ลิงก์ไป /shops (admin ไม่มีช่องใส่ข้อความ alt)"
+[[tc]]
+id = "TC-MXV2-379"
+module = "29. แบนเนอร์ / การ์ดโฆษณา (admin Banners → MedEx)"
+req = "BANNER, NFR"
+priority = "Low"
+type = "Positive"
+steps = ["DevTools Network/Lighthouse หน้าแรก ที่ 390 และ 1440"]
+expected = "รูปแรกโหลดทันที (ไม่ lazy) รูปถัดไป lazy ขนาดไฟล์ตามจอ (webp/avif, srcset) LCP ไม่เกิน baseline ไม่มี layout shift ตอนรูปโหลด"
+[[tc]]
+id = "TC-MXV2-380"
+module = "29. แบนเนอร์ / การ์ดโฆษณา (admin Banners → MedEx)"
+req = "BANNER"
+priority = "Medium"
+type = "Positive"
+steps = ["{{ADMIN_BANNER}} ติ๊กกรอง Active / Expire / Inactive ทีละตัวและหลายตัว", "เปลี่ยนหน้า", "กด \"ดูรูปภาพ\" และ \"ดูลิงก์ปลายทาง\""]
+expected = "ผลกรองถูกตามสถานะ+วันที่ จำนวนหน้าถูก ลิงก์เปิดรูป/ปลายทางที่ถูกต้อง"
+[[tc]]
+id = "TC-MXV2-381"
+module = "29. แบนเนอร์ / การ์ดโฆษณา (admin Banners → MedEx)"
+req = "BANNER, SEC"
+priority = "Low"
+type = "Negative"
+steps = ["login admin บัญชีที่ไม่มีสิทธิ์ Arinlink → เปิด /arinlink/banners, /arinlink/banners/new และยิงบันทึกตรง"]
+expected = "ถูกปฏิเสธ ไม่สร้าง/แก้แบนเนอร์"

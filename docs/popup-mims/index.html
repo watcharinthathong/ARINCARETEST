@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arincare x MIMS</title>
+<style>
+  body { margin: 0; font-family: "Sarabun", "Noto Sans Thai", system-ui, sans-serif; background: #eef3f8; }
+  .noti-overlay { position: fixed; inset: 0; background: rgba(15, 30, 50, .55); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 9999; }
+  .noti-overlay[hidden] { display: none; }
+  .noti { position: relative; width: 100%; max-width: 520px; max-height: 92vh; overflow: auto; background: #fff; border-radius: 16px; box-shadow: 0 20px 50px rgba(0,0,0,.25); animation: pop .25s ease-out; }
+  @keyframes pop { from { transform: scale(.94); opacity: 0; } }
+  .noti img { display: block; width: 100%; aspect-ratio: 3750 / 1962; object-fit: cover; }
+  .noti-close { position: absolute; top: 10px; right: 10px; width: 34px; height: 34px; border: 0; border-radius: 50%; background: rgba(255,255,255,.9); font-size: 20px; line-height: 1; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,.15); }
+  .noti-body { padding: 20px 24px 24px; color: #2b3440; line-height: 1.6; }
+  .noti-body h2 { margin: 0 0 10px; font-size: 20px; color: #1366b8; }
+  .noti-body p { margin: 0 0 10px; font-size: 15px; }
+  .noti-actions { display: flex; gap: 10px; margin-top: 18px; }
+  .noti-actions a, .noti-actions button { flex: 1; padding: 11px 16px; border-radius: 10px; font: inherit; font-size: 15px; font-weight: 600; text-align: center; text-decoration: none; cursor: pointer; }
+  .btn-primary { background: #1a7fd6; color: #fff; border: 0; }
+  .btn-primary:hover { background: #1366b8; }
+  .btn-ghost { background: #fff; color: #5a6675; border: 1px solid #d3dbe4; }
+  .noti-skip { display: flex; align-items: center; gap: 6px; margin-top: 14px; font-size: 13px; color: #7a8594; }
+</style>
+</head>
+<body>
+
+<div class="noti-overlay" id="mimsNoti" role="dialog" aria-modal="true" aria-labelledby="mimsNotiTitle" hidden>
+  <div class="noti">
+    <button class="noti-close" type="button" aria-label="ปิด" data-close>×</button>
+    <img src="banner.jpg" alt="Arincare x MIMS ผนึกกำลังขับเคลื่อนอนาคต Digital Pharmacy ของไทย ด้วยมาตรฐานข้อมูลยาระดับสากล">
+    <div class="noti-body">
+      <h2 id="mimsNotiTitle">💊 Arincare x MIMS ยกระดับมาตรฐานข้อมูลยา เพื่อเภสัชกรไทย</h2>
+      <p>Arincare ร่วมมือกับ MIMS ผู้เชี่ยวชาญด้านข้อมูลยาและข้อมูลทางการแพทย์ระดับโลก นำข้อมูลยาที่ได้มาตรฐานมาไว้ในระบบบริหารร้านยา เพื่อให้เภสัชกรค้นหาข้อมูลยาได้ง่ายและรวดเร็วยิ่งขึ้น</p>
+      <p>อีกหนึ่งความตั้งใจของ Arincare ที่พัฒนามาเพื่อพี่ๆ ร้านยาและเภสัชกรค่ะ 💙</p>
+      <div class="noti-actions">
+        <button class="btn-ghost" type="button" data-close>ปิด</button>
+        <a class="btn-primary" href="https://techsauce.co/news/arincare-mims-digital-pharmacy-drug-data-standard-th" target="_blank" rel="noopener">📖 อ่านรายละเอียด</a>
+      </div>
+      <label class="noti-skip"><input type="checkbox" id="mimsNotiSkip"> ไม่ต้องแสดงอีก</label>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const KEY = 'noti_arincare_mims_2026_12';
+  const el = document.getElementById('mimsNoti');
+  if (localStorage.getItem(KEY)) return;
+  el.hidden = false;
+  const close = () => {
+    if (document.getElementById('mimsNotiSkip').checked) localStorage.setItem(KEY, '1');
+    el.hidden = true;
+  };
+  el.addEventListener('click', e => { if (e.target === el || e.target.closest('[data-close]')) close(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !el.hidden) close(); });
+})();
+</script>
+</body>
+</html>

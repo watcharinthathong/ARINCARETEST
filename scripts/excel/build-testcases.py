@@ -69,6 +69,7 @@ def load(path):
         vs = {k: sub(v) for k, v in vs.items()}
     expand = lambda v: sub(v) if isinstance(v, str) else [expand(x) for x in v] if isinstance(v, list) else v
     d["tc"] = [{k: expand(v) for k, v in t.items()} for t in d.get("tc", [])]
+    d["issue"] = [{k: expand(v) for k, v in o.items()} for o in d.get("issue", [])]
     meta, tcs = d["meta"], d["tc"]
     reqs, issues, tags = d.get("req", []), d.get("issue", []), d.get("tag", [])
     modules = meta.get("modules") or list(dict.fromkeys(t["module"] for t in tcs))
@@ -107,10 +108,12 @@ def old_results(out):
             if row[0]:
                 tc[row[0]] = [row[c - 1] for c in RESULT_COLS]
     oi = {}
-    if "Open Issues" in wb.sheetnames:
-        ws = wb["Open Issues"]
-        st = [c.value for c in ws[1]].index("สถานะ")
-        oi = {r[0]: r[st] for r in ws.iter_rows(min_row=2, values_only=True) if r[0]}
+    for name in ("Open Issues", "Bugs"):
+        if name in wb.sheetnames:
+            ws = wb[name]
+            st = [c.value for c in ws[1]].index("สถานะ")
+            oi.update({r[0]: r[st] for r in ws.iter_rows(min_row=2, values_only=True)
+                       if r[0] and str(r[0]).startswith(("BUG-", "OI-"))})
     return tc, oi
 
 
@@ -279,6 +282,56 @@ def build(path, results_json=None):
         widths(ws, {"A": 7, "B": 38, "C": 34, "D": 7, "E": 7, "F": 90})
         ws.freeze_panes = "B2"
 
+    # Bugs — แยก [[issue]] ที่ id ขึ้นต้น BUG- ออกจาก Open Issues + ผูกกับ TC ที่ Fail (คอลัมน์ Bug ID ในชีต Test Cases)
+    bugs = [o for o in issues if o["id"].startswith("BUG-")]
+    if bugs:
+        issues = [o for o in issues if not o["id"].startswith("BUG-")]
+        res_of = {t["id"]: (prev.get(t["id"]) or [None, "Not Run", None])[:3] for t in tcs}
+        for i, (st, actual) in auto.items():
+            if st != "Not Run":
+                res_of[i][1] = st
+        fails = {i: re.findall(r"BUG-[\w-]+", str(r[2] or "")) for i, r in res_of.items() if r[1] == "Fail"}
+        sev = lambda o: (re.match(r"\[(\w+)\]", o.get("title", "")) or [None, ""])[1]
+        rank = {"Critical": 0, "High": 1, "Medium": 2, "Low": 3}
+        bugs.sort(key=lambda o: (rank.get(sev(o), 9), [int(x) if x.isdigit() else x for x in re.split(r"(\d+)", o["id"])]))
+        tc_by = {t["id"]: t for t in tcs}
+
+        def repro(o, failed):
+            """Steps / Expected / Actual — [[issue]] ใส่ steps/expected/actual เองได้; ไม่ใส่ = ดึงจาก TC หลัก (Fail ก่อน)"""
+            main = next((tc_by[i] for i in failed + re.findall(r"TC-[A-Z0-9]+-\d+\w*", o.get("tcs", "")) if i in tc_by), None)
+            if not main:
+                return text(o.get("steps", ""), True), text(o.get("expected", ""), False), text(o.get("actual", ""), False)
+            pre = main.get("pre", "")
+            steps = text(o["steps"], True) if "steps" in o else \
+                f"[{main['id']}]" + (f"\nก่อนเริ่ม: {pre}" if pre else "") + (f"\nข้อมูล: {main['data']}" if main.get("data") else "") \
+                + "\n" + text(main.get("steps", ""), True)
+            return (steps, text(o.get("expected") or main.get("expected", ""), False),
+                    text(o.get("actual", ""), False) or res_of[main["id"]][0] or "")
+
+        ws = wb.create_sheet("Bugs")
+        header(ws, 1, ["Bug ID", "Severity", "บั๊ก", "Steps to reproduce", "Expected", "Actual", "ผลกระทบ",
+                       "TC ที่ Fail", "TC ที่เกี่ยวข้อง", "Action", "สถานะ"])
+        for r, o in enumerate(bugs, 2):
+            failed = [i for i, bs in fails.items() if o["id"] in bs]
+            body(ws, r, [o["id"], sev(o), re.sub(r"^\[\w+\]\s*", "", o.get("title", "")), *repro(o, failed),
+                         o.get("impact", ""), ", ".join(failed), o.get("tcs", ""),
+                         o.get("action", ""), prev_oi.get(o["id"]) or o.get("status", "Open")], yellow_cols=(11,))
+        last_b = len(bugs) + 1
+        for val, fg in (("Critical", "C00000"), ("High", "C00000"), ("Medium", "C55A11")):
+            ws.conditional_formatting.add(f"B2:B{last_b}", CellIsRule(operator="equal", formula=[f'"{val}"'],
+                                                                      font=Font(color=fg, bold=True)))
+        orphan = [i for i, bs in fails.items() if not bs]
+        if orphan:  # Fail ที่ยังไม่ผูก BUG (เช่น ผูกแค่ OI หรือรอ PO ตัดสิน)
+            r0 = last_b + 2
+            header(ws, r0, ["TC ที่ Fail แต่ยังไม่มี Bug ID", "", "", "Steps", "Expected", "Actual Result", "", "อ้างอิง"])
+            for k, i in enumerate(orphan, r0 + 1):
+                t = tc_by[i]
+                body(ws, k, [i, "", "", text(t.get("steps", ""), True), text(t.get("expected", ""), False),
+                             res_of[i][0] or "", "", res_of[i][2] or ""])
+        widths(ws, {"A": 11, "B": 10, "C": 42, "D": 55, "E": 38, "F": 42, "G": 28, "H": 22, "I": 22, "J": 28, "K": 11})
+        ws.freeze_panes = "D2"
+        ws.auto_filter.ref = f"A1:K{last_b}"
+
     # Open Issues
     ws = wb.create_sheet("Open Issues")
     header(ws, 1, ["รหัส", "ประเด็น", "Req ที่กระทบ", "ผลต่อการทดสอบ", "TC ที่เกี่ยวข้อง / Blocked", "Action", "สถานะ"])
@@ -292,7 +345,7 @@ def build(path, results_json=None):
     wb.save(out)
     kept = sum(1 for t in tcs if t["id"] in prev)
     gone = sorted(set(prev) - {t["id"] for t in tcs})
-    print(f"saved {os.path.relpath(out, ROOT)}: {n} TC, {len(reqs)} req, {len(issues)} issue · คงผลเดิม {kept} TC"
+    print(f"saved {os.path.relpath(out, ROOT)}: {n} TC, {len(reqs)} req, {len(issues)} issue" + (f", {len(bugs)} bug" if bugs else "") + f" · คงผลเดิม {kept} TC"
           + (f" · ลงผล automation {len(auto)} TC" if results_json else ""))
     if gone:
         print(f"⚠️ TC ที่ถูกลบออกจาก TOML (ผลเดิมหายไป): {', '.join(gone)}")

@@ -2943,6 +2943,13 @@ req = "RWD-ADMIN"
 impact = "ตัวเลขปีนี้อาจรวม cart ที่ไม่ควรนับ หรือขอบเวลาปีผิด timezone"
 tcs = "TC-MXV2-332"
 action = "ขอสูตร/query ยอดปีนี้จาก Dev แล้วหาที่มา ฿75"
+[[issue]]
+id = "OI-21"
+title = "ดีไซน์: แถวผลค้นหา (/?q=para) ใช้ราคา 18px / ชื่อสินค้า 16px แต่การ์ดสินค้าหน้าอื่น (หน้าแรก, หน้าร้าน, โปรโมชั่น, ซื้ออีกครั้ง) ใช้ 19px / 15px — ตั้งใจให้ต่างกันเพราะเป็น layout แบบแถวหรือไม่"
+req = "UI-VIS"
+impact = "ถ้าไม่ได้ตั้งใจ ตัวอักษรไม่สม่ำเสมอทั้งเว็บ (วัด 24/12/2026 ที่ 390 และ 1440 · tests/medex-v2/ui.spec.ts TC-MXV2-350)"
+tcs = "TC-MXV2-350"
+action = "ถามทีมดีไซน์ — ถ้าตั้งใจ ปรับ expected ของ TC-MXV2-350 ให้แยกค่าแถวผลค้นหา; ถ้าไม่ตั้งใจ เปิดเป็น BUG"
 [[tc]]
 id = "TC-MXV2-319"
 module = "27. MedEx Rewards: ตั้งค่า admin & ความถูกต้องคะแนน"
@@ -3182,6 +3189,29 @@ req = "UI-VIS"
 impact = "อ่านยาก ดูไม่เรียบร้อย (ภาพ docs/medex-v2-discovery/ui-visual/390_cart.png)"
 tcs = "TC-MXV2-362"
 action = "แจ้ง Dev หลังผู้ใช้ตรวจ"
+
+[[issue]]
+id = "BUG-11"
+title = "[Low] footer ลิงก์ \"เงื่อนไขการใช้งาน\" ไปที่ https://www.arincare.com/terms-of-service ได้ 404"
+req = "P1.X.05"
+impact = "ผู้ใช้เปิดเงื่อนไขการใช้งานไม่ได้ (ยืนยัน 24/12/2026 ทั้ง browser และ curl; หน้า arincare.com หลักได้ 200) — automation tests/medex-v2/browse.spec.ts TC-MXV2-018"
+tcs = "TC-MXV2-018"
+action = "แจ้ง Dev/Marketing หลังผู้ใช้ตรวจ — แก้ URL ใน footer หรือสร้างหน้า terms-of-service"
+
+[[issue]]
+id = "BUG-12"
+title = "[Medium] URL ร้าน/สินค้าที่ slug ไม่มีจริงไม่ขึ้น 404 แต่แสดงเป็นร้านชื่อกลาง \"ผู้แทนจำหน่ายยาและเวชภัณฑ์\""
+req = "P1.A.07"
+impact = "/suppliers/NoSuchShop999 แสดงหน้าร้านปลอมว่าง ๆ (NO AUTO GR, ค่าส่ง —) และ /suppliers/xxxx/catalogs/1384 แสดงสินค้า 1384 ใต้ร้านชื่อกลาง ป้าย NO AUTO GR (ร้านจริงเป็น AUTO GR) ปุ่มหยิบลงตะกร้ายังกดได้ — ผู้ใช้ที่ได้ลิงก์ผิดเข้าใจผิดว่าเป็นร้านจริง (ยืนยัน 24/12/2026 tests/medex-v2/catalog.spec.ts)"
+tcs = "TC-MXV2-061, TC-MXV2-093"
+action = "แจ้ง Dev หลังผู้ใช้ตรวจ — slug ที่ไม่พบควรตอบ 404 / หน้าไม่พบร้าน และ catalog ที่ไม่ตรงร้านควร 404 หรือ redirect ไป slug จริง"
+[[issue]]
+id = "BUG-13"
+title = "[Low] ส่งออก Excel คำสั่งซื้อ / ส่งออกไฟล์ ขย. ถูก rate limit (HTTP 429) แล้วหน้าเว็บเงียบ ไม่แจ้งผู้ใช้"
+req = "P1.C.01"
+impact = "กดส่งออกหลายครั้งในเวลาสั้น ๆ /api/medex/orders/export และ /api/medex/documents/khy/export (ใช้โควตาร่วมกัน) ตอบ 429 ไม่มี Retry-After — ไม่มี toast/ข้อความ ผู้ใช้กดซ้ำแล้วไม่ได้ไฟล์โดยไม่รู้สาเหตุ (พบ 24/12/2026)"
+tcs = "TC-MXV2-149, TC-MXV2-167"
+action = "แจ้ง Dev หลังผู้ใช้ตรวจ — แสดงข้อความเมื่อ 429 (เช่น \"ส่งออกบ่อยเกินไป กรุณารอ N นาที\") + ส่ง Retry-After; ถาม Dev ค่า limit ที่ตั้งไว้"
 
 [[tc]]
 id = "TC-MXV2-344"

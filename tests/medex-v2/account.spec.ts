@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import { test, expect } from '@playwright/test';
 import { MedExV2Page } from '../../pages/MedExV2Page.js';
 import { useLoggedIn } from './auth.js';
@@ -206,4 +207,85 @@ test.describe('MedEx V2 · บัญชีของฉัน', () => {
     await page.reload();
     await expect(v2.rewardsChip()).toHaveText(before);
   });
+  test('TC-MXV2-160 พิมพ์ ขย.9 ของออเดอร์สำเร็จ', async ({ page }) => {
+    // ระบบจริง: ปุ่มดาวน์โหลด /api/medex/orders/{id}/ky9 เป็น xlsx (ไม่ใช่ PDF ตามคู่มือ)
+    // 24/12: บางออเดอร์ API ตอบ 500 → ดาวน์โหลดถูกยกเลิกเงียบ ๆ ไม่มีข้อความ (BUG-2)
+    const v2 = new MedExV2Page(page);
+    await v2.goto('/order-management/order');
+    const btns = page.getByRole('button', { name: 'พิมพ์ ขย.9' });
+    await expect(btns.first()).toBeVisible();
+    const bad: string[] = [];
+    for (let k = 0; k < Math.min(await btns.count(), 3); k++) {
+      const btn = btns.nth(k);
+      const ref = (await btn.locator('xpath=ancestor::*[contains(., "OR-")][1]').innerText()).match(/M?OR-\d{6}-\d+/)![0];
+      const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 30_000 }), btn.click()]);
+      const fail = await dl.failure();
+      if (fail) { bad.push(`${ref}: ดาวน์โหลด ${dl.url().replace(/^.*\/api/, '/api')} ${fail} หน้าเว็บไม่แจ้ง`); continue; }
+      const text = readXlsx(await saveXlsx(dl)).flat().join(' ');
+      if (!/[ก-๛]/.test(text) || /�|□/.test(text)) bad.push(`${ref}: ภาษาไทยเพี้ยน`);
+    }
+    expect(bad, 'ขย.9 ทุกออเดอร์สำเร็จต้องได้ไฟล์').toEqual([]);
+  });
+
+  test('TC-MXV2-168 เอกสาร ขย. เดือนที่ไม่มีออเดอร์: empty state + ส่งออกไม่พัง', async ({ page }) => {
+    const v2 = new MedExV2Page(page);
+    await v2.goto('/documents');
+    const month = page.getByRole('combobox', { name: 'ประจำเดือน' });
+    const rows = page.getByRole('main').getByRole('row').filter({ hasText: /M?OR-\d{6}-\d+/ });
+    // หาเดือนที่ไม่มีออเดอร์ (ไล่จากเก่าสุด)
+    const labels = (await month.locator('option').allInnerTexts()).reverse();
+    let empty = '';
+    for (const l of labels) {
+      await month.selectOption({ label: l });
+      await page.waitForLoadState('networkidle').catch(() => {});
+      await page.waitForTimeout(800);
+      if ((await rows.count()) === 0) { empty = l; break; }
+    }
+    expect(empty, 'มีเดือนที่ไม่มีออเดอร์').not.toBe('');
+    await expect(page.getByRole('main'), 'มีข้อความ empty state').toContainText(/ไม่มี|ไม่พบ/);
+    const exportBtn = page.getByRole('button', { name: 'ส่งออกไฟล์' });
+    if (await exportBtn.isEnabled()) {
+      const download = page.waitForEvent('download', { timeout: 30_000 });
+      const [res] = await Promise.all([
+        page.waitForResponse((r) => r.url().includes('/api/medex/documents/khy/export')),
+        exportBtn.click(),
+      ]);
+      expect(res.status(), 'ส่งออกเดือนว่าง').toBe(200);
+      const header = readXlsx(await saveXlsx(await download))[0];
+      expect(header, 'ไฟล์ว่างต้องมีหัวคอลัมน์').toEqual(expect.arrayContaining(['Lot']));
+    }
+  });
+
+  test('TC-MXV2-169 ไฟล์ ขย. รายเดือน: คอลัมน์ Lot / EXP มีค่า', async ({ page }) => {
+    const v2 = new MedExV2Page(page);
+    await v2.goto('/documents');
+    await page.waitForLoadState('networkidle').catch(() => {});
+    const download = page.waitForEvent('download', { timeout: 30_000 });
+    const [res] = await Promise.all([
+      page.waitForResponse((r) => r.url().includes('/api/medex/documents/khy/export')),
+      page.getByRole('button', { name: 'ส่งออกไฟล์' }).click(),
+    ]);
+    expect(res.status()).toBe(200);
+    const rows = readXlsx(await saveXlsx(await download));
+    const hi = rows.findIndex((r) => r.some((c) => /lot/i.test(c)));
+    expect(hi, 'หาแถวหัวตาราง (Lot)').toBeGreaterThanOrEqual(0);
+    const lot = rows[hi].findIndex((c) => /lot/i.test(c));
+    const data = rows.slice(hi + 1).filter((r) => r.some((c) => /OR-\d{6}/.test(c)));
+    expect(data.length, 'มีรายการในเดือนนี้').toBeGreaterThan(0);
+    const filled = data.filter((r) => r[lot] && !/^[-—]$/.test(r[lot].trim()));
+    expect(filled.length, `Lot มีค่า (${data.length} แถว ทุกแถวเป็น "-")`).toBeGreaterThan(0);
+  });
 });
+
+/** อ่าน xlsx ชีตแรกเป็นแถวข้อความ (ใช้ openpyxl ของเครื่อง — โปรเจกต์ไม่มี lib xlsx ฝั่ง node) */
+async function saveXlsx(dl: import('@playwright/test').Download) {
+  const file = test.info().outputPath(dl.suggestedFilename()); // openpyxl ต้องการนามสกุล .xlsx
+  await dl.saveAs(file);
+  return file;
+}
+
+function readXlsx(file: string): string[][] {
+  const py = 'import json,sys,openpyxl;ws=openpyxl.load_workbook(sys.argv[1],read_only=True).worksheets[0];' +
+    'print(json.dumps([["" if c is None else str(c) for c in r] for r in ws.iter_rows(values_only=True)],ensure_ascii=False))';
+  return JSON.parse(execFileSync('python3', ['-c', py, file], { encoding: 'utf8' }));
+}

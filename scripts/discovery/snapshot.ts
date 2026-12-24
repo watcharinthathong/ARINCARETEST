@@ -18,6 +18,7 @@
  * --follow: เก็บหน้าย่อยที่ลิงก์จากหน้าเป้าหมาย (path ขึ้นต้นเหมือนกัน เช่น create/edit/detail) รูปแบบ URL ละ 1 หน้า
  *   ข้ามลิงก์ที่อาจเปลี่ยนข้อมูล (delete/cancel/approve/export/print/...) — เปิดหน้าอย่างเดียว ไม่กดปุ่มใด ๆ
  * ได้ <out-dir>/README.md สรุปหน้าที่เก็บรอบนี้
+ * SNAP_WIDTH=390 เก็บหน้าจอมือถือ (ค่าเริ่มต้น 1440)
  * HEADLESS=false จำเป็นสำหรับ app/pos (api-stg บล็อก HeadlessChrome); tele-cms ต้องกรอก OTP เองในหน้าต่าง (รอ 3 นาที)
  */
 import 'dotenv/config';
@@ -37,7 +38,7 @@ const args = process.argv.slice(2);
 const follow = args.includes('--follow');
 const [system, outDir, ...targets] = args.filter((a) => a !== '--follow');
 if (!system || !outDir || !targets.length) {
-  console.error('usage: npx tsx scripts/discovery/snapshot.ts <app|admin|pos|link|mc-cms|tele-cms|liff|none> <out-dir> <url-or-path>...');
+  console.error('usage: npx tsx scripts/discovery/snapshot.ts <app|admin|pos|link|mc-cms|tele-cms|liff|medex|none> <out-dir> <url-or-path>...');
   process.exit(1);
 }
 
@@ -49,6 +50,7 @@ const BASE: Record<string, string> = {
   'mc-cms': env.MC_CMS_URL ?? 'https://mc-cms-demo.arincare.com',
   'tele-cms': TELEPHARMACY_BASE,
   liff: 'https://telepharmacy-liff.vercel.app',
+  medex: env.MEDEX_BASE_URL ?? 'https://medex-stg.arincare.com',
   none: '',
 };
 
@@ -110,6 +112,20 @@ const LOGIN: Record<string, (p: Page) => Promise<void>> = {
     await p.waitForURL((u) => !u.hostname.endsWith('line.me'), { timeout: 180_000 });
     await p.waitForTimeout(3000);
   },
+  // MedEx V2 (Next.js) — บัญชีเดียวกับ app; ถ้ามีหน้าเลือกบริษัทให้เลือกร้านเทส 1469
+  medex: async (p) => {
+    await p.goto(`${BASE.medex}/login`, { waitUntil: 'networkidle' });
+    await p.locator('#login-email').fill(env.TEST_USERNAME!);
+    await p.locator('#login-password').fill(env.TEST_PASSWORD!);
+    await p.getByRole('button', { name: 'เข้าสู่ระบบ' }).click();
+    await p.waitForURL((u) => !u.pathname.includes('login'), { timeout: 30_000 });
+    await p.waitForLoadState('networkidle').catch(() => {});
+    const shop = p.getByText(env.SNAP_MEDEX_COMPANY ?? 'Watcharin TestTest', { exact: false }).first();
+    if (/compan|select|shop-select/.test(p.url()) && (await shop.isVisible().catch(() => false))) {
+      await shop.click();
+      await p.waitForLoadState('networkidle').catch(() => {});
+    }
+  },
   none: async () => {},
 };
 
@@ -166,7 +182,7 @@ function fields(page: Page) {
 const browser = await chromium.launch({ headless: env.HEADLESS !== 'false' });
 const page = await browser.newPage({
   storageState: STATE[system] && fs.existsSync(STATE[system]) ? STATE[system] : undefined, baseURL: BASE[system] || undefined, locale: 'th-TH', timezoneId: 'Asia/Bangkok',
-  ...(system === 'liff' ? devices['iPhone 13'] : { viewport: { width: 1440, height: 900 } }),
+  ...(system === 'liff' ? devices['iPhone 13'] : { viewport: { width: +(env.SNAP_WIDTH ?? 1440), height: env.SNAP_WIDTH ? 844 : 900 } }),
 });
 await page.addInitScript('window.__name = (f) => f'); // tsx ใส่ __name ในฟังก์ชันที่ส่งเข้า browser
 fs.mkdirSync(outDir, { recursive: true });

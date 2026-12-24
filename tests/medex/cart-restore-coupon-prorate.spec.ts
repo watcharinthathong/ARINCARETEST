@@ -31,6 +31,12 @@ async function loginApp(page: Page) {
   const login = new LoginPage(page);
   await login.goto();
   await login.login(process.env.TEST_USERNAME ?? '', process.env.TEST_PASSWORD ?? '');
+  // แบบสอบถามความพึงพอใจรายเดือน ("คิดเห็นอย่างไรบ้างเกี่ยวกับบริการของเรา") บังหน้าเลือกร้าน
+  const feedback = page.locator('.modal.in').filter({ hasText: 'ส่ง Feedback' });
+  if (await feedback.isVisible({ timeout: 3000 }).catch(() => false)) {
+    await feedback.getByRole('button', { name: 'ปิด', exact: true }).click();
+    await feedback.waitFor({ state: 'hidden' }).catch(() => {});
+  }
   await login.selectCompany(process.env.RST_COMPANY ?? 'Watcharin TestTest');
   await page.waitForTimeout(1500);
 }

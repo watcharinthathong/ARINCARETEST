@@ -1,0 +1,698 @@
+# MedEx Multilingual Search (ค้นหาคำภาษาไทย) — ClickUp 14ynekymh9f
+#   npm run cases -- docs/test-cases/src/medex-search.toml
+# ข้อมูลเทสที่สร้าง: คำพ้อง alias qamxs<5 ตัวอักษร> (อนุมัติ 24/12/2026) — tests/medex-search/admin.spec.ts ลบเองทุกรอบ (เทส cleanup)
+#   ลบแบบ soft delete: แถว id 1749–1759+ ยังอยู่ในตาราง deleted_at ไม่ว่าง (ลบจริงต้องให้ Dev)
+
+[vars]
+SUGGEST_API = "GET api-stg /v3/companies/Rms1aiDKlL/arinlink/catalog/auto-suggest?q=<คำ> (Bearer token ร้าน Watcharin TestTest 1469)"
+V2_HOME = "Login medex-stg.arincare.com (TEST_USERNAME ร้าน Watcharin TestTest 1469) → หน้าแรก"
+V2_SUGGEST = "{{V2_HOME}} → พิมพ์คำในช่อง \"ค้นหา\" บน header → รอ dropdown \"คำแนะนำการค้นหา\""
+V2_RESULT = "{{V2_HOME}} → พิมพ์คำในช่อง \"ค้นหา\" → กด Enter (ไปหน้า /?q=<คำ>)"
+APP_SEARCH = "Login app-stg (ร้าน 1469, HEADLESS=false) → /companies/marketplace → พิมพ์ในช่อง #product-search \"ค้นหาจาก: ชื่อสินค้า / ชื่อสามัญทางยา / ชื่อบริษัท / หรือรหัสสินค้า\""
+ADMIN_SYN = "Login admin-stg → เมนู สินค้า → \"คำพ้องค้นหาสินค้า (Synonyms)\" (/search-synonyms)"
+
+[meta]
+out = "docs/test-cases/Arincare_MedEx_MultilingualSearch_TestCases.xlsx"
+title = "Test Cases — MedEx Multilingual Search (ค้นหาคำภาษาไทย)"
+modules = ["1. Auto-suggest คำไทย", "2. หน้าผลค้นหา MedEx V2", "3. app-stg Marketplace", "4. Admin คำพ้อง", "5. Input ผิดปกติ", "6. Non-functional"]
+readme = [
+  ["อ้างอิง", "ClickUp 14ynekymh9f (ไม่มี SRS — requirement สรุปจากคอมเมนต์ขั้นตอน deploy ของ Dev) + ระบบจริง 24/12/2026"],
+  ["จัดทำ", "QA — Draft v0.1 — {n} TC"],
+  ["หลักการ", "UI/label ยึดระบบจริง, กติกาธุรกิจยึดคอมเมนต์ Dev, จุดที่ไม่ชัดอยู่ใน Open Issues"],
+  ["ระบบ", "api-stg auto-suggest (Meilisearch v1.11 + vector), medex-stg (V2), app-stg marketplace (web-app), admin-stg /search-synonyms"],
+  ["ข้อมูลคำพ้อง", "search_synonyms บน stg 1,698 คู่ / 817 canonical (brands 525, ingredients 1,019, consumer_terms 96, dosage_forms 58)"],
+  ["ข้อมูลเทส", "คำพ้องทดสอบ alias qamxs* (ตัวพิมพ์เล็กคำเดียว — ระบบแปลงเป็นตัวเล็กเอง) ลบทุกรอบ; แถวที่ลบยังค้างแบบ soft delete"],
+  ["Automation", "tests/medex-search/{api,ui,admin}.spec.ts — api/admin รัน headless ได้, ui ต้อง HEADLESS=false"],
+  [],
+  ["วิธีกรอกผล"],
+  ["Status", "Pass / Fail / Blocked / Skip / Not Run (dropdown)"],
+  ["ช่องสีเหลือง", "Actual Result, Status, Bug ID, Tester, Test Date"],
+]
+
+# ---------------- Requirements (สรุปจากคอมเมนต์ Dev) ----------------
+[[req]]
+id = "REQ-01"
+desc = "ค้นด้วยคำอ่าน/คำพ้องภาษาไทย (alias) แล้วได้สินค้าของคำหลัก (canonical) ทั้ง 4 หมวด: brands / ingredients / consumer_terms / dosage_forms"
+priority = "P0"
+[[req]]
+id = "REQ-02"
+desc = "ค้นด้วยคำไทยบางส่วน (prefix) จากชื่อย่อสินค้า/ชื่อไทย และไฮไลต์ส่วนที่ตรง (search_match.segments)"
+priority = "P1"
+[[req]]
+id = "REQ-03"
+desc = "คำอังกฤษ/รหัสสินค้าเดิมยังค้นได้เหมือนเดิม ไม่สนตัวพิมพ์เล็ก-ใหญ่"
+priority = "P0"
+[[req]]
+id = "REQ-04"
+desc = "หน้าผลค้นหาเต็ม (กด Enter) ให้ผลสอดคล้องกับ auto-suggest สำหรับคำไทย/คำพ้อง"
+priority = "P0"
+[[req]]
+id = "REQ-05"
+desc = "web-app (app-stg marketplace NavigationBar) ใช้ auto-suggest ตัวใหม่ รองรับคำไทย"
+priority = "P1"
+[[req]]
+id = "REQ-06"
+desc = "Admin จัดการคำพ้อง: ค้นหา/กรอง/เพิ่ม/แก้ไข/ลบ/ปิดใช้งาน → auto-reload เข้า Meilisearch ทันที; ปุ่ม Sync"
+priority = "P1"
+[[req]]
+id = "REQ-07"
+desc = "Reindex: medex:search-reindex ทุกวัน 03:00 — สินค้าใหม่/แก้ชื่อ/ลบ ถูกสะท้อนในการค้นหา"
+priority = "P2"
+[[req]]
+id = "REQ-08"
+desc = "Input ผิดปกติ (ว่าง, อักขระพิเศษ, emoji, ยาว, ช่องว่าง, เลขไทย) ไม่ error และไม่เกิด injection"
+priority = "P1"
+[[req]]
+id = "REQ-09"
+desc = "เวลา/ความทนทาน: Meilisearch timeout 0.25s, API_SERVICE_TIMEOUT 500ms → ถ้า api-service/Meilisearch ล่ม การค้นหายังใช้ได้ (fallback)"
+priority = "P1"
+[[req]]
+id = "REQ-10"
+desc = "ความปลอดภัย: /internal/search/* ต้องมี X-Internal-Api-Key, /api/admin/search-synonyms ต้องเป็น admin"
+priority = "P1"
+
+# ---------------- Open Issues ----------------
+[[issue]]
+id = "OI-1"
+title = "ไม่มี SRS/AC — ขอบเขตหน้าจอที่ต้องรองรับคำไทยไม่ชัด (เฉพาะ dropdown หรือหน้าผลค้นหาด้วย, ช่องค้นหาในร้าน, mobile)"
+req = "REQ-04"
+impact = "ตัดสิน BUG-1 ว่าเป็นบั๊กหรือนอกขอบเขตไม่ได้"
+tcs = "TC-MXS-016, TC-MXS-017, TC-MXS-018, TC-MXS-019"
+action = "ถาม PO/Dev"
+[[issue]]
+id = "OI-2"
+title = "จำนวนคำพ้องบน stg 1,698 คู่/817 canonical ≠ คอมเมนต์ Dev 1,188/552 — seeder เวอร์ชันใหม่กว่าหรือมีคนเพิ่มเอง (สร้างวันเดียวกัน 22/12)"
+req = "REQ-01"
+impact = "ไม่รู้ baseline ที่ถูกต้อง"
+tcs = "TC-MXS-030"
+action = "ถาม Dev"
+[[issue]]
+id = "OI-3"
+title = "คำไทยสะกดผิดเล็กน้อย (พาราเซตมอล, พาราเซตตามอล) ได้ 0 รายการ — ต้องรองรับ typo ภาษาไทยหรือไม่"
+req = "REQ-01"
+impact = "ผู้ใช้พิมพ์ผิดแล้วไม่เจอสินค้า"
+tcs = "TC-MXS-010"
+action = "ถาม PO"
+[[issue]]
+id = "OI-4"
+title = "auto-suggest q ว่าง คืนสินค้า 10 ตัวแบบสุ่ม — ควรคืนว่างหรือไม่"
+req = "REQ-08"
+impact = "เล็ก — แต่ส่ง request ฟรีและผลไม่มีความหมาย"
+tcs = "TC-MXS-040"
+action = "ถาม Dev"
+[[issue]]
+id = "OI-5"
+title = "ผลเชิงความหมาย (vector) ปนสินค้าไม่เกี่ยว: \"ยาลดไข้\" ได้ SMOOTH E BABYFACE-FOAM อันดับ 2; ไม่มีเกณฑ์ความเกี่ยวข้องขั้นต่ำ"
+req = "REQ-01"
+impact = "ความน่าเชื่อถือของคำแนะนำ"
+tcs = "TC-MXS-006"
+action = "ถาม Dev เรื่อง threshold/ranking"
+[[issue]]
+id = "OI-6"
+title = "Laravel Debugbar แสดงทั้ง admin-stg /search-synonyms และ app-stg marketplace (ฝั่งร้านค้า) — เปิด Queries/Session/Request/backtrace/env ให้ผู้ใช้เห็น"
+req = "REQ-10"
+impact = "เปิดเฉพาะ stg — ผู้ใช้ยืนยัน 24/12/2026 ว่าไม่หลุดไป prod"
+tcs = "TC-MXS-050"
+action = "ปิด — by design บน stg"
+[[issue]]
+id = "OI-7"
+title = "bilastine/บิลาสทีน ไม่คืน BILAXTEN — ข้อมูลตัวยาของ BILAXTEN บน stg ผิด (ABACAVIR/ALCOHOL…) และคำพ้อง bilaxten (brand) กับ bilastine (ingredient) ไม่ได้ผูกกัน"
+req = "REQ-01"
+impact = "เทสการค้นด้วยชื่อตัวยาไทยของ BILAXTEN ไม่ได้บน stg"
+tcs = "TC-MXS-004"
+action = "ถาม Dev ว่าควรผูก brand↔ingredient ไหม / ใช้สินค้าอื่นที่ตัวยาถูกแทน"
+[[issue]]
+id = "OI-8"
+title = "เคส fallback (Meilisearch/api-service ล่ม) ต้องให้ Dev/DevOps หยุด container บน stg"
+req = "REQ-09"
+impact = "QA ทำเองไม่ได้"
+tcs = "TC-MXS-046, TC-MXS-047"
+action = "นัด Dev"
+[[issue]]
+id = "OI-9"
+title = "เคส admin เพิ่ม/แก้/ลบคำพ้อง = เขียนข้อมูลจริงบน stg (ทุกร้านเห็นผล)"
+req = "REQ-06"
+impact = "อนุมัติแล้ว 24/12/2026 — ใช้ alias qamxs* และลบทุกรอบ"
+tcs = "TC-MXS-031, TC-MXS-032, TC-MXS-033, TC-MXS-034, TC-MXS-035, TC-MXS-036"
+action = "ปิด — อนุมัติแล้ว"
+[[issue]]
+id = "OI-10"
+title = "สินค้าชื่อซ้ำ: BILAXTEN 20 MG TABLETS 10'S มี 4 รหัส (PCO00002/00007/01877/04658) ขึ้นใน suggest ครบ 4 ตัว"
+req = "REQ-01"
+impact = "ข้อมูล catalog ไม่ใช่บั๊กค้นหา แต่ผู้ใช้สับสน"
+tcs = "TC-MXS-001"
+action = "แจ้ง PO เรื่องข้อมูลซ้ำ"
+
+[[issue]]
+id = "OI-11"
+title = "เลือกสินค้าจาก dropdown (คลิก/Enter) ไม่เปิดหน้าสินค้า แต่ค้นด้วยข้อความ \"PCO… ชื่อสินค้า\"; ตัวเลือกไม่ตั้ง aria-selected (ใช้ aria-activedescendant)"
+req = "REQ-02"
+impact = "เพิ่ม 1 คลิกก่อนถึงสินค้า; screen reader อาจไม่บอกตัวที่ไฮไลต์"
+tcs = "TC-MXS-013"
+action = "ถาม PO ว่าตั้งใจหรือไม่"
+[[issue]]
+id = "OI-12"
+title = "หน้าผลค้นหาคำไทย ตัวกรองหมวดหมู่แสดงทุกหมวดของระบบ ไม่มีจำนวนกำกับ (ไม่ได้คำนวณจากผลค้นหา) — บางหมวดเลือกแล้วได้ 0"
+req = "REQ-04"
+impact = "ผู้ใช้เลือกตัวกรองแล้วไม่พบสินค้า"
+tcs = "TC-MXS-019"
+action = "แจ้ง Dev พร้อม BUG-1"
+
+[[issue]]
+id = "BUG-1"
+title = "[High] หน้าผลค้นหา MedEx V2 ไม่ใช้คำพ้องภาษาไทย — dropdown แนะนำเจอสินค้า แต่กด Enter ได้ 0 รายการ"
+req = "REQ-04"
+impact = "ผู้ใช้พิมพ์คำไทยแล้วกดค้นหาไม่เจอสินค้า ทั้งที่ dropdown เพิ่งแสดงให้เห็น"
+tcs = "TC-MXS-016, TC-MXS-017, TC-MXS-018"
+steps = ["{{V2_HOME}}", "พิมพ์ \"ไบแล็ก\" ในช่องค้นหา → dropdown แสดง BILAXTEN 5 รายการ", "กด Enter"]
+expected = "หน้าผลค้นหา \"ไบแล็ก\" แสดงสินค้า BILAXTEN อย่างน้อยเท่าที่ dropdown แสดง"
+actual = "\"ผลการค้นหา “ไบแล็ก” 0 รายการ — ไม่พบสินค้าที่ตรงกับ\" (24/12/2026); เช่นเดียวกับ ทิฟฟี่ 0 (tiffy 3), ลาเวนเดอร์ 0 (lavender 1), ไอบูโพรเฟน 0, ยาลดไข้ 0; พาราเซตามอล 6 vs paracetamol 31 (เจอเฉพาะสินค้าที่มีคำไทยในชื่อย่อ)"
+action = "แจ้ง Dev (หน้าผลค้นหาน่าจะยังใช้ query เดิม ไม่ผ่าน Meilisearch) — รอ OI-1"
+
+[[issue]]
+id = "BUG-2"
+title = "[Critical] token ผู้ใช้ร้านทั่วไปเรียก admin API คำพ้องได้ (api2-stg /api/admin/search-synonyms) — อ่าน/เพิ่ม/แก้/ลบ/reload ได้"
+req = "REQ-10"
+impact = "ผู้ใช้ MedEx คนใดก็ลบ/แก้คำพ้องที่ทุกร้านใช้ค้นหาได้ (middleware arincare.admin ไม่กัน)"
+tcs = "TC-MXS-049"
+steps = ["POST api-stg /v1/login ด้วยบัญชีร้าน Watcharin TestTest (user 1709 ไม่ใช่ admin) → token", "GET https://api2-stg.arincare.com/api/admin/search-synonyms?q=bilaxten (Bearer token)", "POST /api/admin/search-synonyms body {} และ POST /api/admin/search-synonyms/reload"]
+expected = "401/403 ทุก request"
+actual = "GET 200 คืนรายการคำพ้อง; POST {} = 422 (ผ่านสิทธิ์แล้วติด validation = สร้างได้ถ้าส่งข้อมูลครบ); reload 200 (24/12/2026). ไม่มี token = 401"
+action = "แจ้ง Dev ด่วน — ไม่ได้ลองสร้าง/ลบด้วย token ผู้ใช้เพื่อไม่แตะข้อมูลจริง"
+[[issue]]
+id = "BUG-3"
+title = "[Medium] เพิ่มคำพ้องคู่ที่เคยลบ หรือคู่ที่ซ้ำ → HTTP 500 และแสดง SQL ดิบ (SQLSTATE 23000 … insert into search_synonyms …) ในฟอร์ม"
+req = "REQ-06"
+impact = "ลบแล้วเพิ่มคำเดิมกลับไม่ได้ตลอดไป (unique key รวมแถว soft delete); เผยโครงสร้างตารางให้ผู้ใช้เห็น"
+tcs = "TC-MXS-052, TC-MXS-035"
+steps = ["{{ADMIN_SYN}}", "เพิ่มคำพ้อง tiffy / QA-MXS-ทฟฟ → บันทึก (สำเร็จ id 1749)", "ลบแถวนั้น (deleted_at ถูกตั้ง — soft delete)", "เพิ่มคำพ้อง tiffy / QA-MXS-ทฟฟ อีกครั้ง"]
+expected = "บันทึกได้ (หรือกู้แถวเดิม) / ถ้าซ้ำจริงแจ้ง \"คำพ้องนี้มีอยู่แล้ว\" ไม่ใช่ 500"
+actual = "500 + ข้อความ SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry 'tiffy-qa-mxs-ทฟฟ' for key 'uq_search_synonyms_canonical_alias' (… SQL insert …) ในกล่องเพิ่มคำพ้อง; คู่ซ้ำ tiffy/ทิฟฟี่ ก็ 500 เหมือนกัน (24/12/2026)"
+action = "แจ้ง Dev: ใช้ validation unique (whereNull deleted_at) หรือ restore + ซ่อน SQL error"
+[[issue]]
+id = "BUG-4"
+title = "[High] เพิ่ม/แก้/เปิดคำพ้องใน admin แล้วไม่มีผลกับ auto-suggest — แม้กด \"Sync เข้า Meilisearch\" (ตอบ reloaded) และรอ 60 วินาที"
+req = "REQ-06"
+impact = "admin จัดการคำพ้องผ่านหน้าเว็บไม่ได้จริง (ต้องรอ reindex 03:00 หรือไม่มีผลเลย) ขัดกับ \"บันทึกและ Sync ทันที\""
+tcs = "TC-MXS-031, TC-MXS-032, TC-MXS-033, TC-MXS-036"
+steps = ["{{ADMIN_SYN}}", "เพิ่มคำพ้อง canonical tiffy / alias qamxsdiagry (คำเดียว ไม่เคยมี) → \"บันทึกและ Sync ทันที\" (POST 201)", "{{SUGGEST_API}} q=qamxsdiagry ที่ +5, +15 วิ", "กด \"Sync เข้า Meilisearch\" (POST …/reload 200 reloaded) → ค้นอีกครั้ง +5/+20/+30 วิ"]
+expected = "auto-suggest qamxsdiagry คืน TIFFY ภายในไม่กี่วินาที"
+actual = "ได้ [] ทุกครั้ง (24/12/2026 12:17–12:19) — คำพ้องเดิมจาก seeder ใช้ได้ (ผลแสดง field search_aliases ที่ฝังในเอกสารตอน reindex) จึงน่าจะ reload แค่ synonyms setting แต่ suggest ใช้ search_aliases"
+action = "แจ้ง Dev ตรวจ reload → Meilisearch / ต้อง reindex เอกสารที่กระทบ"
+
+# ---------------- 1. Auto-suggest คำไทย ----------------
+[[tc]]
+id = "TC-MXS-001"
+module = "1. Auto-suggest คำไทย"
+req = "REQ-01"
+priority = "High"
+type = "Positive"
+data = "ไบแล็ก (alias ไม่ตรงทั้งคำของ bilaxten)"
+steps = ["{{V2_SUGGEST}}"]
+expected = ["dropdown แสดง BILAXTEN (PCO01877/04658/12190/00002/00007)", "แต่ละแถวมีรหัส PCO + ชื่อสินค้า"]
+notes = "OI-10"
+[[tc]]
+id = "TC-MXS-002"
+module = "1. Auto-suggest คำไทย"
+req = "REQ-01"
+priority = "High"
+type = "Positive"
+data = "ทิฟฟี่ (brands: tiffy)"
+steps = ["{{V2_SUGGEST}}"]
+expected = "แสดง TIFFY DEY SYRUP 60 ML และ TIFFY DEY TABLETS 4'S"
+[[tc]]
+id = "TC-MXS-003"
+module = "1. Auto-suggest คำไทย"
+req = "REQ-01"
+priority = "High"
+type = "Positive"
+data = "พาราเซตามอล / อะเซตามิโนเฟน (ingredients: paracetamol)"
+steps = ["{{V2_SUGGEST}}"]
+expected = "ทั้งสองคำแสดงสินค้า PARACETAMOL (RAMOL, ALGOGEN, TYLENOL) — ผลใกล้เคียงกับค้น \"paracetamol\""
+[[tc]]
+id = "TC-MXS-004"
+module = "1. Auto-suggest คำไทย"
+req = "REQ-01"
+priority = "Medium"
+type = "Positive"
+data = "ไอบูโพรเฟน / ไอบู (ingredients: ibuprofen)"
+steps = ["{{SUGGEST_API}}"]
+expected = "แสดงสินค้าตัวยา ibuprofen (PROBUFEN, GOFEN, BUFLEX…) ชุดเดียวกับค้น \"ibuprofen\""
+notes = "bilastine ใช้ไม่ได้บน stg — OI-7"
+[[tc]]
+id = "TC-MXS-005"
+module = "1. Auto-suggest คำไทย"
+req = "REQ-01"
+priority = "Medium"
+type = "Positive"
+data = "ลาเวนเดอร์, การบูร, พิมเสน (consumer_terms)"
+steps = ["{{SUGGEST_API}}"]
+expected = ["ลาเวนเดอร์ → GOLDEN CUP BRAND INHALANT LAVENDER SCENT", "การบูร/พิมเสน → สินค้าที่มี camphor/borneol (PEPPERMINT FIELD INHALER ฯลฯ)"]
+[[tc]]
+id = "TC-MXS-006"
+module = "1. Auto-suggest คำไทย"
+req = "REQ-01"
+priority = "Medium"
+type = "Positive"
+data = "ยาลดไข้, ยาแก้ปวด, ยาแก้แพ้ไม่ง่วง (คำบรรยายอาการ)"
+steps = ["{{SUGGEST_API}}"]
+expected = ["ผลส่วนใหญ่เป็นยากลุ่มที่ตรงอาการ (paracetamol / antihistamine ไม่ง่วง)", "ไม่มีสินค้าที่ไม่เกี่ยวข้อง (เครื่องสำอาง ฯลฯ) ใน 5 อันดับแรก"]
+notes = "ยาลดไข้ ได้ SMOOTH E BABYFACE-FOAM อันดับ 2 — OI-5"
+[[tc]]
+id = "TC-MXS-007"
+module = "1. Auto-suggest คำไทย"
+req = "REQ-01"
+priority = "Medium"
+type = "Positive"
+data = "มิ้นท์ / มินต์ / เปปเปอร์มิ้นท์ (วรรณยุกต์/การันต์ต่างกัน)"
+steps = ["{{SUGGEST_API}}"]
+expected = "มิ้นท์ และ มินต์ ได้สินค้า MINT ชุดใกล้เคียงกัน; เปปเปอร์มิ้นท์ ได้ PEPPERMINT FIELD INHALER"
+[[tc]]
+id = "TC-MXS-008"
+module = "1. Auto-suggest คำไทย"
+req = "REQ-01"
+priority = "Low"
+type = "Positive"
+data = "คำพ้องหมวด dosage_forms 1 คำ (เลือกจาก admin หมวด dosage_forms เช่น ยาน้ำ/ยาเม็ด)"
+steps = ["{{ADMIN_SYN}} → กรองหมวด dosage_forms → จดคู่คำ 1 คู่", "{{SUGGEST_API}} ด้วย alias ไทยนั้น"]
+expected = "ได้สินค้ารูปแบบยาตาม canonical"
+[[tc]]
+id = "TC-MXS-009"
+module = "1. Auto-suggest คำไทย"
+req = "REQ-02"
+priority = "High"
+type = "Positive"
+data = "พารา"
+steps = ["{{SUGGEST_API}}"]
+expected = ["ได้สินค้าที่ชื่อย่อมีคำว่า พารา… (paradoraemon, แอลโกเจน พาราเซตามอล…)", "search_match.field = product_shortname และ segments ไฮไลต์เฉพาะ \"พารา\""]
+[[tc]]
+id = "TC-MXS-010"
+module = "1. Auto-suggest คำไทย"
+req = "REQ-01"
+priority = "Medium"
+type = "Boundary"
+data = "พาราเซตมอล, พาราเซตตามอล (สะกดผิด 1 ตัว)"
+steps = ["{{SUGGEST_API}}"]
+expected = "ยังได้สินค้า PARACETAMOL (typo tolerance)"
+notes = "ผลจริง 24/12 = 0 รายการ — OI-3"
+[[tc]]
+id = "TC-MXS-011"
+module = "1. Auto-suggest คำไทย"
+req = "REQ-02"
+priority = "Medium"
+type = "Positive"
+data = "พารา 500 (ไทย + ตัวเลข)"
+steps = ["{{SUGGEST_API}}"]
+expected = "ได้สินค้า paracetamol ที่ความแรง 500 mg"
+[[tc]]
+id = "TC-MXS-012"
+module = "1. Auto-suggest คำไทย"
+req = "REQ-03"
+priority = "High"
+type = "Positive"
+data = "paracetamol / PARACETAMOL / Paracetamol, bilaxten, PCO01877"
+steps = ["{{SUGGEST_API}}"]
+expected = ["3 รูปแบบตัวพิมพ์ได้ผลเหมือนกัน", "รหัส PCO01877 ได้สินค้าตัวนั้นอันดับแรก"]
+[[tc]]
+id = "TC-MXS-013"
+module = "1. Auto-suggest คำไทย"
+req = "REQ-02"
+priority = "High"
+type = "Positive"
+data = "ไบแล็ก"
+steps = ["{{V2_SUGGEST}}", "คลิกสินค้าแถวแรก"]
+expected = ["ได้สินค้าตัวที่เลือก (PDP หรือผลค้นหาเฉพาะตัวนั้น)", "ใช้คีย์บอร์ด ↑/↓ + Enter เลือกได้"]
+notes = "ระบบจริงค้นด้วยข้อความของ option ไม่เปิด PDP — OI-11"
+[[tc]]
+id = "TC-MXS-014"
+module = "1. Auto-suggest คำไทย"
+req = "REQ-02"
+priority = "Medium"
+type = "Positive"
+data = "พิมพ์ พ → พา → พาร → พารา ทีละตัว"
+steps = ["{{V2_SUGGEST}} โดยพิมพ์ทีละตัวอักษร"]
+expected = ["dropdown อัปเดตตามคำล่าสุด ไม่แสดงผลของคำเก่าค้าง (race)", "ไม่ยิง request ทุกตัวอักษรถ้ามี debounce"]
+[[tc]]
+id = "TC-MXS-015"
+module = "1. Auto-suggest คำไทย"
+req = "REQ-02"
+priority = "Medium"
+type = "Positive"
+data = "ไบแล็ก (viewport 390×844)"
+steps = ["{{V2_SUGGEST}} บน mobile 390"]
+expected = ["dropdown ไม่ล้นจอ/ไม่ถูกตัด", "ชื่อสินค้าไทยตัดคำถูก ไม่มี scroll แนวนอน"]
+
+# ---------------- 2. หน้าผลค้นหา MedEx V2 ----------------
+[[tc]]
+id = "TC-MXS-016"
+module = "2. หน้าผลค้นหา MedEx V2"
+req = "REQ-04"
+priority = "High"
+type = "Positive"
+data = "ไบแล็ก, ทิฟฟี่"
+steps = ["{{V2_RESULT}}"]
+expected = "จำนวนรายการ > 0 และมีสินค้าที่ dropdown แนะนำ (BILAXTEN / TIFFY)"
+notes = "Fail 24/12 = 0 รายการ — BUG-1, OI-1"
+[[tc]]
+id = "TC-MXS-017"
+module = "2. หน้าผลค้นหา MedEx V2"
+req = "REQ-04"
+priority = "High"
+type = "Positive"
+data = "พาราเซตามอล vs paracetamol"
+steps = ["{{V2_RESULT}} ด้วย พาราเซตามอล → จดจำนวน", "ทำซ้ำด้วย paracetamol"]
+expected = "จำนวนรายการใกล้เคียงกัน (คำไทยไม่น้อยกว่าอังกฤษอย่างมีนัย)"
+notes = "24/12: 6 vs 31 — BUG-1"
+[[tc]]
+id = "TC-MXS-018"
+module = "2. หน้าผลค้นหา MedEx V2"
+req = "REQ-04"
+priority = "Medium"
+type = "Positive"
+data = "ลาเวนเดอร์, ไอบูโพรเฟน, ยาลดไข้"
+steps = ["{{V2_RESULT}}"]
+expected = "ได้สินค้าตรงกับ canonical (lavender / ibuprofen / paracetamol)"
+notes = "24/12: 0 ทุกคำ — BUG-1"
+[[tc]]
+id = "TC-MXS-019"
+module = "2. หน้าผลค้นหา MedEx V2"
+req = "REQ-04"
+priority = "Medium"
+type = "Positive"
+data = "พาราเซตามอล"
+steps = ["{{V2_RESULT}}", "ติ๊กตัวกรอง หมวดหมู่/กลุ่มยา/ผู้ผลิต 1 ตัว", "เปลี่ยนหน้า (ถ้ามี)"]
+expected = ["ตัวกรองนับจำนวนตรงกับผลคำไทย", "URL คง q ภาษาไทย, refresh แล้วผลเท่าเดิม"]
+[[tc]]
+id = "TC-MXS-020"
+module = "2. หน้าผลค้นหา MedEx V2"
+req = "REQ-04"
+priority = "Low"
+type = "Negative"
+data = "คำไทยที่ไม่มีสินค้า เช่น ขนมจีนน้ำยา"
+steps = ["{{V2_RESULT}}"]
+expected = "แสดง \"ไม่พบสินค้าที่ตรงกับ \"<คำ>\"\" + คำแนะนำ ไม่ error"
+[[tc]]
+id = "TC-MXS-021"
+module = "2. หน้าผลค้นหา MedEx V2"
+req = "REQ-01"
+priority = "Medium"
+type = "Positive"
+data = "ทิฟฟี่ ในช่องค้นหาในร้าน (หน้า /suppliers/VNgInLfgga ARINCARE SHOP)"
+steps = ["{{V2_HOME}} → Exclusive Shops → ARINCARE SHOP (For Test) → ค้นในร้านด้วย ทิฟฟี่"]
+expected = "เจอ TIFFY DEY TABLETS 4'S ของร้านนั้น"
+notes = "ขอบเขตรอ OI-1"
+
+# ---------------- 3. app-stg Marketplace ----------------
+[[tc]]
+id = "TC-MXS-022"
+module = "3. app-stg Marketplace"
+req = "REQ-05"
+priority = "High"
+type = "Positive"
+data = "ไบแล็ก"
+steps = ["{{APP_SEARCH}}", "รอ dropdown"]
+expected = "dropdown แสดง BILAXTEN 5 รายการ (ปุ่ม \"PCO01877 BILAXTEN 20 MG TABLETS 10'S\" …) เหมือน MedEx V2"
+[[tc]]
+id = "TC-MXS-023"
+module = "3. app-stg Marketplace"
+req = "REQ-05"
+priority = "High"
+type = "Positive"
+data = "ไบแล็ก"
+steps = ["{{APP_SEARCH}}", "คลิกสินค้าใน dropdown / กดค้นหา"]
+expected = "การ์ดผลค้นหาแสดงสินค้า BILAXTEN — หยิบลงตะกร้าได้ตามปกติ (ไม่ต้องกดสั่ง)"
+[[tc]]
+id = "TC-MXS-024"
+module = "3. app-stg Marketplace"
+req = "REQ-03"
+priority = "Medium"
+type = "Positive"
+data = "PCO04204, RAMOL"
+steps = ["{{APP_SEARCH}}"]
+expected = "ค้นด้วยรหัส/ชื่ออังกฤษยังได้ผลเหมือนก่อน deploy (regression)"
+[[tc]]
+id = "TC-MXS-025"
+module = "3. app-stg Marketplace"
+req = "REQ-05"
+priority = "Low"
+type = "Positive"
+data = "พารา (viewport mobile)"
+steps = ["{{APP_SEARCH}} บน mobile"]
+expected = "dropdown ใช้งานได้ ไม่บังปุ่ม/ไม่ล้นจอ"
+
+# ---------------- 4. Admin คำพ้อง ----------------
+[[tc]]
+id = "TC-MXS-026"
+module = "4. Admin คำพ้อง"
+req = "REQ-06"
+priority = "High"
+type = "Positive"
+steps = ["{{ADMIN_SYN}}"]
+expected = ["แสดงตาราง ID / คำหลัก (Canonical) / คำพ้อง / คำอ่านไทย (Alias) / หมวดหมู่ / สถานะ / จัดการ", "ท้ายตาราง \"ทั้งหมด N รายการ (หน้า 1 / M)\" ตรงกับ DB"]
+[[tc]]
+id = "TC-MXS-027"
+module = "4. Admin คำพ้อง"
+req = "REQ-06"
+priority = "Medium"
+type = "Positive"
+data = "bilaxten, ไบแล็ก"
+steps = ["{{ADMIN_SYN}}", "กรอกช่อง \"คำหลัก / คำพ้อง\" → \"ค้นหา\""]
+expected = "bilaxten → 4 แถว (บิแลกซ์เทน, บีแล็กซ์เทน, ไบแล็กซ์เทน, ไบแล็กเทน); ค้นด้วยคำไทยก็เจอ"
+[[tc]]
+id = "TC-MXS-028"
+module = "4. Admin คำพ้อง"
+req = "REQ-06"
+priority = "Medium"
+type = "Positive"
+steps = ["{{ADMIN_SYN}}", "เลือกหมวดหมู่ทีละค่า + สถานะ → \"ค้นหา\"", "\"ล้างตัวกรอง\""]
+expected = ["จำนวนตามหมวดตรง DB (brands 525 / ingredients 1,019 / consumer_terms 96 / dosage_forms 58)", "ล้างตัวกรองกลับเป็นทั้งหมด"]
+[[tc]]
+id = "TC-MXS-029"
+module = "4. Admin คำพ้อง"
+req = "REQ-06"
+priority = "Low"
+type = "Positive"
+steps = ["{{ADMIN_SYN}}", "\"ถัดไป\" / \"ก่อนหน้า\" ไปหน้าสุดท้ายและกลับ"]
+expected = "แบ่งหน้าถูก ไม่ซ้ำ/ไม่ข้ามแถว ปุ่มก่อนหน้า disable ที่หน้า 1"
+[[tc]]
+id = "TC-MXS-030"
+module = "4. Admin คำพ้อง"
+req = "REQ-06"
+priority = "Low"
+type = "Positive"
+steps = ["เทียบจำนวน canonical/คู่คำ ใน DB กับคอมเมนต์ Dev"]
+expected = "ตรงกับ seeder เวอร์ชันที่ deploy"
+notes = "OI-2"
+[[tc]]
+id = "TC-MXS-031"
+module = "4. Admin คำพ้อง"
+req = "REQ-06"
+priority = "High"
+type = "E2E"
+pre = "OI-9 อนุมัติแล้ว"
+data = "canonical = tiffy, alias = QA-MXS-ทฟฟ… → ใช้จริง qamxs<สุ่ม> (คำเดียว ไม่เคยมี)"
+steps = ["{{ADMIN_SYN}}", "\"เพิ่มคำพ้อง\" → กรอก → บันทึก", "ทันที: {{SUGGEST_API}} q=QA-MXS-ทฟฟ (ไม่ต้องกด Sync)"]
+expected = ["แถวใหม่ขึ้นในตาราง สถานะ เปิดใช้งาน", "auto-suggest คืน TIFFY ภายในไม่กี่วินาที (auto-reload)"]
+notes = "auto-reload ไม่มีผล — BUG-4"
+[[tc]]
+id = "TC-MXS-032"
+module = "4. Admin คำพ้อง"
+req = "REQ-06"
+priority = "High"
+type = "E2E"
+pre = "TC-MXS-031"
+steps = ["{{ADMIN_SYN}} → แก้ไขแถว QA-MXS-ทฟฟ → เปลี่ยน canonical เป็น paracetamol → บันทึก", "{{SUGGEST_API}} q=QA-MXS-ทฟฟ"]
+expected = "ผลเปลี่ยนเป็นสินค้า PARACETAMOL ไม่มี TIFFY"
+notes = "BUG-4"
+[[tc]]
+id = "TC-MXS-033"
+module = "4. Admin คำพ้อง"
+req = "REQ-06"
+priority = "High"
+type = "E2E"
+pre = "TC-MXS-032"
+steps = ["แก้ไขแถว → สถานะ ปิดใช้งาน → บันทึก", "{{SUGGEST_API}} q=QA-MXS-ทฟฟ", "เปิดใช้งานกลับ → ค้นอีกครั้ง"]
+expected = ["ปิด → ไม่ได้สินค้าจากคำพ้องนี้", "เปิด → ได้กลับมา"]
+notes = "BUG-4"
+[[tc]]
+id = "TC-MXS-034"
+module = "4. Admin คำพ้อง"
+req = "REQ-06"
+priority = "High"
+type = "E2E"
+pre = "TC-MXS-033"
+steps = ["กด \"ลบ\" แถว QA-MXS-ทฟฟ → ยืนยัน", "{{SUGGEST_API}} q=QA-MXS-ทฟฟ"]
+expected = ["มีกล่องยืนยันก่อนลบ", "แถวหายจากตาราง (soft delete deleted_at)", "ค้นไม่เจอแล้ว"]
+notes = "เป็น cleanup ของ 031 ด้วย"
+[[tc]]
+id = "TC-MXS-052"
+module = "4. Admin คำพ้อง"
+req = "REQ-06"
+priority = "Medium"
+type = "Negative"
+pre = "TC-MXS-034 ลบคำพ้องแล้ว"
+data = "คู่เดียวกับที่เพิ่งลบ (paracetamol / qamxs…)"
+steps = ["{{ADMIN_SYN}} → \"เพิ่มคำพ้อง\" → กรอกคู่เดิม → \"บันทึกและ Sync ทันที\"", "ลบทิ้งอีกครั้ง"]
+expected = ["บันทึกได้ ไม่ 500", "ไม่แสดง SQL error"]
+notes = "BUG-3"
+[[tc]]
+id = "TC-MXS-035"
+module = "4. Admin คำพ้อง"
+req = "REQ-06"
+priority = "Medium"
+type = "Negative"
+data = "canonical = tiffy, alias = ทิฟฟี่ (ซ้ำ uq_search_synonyms_canonical_alias); ช่องว่าง; alias 200 ตัวอักษร"
+steps = ["{{ADMIN_SYN}} → \"เพิ่มคำพ้อง\" → กรอกแต่ละชุด → บันทึก"]
+expected = ["คู่ซ้ำ → แจ้ง error อ่านเข้าใจได้ ไม่ใช่ 500 / ไม่แสดง SQL", "ช่องว่าง → validation", "เกิน 191 ตัว → validation"]
+notes = "คู่ซ้ำได้ 500 + SQLSTATE — BUG-3"
+[[tc]]
+id = "TC-MXS-036"
+module = "4. Admin คำพ้อง"
+req = "REQ-06"
+priority = "Medium"
+type = "Positive"
+steps = ["{{ADMIN_SYN}} → \"Sync เข้า Meilisearch\""]
+expected = ["แจ้งผลสำเร็จ", "auto-suggest คำเดิม (ไบแล็ก) ยังได้ผลเหมือนเดิมหลัง sync"]
+notes = "ปุ่มตอบ reloaded แต่คำพ้องใหม่ยังไม่มีผล — BUG-4"
+[[tc]]
+id = "TC-MXS-037"
+module = "4. Admin คำพ้อง"
+req = "REQ-07"
+priority = "Low"
+type = "E2E"
+pre = "Dev รัน medex:search-reindex หรือรอรอบ 03:00"
+steps = ["ใช้สินค้าที่ถูกแก้ชื่อย่อไทย/เพิ่มใหม่ก่อน 03:00", "วันถัดไป {{SUGGEST_API}} ด้วยชื่อไทยใหม่"]
+expected = "เจอสินค้าด้วยชื่อใหม่ และสินค้าที่ถูกลบไม่ขึ้น (stale docs ถูกลบ)"
+notes = "ข้ามวัน"
+
+# ---------------- 5. Input ผิดปกติ ----------------
+[[tc]]
+id = "TC-MXS-038"
+module = "5. Input ผิดปกติ"
+req = "REQ-08"
+priority = "Medium"
+type = "Negative"
+data = "'; drop , <script>alert(1)</script>, %, \\, \""
+steps = ["{{SUGGEST_API}}", "{{V2_SUGGEST}} ด้วยคำเดียวกัน"]
+expected = ["HTTP 200 ไม่ 500", "ไม่มี script รันบนหน้า (ข้อความแสดงเป็น text)"]
+[[tc]]
+id = "TC-MXS-039"
+module = "5. Input ผิดปกติ"
+req = "REQ-08"
+priority = "Low"
+type = "Negative"
+data = "😀, ข้อความไทย 300 ตัวอักษร"
+steps = ["{{SUGGEST_API}}"]
+expected = "HTTP 200, ผลว่างหรือสมเหตุสมผล, ไม่ timeout"
+[[tc]]
+id = "TC-MXS-040"
+module = "5. Input ผิดปกติ"
+req = "REQ-08"
+priority = "Low"
+type = "Boundary"
+data = "q ว่าง, ช่องว่างล้วน, 1 ตัวอักษร \"ซ\""
+steps = ["{{SUGGEST_API}}", "{{V2_SUGGEST}}"]
+expected = ["UI ไม่ยิง suggest เมื่อว่าง/สั้นกว่าค่าขั้นต่ำ", "API q ว่างไม่คืนสินค้าสุ่ม"]
+notes = "OI-4"
+[[tc]]
+id = "TC-MXS-041"
+module = "5. Input ผิดปกติ"
+req = "REQ-08"
+priority = "Low"
+type = "Boundary"
+data = "\"พารา   \" (ช่องว่างท้าย), \"  ไบแล็ก\" (ช่องว่างหน้า)"
+steps = ["{{SUGGEST_API}}"]
+expected = "ผลเท่ากับไม่มีช่องว่าง (trim)"
+[[tc]]
+id = "TC-MXS-042"
+module = "5. Input ผิดปกติ"
+req = "REQ-08"
+priority = "Low"
+type = "Boundary"
+data = "๕๐๐ (เลขไทย)"
+steps = ["{{SUGGEST_API}}"]
+expected = "ได้สินค้าที่มี 500 เหมือนค้น 500"
+[[tc]]
+id = "TC-MXS-043"
+module = "5. Input ผิดปกติ"
+req = "REQ-08"
+priority = "Low"
+type = "Boundary"
+data = "พิมพ์ภาษาไทยผ่าน IME ภาษาไทย (สระ/วรรณยุกต์ซ้อน เช่น ไบแล็ก พิมพ์ตามลำดับแป้น)"
+steps = ["{{V2_SUGGEST}} พิมพ์ด้วยคีย์บอร์ดจริง (ไม่ใช่ paste)"]
+expected = "dropdown ถูกต้องทุกจังหวะ ไม่ค้างที่คำที่ยังพิมพ์ไม่ครบ"
+
+# ---------------- 6. Non-functional ----------------
+[[tc]]
+id = "TC-MXS-044"
+module = "6. Non-functional"
+req = "REQ-09"
+priority = "Medium"
+type = "Positive"
+data = "20 คำจากโมดูล 1"
+steps = ["{{SUGGEST_API}} คำละ 5 ครั้ง วัดเวลา"]
+expected = "p95 < 500 ms (API_SERVICE_TIMEOUT_MS)"
+notes = "24/12: p95 242 ms, median 37 ms (n=100). หลังยิง ~100 ครั้ง/นาที ผู้ใช้เดียวโดน 429 ทุก request — rate limit ปกติ"
+[[tc]]
+id = "TC-MXS-045"
+module = "6. Non-functional"
+req = "REQ-09"
+priority = "Low"
+type = "Positive"
+steps = ["ยิง suggest พร้อมกัน 20 request (คำต่างกัน)"]
+expected = "ทุก request 200, ไม่มี 429/500 — ระวังข้อจำกัด staging DB (memory perf)"
+[[tc]]
+id = "TC-MXS-046"
+module = "6. Non-functional"
+req = "REQ-09"
+priority = "High"
+type = "Negative"
+pre = "Dev หยุด container meilisearch บน stg (OI-8)"
+data = "paracetamol, ไบแล็ก"
+steps = ["{{SUGGEST_API}}", "{{V2_SUGGEST}}"]
+expected = ["ไม่ error 500 — fallback ไปการค้นหาเดิม (คำอังกฤษยังเจอ)", "ตอบภายใน ~0.5–1 วินาที ไม่ค้าง"]
+notes = "OI-8"
+[[tc]]
+id = "TC-MXS-047"
+module = "6. Non-functional"
+req = "REQ-09"
+priority = "High"
+type = "Negative"
+pre = "Dev หยุด api-service (OI-8)"
+steps = ["{{SUGGEST_API}}", "{{APP_SEARCH}}"]
+expected = "web-api / web-api-v2 timeout 500ms แล้ว fallback ค้นหาเดิมได้ ไม่ 500"
+notes = "OI-8"
+[[tc]]
+id = "TC-MXS-048"
+module = "6. Non-functional"
+req = "REQ-10"
+priority = "High"
+type = "Negative"
+steps = ["GET https://mini-api-stg.arincare.com/internal/search/medex/suggest?q=ทิฟฟี่ ไม่ใส่ X-Internal-Api-Key", "ใส่ key ผิด", "POST /internal/search/medex/synonyms/reload ไม่ใส่ key"]
+expected = "401/403 ทุกกรณี ไม่คืนข้อมูล/ไม่ reload"
+[[tc]]
+id = "TC-MXS-049"
+module = "6. Non-functional"
+req = "REQ-10"
+priority = "High"
+type = "Negative"
+steps = ["ใช้ token ผู้ใช้ร้าน (ไม่ใช่ admin) เรียก GET/POST /api/admin/search-synonyms บน web-api-v2"]
+expected = "401/403 — ผู้ใช้ทั่วไปอ่าน/แก้คำพ้องไม่ได้"
+[[tc]]
+id = "TC-MXS-050"
+module = "6. Non-functional"
+req = "REQ-10"
+priority = "Low"
+type = "Negative"
+steps = ["{{ADMIN_SYN}}", "ดูแถบล่างของหน้า", "{{APP_SEARCH}} → ดูแถบล่าง"]
+expected = "ไม่มี Laravel Debugbar / stack trace แสดง ทั้ง admin และ app-stg"
+notes = "Skip บน stg: Debugbar เปิดเฉพาะ stg โดยตั้งใจ (OI-6) — ไม่มี automation"
+[[tc]]
+id = "TC-MXS-051"
+module = "6. Non-functional"
+req = "REQ-03"
+priority = "Medium"
+type = "Positive"
+data = "suggest ไม่ login / token หมดอายุ"
+steps = ["{{SUGGEST_API}} โดยไม่ใส่ Authorization"]
+expected = "401 ตามกติกาเดิมของ /v3/companies/* ไม่เปิดให้ค้นโดยไม่ login"

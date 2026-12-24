@@ -106,12 +106,14 @@ test.describe('MedEx V2 · สินค้าและร้าน', () => {
 
   test('TC-MXV2-066 ปุ่ม "สินค้าหมด" disabled ทุกหน้า', async ({ page }) => {
     const v2 = new MedExV2Page(page);
-    for (const path of ['/', '/promotion?tab=promo']) {
+    let seen = 0; // ของหมดเปลี่ยนตามสต็อก staging — ขอให้เจออย่างน้อย 1 ปุ่มรวมทุกหน้า
+    for (const path of ['/', '/promotion?tab=promo', '/?q=para', '/suppliers/VNgInLfgga']) {
       await v2.goto(path);
       const oos = page.getByRole('main').getByRole('button', { name: 'สินค้าหมด' });
-      expect(await oos.count(), path).toBeGreaterThan(0);
+      seen += await oos.count();
       for (const b of await oos.all()) await expect(b, path).toBeDisabled();
     }
+    expect(seen, 'ต้องมีการ์ดของหมดอย่างน้อย 1 ใบ').toBeGreaterThan(0);
   });
 
   test('TC-MXV2-086 หน้า Exclusive Shops', async ({ page }) => {

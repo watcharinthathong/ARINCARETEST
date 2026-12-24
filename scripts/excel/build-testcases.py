@@ -6,13 +6,20 @@
 - regenerate ทับไฟล์หลักไฟล์เดียว แต่ "คงผลเดิม" (ช่องเหลือง + สถานะ Open Issue) ตาม TC-ID
 - --results: อ่าน Playwright JSON reporter (npx playwright test --reporter=json > r.json)
   แล้วลง Status/Actual/Tester/Test Date ให้เทสที่ชื่อมี TC-ID
+- รูปผลเทส: --results คัดลอก screenshot ของแต่ละเทส (config screenshot: 'on') ไป
+  docs/test-cases/evidence/<ชื่อ toml>/<TC-ID>_<n>.png (ย่อด้วย sips) และทุกครั้งที่ build
+  จะฝังรูปในโฟลเดอร์นั้นต่อท้ายชีต Test Cases — วางรูปเองชื่อเดียวกันก็ได้ (ต้องเป็น PNG)
 - โครง TOML: ดู docs/test-cases/src/TEMPLATE.toml
 """
 import argparse
 import datetime as dt
+import glob
 import json
 import os
 import re
+import shutil
+import struct
+import subprocess
 import sys
 import tomllib
 
@@ -20,6 +27,8 @@ from openpyxl import Workbook, load_workbook
 from openpyxl.formatting.rule import CellIsRule
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.worksheet.datavalidation import DataValidation
+from openpyxl.drawing.image import Image as XLImage
+from openpyxl.utils import get_column_letter
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(__file__), "../.."))
 HDR_FILL = PatternFill("solid", fgColor="1F4E79")
@@ -117,12 +126,44 @@ def old_results(out):
     return tc, oi
 
 
+class PngImage(XLImage):
+    """ฝัง PNG โดยไม่ต้องติดตั้ง Pillow (แบบเดียวกับ create-drug-label-v2-excel.py)"""
+
+    def __init__(self, path):
+        with open(path, "rb") as f:
+            self.bytes = f.read()
+        assert self.bytes[:8] == b"\x89PNG\r\n\x1a\n", path
+        self.ref, self.format, self.anchor = path, "png", "A1"
+        self.width, self.height = struct.unpack(">II", self.bytes[16:24])
+
+    def _data(self):
+        return self.bytes
+
+
+def evidence_of(ev_dir, tc):
+    return sorted(glob.glob(os.path.join(ev_dir, f"{tc}_*.png")), key=lambda f: int(f.rsplit("_", 1)[1][:-4]))
+
+
+def harvest(shots, ev_dir):
+    """คัดลอก screenshot จากผลรันล่าสุดทับรูปเดิมของ TC นั้น (ย่อด้านยาวเหลือ 1280px ด้วย sips ถ้ามี)"""
+    os.makedirs(ev_dir, exist_ok=True)
+    for tc, files in shots.items():
+        for old in evidence_of(ev_dir, tc):
+            os.remove(old)
+        for i, src in enumerate(files, 1):
+            dst = os.path.join(ev_dir, f"{tc}_{i}.png")
+            if shutil.which("sips"):
+                subprocess.run(["sips", "-Z", "1280", src, "--out", dst], check=True, capture_output=True)
+            else:
+                shutil.copy(src, dst)
+
+
 def playwright_results(path, ids):
     """Playwright JSON reporter → {tc_id: (status, actual)}; TC ที่มีหลายเทส (หลาย project) Fail ตัวเดียว = Fail"""
     with open(path, encoding="utf-8") as f:
         rep = json.load(f)
     pats = [(i, id_re(i)) for i in ids]
-    found = {}
+    found, shots = {}, {}
 
     def walk(suite):
         for spec in suite.get("specs", []):
@@ -133,8 +174,12 @@ def playwright_results(path, ids):
                       "skipped": "Skip"}.get(last.get("status"), "Not Run")
                 msg = re.sub(r"\x1b\[[0-9;]*m", "", (last.get("error") or {}).get("message", "")).strip()
                 actual = f"[{t.get('projectName', '')}] {msg.splitlines()[0][:300]}" if msg else ""
+                pngs = [a["path"] for a in last.get("attachments", [])
+                        if a.get("name") == "screenshot" and a.get("contentType") == "image/png" and a.get("path") and os.path.exists(a["path"])]
                 for i in hit:
                     found.setdefault(i, []).append((st, actual))
+                    if st != "Not Run" and pngs:
+                        shots.setdefault(i, []).extend(pngs)
         for s in suite.get("suites", []):
             walk(s)
 
@@ -145,7 +190,7 @@ def playwright_results(path, ids):
         sts = {s for s, _ in rs}
         st = "Fail" if "Fail" in sts else "Pass" if "Pass" in sts else rs[0][0]
         out[i] = (st, "\n".join(a for s, a in rs if s == "Fail" and a) or ("ผ่านตาม Expected (automation)" if st == "Pass" else ""))
-    return out
+    return out, shots
 
 
 # ---------------------------------------------------------------- sheets
@@ -180,7 +225,10 @@ def build(path, results_json=None):
     out = os.path.join(ROOT, meta["out"])
     n, last = len(tcs), len(tcs) + 1
     prev, prev_oi = old_results(out)
-    auto = playwright_results(results_json, [t["id"] for t in tcs]) if results_json else {}
+    auto, shots = playwright_results(results_json, [t["id"] for t in tcs]) if results_json else ({}, {})
+    ev_dir = os.path.join(ROOT, "docs/test-cases/evidence", os.path.splitext(os.path.basename(path))[0])
+    if shots:
+        harvest(shots, ev_dir)
     today = dt.date.today().strftime("%d/%m/%Y")
 
     wb = Workbook()
@@ -214,6 +262,22 @@ def build(path, results_json=None):
              yellow_cols=RESULT_COLS)
     widths(ws, {"A": 14, "B": 22, "C": 16, "D": 9, "E": 12, "F": 30, "G": 26, "H": 42, "I": 45,
                 "J": 30, "K": 11, "L": 10, "M": 10, "N": 12, "O": 30})
+    # รูปผลเทสต่อท้าย (คอลัมน์ P เป็นต้นไป) — ไม่กระทบคอลัมน์ผลเดิม A–O
+    evidence = {t["id"]: evidence_of(ev_dir, t["id"]) for t in tcs}
+    n_img = max(map(len, evidence.values()), default=0)
+    for k in range(n_img):
+        col = len(TC_COLS) + 1 + k
+        c = ws.cell(row=1, column=col, value=f"รูปผลเทส {k + 1}")
+        c.fill, c.font, c.border = HDR_FILL, HDR_FONT, BORDER
+        ws.column_dimensions[get_column_letter(col)].width = 46
+    for r, t in enumerate(tcs, 2):
+        for k, f in enumerate(evidence[t["id"]]):
+            img = PngImage(f)
+            ratio = min(320 / img.width, 200 / img.height, 1)
+            img.width, img.height = int(img.width * ratio), int(img.height * ratio)
+            ws.add_image(img, f"{get_column_letter(len(TC_COLS) + 1 + k)}{r}")
+        if evidence[t["id"]]:
+            ws.row_dimensions[r].height = 155
     ws.freeze_panes = "B2"
     ws.auto_filter.ref = f"A1:O{last}"
     dv = DataValidation(type="list", formula1='"' + ",".join(STATUSES) + '"', allow_blank=True)
@@ -346,7 +410,8 @@ def build(path, results_json=None):
     kept = sum(1 for t in tcs if t["id"] in prev)
     gone = sorted(set(prev) - {t["id"] for t in tcs})
     print(f"saved {os.path.relpath(out, ROOT)}: {n} TC, {len(reqs)} req, {len(issues)} issue" + (f", {len(bugs)} bug" if bugs else "") + f" · คงผลเดิม {kept} TC"
-          + (f" · ลงผล automation {len(auto)} TC" if results_json else ""))
+          + (f" · ลงผล automation {len(auto)} TC" if results_json else "")
+          + (f" · รูปผลเทส {sum(1 for v in evidence.values() if v)} TC" if any(evidence.values()) else ""))
     if gone:
         print(f"⚠️ TC ที่ถูกลบออกจาก TOML (ผลเดิมหายไป): {', '.join(gone)}")
 

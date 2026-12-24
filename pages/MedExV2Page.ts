@@ -38,7 +38,7 @@ export class MedExV2Page {
   readonly rewardsChip = () => this.header().getByRole('link', { name: /^MedEx .+ · [\d,.]+ pt$/ });
   readonly buyAgain = () => this.header().getByRole('link', { name: 'ซื้ออีกครั้ง' });
   readonly accountButton = () => this.page.getByRole('button', { name: 'บัญชีผู้ใช้งาน' });
-  readonly cartLink = () => this.header().getByRole('link', { name: /^ตะกร้าสินค้า \d+ รายการ$/ });
+  readonly cartLink = () => this.header().getByRole('link', { name: /^ตะกร้าสินค้า( \d+ รายการ)?$/ /* ตะกร้าว่างไม่มีจำนวน */ });
   readonly categoryNav = () => this.page.getByRole('navigation', { name: 'หมวดหมู่สินค้า' });
   readonly megaMenuButton = () => this.categoryNav().getByRole('button', { name: 'หมวดหมู่' });
   readonly megaMenu = () => this.page.getByRole('region', { name: 'เมนูหมวดหมู่สินค้า' });

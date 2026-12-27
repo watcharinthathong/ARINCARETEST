@@ -43,7 +43,6 @@ link-stg ใช้บริษัท ARINCARE SHOP (For Test) ตรวจ DB �
 - 0 element: `/integrations/payment-methods`, `/reports/never-use`, `/users/:id` (น่าจะโหลดช้า/ว่าง)
 
 ## ยังไม่ครอบคลุม (ต้องใช้ flow คลิก เพราะ URL ไปไม่ถึง)
-- integrations แท็บ medadherence ได้ 0 element (เนื้อหาน่าจะโหลดช้าหรืออยู่ใน iframe)
 - Auto GR กับ PO สถานะดำเนินการ (ต้องเปลี่ยนสถานะ PO ก่อน)
 
 ## เก็บใหม่

@@ -22,7 +22,7 @@
 | `/companies/bank-accounts` | ARINCARE: Watcharin TestTest - รายการสมุดบัญชีธนาคาร | 6 | [fields](companies_bank-accounts.fields.md) · [aria](companies_bank-accounts.aria.yml) |
 | `/companies/pos-printer` | ARINCARE: Watcharin TestTest - ตั้งค่าเครื่องพิมพ์ใบเสร็จรับเงิน | 3 | [fields](companies_pos-printer.fields.md) · [aria](companies_pos-printer.aria.yml) |
 | `/companies/integrations?tab=kbank` | ARINCARE: Watcharin TestTest - ตั้งค่าการเชื่อมต่อภายนอก | 2 | [fields](companies_integrations_tab_kbank.fields.md) · [aria](companies_integrations_tab_kbank.aria.yml) |
-| `/companies/integrations?tab=medadherence` | ARINCARE: Watcharin TestTest - ตั้งค่าการเชื่อมต่อภายนอก | 0 | [fields](companies_integrations_tab_medadherence.fields.md) · [aria](companies_integrations_tab_medadherence.aria.yml) |
+| `/companies/integrations?tab=medadherence` | ARINCARE: Watcharin TestTest - ตั้งค่าการเชื่อมต่อภายนอก | 1 | [fields](companies_integrations_tab_medadherence.fields.md) · [aria](companies_integrations_tab_medadherence.aria.yml) |
 | `/companies/integrations?tab=linenoti` | ARINCARE: Watcharin TestTest - ตั้งค่าการเชื่อมต่อภายนอก | 8 | [fields](companies_integrations_tab_linenoti.fields.md) · [aria](companies_integrations_tab_linenoti.aria.yml) |
 | `/companies/packages` | ARINCARE: Watcharin TestTest - แพ็คเกจเสริม | 3 | [fields](companies_packages.fields.md) · [aria](companies_packages.aria.yml) |
 | `/companies/packages/sms` | ARINCARE: Watcharin TestTest - Arincare SMS Credit | 3 | [fields](companies_packages_sms.fields.md) · [aria](companies_packages_sms.aria.yml) |
@@ -34,3 +34,9 @@
 | `/companies/arinlink/order?intent=view_pending_payment_order` | ARINCARE: Watcharin TestTest - รายการออเดอร์ | 23 | [fields](companies_arinlink_order_intent_view_pending_payment_order.fields.md) · [aria](companies_arinlink_order_intent_view_pending_payment_order.aria.yml) |
 | `/profile?tab=general` | ARINCARE: Watcharin TestTest - ข้อมูลผู้ใช้ | 9 | [fields](profile_tab_general.fields.md) · [aria](profile_tab_general.aria.yml) |
 | `/profile?tab=shortcuts` | ARINCARE: Watcharin TestTest - ข้อมูลผู้ใช้ | 50 | [fields](profile_tab_shortcuts.fields.md) · [aria](profile_tab_shortcuts.aria.yml) |
+
+## integrations › MedAdherence (เก็บซ้ำ 27/12/2569 ด้วย `/companies/integrations`)
+- รอบแรกได้ 0 element ไม่ใช่เพราะโหลดช้า/iframe — ปุ่ม Download QR เป็น `<a>` ไม่มี href (Vue `@click`) ตัวเก็บเดิมดูแค่ `a[href]` แก้ snapshot.ts ให้เก็บ `<a>` ไม่มี href ที่มีข้อความแล้ว (ตัด Laravel debugbar `.phpdebugbar` ออกด้วย)
+- ตารางรายชื่อสาขาที่เปิดใช้งาน 1 แถวต่อสาขา: `tr:has-text("สำนักงานใหญ่") a:has-text("Download QR")`
+- กดแล้ว GET `api-stg /v3/companies/:code/supplemental/generate-qr?branch_slug=<slug>` → ดาวน์โหลด `<ชื่อสาขา>.png` (blob) ไม่มี modal ไม่เปลี่ยนหน้า — ตรวจ DB แล้วไม่มีตารางเปลี่ยน (company_supplemental_* ไม่ขยับ) ในเทสใช้ `page.waitForEvent('download')`
+

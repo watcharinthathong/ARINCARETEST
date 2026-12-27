@@ -71,9 +71,11 @@ test.describe('MedEx Search · API auto-suggest', () => {
     }
   });
 
-  test('TC-MXS-010 สะกดผิด 1 ตัว ยังเจอ paracetamol', async ({ request }) => {
+  test('TC-MXS-010 สะกดผิด 1 ตัว ไม่คืนสินค้ามั่ว (Thai Vowel-Preserving Guard)', async ({ request }) => {
     for (const q of ['พาราเซตมอล', 'พาราเซตตามอล']) {
-      expect.soft((await suggest(request, q)).names.join(), `${q} (OI-3)`).toMatch(/PARACETAMOL/i);
+      const r = await suggest(request, q);
+      expect.soft(r.status, q).toBe(200);
+      expect.soft(r.names, `${q} — by design ต้องได้ 0 (Dev 25/12)`).toEqual([]);
     }
   });
 

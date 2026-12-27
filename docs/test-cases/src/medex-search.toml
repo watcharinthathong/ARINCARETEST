@@ -85,28 +85,28 @@ title = "จำนวนคำพ้องบน stg 1,698 คู่/817 canonic
 req = "REQ-01"
 impact = "ไม่รู้ baseline ที่ถูกต้อง"
 tcs = "TC-MXS-030"
-action = "ถาม Dev"
+action = "ปิด — Dev 25/12: seed จาก Production Export (JSON 836 canonical/1,771 alias) — หมายเหตุ: stg ยังมี 1,698/817 (สร้าง 22/12 ทั้งหมด) ต่ำกว่า JSON 73/19 → ถ้ามี reseed ให้นับใหม่"
 [[issue]]
 id = "OI-3"
 title = "คำไทยสะกดผิดเล็กน้อย (พาราเซตมอล, พาราเซตตามอล) ได้ 0 รายการ — ต้องรองรับ typo ภาษาไทยหรือไม่"
 req = "REQ-01"
 impact = "ผู้ใช้พิมพ์ผิดแล้วไม่เจอสินค้า"
 tcs = "TC-MXS-010"
-action = "ถาม PO"
+action = "ปิด — by design (Dev 25/12): Thai Vowel-Preserving Guard กันคำมั่วข้ามสระ"
 [[issue]]
 id = "OI-4"
 title = "auto-suggest q ว่าง คืนสินค้า 10 ตัวแบบสุ่ม — ควรคืนว่างหรือไม่"
 req = "REQ-08"
 impact = "เล็ก — แต่ส่ง request ฟรีและผลไม่มีความหมาย"
 tcs = "TC-MXS-040"
-action = "ถาม Dev"
+action = "Dev 25/12: trim(q)=='' ถูกถือเป็น focus ช่องว่าง (คืนแนะนำ/ประวัติ 10 ตัว) — รอ PO ตัดสินว่าจะให้ช่องว่างล้วนคืนว่างไหม"
 [[issue]]
 id = "OI-5"
 title = "ผลเชิงความหมาย (vector) ปนสินค้าไม่เกี่ยว: \"ยาลดไข้\" ได้ SMOOTH E BABYFACE-FOAM อันดับ 2; ไม่มีเกณฑ์ความเกี่ยวข้องขั้นต่ำ"
 req = "REQ-01"
 impact = "ความน่าเชื่อถือของคำแนะนำ"
 tcs = "TC-MXS-006"
-action = "ถาม Dev เรื่อง threshold/ranking"
+action = "Dev 25/12 คาดว่า vector หรือ alias เก่า — QA ตรวจ DB แล้ว: ยาลดไข้ มีแค่ →paracetamol (id 715), ไม่มีแถว smooth/babyface, ไม่มีตาราง search_aliases → มาจาก Layer 3 vector; รอ Dev เรื่อง threshold"
 [[issue]]
 id = "OI-6"
 title = "Laravel Debugbar แสดงทั้ง admin-stg /search-synonyms และ app-stg marketplace (ฝั่งร้านค้า) — เปิด Queries/Session/Request/backtrace/env ให้ผู้ใช้เห็น"
@@ -120,7 +120,7 @@ title = "bilastine/บิลาสทีน ไม่คืน BILAXTEN — ข�
 req = "REQ-01"
 impact = "เทสการค้นด้วยชื่อตัวยาไทยของ BILAXTEN ไม่ได้บน stg"
 tcs = "TC-MXS-004"
-action = "ถาม Dev ว่าควรผูก brand↔ingredient ไหม / ใช้สินค้าอื่นที่ตัวยาถูกแทน"
+action = "ปิด — Dev 25/12: ข้อมูล product_ingredient ของ BILAXTEN บน stg ผิด ไม่ hardcode brand→ingredient; แก้ข้อมูลสินค้า"
 [[issue]]
 id = "OI-8"
 title = "เคส fallback (Meilisearch/api-service ล่ม) ต้องให้ Dev/DevOps หยุด container บน stg"
@@ -149,7 +149,7 @@ title = "เลือกสินค้าจาก dropdown (คลิก/Enter
 req = "REQ-02"
 impact = "เพิ่ม 1 คลิกก่อนถึงสินค้า; screen reader อาจไม่บอกตัวที่ไฮไลต์"
 tcs = "TC-MXS-013"
-action = "ถาม PO ว่าตั้งใจหรือไม่"
+action = "ปิดส่วนพฤติกรรม — Dev 25/12: พฤติกรรมเดิมของ MedEx (ไปหน้าผลค้นหารหัสนั้น); เรื่อง aria-selected ยังค้าง"
 [[issue]]
 id = "OI-12"
 title = "หน้าผลค้นหาคำไทย ตัวกรองหมวดหมู่แสดงทุกหมวดของระบบ ไม่มีจำนวนกำกับ (ไม่ได้คำนวณจากผลค้นหา) — บางหมวดเลือกแล้วได้ 0"
@@ -167,7 +167,7 @@ tcs = "TC-MXS-016, TC-MXS-017, TC-MXS-018"
 steps = ["{{V2_HOME}}", "พิมพ์ \"ไบแล็ก\" ในช่องค้นหา → dropdown แสดง BILAXTEN 5 รายการ", "กด Enter"]
 expected = "หน้าผลค้นหา \"ไบแล็ก\" แสดงสินค้า BILAXTEN อย่างน้อยเท่าที่ dropdown แสดง"
 actual = "\"ผลการค้นหา “ไบแล็ก” 0 รายการ — ไม่พบสินค้าที่ตรงกับ\" (24/12/2026); เช่นเดียวกับ ทิฟฟี่ 0 (tiffy 3), ลาเวนเดอร์ 0 (lavender 1), ไอบูโพรเฟน 0, ยาลดไข้ 0; พาราเซตามอล 6 vs paracetamol 31 (เจอเฉพาะสินค้าที่มีคำไทยในชื่อย่อ)"
-action = "แจ้ง Dev (หน้าผลค้นหาน่าจะยังใช้ query เดิม ไม่ผ่าน Meilisearch) — รอ OI-1"
+action = "รีเทส 25/12: ยังไม่แก้ — ไบแล็ก/ลาเวนเดอร์ หน้าผลค้นหายัง 0, พาราเซตามอล < paracetamol | แจ้ง Dev (หน้าผลค้นหาน่าจะยังใช้ query เดิม ไม่ผ่าน Meilisearch) — รอ OI-1"
 
 [[issue]]
 id = "BUG-2"
@@ -178,7 +178,7 @@ tcs = "TC-MXS-049"
 steps = ["POST api-stg /v1/login ด้วยบัญชีร้าน Watcharin TestTest (user 1709 ไม่ใช่ admin) → token", "GET https://api2-stg.arincare.com/api/admin/search-synonyms?q=bilaxten (Bearer token)", "POST /api/admin/search-synonyms body {} และ POST /api/admin/search-synonyms/reload"]
 expected = "401/403 ทุก request"
 actual = "GET 200 คืนรายการคำพ้อง; POST {} = 422 (ผ่านสิทธิ์แล้วติด validation = สร้างได้ถ้าส่งข้อมูลครบ); reload 200 (24/12/2026). ไม่มี token = 401"
-action = "แจ้ง Dev ด่วน — ไม่ได้ลองสร้าง/ลบด้วย token ผู้ใช้เพื่อไม่แตะข้อมูลจริง"
+action = "รีเทส 25/12: ยังไม่แก้ — token user 1709 GET 200, POST {} 422 (ผ่านสิทธิ์), ไม่มี token 401 | แจ้ง Dev ด่วน — ไม่ได้ลองสร้าง/ลบด้วย token ผู้ใช้เพื่อไม่แตะข้อมูลจริง"
 [[issue]]
 id = "BUG-3"
 title = "[Medium] เพิ่มคำพ้องคู่ที่เคยลบ หรือคู่ที่ซ้ำ → HTTP 500 และแสดง SQL ดิบ (SQLSTATE 23000 … insert into search_synonyms …) ในฟอร์ม"
@@ -188,7 +188,7 @@ tcs = "TC-MXS-052, TC-MXS-035"
 steps = ["{{ADMIN_SYN}}", "เพิ่มคำพ้อง tiffy / QA-MXS-ทฟฟ → บันทึก (สำเร็จ id 1749)", "ลบแถวนั้น (deleted_at ถูกตั้ง — soft delete)", "เพิ่มคำพ้อง tiffy / QA-MXS-ทฟฟ อีกครั้ง"]
 expected = "บันทึกได้ (หรือกู้แถวเดิม) / ถ้าซ้ำจริงแจ้ง \"คำพ้องนี้มีอยู่แล้ว\" ไม่ใช่ 500"
 actual = "500 + ข้อความ SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry 'tiffy-qa-mxs-ทฟฟ' for key 'uq_search_synonyms_canonical_alias' (… SQL insert …) ในกล่องเพิ่มคำพ้อง; คู่ซ้ำ tiffy/ทิฟฟี่ ก็ 500 เหมือนกัน (24/12/2026)"
-action = "แจ้ง Dev: ใช้ validation unique (whereNull deleted_at) หรือ restore + ซ่อน SQL error"
+action = "รีเทส 25/12: ผ่าน — ลบแล้วเพิ่มคู่เดิมกลับได้ (TC-052), คู่ซ้ำแจ้ง \"คำพ้องคู่นี้มีอยู่ในระบบแล้ว\" ไม่มี SQL (TC-035) | แจ้ง Dev: ใช้ validation unique (whereNull deleted_at) หรือ restore + ซ่อน SQL error"
 [[issue]]
 id = "BUG-4"
 title = "[High] เพิ่ม/แก้/เปิดคำพ้องใน admin แล้วไม่มีผลกับ auto-suggest — แม้กด \"Sync เข้า Meilisearch\" (ตอบ reloaded) และรอ 60 วินาที"
@@ -198,7 +198,7 @@ tcs = "TC-MXS-031, TC-MXS-032, TC-MXS-033, TC-MXS-036"
 steps = ["{{ADMIN_SYN}}", "เพิ่มคำพ้อง canonical tiffy / alias qamxsdiagry (คำเดียว ไม่เคยมี) → \"บันทึกและ Sync ทันที\" (POST 201)", "{{SUGGEST_API}} q=qamxsdiagry ที่ +5, +15 วิ", "กด \"Sync เข้า Meilisearch\" (POST …/reload 200 reloaded) → ค้นอีกครั้ง +5/+20/+30 วิ"]
 expected = "auto-suggest qamxsdiagry คืน TIFFY ภายในไม่กี่วินาที"
 actual = "ได้ [] ทุกครั้ง (24/12/2026 12:17–12:19) — คำพ้องเดิมจาก seeder ใช้ได้ (ผลแสดง field search_aliases ที่ฝังในเอกสารตอน reindex) จึงน่าจะ reload แค่ synonyms setting แต่ suggest ใช้ search_aliases"
-action = "แจ้ง Dev ตรวจ reload → Meilisearch / ต้อง reindex เอกสารที่กระทบ"
+action = "รีเทส 25/12: ผ่าน — เพิ่ม/แก้/ปิด-เปิดคำพ้อง auto-suggest เปลี่ยนตามภายในเวลา poll 15 วิ (TC-031/032/033) | แจ้ง Dev ตรวจ reload → Meilisearch / ต้อง reindex เอกสารที่กระทบ"
 
 # ---------------- 1. Auto-suggest คำไทย ----------------
 [[tc]]
@@ -293,8 +293,8 @@ priority = "Medium"
 type = "Boundary"
 data = "พาราเซตมอล, พาราเซตตามอล (สะกดผิด 1 ตัว)"
 steps = ["{{SUGGEST_API}}"]
-expected = "ยังได้สินค้า PARACETAMOL (typo tolerance)"
-notes = "ผลจริง 24/12 = 0 รายการ — OI-3"
+expected = "HTTP 200 และได้ 0 รายการ — by design: Thai Vowel-Preserving Guard ไม่ทำ typo tolerance ข้ามสระ เพื่อกันผลมั่ว"
+notes = "เดิมคาดหวัง typo tolerance; Dev ยืนยัน 25/12 ว่าได้ 0 เป็นการตั้งใจ (OI-3 ปิด)"
 [[tc]]
 id = "TC-MXS-011"
 module = "1. Auto-suggest คำไทย"

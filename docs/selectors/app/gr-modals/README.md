@@ -31,4 +31,4 @@
 
 ฟอร์มใน modal: เลขที่ผลิต `#production_code`, MFG `#manufacture_date`, EXP `#expire_date`, จำนวนซื้อ `#stock_in_quantity`, แถม `#free_quantity`, ราคาซื้อ `#price_per_unit`, ส่วนลด `#discount1..3`, ต้นทุนอื่น `#cost_other`, ต้นทุน `#cost_per_unit`
 
-สังเกต: Auto GR ค้น PO261200001 (สถานะเตรียมรายการ) แล้ว "ไม่มีข้อมูล" — น่าจะค้นได้เฉพาะ PO สถานะดำเนินการ (ยังไม่ได้ลอง เพราะต้องเปลี่ยนสถานะ PO)
+Auto GR ค้นด้วย**เลขออเดอร์ MedEx (OR)** เป็นหลัก — ดู [autogr-or/README](autogr-or/README.md) (ค้นด้วยเลข PO ของ app ได้ "ไม่มีข้อมูล" ดู [autogr-po/README](autogr-po/README.md))

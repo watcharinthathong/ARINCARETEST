@@ -17,6 +17,8 @@ Auto GR ใช้ค้นด้วย **เลข OR ของ MedEx/Arinlink**
 - ค้น: `#input-search-barcode` → Enter → `GET /v3/companies/:code/arinlink/orders?q=<OR>&get_type=3`
 - ผลค้น ([gr_autogr_or_result](gr_autogr_or_result.aria.yml)): แถวหัว "ใบสั่งซื้อเลขที่: <OR> ผู้จัดจำหน่าย: <ชื่อ>" + ปุ่ม `.modal:visible button:has-text("เลือกทั้งหมด")` และ `button:has-text("เพิ่มในใบรับสินค้า")` (disabled จนกว่าจะเลือก) แล้วตามด้วยแถวสินค้า มี checkbox ในคอลัมน์ "เลือก" — `.modal:visible tbody tr:has-text("PCO00639") input[type=checkbox]`
 - หลังกดเลือกทั้งหมด ([step2/gr_autogr_or_select_all](step2/gr_autogr_or_select_all.aria.yml)) ปุ่มเปลี่ยนเป็น "ไม่เลือก" checkbox ทุกแถว checked และปุ่มเพิ่มเปิดใช้ได้
-- ⚠️ **"เพิ่มในใบรับสินค้า" บันทึกทันที**: `POST /v2/goods-receipt-details` ทีละสินค้า + `PUT /v2/goods-receipts/<id>` (เปลี่ยน supplier เป็นผู้จำหน่ายของ OR และผูก OR) — รอบนี้ทดลองโดยบล็อก request ที่ไม่ใช่ GET จึงไม่ได้บันทึก และไม่ได้เก็บหน้าจอหลังเพิ่ม
-- ตรวจ DB: GR 582043 ยัง supplier/purchase ว่าง, 0 รายการ, updated_at 2026-12-11; GR ร้าน 1469 ยัง 274; OR-261225-0142 ไม่เปลี่ยน
+- ⚠️ **"เพิ่มในใบรับสินค้า" บันทึกทันที** (ไม่ต้องกดบันทึก): `POST /v2/goods-receipt-details` ทีละสินค้า + `PUT /v2/goods-receipts/<id>` เปลี่ยน supplier เป็นผู้จำหน่ายของ OR และผูก OR
+- ผู้ใช้อนุมัติให้กดจริง 27/12/2569 ([step3](step3/README.md)): GR2600168 (id 582043) → `purchase_type=App\LinkOrder`, `purchase_id=4891`, supplier 13934, รายการ 2 ตัว, ยังสถานะเตรียมรายการ (ไม่ได้กดบันทึก/เปลี่ยนสถานะ GR) ; OR-261225-0142 สถานะไม่เปลี่ยน (DELIVERED)
+- หลังเพิ่ม modal ปิด แท็บเปลี่ยนเป็น "รายการสินค้า (2)" แต่ละรายการเป็นหัวข้อ "1: <ชื่อ> จำนวน <n> <หน่วย> ราคารวม <x>" พร้อมปุ่มแก้ไข `button:has(i.fa-pencil)` / ลบ `button:has(i.fa-trash-o)` (ใช้ .nth())
+- ยอด: GR รวม 922.24 + 263.76 = 1,186 = net ของ OR — ส่วนลดโปรโมชัน 100 บาทกระจายตามสัดส่วนยอดรายการ (OR total 1,286 เพราะ STERON มีส่วนลดรายการ 20 → 286) ได้ cost_per_unit 9.2224 / 87.92 ส่วน price_per_unit เป็นราคาก่อนลด 10 / 102; MFG = วันที่ทำรายการ, EXP = +3 เดือน (ตั้งเอง)
 

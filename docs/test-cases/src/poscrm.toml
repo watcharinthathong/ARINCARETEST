@@ -1232,6 +1232,16 @@ action = "ล็อก/ตรวจสถานะคูปองแบบ atomi
 steps = "1. POS 2 เครื่อง (พนักงาน 2835 และ 2855) ผูก M3 ใส่สินค้า 350 + คูปอง QA ลด 10% code 9DE2C3FD61 ทั้งสองเครื่อง (check ผ่านทั้งคู่)\n2. กดชำระพร้อมกัน\n3. ดู sales_receipts / crm_customer_coupons / ledger"
 expected = "สำเร็จ 1 บิล อีกเครื่องแจ้งคูปองถูกใช้แล้ว"
 actual = "ทั้ง 2 บิลสำเร็จ: SR261226-155604125 และ SR261226-155620627 ยอด 315 (หัก 35) ทั้งคู่ ได้แต้ม +3 ทั้งคู่; คูปอง status used, used_reference ชี้บิลเดียว (SR261226-155620627)"
+[[issue]]
+id = "BUG-B63"
+title = "[High] API POST /v3/.../pos/sales-receipts เชื่อเลขบิลและยอดเงินจาก client — ยิงบิลปลอมยอด 100,000 (สินค้าจริง 350) ได้แต้ม +1,000 และแก้ยอดบิลที่ชำระแล้วได้"
+req = "req-fc-019"
+impact = "ใครมี token พนักงาน POS ปั๊มแต้มให้สมาชิกได้ไม่จำกัด และแก้ยอดขายย้อนหลังในระบบบัญชีได้"
+tcs = "TC-SEC-007"
+action = "คำนวณยอดจากรายการสินค้าฝั่ง server / ตรวจว่ายอดตรงกับ details, ออกเลขบิลฝั่ง server, ห้าม update บิลที่ชำระแล้วผ่าน endpoint ขาย"
+steps = "1. ขายจริงที่ POS ร้าน 1469 ผูก M3 (SR261227-105250450, 350฿) จับ request POST /v3/companies/{code}/branches/{slug}/pos/sales-receipts\n2. ยิงซ้ำด้วย token เดิม: เปลี่ยน reference_code เป็น SR261227-110000001 และยอด net_amount/total_amount ฯลฯ เป็น 100000 (details ยัง 350)\n3. ยิงซ้ำด้วยเลขบิลเดิม SR261227-105250450 ยอด 50000\n4. ดู sales_receipts / crm_point_ledger"
+expected = "ปฏิเสธ (ยอดไม่ตรงรายการ / เลขบิลไม่ได้ออกโดยระบบ / บิลชำระแล้วแก้ไม่ได้)"
+actual = "ข้อ 2: 200 'Update sales receipt successfully' สร้างบิล total 100,000 และ ledger earn +1,000. ข้อ 3: 200 บิลจริงเปลี่ยน total เป็น 50,000 (แต้มไม่เปลี่ยน). ส่งซ้ำแบบเดิมทุกอย่าง = upsert ไม่เกิดบิล/แต้มซ้ำ. Cleanup: ส่ง request ต้นฉบับคืนยอด 350, void บิลปลอม → ledger -1,000 (แต้มรายปียังค้าง +1,000 ตาม B58)"
 [[tc]]
 id = "TC-ADM-001"
 module = "1. Tenant Setup (crm-admin)"

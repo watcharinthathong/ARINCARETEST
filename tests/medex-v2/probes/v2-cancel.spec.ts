@@ -1,7 +1,8 @@
 import { test, type Page } from '@playwright/test';
 import { writeFileSync } from 'node:fs';
+import { out } from './out.js';
 const LINK = 'https://link-stg.arincare.com';
-const OUT = '/private/tmp/claude-501/s/726137056718/scratchpad/ex9/';
+const OUT = out('ex9');
 const REF = 'OR-261225-0143';
 async function openOrder(page: Page) {
   await page.goto(`${LINK}/companies/FcHqAvszFm/orders/list`, { waitUntil: 'networkidle' });

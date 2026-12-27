@@ -4,7 +4,8 @@ import { useLoggedIn } from '../auth.js';
 import { MedExV2Page } from '../../../pages/MedExV2Page.js';
 import { add, openCart, B, B_, main } from '../cart-helpers.js';
 import { dbQuery } from '../db.js';
-const OUT = '/private/tmp/claude-501/s/726137056718/scratchpad/ex9/';
+import { out } from './out.js';
+const OUT = out('ex9');
 test.describe('p', () => { useLoggedIn();
 test('new order B: buy + pay + approve', async ({ page, browser }) => {
   test.setTimeout(400_000);

@@ -1,6 +1,7 @@
 import { test } from '@playwright/test';
+import { out } from './out.js';
 const LINK = 'https://link-stg.arincare.com';
-const OUT = '/private/tmp/claude-501/s/726137056718/scratchpad/ex9/';
+const OUT = out('ex9');
 test('seller B vs ARC order', async ({ page }) => {
   test.setTimeout(150_000);
   const gets: { url: string; auth?: string }[] = [];

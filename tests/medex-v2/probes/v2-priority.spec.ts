@@ -2,6 +2,7 @@ import { test, type Page } from '@playwright/test';
 import { MedExV2Page } from '../../../pages/MedExV2Page.js';
 import { useLoggedIn } from '../auth.js';
 import { dbQuery } from '../db.js';
+import { out } from './out.js';
 const LINK = 'https://link-stg.arincare.com';
 async function setPrio(lp: Page, v: string) {
   await lp.goto(`${LINK}/companies/FcHqAvszFm/product/1219`, { waitUntil: 'networkidle' });
@@ -30,7 +31,7 @@ test('catalog priority', async ({ page, browser }) => {
   console.log('BEFORE', await first(page));
   await setPrio(lp, '999');
   console.log('AFTER999', await first(page));
-  await page.screenshot({ path: '/private/tmp/claude-501/s/726137056718/scratchpad/ex9/priority-999.png' });
+  await page.screenshot({ path: out('ex9') + 'priority-999.png' });
   await setPrio(lp, '1');
   console.log('RESTORED', await first(page));
   await ctx.close();

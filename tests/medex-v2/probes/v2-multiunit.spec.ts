@@ -3,6 +3,7 @@ import { MedExV2Page } from '../../../pages/MedExV2Page.js';
 import { useLoggedIn } from '../auth.js';
 import { SHOP_B } from '../cart-helpers.js';
 import { dbQuery } from '../db.js';
+import { out } from './out.js';
 const LINK = 'https://link-stg.arincare.com';
 async function setPanel(lp: Page, v: string) {
   await lp.goto(`${LINK}/companies/FcHqAvszFm/product/1219`, { waitUntil: 'networkidle' });
@@ -31,7 +32,7 @@ test('multi-unit edit one', async ({ page, browser }) => {
   const m = page.getByRole('main');
   console.log('RADIOS', (await m.getByRole('radio').evaluateAll((els) => els.map((e) => e.getAttribute('aria-label') || e.closest('label')?.textContent || ''))).map((s) => s.replace(/\s+/g, ' ').trim()).join(' | '));
   console.log('UNITS', (await m.innerText()).replace(/\s+/g, ' ').match(/1\. เลือกหน่วยที่จะซื้อ.{0,120}/)?.[0]);
-  await page.screenshot({ path: '/private/tmp/claude-501/s/726137056718/scratchpad/ex9/multiunit-pdp.png' });
+  await page.screenshot({ path: out('ex9') + 'multiunit-pdp.png' });
   await setPanel(lp, '15');
   await ctx.close();
 });

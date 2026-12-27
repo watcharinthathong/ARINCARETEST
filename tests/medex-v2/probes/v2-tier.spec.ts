@@ -1,7 +1,8 @@
 import { test } from '@playwright/test';
 import { adminLogin } from '../../../pages/adminLogin.js';
 import fs from 'fs';
-const A = process.env.ADMIN_BASE_URL!; const D = '/private/tmp/claude-501/s/726137056718/scratchpad/ex10';
+import { out } from './out.js';
+const A = process.env.ADMIN_BASE_URL!; const D = out('ex10').slice(0, -1);
 test('reward edit/delete probe (no save)', async ({ page }) => {
   page.on('dialog', (d) => { console.log('DIALOG', d.message()); d.dismiss(); });
   await page.route('**/*reward*/**', (r) => ['DELETE', 'PUT', 'PATCH', 'POST'].includes(r.request().method()) ? r.abort() : r.continue());

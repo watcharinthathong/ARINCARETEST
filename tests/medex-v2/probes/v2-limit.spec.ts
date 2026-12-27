@@ -2,7 +2,8 @@ import { test } from '@playwright/test';
 import { useLoggedIn } from '../auth.js';
 import { MedExV2Page } from '../../../pages/MedExV2Page.js';
 import { openCart, main, cartLines, waitAdded, SHOP_B } from '../cart-helpers.js';
-const OUT = '/private/tmp/claude-501/s/726137056718/scratchpad/ex9/';
+import { out } from './out.js';
+const OUT = out('ex9');
 test.describe('p', () => { useLoggedIn();
 test('limit 100/bill', async ({ page }) => {
   test.setTimeout(240_000);

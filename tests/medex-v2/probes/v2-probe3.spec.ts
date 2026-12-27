@@ -1,7 +1,8 @@
 import { test } from '@playwright/test';
 import { writeFileSync } from 'node:fs';
 import { LoginPage } from '../../../pages/LoginPage.js';
-const OUT = '/private/tmp/claude-501/s/726137056718/scratchpad/ex9/';
+import { out } from './out.js';
+const OUT = out('ex9');
 test('probe app arinlink order', async ({ page }) => {
   test.setTimeout(150_000);
   const login = new LoginPage(page);

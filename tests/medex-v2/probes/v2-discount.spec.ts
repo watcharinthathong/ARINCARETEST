@@ -1,8 +1,9 @@
 import { test, type Page } from '@playwright/test';
 import { writeFileSync } from 'node:fs';
 import { dbQuery } from '../db.js';
+import { out } from './out.js';
 const LINK = 'https://link-stg.arincare.com';
-const OUT = '/private/tmp/claude-501/s/726137056718/scratchpad/ex9/';
+const OUT = out('ex9');
 async function pickToday(page: Page) {
   const pk = page.locator('.v-picker:visible').last();
   await pk.locator('.v-date-picker-table button').filter({ hasText: /^25$/ }).first().click();

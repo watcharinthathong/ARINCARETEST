@@ -3,7 +3,8 @@ import { writeFileSync } from 'node:fs';
 import { useLoggedIn } from '../auth.js';
 import { openCart, B, main, cartLines } from '../cart-helpers.js';
 import { dbQuery } from '../db.js';
-const OUT = '/private/tmp/claude-501/s/726137056718/scratchpad/ex9/';
+import { out } from './out.js';
+const OUT = out('ex9');
 test.describe('p', () => { useLoggedIn();
 test('draft order to payment page (no pay)', async ({ page }) => {
   test.setTimeout(200_000);

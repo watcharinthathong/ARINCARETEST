@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { adminLogin } from '../../../pages/adminLogin.js';
 import { dbQuery } from '../db.js';
+import { out } from './out.js';
 test('TC-340 manual deduct', async ({ page: p }) => {
   test.setTimeout(150_000);
   const A = process.env.ADMIN_BASE_URL!;
@@ -29,5 +30,5 @@ test('TC-340 manual deduct', async ({ page: p }) => {
   console.log('ROW1', (await p.getByRole('row').filter({ hasText: 'ARC1258' }).first().innerText()).replace(/\s+/g, ' '));
   console.log('BAL1', await bal());
   console.log('LEDGER', JSON.stringify(await dbQuery('SELECT id,movement_type,points,balance_before,balance_after,reason,created_by FROM company_point_ledger WHERE company_id=1469 ORDER BY id DESC LIMIT 1')));
-  await p.screenshot({ path: '/private/tmp/claude-501/s/726137056718/scratchpad/ex9/tc340.png', fullPage: true });
+  await p.screenshot({ path: out('ex9') + 'tc340.png', fullPage: true });
 });

@@ -1,7 +1,8 @@
 import { test } from '@playwright/test';
 import { writeFileSync } from 'node:fs';
+import { out } from './out.js';
 const LINK = 'https://link-stg.arincare.com';
-const OUT = '/private/tmp/claude-501/s/726137056718/scratchpad/ex9/';
+const OUT = out('ex9');
 test('order settings', async ({ page }) => {
   test.setTimeout(120_000);
   await page.goto(`${LINK}/login`, { waitUntil: 'networkidle' });

@@ -2,7 +2,8 @@ import { test } from '@playwright/test';
 import { writeFileSync } from 'node:fs';
 import { MedExV2Page } from '../../../pages/MedExV2Page.js';
 import { useLoggedIn } from '../auth.js';
-const OUT = '/private/tmp/claude-501/s/726137056718/scratchpad/ex4/';
+import { out } from './out.js';
+const OUT = out('ex4');
 test.describe('explore', () => {
   useLoggedIn();
   test('explore', async ({ page }) => {

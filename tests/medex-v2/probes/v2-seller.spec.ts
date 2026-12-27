@@ -1,6 +1,7 @@
 import { test, type Page } from '@playwright/test';
+import { out } from './out.js';
 const LINK = 'https://link-stg.arincare.com';
-const OUT = '/private/tmp/claude-501/s/726137056718/scratchpad/ex9/';
+const OUT = out('ex9');
 const REF = 'OR-261225-0142';
 async function pick(page: Page, monthsAhead: number, day = 1) {
   const pk = page.locator('.v-picker:visible').last();

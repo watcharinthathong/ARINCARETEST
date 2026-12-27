@@ -1,0 +1,22 @@
+import 'dotenv/config';
+import { test } from '@playwright/test';
+import { LINK, linkPage } from '../link-helpers.js';
+test('probe 267', async ({ page }) => {
+  test.setTimeout(180000);
+  const lp = await linkPage(page);
+  await lp.goto(`${LINK}/companies/FcHqAvszFm/product/promotion/list`, { waitUntil: 'networkidle' });
+  await lp.waitForTimeout(2500);
+  const row = lp.locator('tr, .v-card, .v-list__tile').filter({ hasText: 'QA-MXV2-PR-ORDB' }).first();
+  console.log('ROW', (await row.innerText().catch(() => 'none')).replace(/\s+/g, ' '));
+  console.log('ROW btns', JSON.stringify(await row.locator('button,a,i').evaluateAll((es) => es.map((e) => [(e as HTMLElement).innerText.trim(), e.className.slice(0, 60), e.getAttribute('href')]))));
+  await lp.screenshot({ path: 'results/medex-v2/probe-267-list.png', fullPage: true });
+  await lp.goto(`${LINK}/companies/FcHqAvszFm/product/promotion/create`, { waitUntil: 'networkidle' });
+  await lp.waitForTimeout(2500);
+  await lp.locator('tr').filter({ hasText: 'Discount ส่วนลดทั้งออเดอร์' }).first().click();
+  await lp.getByText('ถัดไป').first().click();
+  await lp.waitForTimeout(2500);
+  const cb = lp.getByRole('checkbox', { name: 'เปิดใช้งานโปรโมชั่น' });
+  console.log('CB default checked', await cb.isChecked());
+  console.log('TEXTBOXES', JSON.stringify(await lp.getByRole('textbox').evaluateAll((es) => es.map((e) => e.getAttribute('aria-label') || (e.closest('.v-input')?.querySelector('label')?.textContent ?? '')))));
+  await lp.screenshot({ path: 'results/medex-v2/probe-267-form.png', fullPage: true });
+});

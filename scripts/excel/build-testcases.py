@@ -392,6 +392,36 @@ def build(path, results_json=None):
                 t = tc_by[i]
                 body(ws, k, [i, "", "", text(t.get("steps", ""), True), text(t.get("expected", ""), False),
                              res_of[i][0] or "", "", res_of[i][2] or ""])
+        # รูปผลเทส: <BUG-ID>_n.png ก่อน → รูปของ TC ที่ Fail → TC ที่เกี่ยวข้อง (สูงสุด 3 รูป) คอลัมน์ L บอกที่มา
+        MAX_BUG_IMG = 3
+        pics = {}
+        for o in bugs:
+            failed = [i for i, bs in fails.items() if o["id"] in bs]
+            refs = [o["id"]] + failed + re.findall(r"TC-[A-Z0-9]+-\d+\w*", o.get("tcs", ""))
+            seen, got = set(), []
+            for ref in refs:
+                for f in evidence_of(ev_dir, ref):
+                    if f not in seen and len(got) < MAX_BUG_IMG:
+                        seen.add(f)
+                        got.append((ref, f))
+            pics[o["id"]] = got
+        if any(pics.values()):
+            for k, name in enumerate(["รูปจาก"] + [f"รูปผลเทส {n}" for n in range(1, MAX_BUG_IMG + 1)]):
+                c = ws.cell(row=1, column=12 + k, value=name)
+                c.fill, c.font, c.border = HDR_FILL, HDR_FONT, BORDER
+                ws.column_dimensions[get_column_letter(12 + k)].width = 14 if k == 0 else 46
+            for r, o in enumerate(bugs, 2):
+                got = pics[o["id"]]
+                if not got:
+                    continue
+                c = ws.cell(row=r, column=12, value="\n".join(os.path.basename(f)[:-4] for _, f in got))
+                c.alignment, c.border = Alignment(wrap_text=True, vertical="top"), BORDER
+                for k, (_, f) in enumerate(got):
+                    img = PngImage(f)
+                    ratio = min(320 / img.width, 200 / img.height, 1)
+                    img.width, img.height = int(img.width * ratio), int(img.height * ratio)
+                    ws.add_image(img, f"{get_column_letter(13 + k)}{r}")
+                ws.row_dimensions[r].height = 155
         widths(ws, {"A": 11, "B": 10, "C": 42, "D": 55, "E": 38, "F": 42, "G": 28, "H": 22, "I": 22, "J": 28, "K": 11})
         ws.freeze_panes = "D2"
         ws.auto_filter.ref = f"A1:K{last_b}"

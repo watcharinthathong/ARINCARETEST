@@ -1,0 +1,9 @@
+- heading "เข้าสู่ระบบเพื่อตั้งค่า POS" [level=3]
+- text: สำหรับ เจ้าของร้าน ผู้ดูแลระบบ และผู้จัดการสาขาเท่านั้น อีเมล / รหัสสาขา (BRxxxx) 
+- textbox "อีเมล"
+- text: รหัสผ่าน 
+- textbox "รหัสผ่าน"
+- button "เข้าสู่ระบบ"
+- link "ลืมรหัสผ่าน":
+  - /url: http://app-stg.arincare.com/password-forgot
+  - button "ลืมรหัสผ่าน"

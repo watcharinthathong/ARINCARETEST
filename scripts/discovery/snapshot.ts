@@ -9,6 +9,7 @@
  * ขั้นตอนแบบคลิก (SPA เช่น POS / modal) ใส่แทน path ได้ เรียงตามลำดับ:
  *   @<ชื่อ>                 เก็บหน้าจอปัจจุบัน (ไม่เปลี่ยน URL)
  *   click:<ชื่อ>=<selector>  คลิก แล้วเก็บเป็น <ชื่อ> — ห้ามใช้กับปุ่มที่บันทึก/ชำระ/ยืนยัน (ปฏิเสธถ้าชื่อปุ่มเข้าข่าย)
+ *   dbl:<ชื่อ>=<selector>    เหมือน click แต่ดับเบิลคลิก (เช่น รายชื่อลูกค้าใน <select multiple>)
  *   do:<ชื่อ>=<selector>     เหมือน click แต่ไม่ปฏิเสธปุ่มที่เปลี่ยนข้อมูล — ใช้เฉพาะเมื่อผู้ใช้สั่งให้ทำรายการจริง
  *   select:<selector>=><option>  เลือก option ใน <select> ตามข้อความ ไม่เก็บ
  *   fill:<selector>=><ข้อความ>  กรอกช่อง ไม่เก็บ
@@ -134,14 +135,15 @@ const LOGIN: Record<string, (p: Page) => Promise<void>> = {
  * ตัด layout ที่ซ้ำทุกหน้า (sidebar/header/footer/breadcrumb) และ element ที่มองไม่เห็นออก (ดูครบได้ใน .aria.yml)
  */
 function fields(page: Page) {
-  return page.locator('input, select, textarea, button, a[href], [role="button"], [role="tab"], [data-testid]').evaluateAll((els) => {
-    const LAYOUT = 'nav, header, footer, aside, .sidebar, .main-sidebar, .navbar, .main-header, .main-footer, .breadcrumb';
+  return page.locator('input, select, textarea, button, a, [role="button"], [role="tab"], [data-testid]').evaluateAll((els) => {
+    const LAYOUT = 'nav, header, footer, aside, .sidebar, .main-sidebar, .navbar, .main-header, .main-footer, .breadcrumb, .phpdebugbar';
     const clean = (t?: string | null) => (t ?? '').trim().replace(/\s+/g, ' ').slice(0, 50);
     const q = (t: string) => t.replace(/'/g, "\\'");
     const shown = (e: Element) => (e as HTMLElement).offsetParent !== null;
     return els.filter((e) => {
       const el = e as HTMLInputElement;
       if (el.type === 'hidden' || el.closest(LAYOUT)) return false;
+      if (el.tagName === 'A' && !el.hasAttribute('href') && !el.innerText.trim()) return false; // <a> เปล่าไม่มี href = ไม่ใช่ปุ่ม
       const tr = el.closest('tbody tr');
       if (tr && tr !== tr.parentElement?.querySelector('tr')) return false; // ตาราง: เก็บแถวแรกเป็นตัวอย่างพอ
       // checkbox/radio แบบ custom มักซ่อน input ไว้ — นับเมื่อ label มองเห็น
@@ -157,7 +159,8 @@ function fields(page: Page) {
       const text = tag === 'select' ? '' : clean(el.innerText || attr('value') || attr('title'));
       const icon = (el.querySelector('i[class*="fa-"], i[class*="icon"]')?.className.match(/fa-(?!fw|lg|solid|regular)[\w-]+|icon-[\w-]+/) ?? [])[0];
       const label = ownLabel || groupLabel || attr('placeholder') || text || (icon ? `[ไอคอน ${icon}]` : '');
-      const role = tag === 'a' ? 'link' : tag === 'button' || ['button', 'submit'].includes(el.type) ? 'button' : '';
+      // <a> ไม่มี href (Vue @click / onclick เช่น Download QR, เมนูสถานะ PO) ไม่มี role link
+      const role = tag === 'a' ? (el.hasAttribute('href') ? 'link' : '') : tag === 'button' || ['button', 'submit'].includes(el.type) ? 'button' : '';
       const one = (css: string) => document.querySelectorAll(css).length === 1;
       const val = attr('value') ? `[value="${attr('value')}"]` : '';
       const idSel = el.id && !/^v-\d|^\d/.test(el.id) ? `#${CSS.escape(el.id)}` : '';
@@ -170,6 +173,7 @@ function fields(page: Page) {
         : ownLabel && isField ? `getByLabel('${q(ownLabel)}')`
         : groupLabel ? `.form-group:has(label:text-is("${groupLabel}")) ${tag}`
         : role && text ? `getByRole('${role}', { name: '${q(text)}' })`
+        : tag === 'a' && text ? `a:has-text("${text}")`
         : icon ? `${tag}:has(i.${icon})`
         : tag === 'select' && (el as unknown as HTMLSelectElement).options[0] ? `select:has(option:text-is("${clean((el as unknown as HTMLSelectElement).options[0].text)}"))`
         : el.closest('tbody tr') ? `tbody tr:nth-child(1) ${tag}${el.type ? `[type="${el.type}"]` : ''}${icon ? `:has(i.${icon})` : ''} (แถวตาราง — เปลี่ยนเลขแถว/ใช้ tr:has-text())`
@@ -278,13 +282,14 @@ try {
     if (t.startsWith('select:')) { const [sel, label] = t.slice(7).split('=>'); await page.locator(sel).first().selectOption({ label }).catch((e) => console.log(`⚠️ เลือก ${sel} ไม่ได้: ${(e as Error).message.split('\n')[0]}`)); await page.waitForTimeout(500); continue; }
     if (t.startsWith('key:')) { await page.keyboard.press(t.slice(4)); await page.waitForTimeout(800); continue; }
     if (t.startsWith('@')) { await stepSnap(t.slice(1)); continue; }
-    if (t.startsWith('click:') || t.startsWith('do:')) { // do: = ตั้งใจกดปุ่มที่เปลี่ยนข้อมูล (ไม่เช็คคำเสี่ยง) — ใช้เมื่อผู้ใช้สั่งเท่านั้น
+    if (t.startsWith('click:') || t.startsWith('dbl:') || t.startsWith('do:')) { // do: = ตั้งใจกดปุ่มที่เปลี่ยนข้อมูล (ไม่เช็คคำเสี่ยง) — ใช้เมื่อผู้ใช้สั่งเท่านั้น
       const force = t.startsWith('do:');
-      const [name, ...sel] = t.slice(force ? 3 : 6).split('=');
+      const dbl = t.startsWith('dbl:');
+      const [name, ...sel] = t.slice(t.indexOf(':') + 1).split('=');
       const el = page.locator(sel.join('=')).first();
       const label = (await el.innerText({ timeout: 5000 }).catch(() => '')).trim();
       if (!force && (UNSAFE.test(label) || UNSAFE_TH.test(label))) { console.log(`⛔ ไม่คลิก "${label}" (${name})`); continue; }
-      const clicked = await el.click({ timeout: 8000 }).then(() => true).catch((e) => { console.log(`⚠️ คลิก ${name} ไม่ได้: ${(e as Error).message.split('\n')[0]}`); return false; });
+      const clicked = await (dbl ? el.dblclick({ timeout: 8000 }) : el.click({ timeout: 8000 })).then(() => true).catch((e) => { console.log(`⚠️ คลิก ${name} ไม่ได้: ${(e as Error).message.split('\n')[0]}`); return false; });
       if (clicked) { await page.waitForTimeout(1500); await stepSnap(name); }
       continue;
     }

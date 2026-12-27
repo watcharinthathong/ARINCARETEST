@@ -1,0 +1,335 @@
+- banner:
+  - navigation:
+    - link:
+      - /url: https://app-stg.arincare.com
+      - img
+    - paragraph:
+      - link "Watcharin TestTest":
+        - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+      - listitem:
+        - link "ข้อมูลสินค้า":
+          - /url: https://app-stg.arincare.com/companies/products
+      - listitem:
+        - link "สมาชิกการค้า":
+          - /url: https://app-stg.arincare.com/companies/suppliers
+      - listitem:
+        - link "คลังสินค้า":
+          - /url: https://app-stg.arincare.com/companies/inventories
+      - listitem:
+        - link "การซื้อ/รับ":
+          - /url: https://app-stg.arincare.com/companies/goods-receipts/list
+        - list:
+          - listitem:
+            - link "รายการใบรับสินค้า":
+              - /url: https://app-stg.arincare.com/companies/goods-receipts
+          - listitem:
+            - link "รายการใบสั่งซื้อสินค้า":
+              - /url: https://app-stg.arincare.com/companies/purchase-orders
+          - listitem:
+            - link "รายการใบรับสินค้า (OCR)":
+              - /url: https://app-stg.arincare.com/companies/goods-receipts/ocr
+      - listitem:
+        - link "การขาย":
+          - /url: https://app-stg.arincare.com/companies/list-bills
+      - listitem:
+        - link "รายงาน":
+          - /url: https://app-stg.arincare.com/companies/reports
+      - listitem:
+        - link "MedEx":
+          - /url: https://app-stg.arincare.com/companies/marketplace
+      - listitem:
+        - link "ตั้งค่าบริษัท":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL/edit
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://pos-stg.arincare.com/
+      - listitem: Watcharin
+- article:
+  - list:
+    - listitem:
+      - link "หน้าหลัก":
+        - /url: /
+    - listitem:
+      - text: /
+      - link "รายการใบรับสินค้า":
+        - /url: /companies/goods-receipts
+    - listitem: / GR2600168
+  - heading "ใบรับสินค้า" [level=4]
+  - heading "GR2600168" [level=1]
+  - text: สถานะและการชำระเงิน
+  - button "เตรียมรายการ"
+  - button "ยังไม่จ่าย"
+  - text: สรุปยอดชำระ ราคาสินค้า 0.00 ส่วนลด - 0.00 ยอดชำระทั้งหมด 0.00
+  - tablist:
+    - tab "ข้อมูลทั่วไป"
+    - tab "รายการสินค้า (0)"
+    - tab "พิมพ์ใบรับสินค้า"
+    - listitem:
+      - button "Auto GR"
+      - button "เพิ่มสินค้ารับเข้า"
+      - button "บันทึก"
+  - tabpanel:
+    - text: สาขาที่รับสินค้า *
+    - combobox "สาขาที่รับสินค้า *":
+      - option "-- เลือกสาขา --" [selected]
+      - option "สำนักงานใหญ่"
+      - option "Vteg company"
+    - text: ผู้จัดจำหน่าย *
+    - button
+    - textbox "ผู้จัดจำหน่าย *":
+      - /placeholder: ค้นหาผู้จัดจำหน่าย
+    - text: ชื่อผู้ติดต่อ
+    - textbox "ชื่อผู้ติดต่อ"
+    - text: ที่อยู่ผู้จัดจำหน่าย
+    - textbox "ที่อยู่ผู้จัดจำหน่าย"
+    - text: เป็นสินค้าตั้งต้นไม่มีข้อมูลผู้จัดจำหน่าย
+    - radio "ใช่"
+    - text: ใช่
+    - radio "ไม่" [checked]
+    - text: ไม่ หมายเลขใบสั่งซื้อ
+    - textbox "หมายเลขใบสั่งซื้อ"
+    - button
+    - text: หมายเลขใบกำกับภาษี
+    - textbox "หมายเลขใบกำกับภาษี"
+    - text: วันที่ใบกำกับภาษี
+    - textbox "วันที่ใบกำกับภาษี"
+    - button ""
+    - text: เบอร์โทรติดต่อ
+    - textbox "เบอร์โทรติดต่อ"
+    - text: E-mail
+    - textbox "E-mail"
+    - text: วันที่สร้างใบรับสินค้า
+    - textbox "วันที่สร้างใบรับสินค้า": 2026-12-11
+    - text: วันที่รับสินค้าตามเอกสาร *
+    - textbox "วันที่รับสินค้าตามเอกสาร"
+    - button ""
+    - text: เครดิต
+    - spinbutton "เครดิต": "0"
+    - text: ครบกำหนด
+    - textbox "ครบกำหนด"
+    - text: จำนวนเงินที่จ่ายแล้ว
+    - spinbutton "จำนวนเงินที่จ่ายแล้ว": "0"
+    - text: บาท จำนวนเงินค้างชำระ
+    - spinbutton "จำนวนเงินค้างชำระ": "0"
+    - text: บาท วิธีคิดคำนวนภาษี
+    - combobox "วิธีคิดคำนวนภาษี":
+      - option "ไม่มีภาษี" [selected]
+      - text: ไม่มีภาษี
+      - option "ราคารวมภาษี"
+      - option "ราคายังไม่รวมภาษี"
+    - text: ภาษีมูลค่าเพิ่ม
+    - spinbutton "ภาษีมูลค่าเพิ่ม" [disabled]: "7.00"
+    - text: "% ภาษีและต้นทุน"
+    - combobox "ภาษีและต้นทุน" [disabled]:
+      - option "คิดต้นทุนแบบรวมภาษี" [selected]
+      - option "คิดต้นทุนแบบไม่รวมภาษี"
+    - text: ส่วนลด
+    - spinbutton "ส่วนลด": "0"
+    - text: บาท การคำนวณ
+    - checkbox "ใช้ส่วนลดในการคำนวนต้นทุน"
+    - text: ใช้ส่วนลดในการคำนวนต้นทุน
+    - checkbox "คิดส่วนลดหลังรวมภาษี" [disabled]
+    - text: คิดส่วนลดหลังรวมภาษี
+    - separator
+    - text: หมายเหตุ
+    - textbox "หมายเหตุ"
+    - text: อับโหลดใบรับสินค้า รูปถ่ายต้องสามารถอ่านข้อความได้ ขนาดไฟล์ไม่เกิน 3MB (.jpg, .png, .gif, .pdf, .doc, .docx) จำกัด 3 ไฟล์ 
+    - separator
+    - button "บันทึก"
+- contentinfo:
+  - text:  คิดเห็นอย่างไรบ้างเกี่ยวกับบริการของเรา © Copyright 2026
+  - link "Terms & Condition":
+    - /url: https://arincare.com/terms.html
+  - text: "| Arincare. All Right Reserved. BETA 1.0.0"
+- text: "// // // // // //     9   15       119.45ms  2MB  GET companies/goods-receipts/{goods_receipts}/edit  web: WatcharinTest"
+- dialog:
+  - document:
+    - heading "เพิ่มผู้จัดจำหน่าย" [level=4]
+    - text: "* ชื่อเจ้าหนี้:"
+    - textbox "ชื่อเจ้าหนี้:":
+      - /placeholder: ชื่อเจ้าหนี้
+    - text: "* ชื่อผู้ติดต่อ:"
+    - textbox "ชื่อผู้ติดต่อ:":
+      - /placeholder: ชื่อผู้ติดต่อ
+    - text: "เบอร์ติดต่อ:"
+    - textbox "เบอร์ติดต่อ:":
+      - /placeholder: เบอร์ติดต่อ
+    - text: "เบอร์มือถือ:"
+    - textbox "เบอร์มือถือ:":
+      - /placeholder: เบอร์มือถือ
+    - text: "หมายเลข FAX:"
+    - textbox "หมายเลข FAX:":
+      - /placeholder: หมายเลข FAX
+    - text: "อีเมล์:"
+    - textbox "อีเมล์:":
+      - /placeholder: อีเมล์
+    - heading "ที่อยู่" [level=4]
+    - text: "* ชื่อสถานที่:"
+    - textbox "ชื่อสถานที่:":
+      - /placeholder: ชื่อสถานที่
+    - text: "* ที่อยู่ 1:"
+    - textbox "ที่อยู่ 1:":
+      - /placeholder: ที่อยู่ 1
+    - text: "ที่อยู่ 2:"
+    - textbox "ที่อยู่ 2:":
+      - /placeholder: ที่อยู่ 2
+    - text: "* จังหวัด:"
+    - combobox "จังหวัด:":
+      - option "-- เลือกจังหวัด --"
+      - option "กรุงเทพมหานคร" [selected]
+      - option "สมุทรปราการ"
+      - option "นนทบุรี"
+      - option "ปทุมธานี"
+      - option "พระนครศรีอยุธยา"
+      - option "อ่างทอง"
+      - option "ลพบุรี"
+      - option "สิงห์บุรี"
+      - option "ชัยนาท"
+      - option "สระบุรี"
+      - option "ชลบุรี"
+      - option "ระยอง"
+      - option "จันทบุรี"
+      - option "ตราด"
+      - option "ฉะเชิงเทรา"
+      - option "ปราจีนบุรี"
+      - option "นครนายก"
+      - option "สระแก้ว"
+      - option "นครราชสีมา"
+      - option "บุรีรัมย์"
+      - option "สุรินทร์"
+      - option "ศรีสะเกษ"
+      - option "อุบลราชธานี"
+      - option "ยโสธร"
+      - option "ชัยภูมิ"
+      - option "อำนาจเจริญ"
+      - option "หนองบัวลำภู"
+      - option "ขอนแก่น"
+      - option "อุดรธานี"
+      - option "เลย"
+      - option "หนองคาย"
+      - option "มหาสารคาม"
+      - option "ร้อยเอ็ด"
+      - option "กาฬสินธุ์"
+      - option "สกลนคร"
+      - option "นครพนม"
+      - option "มุกดาหาร"
+      - option "เชียงใหม่"
+      - option "ลำพูน"
+      - option "ลำปาง"
+      - option "อุตรดิตถ์"
+      - option "แพร่"
+      - option "น่าน"
+      - option "พะเยา"
+      - option "เชียงราย"
+      - option "แม่ฮ่องสอน"
+      - option "นครสวรรค์"
+      - option "อุทัยธานี"
+      - option "กำแพงเพชร"
+      - option "ตาก"
+      - option "สุโขทัย"
+      - option "พิษณุโลก"
+      - option "พิจิตร"
+      - option "เพชรบูรณ์"
+      - option "ราชบุรี"
+      - option "กาญจนบุรี"
+      - option "สุพรรณบุรี"
+      - option "นครปฐม"
+      - option "สมุทรสาคร"
+      - option "สมุทรสงคราม"
+      - option "เพชรบุรี"
+      - option "ประจวบคีรีขันธ์"
+      - option "นครศรีธรรมราช"
+      - option "กระบี่"
+      - option "พังงา"
+      - option "ภูเก็ต"
+      - option "สุราษฎร์ธานี"
+      - option "ระนอง"
+      - option "ชุมพร"
+      - option "สงขลา"
+      - option "สตูล"
+      - option "ตรัง"
+      - option "พัทลุง"
+      - option "ปัตตานี"
+      - option "ยะลา"
+      - option "นราธิวาส"
+      - option "บึงกาฬ"
+    - text: "* อำเภอ:"
+    - combobox "อำเภอ:":
+      - option "-- เลือกอำเภอ --"
+      - option "เขตพระนคร" [selected]
+      - option "เขตดุสิต"
+      - option "เขตหนองจอก"
+      - option "เขตบางรัก"
+      - option "เขตบางเขน"
+      - option "เขตบางกะปิ"
+      - option "เขตปทุมวัน"
+      - option "เขตป้อมปราบศัตรูพ่าย"
+      - option "เขตพระโขนง"
+      - option "เขตมีนบุรี"
+      - option "เขตลาดกระบัง"
+      - option "เขตยานนาวา"
+      - option "เขตสัมพันธวงศ์"
+      - option "เขตพญาไท"
+      - option "เขตธนบุรี"
+      - option "เขตบางกอกใหญ่"
+      - option "เขตห้วยขวาง"
+      - option "เขตคลองสาน"
+      - option "เขตตลิ่งชัน"
+      - option "เขตบางกอกน้อย"
+      - option "เขตบางขุนเทียน"
+      - option "เขตภาษีเจริญ"
+      - option "เขตหนองแขม"
+      - option "เขตราษฎร์บูรณะ"
+      - option "เขตบางพลัด"
+      - option "เขตดินแดง"
+      - option "เขตบึงกุ่ม"
+      - option "เขตสาทร"
+      - option "เขตบางซื่อ"
+      - option "เขตจตุจักร"
+      - option "เขตบางคอแหลม"
+      - option "เขตประเวศ"
+      - option "เขตคลองเตย"
+      - option "เขตสวนหลวง"
+      - option "เขตจอมทอง"
+      - option "เขตดอนเมือง"
+      - option "เขตราชเทวี"
+      - option "เขตลาดพร้าว"
+      - option "เขตวัฒนา"
+      - option "เขตบางแค"
+      - option "เขตหลักสี่"
+      - option "เขตสายไหม"
+      - option "เขตคันนายาว"
+      - option "เขตสะพานสูง"
+      - option "เขตวังทองหลาง"
+      - option "เขตคลองสามวา"
+      - option "เขตบางนา"
+      - option "เขตทวีวัฒนา"
+      - option "เขตทุ่งครุ"
+      - option "เขตบางบอน"
+      - option "*บ้านทะวาย"
+    - text: "* ตำบล:"
+    - combobox "ตำบล:":
+      - option "-- เลือกตำบล --"
+      - option "พระบรมมหาราชวัง" [selected]
+      - option "วังบูรพาภิรมย์"
+      - option "วัดราชบพิธ"
+      - option "สำราญราษฎร์"
+      - option "ศาลเจ้าพ่อเสือ"
+      - option "เสาชิงช้า"
+      - option "บวรนิเวศ"
+      - option "ตลาดยอด"
+      - option "ชนะสงคราม"
+      - option "บ้านพานถม"
+      - option "บางขุนพรหม"
+      - option "วัดสามพระยา"
+    - text: "* รหัสไปรษณีย์:"
+    - textbox "รหัสไปรษณีย์:": "10200"
+    - alert: เมื่อเลือกผู้จัดจำหน่ายใหม่นี้ในใบรับสินค้า การบันทึกใบรับสินค้าจะเพิ่มผู้จัดจำหน่ายนี้ในระบบโดยอัตโนมัติ หากไม่บันทึกหรือไม่เลือกผู้จัดจำหน่ายนี้ในใบรับสินค้า ผู้จัดจำหน่ายจะไม่ถูกสร้างขึ้นในระบบ สามารถดูรายชื่อผู้จัดจำหน่ายได้ในเมนู "สมาชิกการค้า" > "จัดการเจ้าหนี้"
+    - button "ยกเลิก"
+    - button "เพิ่ม"
+- tooltip "เพิ่มผู้จัดจำหน่าย"

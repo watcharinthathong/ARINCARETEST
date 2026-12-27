@@ -1,0 +1,900 @@
+# เทสเคส POS Desktop (Electron) — เทียบ parity กับ POS เว็บ
+#   npm run cases -- docs/test-cases/src/pos-desktop-parity.toml
+# ที่มา: docs/selectors/pos/parity/README.md (สำรวจ POS เว็บ 27/12/2026) + ClickUp 14ynekyt4mj (feature ณ 23–25/12)
+# หลักการ: ทำขั้นตอนเดียวกันบน POS Desktop และ POS เว็บ (pos-stg) แล้วผลต้องตรงกัน — "อ้างอิงเว็บ" = ไฟล์ .fields.md/.png ใน docs/selectors/pos/parity/
+
+[vars]
+APP = "เปิดแอป POS Desktop (STG) ที่ติดตั้งแล้ว"
+DESK = "{{APP}} → login ร้าน Watcharin TestTest (1469) สาขาสำนักงานใหญ่ → เข้างานพนักงาน"
+WEB = "เปิด pos-stg ร้านเดียวกันคู่กันเพื่อเทียบ"
+CART = "{{DESK}} → ค้นหา \"tylenol\" (Ctrl+Q) → TYLENOL 500MG.10'S. → \"ลงตะกร้า\" → หน่วยแผง จำนวน 1 → \"ลงตะกร้า\""
+MEMBER = "สมาชิกทดสอบ QA POS CRM137DBK เบอร์ 0899495792 (C00026)"
+PAY = "{{CART}} → กด \"ชำระเงิน\""
+REF = "อ้างอิงเว็บ: docs/selectors/pos/parity/"
+
+[meta]
+out = "docs/test-cases/Arincare_POSDesktop_Parity_TestCases.xlsx"
+title = "Test Cases — POS Desktop (Electron) เทียบ parity กับ POS เว็บ"
+modules = [
+  "1. เข้าระบบและหน้าเข้างาน",
+  "2. ค้นหาสินค้าและสต๊อค",
+  "3. หน้าต่างสินค้าและตะกร้า",
+  "4. ฉลากยาและ MIMS",
+  "5. ส่วนลดและคูปอง",
+  "6. ชำระเงิน",
+  "7. บิล",
+  "8. ลูกค้าและสมาชิก",
+  "9. Header และแจ้งเตือน",
+  "10. โปรไฟล์พนักงาน",
+  "11. บริการอื่นๆ",
+]
+readme = [
+  ["อ้างอิง", "ClickUp 14ynekyt4mj (POS Desktop, feature ณ 23–25/12/2026) + สำรวจ POS เว็บ pos-stg BETA 2.4.19 วันที่ 27/12/2026 (docs/selectors/pos/parity/README.md)"],
+  ["จัดทำ", "QA — Draft v0.1 — {n} TC"],
+  ["หลักการ", "ทำขั้นตอนเดียวกันบน POS Desktop และ POS เว็บ ผลคำนวณ/ข้อความ/เอกสารพิมพ์ต้องตรงกัน; จุดที่ไม่อยู่ในรายการ feature ของ Desktop อยู่ใน Open Issues"],
+  ["ขอบเขต", "Phase I (0.1.x) และ 0.2.0 ตอน online — ไม่รวม offline (Phase II), งาน A–D, hardware จริง (มี checklist แยกใน 14ynekytxyh)"],
+  ["สภาพแวดล้อม", "Windows 10+ (หลัก) และ macOS 13+; ร้านทดสอบ 1469 (ร้าน 1468 สำหรับ e-Prescription, บริษัท 4 สำหรับ MedEx)"],
+  [],
+  ["สถานะ Desktop ใน Notes"],
+  ["Ported", "task ระบุว่า port แล้ว — เทสได้เลย"],
+  ["Not ported", "task ระบุว่ายังไม่ port — Status = Blocked จนกว่า Dev ทำ"],
+  ["Unlisted", "ไม่อยู่ในรายการ feature ของ task — รอคำตอบใน Open Issues"],
+  [],
+  ["วิธีกรอกผล"],
+  ["Status", "Pass / Fail / Blocked / Skip / Not Run (dropdown)"],
+  ["ช่องสีเหลือง", "Actual Result, Status, Bug ID, Tester, Test Date"],
+]
+
+# ─── Requirements (กลุ่ม feature ตามตาราง parity) ───
+[[req]]
+id = "PD-01"
+desc = "เข้าระบบ: อีเมล/รหัสสาขา, ลืมรหัสผ่าน, เข้างานพนักงาน, ล็อกอินร้านใหม่, ออกจากระบบ, ภาษา"
+priority = "P0"
+[[req]]
+id = "PD-02"
+desc = "ค้นหาสินค้า, Quick POS, เพิ่มสต๊อคและราคา 5 ระดับ"
+priority = "P0"
+[[req]]
+id = "PD-03"
+desc = "หน้าต่างสินค้าและตะกร้า: หน่วย/จำนวน/ราคา, แก้/ลบแถว, สรุปยอดและภาษี"
+priority = "P0"
+[[req]]
+id = "PD-04"
+desc = "ฉลากยาและ MIMS"
+priority = "P1"
+[[req]]
+id = "PD-05"
+desc = "ส่วนลดท้ายบิล, คูปอง"
+priority = "P1"
+[[req]]
+id = "PD-06"
+desc = "ชำระเงินทุกช่องทาง, แป้นตัวเลข, ส่งบิลขึ้นระบบ, ใบเสร็จ"
+priority = "P0"
+[[req]]
+id = "PD-07"
+desc = "รายการบิล: ค้นหา, พิมพ์ซ้ำ, คืนสินค้า, ยกเลิกบิล, พักบิล, MedEx"
+priority = "P0"
+[[req]]
+id = "PD-08"
+desc = "ลูกค้า: ค้นหา, การ์ด, รายละเอียด/ประวัติ, สมัคร/แก้ไข, encounter"
+priority = "P1"
+[[req]]
+id = "PD-09"
+desc = "Header: e-Prescription + เสียง, จอลูกค้า, เวอร์ชัน"
+priority = "P1"
+[[req]]
+id = "PD-10"
+desc = "โปรไฟล์พนักงาน: สรุปยอด, เครื่องพิมพ์, QR Payment, ตั้งค่าการใช้งาน"
+priority = "P1"
+[[req]]
+id = "PD-11"
+desc = "บริการอื่นๆ: อุณหภูมิ/ความชื้น, จัดส่ง, ประวัติการทำรายการ"
+priority = "P2"
+
+# ─── Open Issues: มีใน POS เว็บ แต่ไม่อยู่ในรายการ feature ของ Desktop ───
+[[issue]]
+id = "OI-1"
+title = "Esc ที่หน้าหลักของ POS เว็บล็อกกลับไปหน้าเข้างาน — Desktop ทำเหมือนกันไหม"
+req = "PD-01"
+impact = "ถ้าไม่เหมือน พนักงานที่ชินกับ Esc จะสลับคนไม่ได้ หรือเผลอล็อกตอนปิดหน้าต่าง"
+tcs = "TC-PD-007"
+action = "ถาม Patiwat"
+[[issue]]
+id = "OI-2"
+title = "สวิตช์มุมขวาบนหน้าเข้างานของ POS เว็บคืออะไร (น่าจะเป็นโหมด offline เดิม)"
+req = "PD-01"
+impact = "ถ้าเป็น offline เดิม Desktop ไม่ต้องมี (ทำใหม่ Phase II) ถ้าเป็นอย่างอื่นต้องเพิ่มเทส"
+tcs = "TC-PD-008"
+action = "ถาม Patiwat"
+[[issue]]
+id = "OI-3"
+title = "checkbox \"ค้นหาจากสินค้าทั้งหมด\" ไม่มีในรายการ feature ของ Desktop"
+req = "PD-02"
+impact = "ค้นหาสินค้าที่ยังไม่อยู่ในร้านไม่ได้"
+tcs = "TC-PD-012"
+action = "ถาม Patiwat"
+[[issue]]
+id = "OI-4"
+title = "หน้าต่างสินค้าแสดงคงเหลือ + EXP + เตือน \"Lot ใกล้หมดอายุ\" ไม่มีในรายการ"
+req = "PD-03"
+impact = "พนักงานไม่เห็นว่ากำลังขาย lot ใกล้หมดอายุ"
+tcs = "TC-PD-016"
+action = "ถาม Patiwat"
+[[issue]]
+id = "OI-5"
+title = "ลิงก์ชื่อสินค้าไป wiki.arincare.com และไอคอน ? ในแถวตะกร้า"
+req = "PD-03"
+impact = "Desktop ห้ามโหลดเนื้อหาภายนอกเข้าแอป — ต้องตกลงว่าเปิดใน browser ภายนอกหรือตัดทิ้ง"
+tcs = "TC-PD-022"
+action = "ถาม Patiwat"
+[[issue]]
+id = "OI-6"
+title = "checkbox \"ส่งวิธีใช้ยา\" ในแถวตะกร้า ไม่มีในรายการ"
+req = "PD-03"
+impact = "ส่งวิธีใช้ยาให้ลูกค้าไม่ได้"
+tcs = "TC-PD-023"
+action = "ถาม Patiwat"
+[[issue]]
+id = "OI-7"
+title = "ปุ่ม MIMS ในแถวตะกร้า — task บอกว่ายังไม่ไล่ commit MIMS ของ pos-v2"
+req = "PD-04"
+impact = "ดูข้อมูลยา MIMS จากหน้าขายไม่ได้"
+tcs = "TC-PD-027"
+action = "ถาม Patiwat ว่าจะ port ใน Phase I ไหม"
+[[issue]]
+id = "OI-8"
+title = "คูปองมีปุ่ม HatoHub และ \"แคมเปญหมดอายุ\" ไม่มีในรายการ"
+req = "PD-05"
+impact = "ร้าน HatoHub ใช้คูปองจากแอปไม่ได้"
+tcs = "TC-PD-032"
+action = "ถาม Patiwat"
+[[issue]]
+id = "OI-9"
+title = "\"สินค้าซื้อบ่อย 5 อันดับ\" ในรายละเอียดลูกค้า ไม่มีในรายการ"
+req = "PD-08"
+impact = "ข้อมูลช่วยขายหายไป"
+tcs = "TC-PD-051"
+action = "ถาม Patiwat"
+[[issue]]
+id = "OI-10"
+title = "\"ไม่แสดงที่อยู่บนฉลากยา\" เป็นค่าประจำเครื่อง (โปรไฟล์ › ตั้งค่าการใช้งาน) ไม่มีในรายการ"
+req = "PD-10"
+impact = "ต้องติ๊กทุกครั้งที่พิมพ์ฉลาก"
+tcs = "TC-PD-064"
+action = "ถาม Patiwat"
+[[issue]]
+id = "OI-11"
+title = "ป้ายเวอร์ชันบน header (POS เว็บแสดง BETA 2.4.19)"
+req = "PD-09"
+impact = "ตอนแจ้งบัคไม่รู้ว่าร้านใช้เวอร์ชันไหน"
+tcs = "TC-PD-058"
+action = "ถาม Patiwat"
+
+# ═══ 1. เข้าระบบและหน้าเข้างาน ═══
+[[tc]]
+id = "TC-PD-001"
+module = "1. เข้าระบบและหน้าเข้างาน"
+req = "PD-01"
+priority = "High"
+type = "Positive"
+pre = "ติดตั้งแอปใหม่ (ยังไม่เคย login บนเครื่องนี้)"
+data = "อีเมลเจ้าของร้าน 1469 (TEST_USERNAME ใน .env)"
+steps = ["{{APP}}", "กรอกอีเมล + รหัสผ่าน → \"เข้าสู่ระบบ\"", "เลือกบริษัท Watcharin TestTest → สาขาสำนักงานใหญ่"]
+expected = ["หน้าแรกเหมือนเว็บ: หัวข้อ \"เข้าสู่ระบบเพื่อตั้งค่า POS\", ช่อง \"อีเมล / รหัสสาขา (BRxxxx)\"", "เลือกบริษัท/สาขาได้ แล้วไปหน้าเข้างานพนักงาน"]
+notes = "Ported. {{REF}}login.png"
+
+[[tc]]
+id = "TC-PD-002"
+module = "1. เข้าระบบและหน้าเข้างาน"
+req = "PD-01"
+priority = "High"
+type = "Positive"
+pre = "มีรหัสสาขา (BR) ของร้าน 1469"
+data = "รหัสสาขา BRxxxx + รหัสผ่านสาขา"
+steps = ["{{APP}} (เครื่องที่ยังไม่ผูกร้าน)", "กรอกรหัสสาขาในช่องเดียวกับอีเมล → \"เข้าสู่ระบบ\""]
+expected = ["เข้าสาขานั้นทันทีโดยไม่ต้องเลือกบริษัท/สาขา (เหมือนเว็บ)"]
+notes = "Ported — task บอกว่าลองแค่รหัสผิด รหัสถูกยังไม่ได้ลองในแอป"
+
+[[tc]]
+id = "TC-PD-003"
+module = "1. เข้าระบบและหน้าเข้างาน"
+req = "PD-01"
+priority = "Medium"
+type = "Negative"
+data = "อีเมลถูก รหัสผ่านผิด / รหัสสาขาผิด"
+steps = ["{{APP}}", "กรอกข้อมูลผิด → \"เข้าสู่ระบบ\""]
+expected = ["ข้อความ error เหมือนเว็บ ไม่เข้าระบบ"]
+notes = "Ported"
+
+[[tc]]
+id = "TC-PD-004"
+module = "1. เข้าระบบและหน้าเข้างาน"
+req = "PD-01"
+priority = "Medium"
+type = "Positive"
+steps = ["{{APP}} (หน้า login)", "กด \"ลืมรหัสผ่าน\""]
+expected = ["ไปหน้าลืมรหัสผ่านแบบเดียวกับเว็บ (ไม่เปิดเนื้อหาภายนอกในหน้าต่างแอป)"]
+notes = "Ported"
+
+[[tc]]
+id = "TC-PD-005"
+module = "1. เข้าระบบและหน้าเข้างาน"
+req = "PD-01"
+priority = "High"
+type = "Positive"
+pre = "เครื่องเคย login ร้านแล้ว"
+data = "รหัสพนักงาน POS_EMPLOYEE_ID / POS_EMPLOYEE_PASS"
+steps = ["ปิดแอปแล้วเปิดใหม่", "กรอกรหัสพนักงาน + รหัสผ่าน → \"เข้าสู่ระบบ\""]
+expected = ["เปิดแอปแล้วแสดงแค่หน้าเข้างาน ไม่ถามร้าน/สาขาซ้ำ", "เข้างานแล้วชื่อพนักงานขึ้นที่ header"]
+notes = "Ported. {{REF}}staff-lock-screen.png"
+
+[[tc]]
+id = "TC-PD-006"
+module = "1. เข้าระบบและหน้าเข้างาน"
+req = "PD-01"
+priority = "High"
+type = "Positive"
+steps = ["{{DESK}}", "กด \"ออกจากระบบ\" บน header", "ที่หน้าเข้างาน กด \"ล็อกอินร้านใหม่\""]
+expected = ["ออกจากระบบแล้วกลับหน้าเข้างาน", "\"ล็อกอินร้านใหม่\" (เว็บชื่อ \"เปลี่ยนการตั้งค่า POS\") กลับไปหน้า login ร้าน"]
+notes = "Ported — ปุ่ม ล็อกอินร้านใหม่ ยังไม่ได้ลองในแอป"
+
+[[tc]]
+id = "TC-PD-007"
+module = "1. เข้าระบบและหน้าเข้างาน"
+req = "PD-01"
+priority = "Medium"
+type = "Positive"
+pre = "{{WEB}}"
+steps = ["{{DESK}} (ไม่มีหน้าต่างใดเปิดอยู่)", "กด Esc", "ทำซ้ำบน POS เว็บ"]
+expected = ["ผลเหมือนเว็บ: เว็บล็อกกลับไปหน้าเข้างานพนักงาน (ตะกร้ายังอยู่)"]
+notes = "Unlisted — OI-1"
+
+[[tc]]
+id = "TC-PD-008"
+module = "1. เข้าระบบและหน้าเข้างาน"
+req = "PD-01"
+priority = "Low"
+type = "Positive"
+steps = ["ไปหน้าเข้างานพนักงาน", "เทียบกับหน้าเข้างานของเว็บ: ปุ่ม EN และสวิตช์มุมขวาบน"]
+expected = ["ปุ่ม EN สลับภาษาหน้าจอได้เหมือนเว็บ", "สวิตช์มุมขวาบน: รอคำตอบ OI-2"]
+notes = "Not ported (สลับภาษา) — Blocked; สวิตช์ OI-2"
+
+# ═══ 2. ค้นหาสินค้าและสต๊อค ═══
+[[tc]]
+id = "TC-PD-009"
+module = "2. ค้นหาสินค้าและสต๊อค"
+req = "PD-02"
+priority = "High"
+type = "Positive"
+pre = "{{WEB}}"
+data = "คำค้น \"para\""
+steps = ["{{DESK}}", "กด Ctrl+Q → พิมพ์ \"para\" → Enter"]
+expected = ["ผลค้นหาเหมือนเว็บ: รหัสอ้างอิง + ชื่อ, ลำดับและจำนวนรายการตรงกัน, มีแบ่งหน้า", "สินค้าที่มีสต๊อคแสดงปุ่ม \"ลงตะกร้า\""]
+notes = "Ported. {{REF}}search-results.png"
+
+[[tc]]
+id = "TC-PD-010"
+module = "2. ค้นหาสินค้าและสต๊อค"
+req = "PD-02"
+priority = "High"
+type = "Positive"
+pre = "เปิด Quick POS (โปรไฟล์ › ตั้งค่าการใช้งาน)"
+data = "บาร์โค้ด/คำค้นที่เจอสินค้าตัวเดียว"
+steps = ["{{DESK}}", "สแกนบาร์โค้ดหรือค้นหาที่เจอสินค้าตัวเดียว"]
+expected = ["สินค้าลงตะกร้าทันทีโดยไม่เปิดหน้าต่างสินค้า (เหมือนเว็บ)"]
+notes = "Ported"
+
+[[tc]]
+id = "TC-PD-011"
+module = "2. ค้นหาสินค้าและสต๊อค"
+req = "PD-02"
+priority = "Medium"
+type = "Positive"
+pre = "ปิด Quick POS"
+steps = ["{{DESK}}", "สแกนบาร์โค้ดที่เจอสินค้าตัวเดียว"]
+expected = ["เปิดหน้าต่างสินค้าให้เลือกหน่วย/จำนวนก่อน (เหมือนเว็บ)"]
+notes = "Ported"
+
+[[tc]]
+id = "TC-PD-012"
+module = "2. ค้นหาสินค้าและสต๊อค"
+req = "PD-02"
+priority = "Low"
+type = "Positive"
+steps = ["{{DESK}}", "ติ๊ก \"ค้นหาจากสินค้าทั้งหมด\" → ค้นหาสินค้าที่ร้านยังไม่มี"]
+expected = ["พบสินค้าจากฐานข้อมูลกลางเหมือนเว็บ"]
+notes = "Unlisted — OI-3"
+
+[[tc]]
+id = "TC-PD-013"
+module = "2. ค้นหาสินค้าและสต๊อค"
+req = "PD-02"
+priority = "High"
+type = "Positive"
+pre = "login ด้วยพนักงานสิทธิ์ผู้จัดการ"
+data = "TIFFY DEY TABLETS 4'S (PCO04987) — ไม่มีสต๊อค"
+steps = ["{{DESK}}", "ค้นหา \"para\" → แถว TIFFY DEY → \"เพิ่มสต๊อคสินค้า\"", "เลือกหน่วย, จำนวน, ราคา 1–5 → \"บันทึก\""]
+expected = ["หน้าต่างมีช่องเหมือนเว็บ: หน่วย (แผง/BX), จำนวนที่ต้องการเพิ่มเข้าคลัง, ราคา 1–5", "บันทึกแล้วสินค้าขายได้ ราคาตรงกับที่ตั้ง"]
+notes = "Ported. {{REF}}add-stock.png — เปลี่ยนสต๊อคจริงบน STG"
+
+[[tc]]
+id = "TC-PD-014"
+module = "2. ค้นหาสินค้าและสต๊อค"
+req = "PD-02"
+priority = "Medium"
+type = "Negative"
+pre = "login ด้วยพนักงานที่ไม่ใช่ผู้จัดการ"
+steps = ["{{DESK}}", "ค้นหาสินค้าที่ไม่มีสต๊อค"]
+expected = ["สิทธิ์เพิ่มสต๊อคตรงกับเว็บ (ไม่เห็นปุ่มหรือกดแล้วแจ้งไม่มีสิทธิ์)"]
+notes = "Ported"
+
+# ═══ 3. หน้าต่างสินค้าและตะกร้า ═══
+[[tc]]
+id = "TC-PD-015"
+module = "3. หน้าต่างสินค้าและตะกร้า"
+req = "PD-03"
+priority = "High"
+type = "Positive"
+data = "TYLENOL 500MG.10'S. (PCO05174)"
+steps = ["{{DESK}}", "ค้นหา \"tylenol\" → \"ลงตะกร้า\"", "สลับหน่วย แผง/BX, แก้จำนวน, กดปุ่มราคา 5 ระดับ"]
+expected = ["มีหน่วย, จำนวน, ปุ่มราคา 5 ระดับ, ช่องราคา เหมือนเว็บ", "เปลี่ยนหน่วยแล้วราคาเปลี่ยนตามหน่วย"]
+notes = "Ported. {{REF}}product-modal.png"
+
+[[tc]]
+id = "TC-PD-016"
+module = "3. หน้าต่างสินค้าและตะกร้า"
+req = "PD-03"
+priority = "Medium"
+type = "Positive"
+data = "TYLENOL 500MG.10'S. (lot EXP 2026-02-14)"
+steps = ["{{DESK}}", "เปิดหน้าต่างสินค้า TYLENOL"]
+expected = ["แสดง \"จำนวนคงเหลือ\", EXP และข้อความแดง \"สินค้าที่ขายมี Lot ที่ใกล้หมดอายุ\" เหมือนเว็บ"]
+notes = "Unlisted — OI-4. {{REF}}product-modal.png"
+
+[[tc]]
+id = "TC-PD-017"
+module = "3. หน้าต่างสินค้าและตะกร้า"
+req = "PD-03"
+priority = "High"
+type = "Positive"
+pre = "{{WEB}}"
+steps = ["{{CART}}", "ทำเหมือนกันบนเว็บ"]
+expected = ["แถวตะกร้า: ชื่อ, ราคา 100.00, จำนวน 1, หน่วยแผง, รวม 100.00", "สรุป: ราคา ฿100.00, ราคาหลังหักส่วนลด ฿93.46, ภาษี 7% ฿6.54, ยอดรวม ฿100.00 — ตรงกับเว็บทุกบรรทัด"]
+notes = "Ported — task บอกว่ายังไม่ได้เทียบภาษีกับเว็บ. {{REF}}cart-1-item.png"
+
+[[tc]]
+id = "TC-PD-018"
+module = "3. หน้าต่างสินค้าและตะกร้า"
+req = "PD-03"
+priority = "High"
+type = "Positive"
+steps = ["{{CART}}", "กดไอคอนแก้ไข (เพิ่มจำนวนสินค้า) → จำนวน 3, เปลี่ยนหน่วย, แก้ราคา → \"ลงตะกร้า\""]
+expected = ["แถวอัปเดตจำนวน/หน่วย/ราคา และยอดรวม/ภาษีคำนวณใหม่ตรงกับเว็บ"]
+notes = "Ported. {{REF}}cart-edit-qty.png"
+
+[[tc]]
+id = "TC-PD-019"
+module = "3. หน้าต่างสินค้าและตะกร้า"
+req = "PD-03"
+priority = "High"
+type = "Positive"
+steps = ["{{CART}} (2 รายการ)", "กดไอคอนถังขยะ (ยกเลิก) ที่แถวหนึ่ง", "เลือกหลายแถวด้วย checkbox แล้วลบพร้อมกัน"]
+expected = ["ลบแถวได้ ยอดรวมคำนวณใหม่", "เลือกหลายแถวพร้อมกันได้"]
+notes = "Ported"
+
+[[tc]]
+id = "TC-PD-020"
+module = "3. หน้าต่างสินค้าและตะกร้า"
+req = "PD-03"
+priority = "High"
+type = "Positive"
+data = "{{MEMBER}} — ระดับราคา 1; สมาชิกอีกคนที่ระดับราคา 2"
+steps = ["{{CART}}", "เลือกสมาชิกระดับราคา 2 เข้าบิล"]
+expected = ["ราคาในตะกร้าเปลี่ยนเป็นราคาระดับ 2 เหมือนเว็บ"]
+notes = "Ported"
+
+[[tc]]
+id = "TC-PD-021"
+module = "3. หน้าต่างสินค้าและตะกร้า"
+req = "PD-03"
+priority = "Medium"
+type = "Positive"
+steps = ["{{CART}}", "ปิดแอปทั้งหมด แล้วเปิดใหม่และเข้างาน"]
+expected = ["ตะกร้าเดิมไม่หาย (ไปอยู่ในรายการพักบิล)"]
+notes = "Ported (Desktop เท่านั้น — เว็บ reload แล้วไม่ได้ทำแบบนี้)"
+
+[[tc]]
+id = "TC-PD-022"
+module = "3. หน้าต่างสินค้าและตะกร้า"
+req = "PD-03"
+priority = "Low"
+type = "Positive"
+steps = ["{{CART}}", "คลิกชื่อสินค้า \"PCO05174 - TYLENOL...\"", "ชี้ไอคอน ? ใต้ชื่อ"]
+expected = ["เว็บ: เปิด wiki.arincare.com/products/PCO05174 ในแท็บใหม่ และ tooltip แสดงข้อมูล", "Desktop: ต้องไม่เปิดเนื้อหาภายนอกในหน้าต่างแอป — พฤติกรรมตามคำตอบ OI-5"]
+notes = "Unlisted — OI-5"
+
+[[tc]]
+id = "TC-PD-023"
+module = "3. หน้าต่างสินค้าและตะกร้า"
+req = "PD-03"
+priority = "Low"
+type = "Positive"
+data = "{{MEMBER}}"
+steps = ["{{CART}} → เลือกสมาชิก", "ติ๊ก checkbox \"ส่งวิธีใช้ยา\" ที่แถว → ชำระเงิน"]
+expected = ["วิธีใช้ยาถูกส่งให้ลูกค้าเหมือนเว็บ"]
+notes = "Unlisted — OI-6"
+
+[[tc]]
+id = "TC-PD-024"
+module = "3. หน้าต่างสินค้าและตะกร้า"
+req = "PD-03"
+priority = "Medium"
+type = "Positive"
+steps = ["{{DESK}}", "ลองคีย์ลัด Ctrl+Q, Ctrl+M, Ctrl+[, Ctrl+., Ctrl+Z, Ctrl+B และคีย์ในตะกร้า ทีละตัวทั้ง Desktop และเว็บ"]
+expected = ["ทุกคีย์ทำงานเหมือนเว็บ (Ctrl+] และ Ctrl+I ไม่ต้องทำ — ในเว็บก็ไม่ทำอะไร)"]
+notes = "Ported"
+
+[[tc]]
+id = "TC-PD-025"
+module = "3. หน้าต่างสินค้าและตะกร้า"
+req = "PD-03"
+priority = "High"
+type = "Positive"
+data = "{{MEMBER}} บันทึกแพ้ยาที่มีในตะกร้า; สินค้ายาอันตราย"
+steps = ["เลือกสมาชิกที่แพ้ยา → ลงสินค้าที่แพ้", "ลงยาอันตราย → ชำระเงิน"]
+expected = ["เตือนแพ้ยาเหมือนเว็บ", "เตือนยาอันตรายตอนชำระเงินเหมือนเว็บ"]
+notes = "Ported"
+
+[[tc]]
+id = "TC-PD-026"
+module = "3. หน้าต่างสินค้าและตะกร้า"
+req = "PD-03"
+priority = "Medium"
+type = "Positive"
+data = "สินค้าชุด + สินค้าที่มีโปรแถม"
+steps = ["ลงสินค้าชุด", "ลงสินค้าที่มีของแถม"]
+expected = ["สินค้าชุดแตกรายการและแจ้งเมื่อสินค้าในชุดมีปัญหาเหมือนเว็บ", "ของแถมเข้าตะกร้าเหมือนเว็บ"]
+notes = "Ported — ของแถมเคยลองแค่คำตอบจำลอง"
+
+# ═══ 4. ฉลากยาและ MIMS ═══
+[[tc]]
+id = "TC-PD-027"
+module = "4. ฉลากยาและ MIMS"
+req = "PD-04"
+priority = "Medium"
+type = "Positive"
+steps = ["{{CART}}", "กดปุ่ม MIMS ที่แถว"]
+expected = ["เปิดข้อมูลยา MIMS ของสินค้านั้นเหมือนเว็บ (เทียบกับ tests/pos/mims-pos.spec.ts)"]
+notes = "Not ported / Unlisted — OI-7. {{REF}}cart-row-mims.png"
+
+[[tc]]
+id = "TC-PD-028"
+module = "4. ฉลากยาและ MIMS"
+req = "PD-04"
+priority = "High"
+type = "Positive"
+steps = ["{{CART}}", "กดไอคอนพิมพ์ฉลากยา"]
+expected = ["ช่องครบเหมือนเว็บ: ภาษา (ไทย/...), ข้อมูลยาเพิ่มเติม, พิมพ์ฉลากยาแบบเดิม, ไม่แสดงที่อยู่บนฉลากยา, บันทึกข้อมูลฉลากยา, พิมพ์ข้อมูลยาเพิ่มเติมร่วมกับฉลาก, ส่งวิธีใช้ยา, ปุ่ม รีเซ็ต/ปิด/พิมพ์"]
+notes = "Ported. {{REF}}cart-label-print.png"
+
+[[tc]]
+id = "TC-PD-029"
+module = "4. ฉลากยาและ MIMS"
+req = "PD-04"
+priority = "High"
+type = "Positive"
+pre = "มีเครื่องพิมพ์ฉลาก (HPRT HT300Z) หรือพิมพ์เป็น PDF"
+steps = ["เปิดหน้าต่างฉลากยาของสินค้าเดียวกันทั้ง Desktop และเว็บ → \"พิมพ์\""]
+expected = ["ฉลากออกมาเหมือนกันทุกบรรทัด (FIX-4)", "ข้อความล้น → ถามยืนยันก่อนพิมพ์"]
+notes = "Ported — ยังไม่ได้ลองกับเครื่องพิมพ์ฉลากจริง"
+
+[[tc]]
+id = "TC-PD-030"
+module = "4. ฉลากยาและ MIMS"
+req = "PD-04"
+priority = "Medium"
+type = "Positive"
+pre = "login ด้วยพนักงานเภสัชกร"
+steps = ["เปิดหน้าต่างฉลากยา → แก้ข้อมูล → ติ๊ก \"บันทึกข้อมูลฉลากยา\" → พิมพ์", "ลงสินค้าเดิมอีกครั้ง → เปิดฉลาก"]
+expected = ["ข้อมูลที่บันทึกขึ้นเป็นค่าเริ่มต้น (ทั้ง Desktop และเว็บเห็นค่าเดียวกัน)", "พนักงานที่ไม่ใช่เภสัชกรบันทึกไม่ได้"]
+notes = "Ported — เปลี่ยนค่าเริ่มต้นสินค้าบน STG"
+
+# ═══ 5. ส่วนลดและคูปอง ═══
+[[tc]]
+id = "TC-PD-031"
+module = "5. ส่วนลดและคูปอง"
+req = "PD-05"
+priority = "High"
+type = "Positive"
+data = "ส่วนลดท้ายบิล 10 บาท"
+steps = ["{{PAY}} → \"ข้าม\"", "กรอกส่วนลดท้ายบิล 10"]
+expected = ["ยอดชำระสุทธิ = 90 และภาษีคำนวณใหม่ตรงกับเว็บ"]
+notes = "Ported. {{REF}}pay-summary.png"
+
+[[tc]]
+id = "TC-PD-032"
+module = "5. ส่วนลดและคูปอง"
+req = "PD-05"
+priority = "High"
+type = "Positive"
+data = "คูปองที่ใช้ได้ของร้าน 1469 (ดู project-poscrm)"
+steps = ["{{CART}}", "กด \"Coupon\" → กรอกโค้ด → \"Check\" → \"ใช้ Coupon\""]
+expected = ["หน้าต่างมีช่องโค้ด, Check, ใช้ Coupon, ปิด เหมือนเว็บ", "ส่วนลดขึ้นบรรทัด \"ส่วนลด | Coupon\" ตรงกับเว็บ", "ปุ่ม HatoHub / แคมเปญหมดอายุ: ตามคำตอบ OI-8"]
+notes = "Ported — คูปองที่ใช้ได้จริงยังไม่ได้ลองในแอป; HatoHub OI-8. {{REF}}coupon.png"
+
+[[tc]]
+id = "TC-PD-033"
+module = "5. ส่วนลดและคูปอง"
+req = "PD-05"
+priority = "Medium"
+type = "Negative"
+data = "โค้ดคูปองผิด / หมดอายุ / ใช้แล้ว"
+steps = ["{{CART}}", "กด \"Coupon\" → กรอกโค้ด → \"Check\""]
+expected = ["ข้อความ error เหมือนเว็บ ไม่มีส่วนลด"]
+notes = "Ported"
+
+[[tc]]
+id = "TC-PD-034"
+module = "5. ส่วนลดและคูปอง"
+req = "PD-05"
+priority = "Low"
+type = "Positive"
+steps = ["{{PAY}} → \"ข้าม\"", "กดไอคอน MaxPoint ข้างช่องส่วนลดท้ายบิล"]
+expected = ["ใช้แต้ม MaxMe เป็นส่วนลดได้เหมือนเว็บ"]
+notes = "Not ported (MaxMe) — Blocked"
+
+# ═══ 6. ชำระเงิน ═══
+[[tc]]
+id = "TC-PD-035"
+module = "6. ชำระเงิน"
+req = "PD-06"
+priority = "Medium"
+type = "Positive"
+steps = ["{{PAY}}"]
+expected = ["ขึ้นหน้าต่าง \"สำหรับลูกค้า Medical Adherence\" (เบอร์โทร + ข้าม/ตรวจสอบ) เหมือนเว็บ"]
+notes = "Not ported (MedAd) — Blocked. {{REF}}pay-ma-dialog.png"
+
+[[tc]]
+id = "TC-PD-036"
+module = "6. ชำระเงิน"
+req = "PD-06"
+priority = "High"
+type = "Positive"
+pre = "{{WEB}}"
+data = "เงินสด รับ 1000"
+steps = ["{{PAY}} → \"ข้าม\" (ถ้ามี)", "เลือก \"เงินสด\" → กรอกเงินรับชำระ 1000 → \"ชำระเงิน\""]
+expected = ["หน้าสรุปยอดมีช่องเหมือนเว็บ: ยอดขาย, ส่วนลดท้ายบิล, ยอดชำระสุทธิ, วิธีชำระ, เงินรับชำระ, เงินทอน", "เงินทอน 900.00", "บิลขึ้นระบบ (เห็นในรายการบิลทั้ง Desktop และเว็บ) และพิมพ์ใบเสร็จพร้อมเลข ABB"]
+notes = "Ported — สร้างบิลจริงบน STG. {{REF}}pay-summary.png"
+
+[[tc]]
+id = "TC-PD-037"
+module = "6. ชำระเงิน"
+req = "PD-06"
+priority = "High"
+type = "Positive"
+steps = ["{{PAY}}", "ชำระแบบ \"โอนเงิน\"", "บิลใหม่ ชำระแบบ \"บัตรเครดิต\""]
+expected = ["บิลขึ้นระบบ ประเภทการชำระเงินในรายการบิลตรงกับที่เลือก", "สรุปยอดขายรายวันนับแยกช่องทางถูก"]
+notes = "Ported"
+
+[[tc]]
+id = "TC-PD-038"
+module = "6. ชำระเงิน"
+req = "PD-06"
+priority = "High"
+type = "Positive"
+data = "ช่องทางที่ร้านเพิ่มเอง (เช่น QA3372...)"
+steps = ["{{PAY}}", "เลือกไอคอนช่องทางที่ร้านเพิ่มเอง → ชำระ", "กด ⊕ เพิ่มช่องทางใหม่จากหน้าชำระ"]
+expected = ["ช่องทางที่ร้านเพิ่มแสดงครบเหมือนเว็บ ชำระได้", "เพิ่มช่องทางใหม่แล้วใช้ได้ทันที (เทียบ TC-PAY-001)"]
+notes = "Ported"
+
+[[tc]]
+id = "TC-PD-039"
+module = "6. ชำระเงิน"
+req = "PD-06"
+priority = "Medium"
+type = "Positive"
+steps = ["{{PAY}} → เงินสด", "กดแป้นตัวเลข 1,5,0", "กดปุ่ม 500 ฿ แล้ว 100 ฿"]
+expected = ["แป้นตัวเลขกรอกค่าได้", "ปุ่มเงินด่วน 'แทนค่า' ไม่บวกสะสม (ได้ 100 ไม่ใช่ 600) เหมือนเว็บ"]
+notes = "Ported"
+
+[[tc]]
+id = "TC-PD-040"
+module = "6. ชำระเงิน"
+req = "PD-06"
+priority = "High"
+type = "Negative"
+data = "เงินรับชำระ 50 (ยอด 100)"
+steps = ["{{PAY}} → เงินสด → กรอก 50 → \"ชำระเงิน\""]
+expected = ["แจ้ง \"จำนวนเงินที่จ่ายมาน้อยกว่าราคาสินค้า\" ไม่ส่งบิล เหมือนเว็บ"]
+notes = "Ported"
+
+[[tc]]
+id = "TC-PD-041"
+module = "6. ชำระเงิน"
+req = "PD-06"
+priority = "Low"
+type = "Positive"
+steps = ["{{PAY}}", "เลือก MaxMe Wallet / MaxMe QR / THAI QR"]
+expected = ["ชำระได้เหมือนเว็บ"]
+notes = "Not ported (QR payment ทำเป็นอันสุดท้าย) — Blocked"
+
+[[tc]]
+id = "TC-PD-042"
+module = "6. ชำระเงิน"
+req = "PD-06"
+priority = "High"
+type = "Negative"
+pre = "ตัดเน็ตระหว่างส่งบิล (หรือ server ไม่ตอบ)"
+steps = ["{{PAY}} → เงินสด → \"ชำระเงิน\" แล้วตัดเน็ตทันที", "เลือก \"ส่งบิลเดิมอีกครั้ง\" หรือ \"เก็บไว้ส่งทีหลัง แล้วขายบิลใหม่\""]
+expected = ["แอปล็อกบิลเดิม ไม่ให้แก้ตะกร้า", "บิลไม่หายและไม่ซ้ำใน DB (ตรวจ reference_code)"]
+notes = "Ported (Desktop เท่านั้น)"
+
+# ═══ 7. บิล ═══
+[[tc]]
+id = "TC-PD-043"
+module = "7. บิล"
+req = "PD-07"
+priority = "High"
+type = "Positive"
+pre = "{{WEB}}"
+steps = ["{{DESK}}", "กด \"รายการบิล\" → ค้นหาเลขบิล / สแกน"]
+expected = ["คอลัมน์เหมือนเว็บ: ลำดับ, หมายเลขอ้างอิง, ผู้ทำรายการ, ลูกค้า, ประเภทการชำระเงิน, จำนวนเงินสุทธิ, ทำรายการเมื่อ, ไอคอน", "รายการและลำดับตรงกับเว็บ"]
+notes = "Ported. อ้างอิงเว็บ: docs/selectors/pos/bills-loaded.png"
+
+[[tc]]
+id = "TC-PD-044"
+module = "7. บิล"
+req = "PD-07"
+priority = "High"
+type = "Positive"
+steps = ["รายการบิล → แถวบิล → ไอคอนพิมพ์"]
+expected = ["พิมพ์ใบเสร็จซ้ำได้ เนื้อหาตรงกับใบเสร็จจากเว็บ"]
+notes = "Ported"
+
+[[tc]]
+id = "TC-PD-045"
+module = "7. บิล"
+req = "PD-07"
+priority = "High"
+type = "Positive"
+data = "บิลที่สร้างจาก TC-PD-036"
+steps = ["รายการบิล → ไอคอนคืนสินค้า", "เลือกรายการ → จำนวนคืน 1 → หมายเหตุ → \"คืนสินค้า\""]
+expected = ["หน้าต่างเหมือนเว็บ: เลขที่ใบเสร็จ, ผู้ทำรายการ, ราคาซื้อ/ราคาคืน, คงเหลือ/จำนวนซื้อ, จำนวนคืน, ภาษี, คืนเป็นจำนวนเงิน, ปุ่ม ยกเลิก/คืนสินค้า/พิมพ์/ยกเลิกบิล", "คืนสำเร็จ ยอดคืนตรงกับเว็บ"]
+notes = "Ported — เปลี่ยนข้อมูลบน STG. {{REF}}bill-return.png"
+
+[[tc]]
+id = "TC-PD-046"
+module = "7. บิล"
+req = "PD-07"
+priority = "High"
+type = "Positive"
+steps = ["รายการบิล → ไอคอนยกเลิกบิล (หรือปุ่ม \"ยกเลิกบิล\" ในหน้าคืนสินค้า) → ยืนยัน"]
+expected = ["บิลถูกยกเลิก สถานะตรงกันทั้ง Desktop และเว็บ"]
+notes = "Ported — เปลี่ยนข้อมูลบน STG"
+
+[[tc]]
+id = "TC-PD-047"
+module = "7. บิล"
+req = "PD-07"
+priority = "Medium"
+type = "Positive"
+steps = ["{{CART}}", "กด \"พักบิล\"", "กด \"รายการพักบิล 1\" → \"ทำต่อ\"", "พักอีกบิล → \"ลบ\""]
+expected = ["ปุ่มเปลี่ยนเป็น \"รายการพักบิล N\" เหมือนเว็บ", "รายการมี หมายเลขอ้างอิง, ชื่อผู้ขาย, รายการสินค้า, ราคา", "ทำต่อแล้วตะกร้ากลับมา, ลบแล้วหายจากรายการ", "ระหว่างเปิดใบสั่งยา ปุ่มพักบิลถูกปิด"]
+notes = "Ported. {{REF}}held-list.png"
+
+[[tc]]
+id = "TC-PD-048"
+module = "7. บิล"
+req = "PD-07"
+priority = "Low"
+type = "Positive"
+pre = "บริษัท 4 ที่ตั้งค่า MedEx (ห้ามแตะข้อมูลจริงโดยไม่ได้รับอนุญาต)"
+steps = ["รายการบิล → ส่งใบกำกับภาษีเข้า MedEx"]
+expected = ["ส่งได้เหมือนเว็บ"]
+notes = "Ported — ยังไม่ได้ลองในแอป ต้องใช้บริษัท 4"
+
+# ═══ 8. ลูกค้าและสมาชิก ═══
+[[tc]]
+id = "TC-PD-049"
+module = "8. ลูกค้าและสมาชิก"
+req = "PD-08"
+priority = "High"
+type = "Positive"
+data = "{{MEMBER}}"
+steps = ["{{DESK}}", "Ctrl+M → พิมพ์ 0899495792 → Enter"]
+expected = ["การ์ดลูกค้าเหมือนเว็บ: รหัสสมาชิก C00026, ชื่อ, สินค้าที่มีอาการแพ้ยา, ชื่อสามัญ, โรคประจำตัว, ปุ่ม ดูรายละเอียด/ยกเลิก"]
+notes = "Ported. {{REF}}customer-card.png"
+
+[[tc]]
+id = "TC-PD-050"
+module = "8. ลูกค้าและสมาชิก"
+req = "PD-08"
+priority = "High"
+type = "Positive"
+data = "{{MEMBER}}"
+steps = ["เลือกสมาชิก → \"ดูรายละเอียด\"", "กดประวัติ 1 เดือน / 3 เดือน / 6 เดือน / 1 ปี"]
+expected = ["แสดงข้อมูลทั่วไป, ใบกำกับภาษี, ข้อมูลทางการแพทย์, หมายเหตุ เหมือนเว็บ", "ประวัติการซื้อแต่ละช่วงตรงกับเว็บ"]
+notes = "Ported. {{REF}}customer-detail.png"
+
+[[tc]]
+id = "TC-PD-051"
+module = "8. ลูกค้าและสมาชิก"
+req = "PD-08"
+priority = "Low"
+type = "Positive"
+data = "สมาชิกที่มีประวัติซื้อ"
+steps = ["เลือกสมาชิก → \"ดูรายละเอียด\""]
+expected = ["กล่อง \"สินค้าซื้อบ่อย 5 อันดับ\" ตรงกับเว็บ"]
+notes = "Unlisted — OI-9"
+
+[[tc]]
+id = "TC-PD-052"
+module = "8. ลูกค้าและสมาชิก"
+req = "PD-08"
+priority = "High"
+type = "Positive"
+data = "ข้อมูลสมาชิกใหม่ (ชื่อ, เบอร์, วันเกิด, เพศ) แบบบุคคลธรรมดา และนิติบุคคล"
+steps = ["กด \"สมัครสมาชิกใหม่\" → บุคคลธรรมดา → กรอก → บันทึก", "ทำซ้ำแบบนิติบุคคล"]
+expected = ["ฟอร์มและ validation ตรงกับเว็บ (เทียบ TC-CUST-* ใน tests/pos/pos-register.spec.ts)", "ค้นหาสมาชิกใหม่เจอทั้ง Desktop และเว็บ"]
+notes = "Ported — สร้างสมาชิกจริงบน STG. อ้างอิงเว็บ: docs/selectors/pos/register-*.png"
+
+[[tc]]
+id = "TC-PD-053"
+module = "8. ลูกค้าและสมาชิก"
+req = "PD-08"
+priority = "High"
+type = "Positive"
+data = "{{MEMBER}}"
+steps = ["ดูรายละเอียด → \"แก้ไข\"", "แก้เบอร์ / อาชีพ / ระดับราคา / ที่อยู่ใบกำกับภาษี / แพ้ยา → บันทึก"]
+expected = ["ฟอร์มมีช่องเหมือนเว็บ (ชื่อ, นามสกุล, เบอร์, อีเมล, วันเกิด, เพศ, สัญชาติ, บัตรประชาชน, อาชีพ, หมู่เลือด, ระดับราคา)", "แก้แล้วเว็บเห็นค่าใหม่, ค้นหาเบอร์เก่าไม่เจอ (เทียบ POS-EDIT-*)", "แพ้ยาที่พิมพ์เองไม่หาย (ปัญหา updatePOS ที่ Dev แจ้ง)"]
+notes = "Ported. {{REF}}customer-edit-form.png"
+
+[[tc]]
+id = "TC-PD-054"
+module = "8. ลูกค้าและสมาชิก"
+req = "PD-08"
+priority = "Medium"
+type = "Positive"
+data = "{{MEMBER}}"
+steps = ["ดูรายละเอียด → แท็บ \"บันทึกการตรวจ\" → \"New Encounter\"", "กรอก CC, อาการ, คำแนะนำ → \"บันทึก\""]
+expected = ["ช่องเหมือนเว็บ: Encounter Code, Date & Time, CC, Symptoms, Recommendation, Prescribed items, ปุ่ม บันทึก/รีเซ็ต", "บันทึกแล้วขึ้นในรายการ encounter ทั้ง Desktop และเว็บ"]
+notes = "Ported — สร้างข้อมูลบน STG. {{REF}}customer-encounter.png"
+
+[[tc]]
+id = "TC-PD-055"
+module = "8. ลูกค้าและสมาชิก"
+req = "PD-08"
+priority = "Low"
+type = "Positive"
+pre = "ร้านที่ใช้ HatoHub / เปิด e-Referral"
+steps = ["เลือกสมาชิก HatoHub → ดูคูปองและแต้ม", "ส่งต่อโรงพยาบาล (e-Referral)"]
+expected = ["แสดงคูปอง/แต้ม HatoHub และส่ง e-Referral ได้เหมือนเว็บ"]
+notes = "Ported — ยังไม่ได้ลองในแอป ร้าน 1469 ไม่ได้เปิด"
+
+# ═══ 9. Header และแจ้งเตือน ═══
+[[tc]]
+id = "TC-PD-056"
+module = "9. Header และแจ้งเตือน"
+req = "PD-09"
+priority = "High"
+type = "Positive"
+pre = "ร้านยาเครือข่าย 1468 (watcharin pharmary) มีใบสั่งยารอ — ดู docs/test-cases/src/tele-pos-e2e.toml"
+steps = ["{{APP}} → login ร้าน 1468", "กดไอคอน e-Prescription → เลือกใบ → รับใบสั่งยา → หยิบรายการลงหน้าขาย → ชำระ"]
+expected = ["badge จำนวนใบ, filter \"รายการทั้งหมด\", รายละเอียด, รับ/ไม่รับ เหมือนเว็บ", "รายการลงหน้าขายพร้อมสถานะ เลขใบสั่งยาพิมพ์บนใบเสร็จ"]
+notes = "Ported — task ลองแค่คำตอบจำลอง. อ้างอิงเว็บ: docs/selectors/pos/e-prescription/"
+
+[[tc]]
+id = "TC-PD-057"
+module = "9. Header และแจ้งเตือน"
+req = "PD-09"
+priority = "Medium"
+type = "Positive"
+steps = ["เมนูเสียงบน header → เลือก \"เล่นครั้งเดียว\" / \"เล่นวนซ้ำ\"", "ส่งใบสั่งยาใหม่เข้าร้าน"]
+expected = ["เสียงแจ้งเตือนเล่นตามโหมดที่เลือกเหมือนเว็บ"]
+notes = "Ported. {{REF}}hdr-sound-menu.png"
+
+[[tc]]
+id = "TC-PD-058"
+module = "9. Header และแจ้งเตือน"
+req = "PD-09"
+priority = "Low"
+type = "Positive"
+steps = ["{{DESK}}", "ดู header ฝั่งซ้าย"]
+expected = ["มีเวอร์ชันแอปให้เห็น (เว็บแสดง BETA 2.4.19) + ชื่อร้าน (สาขา)"]
+notes = "Unlisted — OI-11"
+
+[[tc]]
+id = "TC-PD-059"
+module = "9. Header และแจ้งเตือน"
+req = "PD-09"
+priority = "Medium"
+type = "Positive"
+pre = "ต่อจอที่สอง (ถ้ามี)"
+steps = ["{{CART}}", "กดไอคอนจอลูกค้าบน header", "ลบสินค้าออกจากตะกร้าจนว่าง"]
+expected = ["เปิดหน้าต่างจอลูกค้า ยอดรวมตรงกับตะกร้า", "ตะกร้าว่างแล้วขึ้นโลโก้"]
+notes = "Ported — ยังไม่ได้ลองบนจอที่สองจริง"
+
+[[tc]]
+id = "TC-PD-060"
+module = "9. Header และแจ้งเตือน"
+req = "PD-09"
+priority = "Low"
+type = "Positive"
+pre = "มีประกาศจากหลังบ้าน / ตั้งเวลาเครื่องผิด / server ปิดปรับปรุง"
+steps = ["เข้างาน", "ตั้งเวลาเครื่องให้ต่างจาก server", "ให้ server ตอบปิดปรับปรุง"]
+expected = ["ป๊อปอัปประกาศขึ้นหลังเข้างาน", "เตือนเวลาไม่ตรงจนกว่าจะตั้งใหม่", "หน้าแจ้งปิดปรับปรุง — ทั้งหมดเหมือนเว็บ"]
+notes = "Ported — 2 ข้อหลังลองแค่คำตอบจำลอง"
+
+# ═══ 10. โปรไฟล์พนักงาน ═══
+[[tc]]
+id = "TC-PD-061"
+module = "10. โปรไฟล์พนักงาน"
+req = "PD-10"
+priority = "High"
+type = "Positive"
+pre = "มีบิลวันนี้หลายช่องทาง (หลัง TC-PD-036–038)"
+steps = ["กดชื่อพนักงานบน header → \"สรุปยอดขายรายวัน\"", "เปิดหน้าเดียวกันบนเว็บ"]
+expected = ["แสดงทุกช่องทาง (เงินสด, โอนเงิน, บัตรเครดิต, THAI QR, ช่องทางที่ร้านเพิ่ม) จำนวนบิลและยอดตรงกับเว็บ"]
+notes = "Ported. {{REF}}staff-tab-sales-summary.png"
+
+[[tc]]
+id = "TC-PD-062"
+module = "10. โปรไฟล์พนักงาน"
+req = "PD-10"
+priority = "Medium"
+type = "Positive"
+pre = "มีเครื่องพิมพ์ใบเสร็จติดตั้งในเครื่อง"
+steps = ["ปุ่ม 🖨 บนแถบบน (เว็บ: โปรไฟล์ › เลือกเครื่องพิมพ์ใบเสร็จ) → เลือกเครื่องพิมพ์ → บันทึก", "ชำระบิล"]
+expected = ["พิมพ์ใบเสร็จเงียบไปที่เครื่องที่เลือกโดยไม่เปิดหน้าต่างพิมพ์", "POS No. ของเครื่องพิมพ์ที่ลงทะเบียนพิมพ์บนใบเสร็จ"]
+notes = "Ported (ย้ายที่ปุ่ม) — ยังไม่ได้ลองกับเครื่องพิมพ์จริง. {{REF}}staff-tab-printer.png"
+
+[[tc]]
+id = "TC-PD-063"
+module = "10. โปรไฟล์พนักงาน"
+req = "PD-10"
+priority = "Medium"
+type = "Positive"
+steps = ["โปรไฟล์ › ตั้งค่าการใช้งาน → เปิด/ปิด \"ใช้งานระบบ Quick POS\"", "ปิดแอปแล้วเปิดใหม่"]
+expected = ["ค่าคงอยู่หลังเปิดใหม่ และมีผลตาม TC-PD-010/011"]
+notes = "Ported. {{REF}}staff-tab-settings.png"
+
+[[tc]]
+id = "TC-PD-064"
+module = "10. โปรไฟล์พนักงาน"
+req = "PD-10"
+priority = "Low"
+type = "Positive"
+steps = ["โปรไฟล์ › ตั้งค่าการใช้งาน → ติ๊ก \"ไม่แสดงที่อยู่บนฉลากยา\"", "เปิดหน้าต่างฉลากยา"]
+expected = ["ช่อง \"ไม่แสดงที่อยู่บนฉลากยา\" ติ๊กไว้ให้แล้ว และฉลากไม่มีที่อยู่ เหมือนเว็บ"]
+notes = "Unlisted — OI-10"
+
+[[tc]]
+id = "TC-PD-065"
+module = "10. โปรไฟล์พนักงาน"
+req = "PD-10"
+priority = "Low"
+type = "Positive"
+steps = ["โปรไฟล์ › ตั้งค่า QR Payment → เลือกผู้ให้บริการ"]
+expected = ["ตั้งค่าได้เหมือนเว็บ (select qrpayment + ลิงก์ app.arincare.com)"]
+notes = "Not ported (ไปพร้อม QR payment) — Blocked. {{REF}}staff-tab-qr.png"
+
+# ═══ 11. บริการอื่นๆ ═══
+[[tc]]
+id = "TC-PD-066"
+module = "11. บริการอื่นๆ"
+req = "PD-11"
+priority = "Medium"
+type = "Positive"
+steps = ["\"บริการอื่นๆ\" → \"บันทึกอุณหภูมิ & ความชื้น\"", "เลือกเช้า/เย็น → กรอกอุณหภูมิ/ความชื้น (หรือกดค่าด่วน) → เลือกเภสัชกร → บันทึก"]
+expected = ["หน้าต่างเหมือนเว็บ: ‹ › เลือกวัน, เช้า/เย็น, ค่าด่วน °/%, เลือกเภสัชกร, ยกเลิก/บันทึกการเปลี่ยนแปลง", "บันทึกแล้ว ⚠️ ที่เมนูหายไป และเว็บเห็นค่าเดียวกัน"]
+notes = "Ported — task บอกว่ายังต้องตรวจกับ requirement. {{REF}}temperature.png"
+
+[[tc]]
+id = "TC-PD-067"
+module = "11. บริการอื่นๆ"
+req = "PD-11"
+priority = "Low"
+type = "Positive"
+steps = ["\"บริการอื่นๆ\" → \"บริการจัดส่ง\"", "\"บริการอื่นๆ\" → \"ประวัติการทำรายการ\""]
+expected = ["หน้าจอและข้อมูลเหมือนเว็บ"]
+notes = "Not ported (ทำเป็นอันสุดท้าย) — Blocked. อ้างอิงเว็บ: docs/selectors/pos/delivery.png, history.png"

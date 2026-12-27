@@ -1,0 +1,194 @@
+- banner:
+  - navigation:
+    - link:
+      - /url: https://app-stg.arincare.com
+      - img
+    - paragraph:
+      - link "Watcharin TestTest":
+        - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+      - listitem:
+        - link "ข้อมูลสินค้า":
+          - /url: https://app-stg.arincare.com/companies/products
+      - listitem:
+        - link "สมาชิกการค้า":
+          - /url: https://app-stg.arincare.com/companies/suppliers
+        - list:
+          - listitem:
+            - link "จัดการเจ้าหนี้":
+              - /url: https://app-stg.arincare.com/companies/suppliers
+          - listitem:
+            - link "ข้อมูลลูกค้า":
+              - /url: https://app-stg.arincare.com/companies/customers
+          - listitem:
+            - link "SMS":
+              - /url: https://app-stg.arincare.com/companies/sms-bulks
+      - listitem:
+        - link "คลังสินค้า":
+          - /url: https://app-stg.arincare.com/companies/inventories
+      - listitem:
+        - link "การซื้อ/รับ":
+          - /url: https://app-stg.arincare.com/companies/goods-receipts/list
+      - listitem:
+        - link "การขาย":
+          - /url: https://app-stg.arincare.com/companies/list-bills
+      - listitem:
+        - link "รายงาน":
+          - /url: https://app-stg.arincare.com/companies/reports
+      - listitem:
+        - link "MedEx":
+          - /url: https://app-stg.arincare.com/companies/marketplace
+      - listitem:
+        - link "ตั้งค่าบริษัท":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL/edit
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://pos-stg.arincare.com/
+      - listitem: Watcharin
+- article:
+  - list:
+    - listitem:
+      - link "หน้าหลัก":
+        - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+    - listitem: / ข้อมูลลูกค้า
+  - heading "แก้ไขข้อมูลลูกค้า" [level=3]
+  - heading "C00001 - Watcharin Thathong" [level=2]
+  - heading "ค้นหาลูกค้า" [level=4]
+  - textbox "ค้นหาโดย รหัสลูกค้า, ชื่อ, เบอร์ติดต่อ"
+  - button "ค้นหา"
+  - text: "ผลการค้นหา: พบ 26 รายการ"
+  - listbox:
+    - option "C00001 - Watcharin Thathong" [selected]
+    - option "C00002 - พี่กาน02 stg"
+    - option "C00003 - ไอแคร์ ฟาร์ม่า"
+    - option "C00004 - วิตอะเดย์ วิตามิน"
+    - option "C00005 - JADE PHARMACY"
+    - option "C00006 - Happy Pharmacy"
+    - option "C00007 - ทดสอบสมัคร01 ทดสอบ"
+    - option "C00008 - Class Milon"
+    - option "C00009 - พิลัย บรรจง"
+    - option "C00010 - ดูดี มากใจ"
+    - option "C00011 - มารวย ใจดี"
+    - option "C00012 - GoodGoodcompany"
+    - option "C00013 - GoodGoodcompany"
+    - option "C00014 - 7K-DOGOG"
+    - option "C00015 - DULAGGO"
+    - option "C00016 - Manoju kio"
+    - option "C00017 - เต้ มางงชัย"
+    - 'option "C00018 - #094AEB #CADAFA"'
+    - option "C00019 - QAฉลาก แพ้ยาหนึ่ง"
+    - option "C00020 - QAฉลากยาสอง แพ้ยาหลายรายการ"
+    - option "C00021 - QAฉลาก ไม่แพ้ยา"
+    - option "C00022 - QA James"
+    - option "C00023 - Phatcha -"
+    - option "C00024 - QA POS CRMTJV2"
+    - option "C00025 - QA POS CRM13MIQ7"
+    - option "C00026 - QA POS CRM137DBK"
+  - text: "* double click ที่รายชื่อเพื่อดูข้อมูล"
+  - heading "ข้อมูลลูกค้า" [level=4]
+  - text: "เพิ่มรายชื่อลูกค้าใหม่ คำนำหน้า:"
+  - combobox "คำนำหน้า:":
+    - option "-- ไม่ระบุ --" [selected]
+    - option "นาย"
+    - option "นาง"
+    - option "นางสาว"
+  - text: "* ชื่อจริง:"
+  - textbox "ชื่อจริง:":
+    - /placeholder: ชื่อจริง
+    - text: Watcharin
+  - text: "* นามสกุล:"
+  - textbox "นามสกุล:":
+    - /placeholder: นามสกุล
+    - text: Thathong
+  - text: "ชื่อบริษัท:"
+  - textbox "ชื่อบริษัท:":
+    - /placeholder: ชื่อบริษัท
+    - text: 7K-DOGOODGHH จำกัด
+  - text: "ชื่อผู้ติดต่อสำหรับบริษัท:"
+  - textbox "ชื่อผู้ติดต่อสำหรับบริษัท:":
+    - /placeholder: ชื่อผู้ติดต่อสำหรับบริษัท
+    - text: Watcharin Thathong
+  - text: เลขประจำตัวผู้เสียภาษี
+  - textbox "เลขประจำตัวผู้เสียภาษี"
+  - text: "อาชีพ:"
+  - textbox "อาชีพ:":
+    - /placeholder: อาชีพ
+    - text: tester
+  - text: "* มือถือ / เบอร์หลัก:"
+  - textbox "มือถือ / เบอร์หลัก:":
+    - /placeholder: เบอร์มือถือ / เบอร์หลัก
+    - text: "0926193838"
+  - text: "เบอร์โทรศัพท์:"
+  - textbox "เบอร์โทรศัพท์:":
+    - /placeholder: เบอร์โทรศัพท์
+  - text: "หมายเลข FAX:"
+  - textbox "หมายเลข FAX:":
+    - /placeholder: หมายเลข FAX
+  - text: อีเมล์
+  - textbox "อีเมล์": watcharin.arincare@gmail.com
+  - text: Website
+  - textbox "Website":
+    - /placeholder: เว็บไซต์ เช่น www.arincare.com
+  - text: เลขที่บัตรประจำตัวประชาชน
+  - textbox "เลขที่บัตรประจำตัวประชาชน":
+    - /placeholder: เลขที่บัตรประชาชน / Passport
+  - text: "สัญชาติ:"
+  - combobox "สัญชาติ:":
+    - option "-- ไม่ระบุ --"
+    - option "Thai" [selected]
+    - option "Other"
+  - text: "*วันเกิด:"
+  - textbox "*วันเกิด:":
+    - /placeholder: วันเกิด เช่น 1983-01-01
+    - text: 1997-05-13
+  - text: "อายุ:"
+  - textbox "อายุ:" [disabled]:
+    - /placeholder: อายุ
+    - text: "29"
+  - text: "* เพศ:"
+  - combobox "* เพศ:":
+    - option "--เลือกเพศ--"
+    - option "ชาย" [selected]
+    - option "หญิง"
+  - text: "หมู่เลือด:"
+  - combobox "หมู่เลือด:":
+    - option "--เลือกหมู่เลือด--"
+    - option "A"
+    - option "B" [selected]
+    - option "O"
+    - option "AB"
+  - list:
+    - listitem:
+      - link "ที่อยู่":
+        - /url: "#address"
+    - listitem:
+      - link "ราคาขาย":
+        - /url: "#sales_info"
+    - listitem:
+      - link "ข้อมูลทางยา":
+        - /url: "#med_records"
+    - listitem:
+      - link "ประวัติการซื้อ":
+        - /url: "#purchase_history"
+    - listitem:
+      - link "หมายเหตุ" [expanded]:
+        - /url: "#notes"
+  - text: หมายเหตุ
+  - textbox "ข้อจดบันทึกอื่นๆ"
+  - separator
+  - text: ยกเลิก บันทึก
+- contentinfo:
+  - text:  คิดเห็นอย่างไรบ้างเกี่ยวกับบริการของเรา © Copyright 2026
+  - link "Terms & Condition":
+    - /url: https://arincare.com/terms.html
+  - text: "| Arincare. All Right Reserved. BETA 1.0.0"
+- text: "// // // // // // Messages Timeline Exceptions Views11 Route Queries18 Mails Auth Gate Session Request  51.2ms  2MB  GET companies/customers  web: WatcharinTest"
+- alert:
+  - strong: "สถานะการทำงาน:"
+  - text: โหลดข้อมูลลูกค้าเสร็จสิ้น
+  - link:
+    - /url: "#"

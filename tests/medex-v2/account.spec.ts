@@ -2,6 +2,7 @@ import { execFileSync } from 'node:child_process';
 import { test, expect } from '@playwright/test';
 import { MedExV2Page } from '../../pages/MedExV2Page.js';
 import { useLoggedIn } from './auth.js';
+import { note } from './cart-helpers.js';
 
 /**
  * MedEx React V2 — โมดูล 13–17 (บัญชี, คำสั่งซื้อ, รายการตะกร้า, รายการโปรด, เอกสาร ขย., Rewards) เฉพาะเคสที่ไม่แก้ข้อมูล
@@ -98,6 +99,39 @@ test.describe('MedEx V2 · บัญชีของฉัน', () => {
     await expect(main).toContainText(/PCO\d+/);
     await expect(main).toContainText(new RegExp(`LINE OA.*${ORDER_REF}|${ORDER_REF}.*LINE OA`, 's'));
     await expect(page.getByRole('button', { name: 'พิมพ์ใบสั่งซื้อ' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'สั่งซื้อซ้ำ' })).toBeVisible();
+  });
+
+  test('TC-MXV2-151 ออเดอร์สำเร็จ: พิมพ์ใบสั่งซื้อ / พิมพ์ ขย.9 / มีปุ่มสั่งซื้อซ้ำ', async ({ page }) => {
+    // OR-261225-0141 (link_orders 4890) สถานะรับสินค้าแล้ว — ไม่กดสั่งซื้อซ้ำ (หยิบลงตะกร้า ทดสอบแล้วใน TC-142/244)
+    const v2 = new MedExV2Page(page);
+    await v2.goto('/order-management/order/4890');
+    await expect(page.getByRole('heading', { level: 1, name: /OR-261225-0141/ })).toBeVisible();
+    const popup = page.waitForEvent('popup', { timeout: 15_000 }).catch(() => null);
+    const dl = page.waitForEvent('download', { timeout: 15_000 }).catch(() => null);
+    let printed = false;
+    await page.exposeFunction('__qaPrinted', () => { printed = true; }).catch(() => {});
+    await page.evaluate(() => { window.print = () => (window as any).__qaPrinted(); });
+    await page.getByRole('button', { name: 'พิมพ์ใบสั่งซื้อ' }).click();
+    const [pp, d] = await Promise.all([popup, dl]);
+    await page.waitForTimeout(1500);
+    let poInfo = pp ? `popup ${pp.url()} "${(await pp.locator('body').innerText().catch(() => '')).replace(/\s+/g, ' ').slice(0, 160)}"` : d ? `download ${d.suggestedFilename()}` : `print() ${printed}`;
+    if (pp) await pp.screenshot({ path: 'results/medex-v2/po-print.png', fullPage: true }).catch(() => {});
+    else await page.screenshot({ path: 'results/medex-v2/po-print.png', fullPage: true });
+    await pp?.close();
+    const pdf = await page.request.get(new URL('/api/medex/orders/4890/pdf', page.url()).href);
+    poInfo += ` [${pdf.status()} ${pdf.headers()['content-type']} ${(await pdf.body()).length}B]`;
+    const reqs: string[] = [];
+    page.on('request', (r) => { if (/ky9|khy/.test(r.url())) reqs.push(r.url().replace(/^https?:\/\/[^/]+/, '')); });
+    const dl9 = page.waitForEvent('download', { timeout: 20_000 }).catch(() => null);
+    await page.getByRole('button', { name: 'พิมพ์ ขย.9' }).click();
+    const d9 = await dl9;
+    const k = await page.request.get(new URL('/api/medex/orders/4890/ky9', page.url()).href);
+    poInfo += ` | คลิก ขย.9: request ${JSON.stringify(reqs)} download ${d9 ? d9.suggestedFilename() + ' ' + (await d9.failure()) : 'ไม่มี'}`;
+    note(`ใบสั่งซื้อ: ${poInfo} | ขย.9: ${k?.status()} | สั่งซื้อซ้ำ: ${await page.getByRole('button', { name: 'สั่งซื้อซ้ำ' }).isVisible()}`);
+    expect(pp || d || printed, 'ได้เอกสารใบสั่งซื้อ').toBeTruthy();
+    expect(poInfo).toMatch(/\[200 application\/pdf/);
+    expect.soft(k?.status(), 'ขย.9 ดาวน์โหลดได้').toBe(200);
     await expect(page.getByRole('button', { name: 'สั่งซื้อซ้ำ' })).toBeVisible();
   });
 

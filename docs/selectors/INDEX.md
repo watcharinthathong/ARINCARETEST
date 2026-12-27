@@ -7,8 +7,13 @@
 | ระบบ | กลุ่ม | หน้า | เก็บเมื่อ |
 |---|---|---|---|
 | app-stg | [สินค้า/คลัง](app/products-inventory/README.md) | 21 (รวมแท็บ) | 17/12/2026 |
+| app-stg | [สินค้าที่มีอยู่: modal ดูสินค้า + แก้ไข](app/products-detail/README.md) | 17: modal view_btn + แก้ไข PCO00001 7 แท็บ + [PCU00044](app/products-detail/pcu/README.md) 7 แท็บ | 27/12/2026 |
 | app-stg | [จัดซื้อ](app/purchasing/README.md) | 15 (รวมแท็บ) | 17/12/2026 |
+| app-stg | [PO ที่มีอยู่: แก้ไข + modal พิมพ์ + เมนูสถานะ](app/purchasing-detail/README.md) | 7 (ใช้ PO ร่าง PO261200001; รวมเมนูสถานะในตาราง) | 27/12/2026 |
+| app-stg | [GR: modal เพิ่มสินค้ารับเข้า / Auto GR / เพิ่มผู้จัดจำหน่าย](app/gr-modals/README.md) | 10 (ใช้ GR ร่าง GR2600168 ไม่บันทึก) | 27/12/2026 |
 | app-stg | [ขาย/ลูกค้า](app/sales-customers/README.md) | 14 (รวมแท็บ) | 17/12/2026 |
+| app-stg | [ลูกค้าที่มีอยู่ (C00001)](app/customers-detail/README.md) | 6 (ค้นหา + ข้อมูลลูกค้า + 4 แท็บ) | 27/12/2026 |
+| app-stg | [บิลขาย: modal รายละเอียด](app/sales-bills-detail/README.md) | 6 (บิลชำระแล้ว 4 แท็บ + บิลกำลังดำเนินการ) | 27/12/2026 |
 | app-stg | [รายงาน](app/reports/README.md) | 40 | 17/12/2026 |
 | app-stg | [ตั้งค่า](app/settings/README.md) | 29 (รวมแท็บ) | 17/12/2026 |
 | admin-stg | [ArinLink](admin/arinlink/README.md) | 22 | 17/12/2026 |
@@ -18,6 +23,7 @@
 | admin-stg | [ข้อมูลหลัก/import/อื่น ๆ](admin/master-data/README.md) | 42 (รวมแท็บ) | 17/12/2026 |
 | pos-stg | [หน้าขาย + modal](pos/README.md) | 11 หน้าจอ (หน้าหลัก, บิล, สมัครสมาชิก 2 แบบ, คูปอง, บริการอื่นๆ, จัดส่ง, ประวัติ) | 17/12/2026 |
 | pos-stg | [e-Prescription ร้านยาเครือข่าย](pos/e-prescription/README.md) | 10 หน้าจอ (รับใบสั่ง → จ่ายยา/ออกบิล) | 23/12/2026 |
+| pos-stg | [parity กับ POS Desktop](pos/parity/README.md) | 25 หน้าจอ (login, หน้าเข้างาน, header, โปรไฟล์ 4 แท็บ, สินค้า/ตะกร้า/ฉลาก/MIMS, ชำระเงิน, คูปอง, ลูกค้า/encounter, คืนสินค้า, พักบิล, อุณหภูมิ) + ตาราง parity | 27/12/2026 |
 | link-stg (ArinLink/MedEx ผู้ขาย) | [สินค้า/ออเดอร์/ลูกค้า/รายงาน/ตั้งค่า](link/README.md) | 19 (รวมหน้าแก้ไขสินค้า) | 17/12/2026 |
 | mc-cms-demo | [encounter/orders/ยา](mc-cms/README.md) | 5 | 17/12/2026 |
 | tele-cms | [คิว/เคส/บันทึกเภสัช/ใบสั่งยา](tele-cms/README.md) | 7 หน้าจอ (เคส CLOSED) + 10 หน้าจอส่งใบสั่งยา (23/12) | 17/12/2026, 23/12/2026 |
@@ -37,10 +43,7 @@ link-stg ใช้บริษัท ARINCARE SHOP (For Test) ตรวจ DB �
 - 0 element: `/integrations/payment-methods`, `/reports/never-use`, `/users/:id` (น่าจะโหลดช้า/ว่าง)
 
 ## ยังไม่ครอบคลุม (ต้องใช้ flow คลิก เพราะ URL ไปไม่ถึง)
-- หน้า detail/edit ของสินค้า, PO, ลูกค้า และบิลขายที่มีอยู่แล้ว (แถวในตารางเปิดด้วย JS ไม่ใช่ลิงก์)
-- ฟอร์มเพิ่มลูกค้า (เปิดเป็น modal)
-- integrations แท็บ medadherence ได้ 0 element (เนื้อหาน่าจะโหลดช้าหรืออยู่ใน iframe)
-- modal และแท็บในหน้า เช่น แท็บในฟอร์มสินค้า, modal เลือกสินค้าใน PO และ GR
+- Auto GR กับ PO สถานะดำเนินการ (ต้องเปลี่ยนสถานะ PO ก่อน)
 
 ## เก็บใหม่
 รันคำสั่งที่อยู่ใน README ของแต่ละกลุ่มซ้ำ แล้วใช้ `git diff docs/selectors` ดูว่า UI ตรงไหนเปลี่ยน

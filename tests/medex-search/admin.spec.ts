@@ -200,7 +200,7 @@ test('TC-MXS-035 validation: ซ้ำ / ว่าง / ยาวเกิน', 
     // 0 = หน้าเว็บกันไว้เอง (required) ก็ถือว่าผ่าน
     expect.soft(st === 0 || (st >= 400 && st < 500), `${name}: ต้องไม่สำเร็จ และไม่ใช่ 500 (ได้ ${st})`).toBe(true);
     if (await dialog().isVisible()) await expect.soft(dialog(), `${name}: ไม่แสดง SQL ดิบ`).not.toContainText('SQLSTATE');
-    if (st >= 400) await expect.soft(dialog(), `${name}: แสดง error ในฟอร์ม`).toContainText(/required|ซ้ำ|already|ต้อง|กรุณา|ไม่เกิน|characters|taken/i);
+    if (st >= 400) await expect.soft(dialog(), `${name}: แสดง error ในฟอร์ม`).toContainText(/required|ซ้ำ|มีอยู่|already|ต้อง|กรุณา|ไม่เกิน|characters|taken/i);
     await page.keyboard.press('Escape');
     await dialog().getByRole('button', { name: 'ยกเลิก' }).click().catch(() => {});
   }

@@ -18,6 +18,7 @@
 | admin-stg | [ข้อมูลหลัก/import/อื่น ๆ](admin/master-data/README.md) | 42 (รวมแท็บ) | 17/12/2026 |
 | pos-stg | [หน้าขาย + modal](pos/README.md) | 11 หน้าจอ (หน้าหลัก, บิล, สมัครสมาชิก 2 แบบ, คูปอง, บริการอื่นๆ, จัดส่ง, ประวัติ) | 17/12/2026 |
 | pos-stg | [e-Prescription ร้านยาเครือข่าย](pos/e-prescription/README.md) | 10 หน้าจอ (รับใบสั่ง → จ่ายยา/ออกบิล) | 23/12/2026 |
+| pos-stg | [parity กับ POS Desktop](pos/parity/README.md) | 25 หน้าจอ (login, หน้าเข้างาน, header, โปรไฟล์ 4 แท็บ, สินค้า/ตะกร้า/ฉลาก/MIMS, ชำระเงิน, คูปอง, ลูกค้า/encounter, คืนสินค้า, พักบิล, อุณหภูมิ) + ตาราง parity | 27/12/2026 |
 | link-stg (ArinLink/MedEx ผู้ขาย) | [สินค้า/ออเดอร์/ลูกค้า/รายงาน/ตั้งค่า](link/README.md) | 19 (รวมหน้าแก้ไขสินค้า) | 17/12/2026 |
 | mc-cms-demo | [encounter/orders/ยา](mc-cms/README.md) | 5 | 17/12/2026 |
 | tele-cms | [คิว/เคส/บันทึกเภสัช/ใบสั่งยา](tele-cms/README.md) | 7 หน้าจอ (เคส CLOSED) + 10 หน้าจอส่งใบสั่งยา (23/12) | 17/12/2026, 23/12/2026 |

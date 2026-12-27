@@ -1,0 +1,138 @@
+- navigation:
+  - link:
+    - /url: /
+  - list:
+    - listitem: BETA 2.4.19
+    - text: Watcharin TestTest (สำนักงานใหญ่)
+  - list:
+    - listitem:
+      - img
+    - listitem:
+      - img
+    - button:
+      - img
+      - img
+    - listitem:
+      - img
+      - text: WatcharinQ
+    - listitem:
+      - img
+      - text: ออกจากระบบ
+- text: 
+- textbox "ค้นหาสินค้า (ctrl + Q)"
+- button ""
+- checkbox "ค้นหาจากสินค้าทั้งหมด"
+- text: ค้นหาจากสินค้าทั้งหมด
+- 'heading "รายการ : SRxxxxx-xxxxx" [level=2]'
+- text: ส่งวิธีใช้ยา ชื่อ ราคา จำนวน หน่วย รวม จัดการ ไม่พบรายการสินค้า
+- button " รายการบิล"
+- button "บริการอื่นๆ |"
+- textbox "ค้นหาลูกค้าสมาชิก (ctrl + M)"
+- button " สมัครสมาชิกใหม่"
+- text: Customer
+- button "ดูรายละเอียด"
+- button "ยกเลิก"
+- table:
+  - rowgroup:
+    - row "รหัสสมาชิก C00026":
+      - cell "รหัสสมาชิก"
+      - cell "C00026"
+    - row "ชื่อสมาชิก QA POS CRM137DBK":
+      - cell "ชื่อสมาชิก"
+      - cell "QA POS CRM137DBK"
+- text: สินค้าที่มีอาการแพ้ยา
+- table:
+  - rowgroup:
+    - row "-":
+      - cell "-"
+- text: ชื่อสามัญ
+- table:
+  - rowgroup:
+    - row "-":
+      - cell "-"
+- text: โรคประจำตัว
+- table:
+  - rowgroup:
+    - row "-":
+      - cell "-"
+- table:
+  - rowgroup:
+    - row "ราคา ฿0.00":
+      - cell "ราคา"
+      - cell "฿0.00"
+    - row "ส่วนลด | Coupon ฿0.00":
+      - cell "ส่วนลด | Coupon":
+        - text: ส่วนลด |
+        - button "Coupon"
+      - cell "฿0.00"
+    - row "ราคา (หลังหักส่วนลด) ฿0.00":
+      - cell "ราคา (หลังหักส่วนลด)"
+      - cell "฿0.00"
+    - row "ภาษี 7% ฿0.00":
+      - cell "ภาษี 7%"
+      - cell "฿0.00"
+- text: ยอดรวม ฿0.00
+- button "ชำระเงิน"
+- dialog:
+  - document:
+    - 'heading "ข้อมูลสมาชิก/คนไข้: C00026 | QA POS CRM137DBK" [level=5]'
+    - button "Close"
+    - list:
+      - listitem: คนไข้
+      - listitem: บันทึกการตรวจ
+    - button "แก้ไข"
+    - heading "ข้อมูลทั่วไป" [level=6]
+    - strong: "ชื่อ:"
+    - text: QA POS CRM137DBK
+    - strong: "รหัสอ้างอิง:"
+    - text: C00026
+    - strong: "เบอร์โทรศัพท์มือถือ:"
+    - text: "0899495792"
+    - strong: "อีเมล:"
+    - strong: "อาชีพ:"
+    - strong: "สัญชาติ:"
+    - text: ไทย
+    - strong: "วันเกิด:"
+    - text: 1990-01-01
+    - strong: "เพศ:"
+    - text: ชาย
+    - strong: "หมู่เลือด:"
+    - strong: "ระดับราคา:"
+    - text: "1"
+    - heading "ข้อมูลใบกำกับภาษี" [level=6]
+    - strong: "ชื่อบริษัท:"
+    - text: QA บริษัท 7DBK
+    - strong: "เลขประจำตัวผู้เสียภาษี:"
+    - text: "0105555000001"
+    - strong: "ผู้ติดต่อ:"
+    - text: QA ผู้ติดต่อ
+    - strong: "เบอร์ติดต่อ:"
+    - heading "ข้อมูลทางการแพทย์" [level=6]
+    - strong: สินค้าที่มีอาการแพ้ยา
+    - list
+    - strong: ชื่อสามัญ
+    - list
+    - strong: โรคประจำตัว
+    - list
+    - heading "หมายเหตุ" [level=6]
+    - text: QA หมายเหตุ 7DBK
+    - heading "สินค้าซื้อบ่อย 5 อันดับ" [level=6]
+    - text: ซื้อล่าสุด ไม่พบรายการสินค้า
+    - heading "ประวัติการซื้อยา" [level=6]
+    - group:
+      - button "1 เดือน"
+      - button "3 เดือน"
+      - button "6 เดือน"
+      - button "1 ปี"
+    - table:
+      - rowgroup:
+        - row "วันที่ซื้อ เลขที่ใบเสร็จ สินค้า จำนวน หน่วย ราคาขาย/หน่วย":
+          - columnheader "วันที่ซื้อ"
+          - columnheader "เลขที่ใบเสร็จ"
+          - columnheader "สินค้า"
+          - columnheader "จำนวน"
+          - columnheader "หน่วย"
+          - columnheader "ราคาขาย/หน่วย"
+      - rowgroup:
+        - row "ไม่พบประวัติการซื้อ":
+          - cell "ไม่พบประวัติการซื้อ"

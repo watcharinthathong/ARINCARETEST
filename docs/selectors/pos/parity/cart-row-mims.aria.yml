@@ -1,0 +1,118 @@
+- navigation:
+  - link:
+    - /url: /
+  - list:
+    - listitem: BETA 2.4.19
+    - text: Watcharin TestTest (สำนักงานใหญ่)
+  - list:
+    - listitem:
+      - img
+    - listitem:
+      - img
+    - button:
+      - img
+      - img
+    - listitem:
+      - img
+      - text: WatcharinQ
+    - listitem:
+      - img
+      - text: ออกจากระบบ
+- text: 
+- textbox "ค้นหาสินค้า (ctrl + Q)"
+- button ""
+- checkbox "ค้นหาจากสินค้าทั้งหมด"
+- text: ค้นหาจากสินค้าทั้งหมด
+- 'heading "รายการ : SR261227-095854460" [level=2]'
+- text: ส่งวิธีใช้ยา ชื่อ ราคา จำนวน หน่วย รวม จัดการ 1
+- checkbox
+- link "PCO05174 - TYLENOL 500MG.10'S.":
+  - /url: https://wiki.arincare.com/products/PCO05174
+- text:  100.00 1 แผง 100.00
+- button "ดูข้อมูลยา MIMS ของ TYLENOL 500MG.10'S.": MIMS
+- text:   
+- button " รายการบิล"
+- button " พักบิล"
+- button "บริการอื่นๆ |"
+- textbox "ค้นหาลูกค้าสมาชิก (ctrl + M)"
+- button " สมัครสมาชิกใหม่"
+- table:
+  - rowgroup:
+    - row "ราคา ฿100.00":
+      - cell "ราคา"
+      - cell "฿100.00"
+    - row "ส่วนลด | Coupon ฿0.00":
+      - cell "ส่วนลด | Coupon":
+        - text: ส่วนลด |
+        - button "Coupon"
+      - cell "฿0.00"
+    - row "ราคา (หลังหักส่วนลด) ฿93.46":
+      - cell "ราคา (หลังหักส่วนลด)"
+      - cell "฿93.46"
+    - row "ภาษี 7% ฿6.54":
+      - cell "ภาษี 7%"
+      - cell "฿6.54"
+- text: ยอดรวม ฿100.00
+- button "ชำระเงิน"
+- dialog "TYLENOL 500MG.10'S.":
+  - document:
+    - banner:
+      - text: MIMS ข้อมูลยา (Drug information)
+      - button "ปิด"
+    - link "รูปยา TYLENOL 500MG.10'S.":
+      - /url: https://media-stg.arincare.com/mims/images/1DECADE7-3587-40CB-AD79-6FC51F18801F.png
+      - img "รูปยา TYLENOL 500MG.10'S."
+    - heading "TYLENOL 500MG.10'S." [level=2]
+    - text: Paracetamol · Analgesics (Non-Opioid) & Antipyretics กลุ่ม Analgesics (Non-Opioid) & Antipyretics
+    - tablist "หัวข้อข้อมูลยา":
+      - tab "ภาพรวม" [selected]
+      - tab "ข้อบ่งใช้"
+      - tab "ขนาดและวิธีใช้"
+      - tab "ข้อควรระวัง"
+      - tab "อาการไม่พึงประสงค์"
+      - tab "ปฏิกิริยาระหว่างยา"
+    - tabpanel "ภาพรวม":
+      - heading "Contents" [level=3]
+      - text: Paracetamol
+      - heading "Mechanism of Action" [level=3]
+      - text: "Description: Mechanism of Action: Paracetamol is a para-aminophenol derivative that exhibits analgesic and antipyretic actions and weak anti-inflammatory activity. The mechanism of its analgesic effect has not been fully determined but may be associated with the inhibition of prostaglandin synthesis in the CNS and to a lesser extent, through peripheral blockage of pain-impulse generation. It produces antipyresis by inhibiting the hypothalamic heat-regulating centre. Synonym(s): Acetaminophen. Onset: Oral: <1 hour. IV: 5-10 minutes (analgesia); within 30 minutes (antipyretic). Duration: Oral, IV: 4-6 hours (analgesia). IV: ≥6 hours (antipyretic). Pharmacokinetics: Absorption: Well absorbed following oral and rectal administration. Mainly absorbed in the small intestine with minimal absorption from the stomach. Decreased rate of absorption with food. Time to peak plasma concentration: Approx 30 minutes to 2 hours (oral); approx 2-3 hours (rectal); approx 15 minutes (IV). Distribution: Widely distributed into most body tissues except fat. Crosses the placenta; enters breast milk (small amounts). Volume of distribution: Approx 1 L/kg. Plasma protein binding: 10-25%. Metabolism: Metabolised mainly in the liver into sulfate and glucuronide conjugates, while a small amount is metabolised by CYP2E1 to a minor hydroxylated metabolite,"
+      - emphasis: "N"
+      - text: "-acetyl-"
+      - emphasis: p
+      - text: "-benzoquinone imine (NAPQI), which is conjugated rapidly by glutathione and inactivated to non-toxic cysteine and mercapturic acid conjugates. Undergoes first-pass metabolism (oral). Excretion: Mainly via urine (60-80% as glucuronide metabolites; 20-30% as sulfate metabolites; approx 8% as cysteine and mercapturic acid metabolites; <5% as unchanged drug). Elimination half-life: Approx 1-4 hours."
+    - complementary "ข้อมูลยา":
+      - text: ข้อมูลยา
+      - term: ชื่อสามัญทางยา
+      - definition: Paracetamol
+      - term: กลุ่มยา
+      - definition: Analgesics (Non-Opioid) & Antipyretics
+      - term: รหัส ATC
+      - definition: N02BE01
+    - paragraph: ข้อมูลจาก MIMS เป็นภาษาอังกฤษ ใช้ประกอบการพิจารณาของผู้ประกอบวิชาชีพเท่านั้น
+    - paragraph: This information is independently developed by MIMS based on the generic drug from various references and is provided for your reference only. Therapeutic uses, prescribing information and product availability may vary between countries. Please refer to MIMS Product Monographs for specific and locally approved prescribing information. Although great effort has been made to ensure content accuracy, MIMS shall not be held responsible or liable for any claims or damages arising from the use or misuse of the information contained herein, its contents or omissions, or otherwise.
+    - region "สินค้าที่มีตัวยาเดียวกันในร้าน · 5 รายการ":
+      - text: สินค้าที่มีตัวยาเดียวกันในร้าน · 5 รายการ
+      - button "ดูทั้งหมด ›"
+      - paragraph: ตรงกันที่ชื่อตัวยาตาม MIMS เท่านั้น ระบบไม่ได้เทียบความแรงและรูปแบบยา กรุณาตรวจสอบก่อนจ่ายยาแทนกัน
+      - button "เลื่อนไปทางซ้าย"
+      - article:
+        - text: DECOLGEN PRIN 10'S. PCO01251 - คงเหลือ 20 แผง
+        - 'button "สินค้าที่ต้องการสั่งซื้อใน MedEx: DECOLGEN PRIN 10''S."'
+        - button "เพิ่ม DECOLGEN PRIN 10'S. ลงตะกร้า"
+      - article:
+        - text: DECOLGEN PRIN 2*10'S PCO01252 - คงเหลือ 20 กล่อง
+        - 'button "สินค้าที่ต้องการสั่งซื้อใน MedEx: DECOLGEN PRIN 2*10''S"'
+        - button "เพิ่ม DECOLGEN PRIN 2*10'S ลงตะกร้า"
+      - article:
+        - text: DECOLGEN PRIN 4'S. PCO01253 - คงเหลือ 20 แผง
+        - 'button "สินค้าที่ต้องการสั่งซื้อใน MedEx: DECOLGEN PRIN 4''S."'
+        - button "เพิ่ม DECOLGEN PRIN 4'S. ลงตะกร้า"
+      - article:
+        - text: SARA รสทับทิม (120MG./5CC.) 60CC. PCO04381 ฿5.00 / ขวด คงเหลือ 1000009 ขวด
+        - 'button "สินค้าที่ต้องการสั่งซื้อใน MedEx: SARA รสทับทิม (120MG./5CC.) 60CC."'
+        - button "เพิ่ม SARA รสทับทิม (120MG./5CC.) 60CC. ลงตะกร้า"
+      - article:
+        - text: TIFFY DEY TABLETS 4'S PCO04987 ฿120.00 / แผง คงเหลือ 0 แผง
+        - 'button "สินค้าที่ต้องการสั่งซื้อใน MedEx: TIFFY DEY TABLETS 4''S"'
+        - button "เพิ่ม TIFFY DEY TABLETS 4'S ลงตะกร้า" [disabled]
+      - button "เลื่อนไปทางขวา"

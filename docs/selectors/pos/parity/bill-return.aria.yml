@@ -1,0 +1,92 @@
+- navigation:
+  - link:
+    - /url: /
+  - list:
+    - listitem: BETA 2.4.19
+    - text: Watcharin TestTest (สำนักงานใหญ่)
+  - list:
+    - listitem:
+      - img
+    - listitem:
+      - img
+    - button:
+      - img
+      - img
+    - listitem:
+      - img
+      - text: WatcharinQ
+    - listitem:
+      - img
+      - text: ออกจากระบบ
+- text: 
+- textbox "ค้นหาสินค้า (ctrl + Q)"
+- button ""
+- checkbox "ค้นหาจากสินค้าทั้งหมด"
+- text: ค้นหาจากสินค้าทั้งหมด
+- 'heading "รายการ : SRxxxxx-xxxxx" [level=2]'
+- text: ส่งวิธีใช้ยา ชื่อ ราคา จำนวน หน่วย รวม จัดการ ไม่พบรายการสินค้า
+- button " รายการบิล"
+- button "บริการอื่นๆ |"
+- textbox "ค้นหาลูกค้าสมาชิก (ctrl + M)"
+- button " สมัครสมาชิกใหม่"
+- table:
+  - rowgroup:
+    - row "ราคา ฿0.00":
+      - cell "ราคา"
+      - cell "฿0.00"
+    - row "ส่วนลด | Coupon ฿0.00":
+      - cell "ส่วนลด | Coupon":
+        - text: ส่วนลด |
+        - button "Coupon"
+      - cell "฿0.00"
+    - row "ราคา (หลังหักส่วนลด) ฿0.00":
+      - cell "ราคา (หลังหักส่วนลด)"
+      - cell "฿0.00"
+    - row "ภาษี 7% ฿0.00":
+      - cell "ภาษี 7%"
+      - cell "฿0.00"
+- text: ยอดรวม ฿0.00
+- button "ชำระเงิน"
+- dialog:
+  - document:
+    - heading "รายการบิล" [level=5]
+    - button "Close"
+    - text: 
+    - textbox "ค้นหา"
+    - button ""
+    - 'heading "เลขที่ใบเสร็จ: SR261226-161659169" [level=5]'
+    - 'heading "ผู้ทำรายการ: WatcharinQ Thathong" [level=5]'
+    - text: วันที่ 2026-12-26 16:16:59 ส่วนลดรวมท้ายบิลที่ขายไป 0.00 ฿
+    - table:
+      - rowgroup:
+        - row "เลือก สินค้า ราคาซื้อ/หน่วย ราคาคืน/หน่วย คงเหลือ/จำนวนซื้อ จำนวนคืน รวม":
+          - columnheader "เลือก"
+          - columnheader "สินค้า"
+          - columnheader "ราคาซื้อ/หน่วย"
+          - columnheader "ราคาคืน/หน่วย"
+          - columnheader "คงเหลือ/จำนวนซื้อ"
+          - columnheader "จำนวนคืน"
+          - columnheader "รวม"
+      - rowgroup:
+        - row "BILAXTEN 20 MG TABLETS 10'S 350 350 ฿ 1 / 1 0 แผง 0":
+          - cell:
+            - checkbox
+          - cell "BILAXTEN 20 MG TABLETS 10'S"
+          - cell "350"
+          - cell "350 ฿":
+            - spinbutton [disabled]: "350"
+            - text: ฿
+          - cell "1 / 1"
+          - cell "0 แผง":
+            - spinbutton [disabled]: "0"
+            - text: แผง
+          - cell "0"
+    - text: หมายเหตุ
+    - textbox
+    - text: ภาษี (7 %) 0.00 ฿ คืนเป็นจำนวนเงิน 0.00 ฿ รวม 0.00 ฿
+    - button "ยกเลิก"
+    - button "คืนสินค้า" [disabled]
+    - button "พิมพ์"
+    - button "ยกเลิกบิล"
+    - text: "*คืนสินค้าจะสมบูรณ์เมื่อทำใบรับคืนที่คลังสินค้าของสาขาแล้ว"
+    - img "info icon"

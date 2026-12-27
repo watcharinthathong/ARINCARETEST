@@ -1,0 +1,168 @@
+- navigation:
+  - link:
+    - /url: /
+  - list:
+    - listitem: BETA 2.4.19
+    - text: Watcharin TestTest (สำนักงานใหญ่)
+  - list:
+    - listitem:
+      - img
+    - listitem:
+      - img
+    - button:
+      - img
+      - img
+    - listitem:
+      - img
+      - text: WatcharinQ
+    - listitem:
+      - img
+      - text: ออกจากระบบ
+- text: 
+- textbox "ค้นหาสินค้า (ctrl + Q)"
+- button ""
+- checkbox "ค้นหาจากสินค้าทั้งหมด"
+- text: ค้นหาจากสินค้าทั้งหมด
+- 'heading "รายการ : SR261227-095854460" [level=2]'
+- text: ส่งวิธีใช้ยา ชื่อ ราคา จำนวน หน่วย รวม จัดการ 1
+- checkbox
+- link "PCO05174 - TYLENOL 500MG.10'S.":
+  - /url: https://wiki.arincare.com/products/PCO05174
+- text:  100.00 1 แผง 100.00
+- button "ดูข้อมูลยา MIMS ของ TYLENOL 500MG.10'S.": MIMS
+- text:   
+- button " รายการบิล"
+- button " พักบิล"
+- button "บริการอื่นๆ |"
+- textbox "ค้นหาลูกค้าสมาชิก (ctrl + M)"
+- button " สมัครสมาชิกใหม่"
+- table:
+  - rowgroup:
+    - row "ราคา ฿100.00":
+      - cell "ราคา"
+      - cell "฿100.00"
+    - row "ส่วนลด | Coupon ฿0.00":
+      - cell "ส่วนลด | Coupon":
+        - text: ส่วนลด |
+        - button "Coupon"
+      - cell "฿0.00"
+    - row "ราคา (หลังหักส่วนลด) ฿93.46":
+      - cell "ราคา (หลังหักส่วนลด)"
+      - cell "฿93.46"
+    - row "ภาษี 7% ฿6.54":
+      - cell "ภาษี 7%"
+      - cell "฿6.54"
+- text: ยอดรวม ฿100.00
+- button "ชำระเงิน"
+- dialog:
+  - document:
+    - heading "พิมพ์ฉลากยา ไทย" [level=5]:
+      - text: พิมพ์ฉลากยา
+      - combobox:
+        - option "ไทย" [selected]
+        - option "English"
+        - option "จีน"
+    - button "Close"
+    - heading "รูปแบบฉลาก" [level=5]
+    - table:
+      - rowgroup:
+        - row "ร้านขายยา Watcharin TestTest (สำนักงานใหญ่) Teparuk Animal Hospital แขวงบางนา เขตบางนา กรุงเทพมหานคร 10140 โทร 0926190838":
+          - cell "ร้านขายยา Watcharin TestTest (สำนักงานใหญ่) Teparuk Animal Hospital แขวงบางนา เขตบางนา กรุงเทพมหานคร 10140 โทร 0926190838":
+            - text: ร้านขายยา Watcharin TestTest (สำนักงานใหญ่) Teparuk Animal Hospital แขวงบางนา เขตบางนา กรุงเทพมหานคร 10140 โทร 0926190838
+            - separator
+        - 'row "ชื่อผู้ใช้ยา : วันที่ : 27/12/2026"':
+          - cell "ชื่อผู้ใช้ยา :":
+            - text: "ชื่อผู้ใช้ยา :"
+            - textbox
+          - 'cell "วันที่ : 27/12/2026"':
+            - text: "วันที่ :"
+            - textbox: 27/12/2026
+        - 'row "ชื่อยา : TYLENOL 500MG.10''S. วันหมดอายุ : 14/02/2026"':
+          - 'cell "ชื่อยา : TYLENOL 500MG.10''S."':
+            - text: "ชื่อยา :"
+            - textbox: TYLENOL 500MG.10'S.
+          - 'cell "วันหมดอายุ : 14/02/2026"':
+            - text: "วันหมดอายุ :"
+            - textbox: 14/02/2026
+        - 'row "ข้อบ่งใช้ : บรรเทาอาการปวด ลดไข้ 19/110 จำนวน : 1 แผง"':
+          - 'cell "ข้อบ่งใช้ : บรรเทาอาการปวด ลดไข้ 19/110"':
+            - text: "ข้อบ่งใช้ :"
+            - textbox: บรรเทาอาการปวด ลดไข้
+            - text: 19/110
+          - 'cell "จำนวน : 1 แผง"':
+            - text: "จำนวน :"
+            - textbox: "1"
+            - text: แผง
+        - 'row "รับประทานครั้งละ : 1 หน่วยทาน : เม็ด ตย.เม็ด/ช้อน/ช้อนชา/cc/หน่วยอื่นๆ วันละ : 3 ครั้ง"':
+          - 'cell "รับประทานครั้งละ : 1 หน่วยทาน : เม็ด ตย.เม็ด/ช้อน/ช้อนชา/cc/หน่วยอื่นๆ"':
+            - text: "รับประทานครั้งละ :"
+            - textbox: "1"
+            - text: "หน่วยทาน :"
+            - textbox: เม็ด
+            - text: ตย.เม็ด/ช้อน/ช้อนชา/cc/หน่วยอื่นๆ
+          - 'cell "วันละ : 3 ครั้ง"':
+            - text: "วันละ :"
+            - textbox: "3"
+            - text: ครั้ง
+        - 'row "วิธีใช้ : : หลังอาหาร เช้า กลางวัน เย็น ก่อนนอน"':
+          - 'cell "วิธีใช้ : : หลังอาหาร เช้า กลางวัน เย็น ก่อนนอน"':
+            - text: "วิธีใช้ : :"
+            - combobox:
+              - option [disabled]
+              - option "ไม่ระบุ"
+              - option "ก่อนอาหาร"
+              - option "หลังอาหาร" [selected]
+              - option "ใช้ภายนอก"
+              - option "ใช้ภายใน"
+              - option "ก่อนอาหาร 30 นาที"
+              - option "พร้อมอาหาร"
+              - option "ยาใช้เฉพาะที่"
+            - checkbox "เช้า" [checked]
+            - text: เช้า
+            - checkbox "กลางวัน" [checked]
+            - text: กลางวัน
+            - checkbox "เย็น" [checked]
+            - text: เย็น
+            - checkbox "ก่อนนอน"
+            - text: ก่อนนอน
+        - 'row "ทุกๆ : ชั่วโมง เฉพาะเมื่อมีอาการ :"':
+          - 'cell "ทุกๆ : ชั่วโมง เฉพาะเมื่อมีอาการ :"':
+            - checkbox "ทุกๆ :"
+            - text: "ทุกๆ :"
+            - textbox
+            - text: ชั่วโมง
+            - checkbox "เฉพาะเมื่อมีอาการ :"
+            - text: "เฉพาะเมื่อมีอาการ :"
+            - textbox
+        - 'row "คำเตือน : ห้ามใช้เกิน 8 เม็ดต่อวัน อาจเป็นพิษต่อตับ"':
+          - 'cell "คำเตือน : ห้ามใช้เกิน 8 เม็ดต่อวัน อาจเป็นพิษต่อตับ"':
+            - text: "คำเตือน :"
+            - textbox "คำเตือน :": ห้ามใช้เกิน 8 เม็ดต่อวัน อาจเป็นพิษต่อตับ
+        - row "หมายเหตุ":
+          - cell "หมายเหตุ":
+            - checkbox "หมายเหตุ"
+            - text: หมายเหตุ
+            - textbox
+        - row "แสดงชื่อเภสัชกรผู้จ่ายยา":
+          - cell "แสดงชื่อเภสัชกรผู้จ่ายยา":
+            - checkbox "แสดงชื่อเภสัชกรผู้จ่ายยา" [checked]
+            - text: แสดงชื่อเภสัชกรผู้จ่ายยา
+        - 'row "เภสัชกรผู้จ่ายยา : WatcharinQ Thathong"':
+          - 'cell "เภสัชกรผู้จ่ายยา : WatcharinQ Thathong"':
+            - text: "เภสัชกรผู้จ่ายยา :"
+            - textbox "ชื่อ": WatcharinQ Thathong
+    - text: "ข้อมูลยาเพิ่มเติม :"
+    - textbox
+    - checkbox "พิมพ์ฉลากยาแบบเดิม"
+    - text: พิมพ์ฉลากยาแบบเดิม
+    - checkbox "ไม่แสดงที่อยู่บนฉลากยา"
+    - text: ไม่แสดงที่อยู่บนฉลากยา
+    - 'checkbox "บันทึกข้อมูลฉลากยา (ข้อมูลที่จะไม่ถูกบันทึก : ชื่อผู้ใช้ยา, วันหมดอายุ, จำนวน)"'
+    - text: "บันทึกข้อมูลฉลากยา (ข้อมูลที่จะไม่ถูกบันทึก : ชื่อผู้ใช้ยา, วันหมดอายุ, จำนวน)"
+    - checkbox "พิมพ์ “ข้อมูลยาเพิ่มเติม” ร่วมกับฉลากยา"
+    - text: พิมพ์ “ข้อมูลยาเพิ่มเติม” ร่วมกับฉลากยา
+    - checkbox "ส่งวิธีใช้ยา"
+    - text: ส่งวิธีใช้ยา
+    - button "รีเซ็ต" [disabled]
+    - button "ปิด"
+    - button "พิมพ์"

@@ -1,0 +1,262 @@
+- navigation:
+  - link:
+    - /url: /
+  - list:
+    - listitem: BETA 2.4.19
+    - text: Watcharin TestTest (สำนักงานใหญ่)
+  - list:
+    - listitem:
+      - img
+    - listitem:
+      - img
+    - button:
+      - img
+      - img
+    - listitem:
+      - img
+      - text: WatcharinQ
+    - listitem:
+      - img
+      - text: ออกจากระบบ
+- text: 
+- textbox "ค้นหาสินค้า (ctrl + Q)"
+- button ""
+- checkbox "ค้นหาจากสินค้าทั้งหมด"
+- text: ค้นหาจากสินค้าทั้งหมด
+- 'heading "รายการ : SR261227-095854460" [level=2]'
+- text: ส่งวิธีใช้ยา ชื่อ ราคา จำนวน หน่วย รวม จัดการ 1
+- checkbox
+- link "PCO05174 - TYLENOL 500MG.10'S.":
+  - /url: https://wiki.arincare.com/products/PCO05174
+- text:  100.00 1 แผง 100.00
+- button "ดูข้อมูลยา MIMS ของ TYLENOL 500MG.10'S.": MIMS
+- text:   
+- button " รายการบิล"
+- button " พักบิล"
+- button "บริการอื่นๆ |"
+- textbox "ค้นหาลูกค้าสมาชิก (ctrl + M)"
+- button " สมัครสมาชิกใหม่"
+- table:
+  - rowgroup:
+    - row "ราคา ฿100.00":
+      - cell "ราคา"
+      - cell "฿100.00"
+    - row "ส่วนลด | Coupon ฿0.00":
+      - cell "ส่วนลด | Coupon":
+        - text: ส่วนลด |
+        - button "Coupon"
+      - cell "฿0.00"
+    - row "ราคา (หลังหักส่วนลด) ฿93.46":
+      - cell "ราคา (หลังหักส่วนลด)"
+      - cell "฿93.46"
+    - row "ภาษี 7% ฿6.54":
+      - cell "ภาษี 7%"
+      - cell "฿6.54"
+- text: ยอดรวม ฿100.00
+- button "ชำระเงิน"
+- dialog:
+  - document:
+    - heading "สรุปยอด" [level=5]
+    - button "Close"
+    - text: ยอดขาย
+    - heading "100.00 ฿" [level=2]
+    - text: ส่วนลดท้ายบิล
+    - textbox: "0"
+    - text: ฿
+    - button "MaxMe Max Point":
+      - img "MaxMe Max Point"
+    - text: ยอดชำระสุทธิ
+    - textbox: "100"
+    - text: ฿
+    - separator
+    - text: วิธีการชำระเงิน
+    - button " เงินสด"
+    - button " โอนเงิน"
+    - button " บัตรเครดิต"
+    - button "MaxMe WalletMaxMe Wallet" [disabled]:
+      - img "MaxMe Wallet"
+      - text: MaxMe Wallet
+    - button "MaxMe QRMaxMe QR" [disabled]:
+      - img "MaxMe QR"
+      - text: MaxMe QR
+    - separator
+    - img "ARINDEMO"
+    - img "CAB"
+    - img "PLUS"
+    - img "QA33722189"
+    - img "QA33834788"
+    - img "QA33954459"
+    - img "QA34068710"
+    - img "QA34166012"
+    - img "QA35016112"
+    - img "QA35073759"
+    - img "Add New Payment"
+    - text: เงินรับชำระ
+    - textbox: "0"
+    - text: ฿ เงินทอน
+    - heading "0.00 ฿" [level=2]
+    - table:
+      - rowgroup:
+        - row "1 2 3":
+          - cell "1"
+          - cell "2"
+          - cell "3"
+        - row "4 5 6":
+          - cell "4"
+          - cell "5"
+          - cell "6"
+        - row "7 8 9":
+          - cell "7"
+          - cell "8"
+          - cell "9"
+        - row ". 0 ลบ":
+          - cell "."
+          - cell "0"
+          - cell "ลบ"
+    - button "1000 ฿"
+    - button "500 ฿"
+    - button "100 ฿"
+    - button "50 ฿"
+    - button "20 ฿"
+    - button "ชำระเงิน"
+- dialog:
+  - document:
+    - heading "ค้นหาลูกค้าสมาชิก (ctrl + M)" [level=5]
+    - button "Close"
+    - table:
+      - rowgroup:
+        - row "รหัสสมาชิก ชื่อสมาชิก":
+          - cell "รหัสสมาชิก"
+          - cell "ชื่อสมาชิก"
+          - cell
+      - rowgroup:
+        - row "C00001 Watcharin Thathong เลือก":
+          - cell "C00001"
+          - cell "Watcharin Thathong"
+          - cell "เลือก":
+            - button "เลือก"
+        - row "C00002 พี่กาน02 stg เลือก":
+          - cell "C00002"
+          - cell "พี่กาน02 stg"
+          - cell "เลือก":
+            - button "เลือก"
+        - row "C00003 ไอแคร์ ฟาร์ม่า เลือก":
+          - cell "C00003"
+          - cell "ไอแคร์ ฟาร์ม่า"
+          - cell "เลือก":
+            - button "เลือก"
+        - row "C00004 วิตอะเดย์ วิตามิน เลือก":
+          - cell "C00004"
+          - cell "วิตอะเดย์ วิตามิน"
+          - cell "เลือก":
+            - button "เลือก"
+        - row "C00005 JADE PHARMACY เลือก":
+          - cell "C00005"
+          - cell "JADE PHARMACY"
+          - cell "เลือก":
+            - button "เลือก"
+        - row "C00006 Happy Pharmacy เลือก":
+          - cell "C00006"
+          - cell "Happy Pharmacy"
+          - cell "เลือก":
+            - button "เลือก"
+        - row "C00007 ทดสอบสมัคร01 ทดสอบ เลือก":
+          - cell "C00007"
+          - cell "ทดสอบสมัคร01 ทดสอบ"
+          - cell "เลือก":
+            - button "เลือก"
+        - row "C00008 Class Milon เลือก":
+          - cell "C00008"
+          - cell "Class Milon"
+          - cell "เลือก":
+            - button "เลือก"
+        - row "C00009 พิลัย บรรจง เลือก":
+          - cell "C00009"
+          - cell "พิลัย บรรจง"
+          - cell "เลือก":
+            - button "เลือก"
+        - row "C00010 ดูดี มากใจ เลือก":
+          - cell "C00010"
+          - cell "ดูดี มากใจ"
+          - cell "เลือก":
+            - button "เลือก"
+        - row "C00011 มารวย ใจดี เลือก":
+          - cell "C00011"
+          - cell "มารวย ใจดี"
+          - cell "เลือก":
+            - button "เลือก"
+        - row "C00012 GoodGoodcompany เลือก":
+          - cell "C00012"
+          - cell "GoodGoodcompany"
+          - cell "เลือก":
+            - button "เลือก"
+        - row "C00013 GoodGoodcompany เลือก":
+          - cell "C00013"
+          - cell "GoodGoodcompany"
+          - cell "เลือก":
+            - button "เลือก"
+        - row "C00014 7K-DOGOG เลือก":
+          - cell "C00014"
+          - cell "7K-DOGOG"
+          - cell "เลือก":
+            - button "เลือก"
+        - row "C00015 DULAGGO เลือก":
+          - cell "C00015"
+          - cell "DULAGGO"
+          - cell "เลือก":
+            - button "เลือก"
+        - row "C00016 Manoju kio เลือก":
+          - cell "C00016"
+          - cell "Manoju kio"
+          - cell "เลือก":
+            - button "เลือก"
+        - row "C00017 เต้ มางงชัย เลือก":
+          - cell "C00017"
+          - cell "เต้ มางงชัย"
+          - cell "เลือก":
+            - button "เลือก"
+        - 'row "C00018 #094AEB #CADAFA เลือก"':
+          - cell "C00018"
+          - 'cell "#094AEB #CADAFA"'
+          - cell "เลือก":
+            - button "เลือก"
+        - row "C00019 QAฉลาก แพ้ยาหนึ่ง เลือก":
+          - cell "C00019"
+          - cell "QAฉลาก แพ้ยาหนึ่ง"
+          - cell "เลือก":
+            - button "เลือก"
+        - row "C00020 QAฉลากยาสอง แพ้ยาหลายรายการ เลือก":
+          - cell "C00020"
+          - cell "QAฉลากยาสอง แพ้ยาหลายรายการ"
+          - cell "เลือก":
+            - button "เลือก"
+        - row "C00021 QAฉลาก ไม่แพ้ยา เลือก":
+          - cell "C00021"
+          - cell "QAฉลาก ไม่แพ้ยา"
+          - cell "เลือก":
+            - button "เลือก"
+        - row "C00022 QA James เลือก":
+          - cell "C00022"
+          - cell "QA James"
+          - cell "เลือก":
+            - button "เลือก"
+        - row "C00023 Phatcha - เลือก":
+          - cell "C00023"
+          - cell "Phatcha -"
+          - cell "เลือก":
+            - button "เลือก"
+        - row "C00024 QA POS CRMTJV2 เลือก":
+          - cell "C00024"
+          - cell "QA POS CRMTJV2"
+          - cell "เลือก":
+            - button "เลือก"
+        - row "C00025 QA POS CRM13MIQ7 เลือก":
+          - cell "C00025"
+          - cell "QA POS CRM13MIQ7"
+          - cell "เลือก":
+            - button "เลือก"
+        - row "C00026 QA POS CRM137DBK เลือก":
+          - cell "C00026"
+          - cell "QA POS CRM137DBK"
+          - cell "เลือก":
+            - button "เลือก"

@@ -9,7 +9,7 @@
 | app-stg | [สินค้า/คลัง](app/products-inventory/README.md) | 21 (รวมแท็บ) | 17/12/2026 |
 | app-stg | [สินค้าที่มีอยู่: modal ดูสินค้า + แก้ไข](app/products-detail/README.md) | 17: modal view_btn + แก้ไข PCO00001 7 แท็บ + [PCU00044](app/products-detail/pcu/README.md) 7 แท็บ | 27/12/2026 |
 | app-stg | [จัดซื้อ](app/purchasing/README.md) | 15 (รวมแท็บ) | 17/12/2026 |
-| app-stg | [PO ที่มีอยู่: แก้ไข + modal พิมพ์ + เมนูสถานะ](app/purchasing-detail/README.md) | 6 (ใช้ PO ร่าง PO261200001) | 27/12/2026 |
+| app-stg | [PO ที่มีอยู่: แก้ไข + modal พิมพ์ + เมนูสถานะ](app/purchasing-detail/README.md) | 7 (ใช้ PO ร่าง PO261200001; รวมเมนูสถานะในตาราง) | 27/12/2026 |
 | app-stg | [GR: modal เพิ่มสินค้ารับเข้า / Auto GR / เพิ่มผู้จัดจำหน่าย](app/gr-modals/README.md) | 10 (ใช้ GR ร่าง GR2600168 ไม่บันทึก) | 27/12/2026 |
 | app-stg | [ขาย/ลูกค้า](app/sales-customers/README.md) | 14 (รวมแท็บ) | 17/12/2026 |
 | app-stg | [ลูกค้าที่มีอยู่ (C00001)](app/customers-detail/README.md) | 6 (ค้นหา + ข้อมูลลูกค้า + 4 แท็บ) | 27/12/2026 |
@@ -44,7 +44,7 @@ link-stg ใช้บริษัท ARINCARE SHOP (For Test) ตรวจ DB �
 
 ## ยังไม่ครอบคลุม (ต้องใช้ flow คลิก เพราะ URL ไปไม่ถึง)
 - integrations แท็บ medadherence ได้ 0 element (เนื้อหาน่าจะโหลดช้าหรืออยู่ใน iframe)
-- dropdown สถานะในตารางรายการ PO (คลิกแล้วไม่เปิด); Auto GR กับ PO สถานะดำเนินการ
+- Auto GR กับ PO สถานะดำเนินการ (ต้องเปลี่ยนสถานะ PO ก่อน)
 
 ## เก็บใหม่
 รันคำสั่งที่อยู่ใน README ของแต่ละกลุ่มซ้ำ แล้วใช้ `git diff docs/selectors` ดูว่า UI ตรงไหนเปลี่ยน

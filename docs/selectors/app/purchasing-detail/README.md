@@ -15,7 +15,7 @@ PO ร่าง **PO261200001** (id 4857, ร้าน 1469, ผู้จำห�
 - `/companies/purchase-orders/:id` เด้งไป `/:id/edit` — ไม่มีหน้า detail แยก
 - [modals/](modals/README.md): modal พิมพ์ใบสั่งซื้อ `#report-print-btn` (รายงานอยู่ใน iframe ปุ่มปิด "ปิดหน้าต่าง")
 - [dropdowns/](dropdowns/README.md): เมนูเปลี่ยนสถานะหน้าแก้ไข `.dropdown-toggle:has(.sr-only:text("Toggle Dropdown"))` → `li` ดำเนินการ / เสร็จสมบูรณ์ / ยกเลิก (เป็น `li` ไม่ใช่ลิงก์ ใช้ `.dropdown-menu li:has-text("ยกเลิก")`) — ไม่ได้กดเลือก
-- dropdown สถานะในตารางรายการ (`tbody tr:has-text("PO…") .dropdown-toggle`) คลิกแล้วเมนูไม่เปิด — ยังไม่ได้เก็บ
+- dropdown สถานะในตารางรายการ: ใช้ caret `#status_dropdown_<id> .dropdown-toggle` ดู [list-status-menu/](list-status-menu/README.md)
 - ตารางสินค้าในฟอร์ม: แถวแรก `tbody tr` เป็น template ที่ซ่อนอยู่ → ใช้ `input.product_name:visible` / `#product_name_0`, `#product_reference_code_0`; ช่องค้นหาเป็น typeahead `ul.typeahead li[data-value]`
 
 ## สังเกต (ยังไม่ยืนยันเป็นบัค)

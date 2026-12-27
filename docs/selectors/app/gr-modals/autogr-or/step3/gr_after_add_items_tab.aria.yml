@@ -1,0 +1,102 @@
+- banner:
+  - navigation:
+    - link:
+      - /url: https://app-stg.arincare.com
+      - img
+    - paragraph:
+      - link "Watcharin TestTest":
+        - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+      - listitem:
+        - link "ข้อมูลสินค้า":
+          - /url: https://app-stg.arincare.com/companies/products
+      - listitem:
+        - link "สมาชิกการค้า":
+          - /url: https://app-stg.arincare.com/companies/suppliers
+      - listitem:
+        - link "คลังสินค้า":
+          - /url: https://app-stg.arincare.com/companies/inventories
+      - listitem:
+        - link "การซื้อ/รับ":
+          - /url: https://app-stg.arincare.com/companies/goods-receipts/list
+        - list:
+          - listitem:
+            - link "รายการใบรับสินค้า":
+              - /url: https://app-stg.arincare.com/companies/goods-receipts
+          - listitem:
+            - link "รายการใบสั่งซื้อสินค้า":
+              - /url: https://app-stg.arincare.com/companies/purchase-orders
+          - listitem:
+            - link "รายการใบรับสินค้า (OCR)":
+              - /url: https://app-stg.arincare.com/companies/goods-receipts/ocr
+      - listitem:
+        - link "การขาย":
+          - /url: https://app-stg.arincare.com/companies/list-bills
+      - listitem:
+        - link "รายงาน":
+          - /url: https://app-stg.arincare.com/companies/reports
+      - listitem:
+        - link "MedEx":
+          - /url: https://app-stg.arincare.com/companies/marketplace
+      - listitem:
+        - link "ตั้งค่าบริษัท":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL/edit
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://pos-stg.arincare.com/
+      - listitem: Watcharin
+- article:
+  - list:
+    - listitem:
+      - link "หน้าหลัก":
+        - /url: /
+    - listitem:
+      - text: /
+      - link "รายการใบรับสินค้า":
+        - /url: /companies/goods-receipts
+    - listitem: / GR2600168
+  - heading "ใบรับสินค้า" [level=4]
+  - heading "GR2600168" [level=1]
+  - text: สถานะและการชำระเงิน
+  - button "เตรียมรายการ"
+  - button "ยังไม่จ่าย"
+  - text: สรุปยอดชำระ ราคาสินค้า 1,186.00 ส่วนลด - 0.00 ยอดชำระทั้งหมด 1,186.00
+  - tablist:
+    - tab "ข้อมูลทั่วไป"
+    - tab "รายการสินค้า (2)"
+    - tab "พิมพ์ใบรับสินค้า"
+    - listitem:
+      - button "Auto GR"
+      - button "เพิ่มสินค้ารับเข้า"
+      - button "บันทึก"
+  - tabpanel:
+    - list:
+      - listitem:
+        - 'heading "1: BLOPRESS 16MG.7''S. จำนวน 100 แผง ราคารวม 922.24" [level=2]':
+          - text: "1: BLOPRESS 16MG.7'S. จำนวน 100 แผง ราคารวม 922.24"
+          - button
+          - button
+        - text: "เลขที่ผลิต: - MFG: 2026-12-26 EXP: 2027-03-26 จำนวนซื้อ 100 แผง จำนวนแถม 0 แผง จำนวนรวม 100 แผง ส่วนลด lv.1 77.76บาท 7.78% ส่วนลด lv.2 0.00บาท 0.00% ส่วนลด lv.3 0.00บาท 0.00% ส่วนลดรวม 77.76บาท 7.78% ราคาซื้อ / แผง 10.00 ต้นทุน / แผง 9.22 ต้นทุนแนะนำ / แผง 9.22 ราคารวม 922.24"
+      - listitem:
+        - 'heading "2: STERON 5 MG TABLETS 10''S จำนวน 3 แผง ราคารวม 263.76" [level=2]':
+          - text: "2: STERON 5 MG TABLETS 10'S จำนวน 3 แผง ราคารวม 263.76"
+          - button
+          - button
+        - text: "เลขที่ผลิต: - MFG: 2026-12-26 EXP: 2027-03-26 จำนวนซื้อ 3 แผง จำนวนแถม 0 แผง จำนวนรวม 3 แผง ส่วนลด lv.1 42.24บาท 13.80% ส่วนลด lv.2 0.00บาท 0.00% ส่วนลด lv.3 0.00บาท 0.00% ส่วนลดรวม 42.24บาท 13.80% ราคาซื้อ / แผง 102.00 ต้นทุน / แผง 87.92 ต้นทุนแนะนำ / แผง 87.92 ราคารวม 263.76"
+    - button "เพิ่มสินค้ารับเข้า"
+    - button "กลับไปด้านบน"
+  - text: 
+- contentinfo:
+  - text:  คิดเห็นอย่างไรบ้างเกี่ยวกับบริการของเรา © Copyright 2026
+  - link "Terms & Condition":
+    - /url: https://arincare.com/terms.html
+  - text: "| Arincare. All Right Reserved. BETA 1.0.0"
+- text: "// // // // // //     9   15       65.12ms  2MB  GET companies/goods-receipts/{goods_receipts}/edit  web: WatcharinTest"
+- alert:
+  - text: บันทึกข้อมูลเรียบร้อยแล้ว
+  - link:
+    - /url: "#"

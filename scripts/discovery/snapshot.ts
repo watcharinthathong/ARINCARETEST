@@ -9,6 +9,7 @@
  * ขั้นตอนแบบคลิก (SPA เช่น POS / modal) ใส่แทน path ได้ เรียงตามลำดับ:
  *   @<ชื่อ>                 เก็บหน้าจอปัจจุบัน (ไม่เปลี่ยน URL)
  *   click:<ชื่อ>=<selector>  คลิก แล้วเก็บเป็น <ชื่อ> — ห้ามใช้กับปุ่มที่บันทึก/ชำระ/ยืนยัน (ปฏิเสธถ้าชื่อปุ่มเข้าข่าย)
+ *   dbl:<ชื่อ>=<selector>    เหมือน click แต่ดับเบิลคลิก (เช่น รายชื่อลูกค้าใน <select multiple>)
  *   do:<ชื่อ>=<selector>     เหมือน click แต่ไม่ปฏิเสธปุ่มที่เปลี่ยนข้อมูล — ใช้เฉพาะเมื่อผู้ใช้สั่งให้ทำรายการจริง
  *   select:<selector>=><option>  เลือก option ใน <select> ตามข้อความ ไม่เก็บ
  *   fill:<selector>=><ข้อความ>  กรอกช่อง ไม่เก็บ
@@ -278,13 +279,14 @@ try {
     if (t.startsWith('select:')) { const [sel, label] = t.slice(7).split('=>'); await page.locator(sel).first().selectOption({ label }).catch((e) => console.log(`⚠️ เลือก ${sel} ไม่ได้: ${(e as Error).message.split('\n')[0]}`)); await page.waitForTimeout(500); continue; }
     if (t.startsWith('key:')) { await page.keyboard.press(t.slice(4)); await page.waitForTimeout(800); continue; }
     if (t.startsWith('@')) { await stepSnap(t.slice(1)); continue; }
-    if (t.startsWith('click:') || t.startsWith('do:')) { // do: = ตั้งใจกดปุ่มที่เปลี่ยนข้อมูล (ไม่เช็คคำเสี่ยง) — ใช้เมื่อผู้ใช้สั่งเท่านั้น
+    if (t.startsWith('click:') || t.startsWith('dbl:') || t.startsWith('do:')) { // do: = ตั้งใจกดปุ่มที่เปลี่ยนข้อมูล (ไม่เช็คคำเสี่ยง) — ใช้เมื่อผู้ใช้สั่งเท่านั้น
       const force = t.startsWith('do:');
-      const [name, ...sel] = t.slice(force ? 3 : 6).split('=');
+      const dbl = t.startsWith('dbl:');
+      const [name, ...sel] = t.slice(t.indexOf(':') + 1).split('=');
       const el = page.locator(sel.join('=')).first();
       const label = (await el.innerText({ timeout: 5000 }).catch(() => '')).trim();
       if (!force && (UNSAFE.test(label) || UNSAFE_TH.test(label))) { console.log(`⛔ ไม่คลิก "${label}" (${name})`); continue; }
-      const clicked = await el.click({ timeout: 8000 }).then(() => true).catch((e) => { console.log(`⚠️ คลิก ${name} ไม่ได้: ${(e as Error).message.split('\n')[0]}`); return false; });
+      const clicked = await (dbl ? el.dblclick({ timeout: 8000 }) : el.click({ timeout: 8000 })).then(() => true).catch((e) => { console.log(`⚠️ คลิก ${name} ไม่ได้: ${(e as Error).message.split('\n')[0]}`); return false; });
       if (clicked) { await page.waitForTimeout(1500); await stepSnap(name); }
       continue;
     }

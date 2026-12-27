@@ -1,0 +1,322 @@
+- banner:
+  - navigation:
+    - link:
+      - /url: https://app-stg.arincare.com
+      - img
+    - paragraph:
+      - link "Watcharin TestTest":
+        - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+      - listitem:
+        - link "ข้อมูลสินค้า":
+          - /url: https://app-stg.arincare.com/companies/products
+      - listitem:
+        - link "สมาชิกการค้า":
+          - /url: https://app-stg.arincare.com/companies/suppliers
+      - listitem:
+        - link "คลังสินค้า":
+          - /url: https://app-stg.arincare.com/companies/inventories
+      - listitem:
+        - link "การซื้อ/รับ":
+          - /url: https://app-stg.arincare.com/companies/goods-receipts/list
+      - listitem:
+        - link "การขาย":
+          - /url: https://app-stg.arincare.com/companies/list-bills
+        - list:
+          - listitem:
+            - link "รายการบิลขาย":
+              - /url: https://app-stg.arincare.com/companies/list-bills
+          - listitem:
+            - link "ใบกำกับภาษี":
+              - /url: https://app-stg.arincare.com/companies/tax-invoices
+      - listitem:
+        - link "รายงาน":
+          - /url: https://app-stg.arincare.com/companies/reports
+      - listitem:
+        - link "MedEx":
+          - /url: https://app-stg.arincare.com/companies/marketplace
+      - listitem:
+        - link "ตั้งค่าบริษัท":
+          - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL/edit
+    - list:
+      - listitem:
+        - link "":
+          - /url: https://pos-stg.arincare.com/
+      - listitem: Watcharin
+- article:
+  - list:
+    - listitem:
+      - link "หน้าหลัก":
+        - /url: https://app-stg.arincare.com/companies/Rms1aiDKlL
+    - listitem: / รายการบิลขาย
+  - heading "รายการบิลขาย" [level=2]
+  - text: สาขา
+  - combobox:
+    - option "- ทุกสาขา -" [selected]
+    - option "สำนักงานใหญ่"
+    - option "Vteg company"
+  - text: สถานะ
+  - combobox:
+    - option "- ทั้งหมด -" [selected]
+    - option "กำลังดำเนินการ"
+    - option "รอการชำระเงิน"
+    - option "ชำระเงินเสร็จสิ้น"
+    - option "ยกเลิก"
+  - text: จาก
+  - textbox: 2026-11-27
+  - text: ถึง
+  - textbox: 2026-12-27
+  - searchbox "ค้นหาเลขที่บิล"
+  - button "ค้นหา"
+  - table:
+    - rowgroup:
+      - row "no. วัน/เวลา ที่ทำรายการ สาขา หมายเลขอ้างอิง ผู้ขาย สถานะ จำนวนเงิน หลังหักส่วนลด ส่วนลด จำนวนเงินสุทธิ ประเภทการชำระเงิน":
+        - columnheader "no."
+        - columnheader "วัน/เวลา ที่ทำรายการ"
+        - columnheader "สาขา"
+        - columnheader "หมายเลขอ้างอิง"
+        - columnheader "ผู้ขาย"
+        - columnheader "สถานะ"
+        - columnheader "จำนวนเงิน"
+        - columnheader "หลังหักส่วนลด"
+        - columnheader "ส่วนลด"
+        - columnheader "จำนวนเงินสุทธิ"
+        - columnheader "ประเภทการชำระเงิน"
+        - columnheader
+    - rowgroup:
+      - row "1 2026-12-27 10:52:55 สำนักงานใหญ่ SR261227-105250450 WatcharinQ ชำระเงินเสร็จสิ้น 350.00 350.00 0.00 350.00 CASH":
+        - cell "1"
+        - cell "2026-12-27 10:52:55"
+        - cell "สำนักงานใหญ่"
+        - cell "SR261227-105250450"
+        - cell "WatcharinQ"
+        - cell "ชำระเงินเสร็จสิ้น"
+        - cell "350.00"
+        - cell "350.00"
+        - cell "0.00"
+        - cell "350.00"
+        - cell "CASH"
+        - cell:
+          - button "ยกเลิกบิล"
+      - row "2 2026-12-27 10:52:55 สำนักงานใหญ่ SR261227-110000001 WatcharinQ ยกเลิก 100000.00 100000.00 0.00 100000.00 CASH":
+        - cell "2"
+        - cell "2026-12-27 10:52:55"
+        - cell "สำนักงานใหญ่"
+        - cell "SR261227-110000001"
+        - cell "WatcharinQ"
+        - cell "ยกเลิก"
+        - cell "100000.00"
+        - cell "100000.00"
+        - cell "0.00"
+        - cell "100000.00"
+        - cell "CASH"
+        - cell:
+          - button "ยกเลิกบิล" [disabled]
+      - row "3 2026-12-27 10:07:30 สำนักงานใหญ่ SR261227-100728540 WatcharinQ กำลังดำเนินการ 100.00 100.00 0.00 100.00 CASH":
+        - cell "3"
+        - cell "2026-12-27 10:07:30"
+        - cell "สำนักงานใหญ่"
+        - cell "SR261227-100728540"
+        - cell "WatcharinQ"
+        - cell "กำลังดำเนินการ"
+        - cell "100.00"
+        - cell "100.00"
+        - cell "0.00"
+        - cell "100.00"
+        - cell "CASH"
+        - cell:
+          - button "ยกเลิกบิล" [disabled]
+      - row "4 2026-12-27 10:06:17 สำนักงานใหญ่ SR261227-100616254 WatcharinQ กำลังดำเนินการ 100.00 100.00 0.00 100.00 CASH":
+        - cell "4"
+        - cell "2026-12-27 10:06:17"
+        - cell "สำนักงานใหญ่"
+        - cell "SR261227-100616254"
+        - cell "WatcharinQ"
+        - cell "กำลังดำเนินการ"
+        - cell "100.00"
+        - cell "100.00"
+        - cell "0.00"
+        - cell "100.00"
+        - cell "CASH"
+        - cell:
+          - button "ยกเลิกบิล" [disabled]
+      - row "5 2026-12-26 16:17:05 สำนักงานใหญ่ SR261226-161659169 WatcharinQ ชำระเงินเสร็จสิ้น 350.00 350.00 0.00 350.00 CASH":
+        - cell "5"
+        - cell "2026-12-26 16:17:05"
+        - cell "สำนักงานใหญ่"
+        - cell "SR261226-161659169"
+        - cell "WatcharinQ"
+        - cell "ชำระเงินเสร็จสิ้น"
+        - cell "350.00"
+        - cell "350.00"
+        - cell "0.00"
+        - cell "350.00"
+        - cell "CASH"
+        - cell:
+          - button "ยกเลิกบิล"
+      - row "6 2026-12-26 16:16:18 สำนักงานใหญ่ SR261226-161611704 WatcharinQ ชำระเงินเสร็จสิ้น 350.00 350.00 0.00 350.00 CASH":
+        - cell "6"
+        - cell "2026-12-26 16:16:18"
+        - cell "สำนักงานใหญ่"
+        - cell "SR261226-161611704"
+        - cell "WatcharinQ"
+        - cell "ชำระเงินเสร็จสิ้น"
+        - cell "350.00"
+        - cell "350.00"
+        - cell "0.00"
+        - cell "350.00"
+        - cell "CASH"
+        - cell:
+          - button "ยกเลิกบิล"
+      - row "7 2026-12-26 16:15:30 สำนักงานใหญ่ SR261226-161523471 WatcharinQ ชำระเงินเสร็จสิ้น 350.00 350.00 0.00 350.00 CASH":
+        - cell "7"
+        - cell "2026-12-26 16:15:30"
+        - cell "สำนักงานใหญ่"
+        - cell "SR261226-161523471"
+        - cell "WatcharinQ"
+        - cell "ชำระเงินเสร็จสิ้น"
+        - cell "350.00"
+        - cell "350.00"
+        - cell "0.00"
+        - cell "350.00"
+        - cell "CASH"
+        - cell:
+          - button "ยกเลิกบิล"
+      - row "8 2026-12-26 16:14:42 สำนักงานใหญ่ SR261226-161436004 WatcharinQ ชำระเงินเสร็จสิ้น 350.00 350.00 0.00 350.00 CASH":
+        - cell "8"
+        - cell "2026-12-26 16:14:42"
+        - cell "สำนักงานใหญ่"
+        - cell "SR261226-161436004"
+        - cell "WatcharinQ"
+        - cell "ชำระเงินเสร็จสิ้น"
+        - cell "350.00"
+        - cell "350.00"
+        - cell "0.00"
+        - cell "350.00"
+        - cell "CASH"
+        - cell:
+          - button "ยกเลิกบิล"
+      - row "9 2026-12-26 16:13:54 สำนักงานใหญ่ SR261226-161348239 WatcharinQ ชำระเงินเสร็จสิ้น 350.00 350.00 0.00 350.00 CASH":
+        - cell "9"
+        - cell "2026-12-26 16:13:54"
+        - cell "สำนักงานใหญ่"
+        - cell "SR261226-161348239"
+        - cell "WatcharinQ"
+        - cell "ชำระเงินเสร็จสิ้น"
+        - cell "350.00"
+        - cell "350.00"
+        - cell "0.00"
+        - cell "350.00"
+        - cell "CASH"
+        - cell:
+          - button "ยกเลิกบิล"
+      - row "10 2026-12-26 16:13:07 สำนักงานใหญ่ SR261226-161300704 WatcharinQ ชำระเงินเสร็จสิ้น 350.00 350.00 0.00 350.00 CASH":
+        - cell "10"
+        - cell "2026-12-26 16:13:07"
+        - cell "สำนักงานใหญ่"
+        - cell "SR261226-161300704"
+        - cell "WatcharinQ"
+        - cell "ชำระเงินเสร็จสิ้น"
+        - cell "350.00"
+        - cell "350.00"
+        - cell "0.00"
+        - cell "350.00"
+        - cell "CASH"
+        - cell:
+          - button "ยกเลิกบิล"
+  - list:
+    - listitem: Prev
+    - listitem: "1"
+    - listitem:
+      - link "2":
+        - /url: "#page-2"
+    - listitem:
+      - link "3":
+        - /url: "#page-3"
+    - listitem:
+      - link "4":
+        - /url: "#page-4"
+    - listitem:
+      - link "5":
+        - /url: "#page-5"
+    - listitem:
+      - link "6":
+        - /url: "#page-6"
+    - listitem:
+      - link "7":
+        - /url: "#page-7"
+    - listitem:
+      - link "8":
+        - /url: "#page-8"
+    - listitem:
+      - link "9":
+        - /url: "#page-9"
+    - listitem:
+      - link "Next":
+        - /url: "#page-2"
+  - dialog:
+    - button "Close"
+    - heading "SR261227-105250450" [level=1]
+    - heading "สำนักงานใหญ่" [level=3]
+    - heading "WatcharinQ Thathong" [level=3]
+    - heading "2026-12-27 10:52:55" [level=3]
+    - text: ยอดขายรวม
+    - strong: "350.00"
+    - text: ส่วนลด
+    - strong: "0.00"
+    - text: ต้นทุนสินค้า
+    - strong: "0.00"
+    - text: กำไรขั้นต้น
+    - strong: "350.00"
+    - list:
+      - listitem:
+        - link "รายการสินค้า":
+          - /url: "#sales-receipts-info_details"
+          - strong: รายการสินค้า
+      - listitem:
+        - link "รายการตัดสต็อค":
+          - /url: "#sales-receipts-info_cost_of_goods_sold"
+          - strong: รายการตัดสต็อค
+      - listitem:
+        - link "รายการรับชำระเงินด้วย Thai QR Payment" [expanded]:
+          - /url: "#sales-receipts-kbank_qr_payment"
+          - strong: รายการรับชำระเงินด้วย Thai QR Payment
+      - listitem:
+        - link "รายการการใช้คูปองส่วนลด":
+          - /url: "#sales-receipts-coupon_redeems"
+          - strong: รายการการใช้คูปองส่วนลด
+    - grid:
+      - rowgroup:
+        - row "รหัสการชำระเงิน Merchant ID ชื่อร้าน ประเภท Terminal ID จำนวนเงิน สถานะ เวลา":
+          - columnheader "รหัสการชำระเงิน"
+          - columnheader "Merchant ID"
+          - columnheader "ชื่อร้าน"
+          - columnheader "ประเภท"
+          - columnheader "Terminal ID"
+          - columnheader "จำนวนเงิน"
+          - columnheader "สถานะ"
+          - columnheader "เวลา"
+          - columnheader
+      - rowgroup:
+        - row "No data available in table":
+          - gridcell "No data available in table"
+    - text: วิธีการชำระ
+    - strong: CASH
+    - text: ค่าธรรเนียม
+    - strong: "-"
+    - text: ภาษี
+    - strong: "22.90"
+    - text: ยอดชำระรวม
+    - strong: 1,000.00
+    - text: ทอน
+    - strong: "650.00"
+    - button "ปิดหน้าต่าง"
+- contentinfo:
+  - text:  คิดเห็นอย่างไรบ้างเกี่ยวกับบริการของเรา © Copyright 2026
+  - link "Terms & Condition":
+    - /url: https://arincare.com/terms.html
+  - text: "| Arincare. All Right Reserved. BETA 1.0.0"
+- text: "// // // // // // Messages Timeline Exceptions Views13 Route Queries18 Mails Auth Gate Session Request  43.15ms  2MB  GET companies/list-bills  web: WatcharinTest"

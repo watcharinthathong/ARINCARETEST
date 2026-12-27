@@ -5,6 +5,8 @@ dotenv.config();
 
 export default defineConfig({
   testDir: './tests',
+  // probe ชั่วคราว (บางตัวสร้างออเดอร์จริงบน staging) ไม่รันปกติ — รันเฉพาะเมื่อสั่ง PROBES=1
+  testIgnore: process.env.PROBES ? [] : ['**/probes/**'],
   timeout: 120_000,
   expect: { timeout: 10_000 },
   fullyParallel: false,            // ฟอร์มสร้างลูกค้าใช้ session ร่วม → รันแบบ serial ปลอดภัยกว่า

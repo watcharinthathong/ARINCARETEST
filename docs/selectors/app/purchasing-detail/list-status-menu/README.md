@@ -14,3 +14,5 @@
 รายการในเมนู: `#status_dropdown_<id> a.purchase_order_status[shape="2|3|4"]` = ดำเนินการ / เสร็จสมบูรณ์ / ยกเลิก (`onclick="changeStatus(this)"`, `rel`=company_id, `rev`=PO id) — **กดแล้วเปลี่ยนสถานะทันที** ในรอบนี้เปิดเมนูอย่างเดียว ไม่ได้กด
 แท็ก `<a>` พวกนี้ไม่มี href จึงไม่อยู่ใน .fields.md ดูใน [list_status_menu.aria.yml](list_status_menu.aria.yml)
 ตรวจ DB: PO261200001 ยังสถานะ 1, updated_at เดิม (2026-12-27 11:42)
+
+27/12/2569 (ภายหลัง) ผู้ใช้อนุมัติให้กดเปลี่ยน PO261200001 เป็นดำเนินการ: ระบบเรียก `PUT /v2/purchase-orders/<id>/status/<shape>` ไม่มี dialog ยืนยัน DB เปลี่ยนแล้ว แต่ช่อง `#href_status_<id>` ในหน้ารายการยังขึ้นสถานะเดิมหลัง reload (หน้าแก้ไขขึ้นสถานะใหม่) ดู [gr-modals/autogr-po](../../gr-modals/autogr-po/README.md)

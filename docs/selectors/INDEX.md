@@ -43,7 +43,7 @@ link-stg ใช้บริษัท ARINCARE SHOP (For Test) ตรวจ DB �
 - 0 element: `/integrations/payment-methods`, `/reports/never-use`, `/users/:id` (น่าจะโหลดช้า/ว่าง)
 
 ## ยังไม่ครอบคลุม (ต้องใช้ flow คลิก เพราะ URL ไปไม่ถึง)
-- Auto GR กับ PO สถานะดำเนินการ (ต้องเปลี่ยนสถานะ PO ก่อน)
+- Auto GR ผูก PO: เปลี่ยน PO261200001 เป็นดำเนินการแล้ว แต่ค้นไม่เจอ (API list PO v2 ตอบ 0 รายการ, หน้ารายการ PO ยังแสดงสถานะเก่า) — ยังไม่ได้เก็บผลค้นที่มีแถว/การเลือก PO ดู [gr-modals/autogr-po](app/gr-modals/autogr-po/README.md)
 
 ## เก็บใหม่
 รันคำสั่งที่อยู่ใน README ของแต่ละกลุ่มซ้ำ แล้วใช้ `git diff docs/selectors` ดูว่า UI ตรงไหนเปลี่ยน

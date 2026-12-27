@@ -11,6 +11,7 @@
 | app-stg | [จัดซื้อ](app/purchasing/README.md) | 15 (รวมแท็บ) | 17/12/2026 |
 | app-stg | [PO ที่มีอยู่: แก้ไข + modal พิมพ์ + เมนูสถานะ](app/purchasing-detail/README.md) | 7 (ใช้ PO ร่าง PO261200001; รวมเมนูสถานะในตาราง) | 27/12/2026 |
 | app-stg | [GR: modal เพิ่มสินค้ารับเข้า / Auto GR / เพิ่มผู้จัดจำหน่าย](app/gr-modals/README.md) | 10 (ใช้ GR ร่าง GR2600168 ไม่บันทึก) | 27/12/2026 |
+| app-stg › Auto GR ด้วยเลข OR (MedEx) | [gr-modals/autogr-or](app/gr-modals/autogr-or/README.md) · [ค้นด้วยเลข PO](app/gr-modals/autogr-po/README.md) | 2 (OR-261225-0142 ผลค้น + เลือกทั้งหมด; ไม่กด "เพิ่มในใบรับสินค้า" เพราะบันทึกทันที) | 27/12/2026 |
 | app-stg | [ขาย/ลูกค้า](app/sales-customers/README.md) | 14 (รวมแท็บ) | 17/12/2026 |
 | app-stg | [ลูกค้าที่มีอยู่ (C00001)](app/customers-detail/README.md) | 6 (ค้นหา + ข้อมูลลูกค้า + 4 แท็บ) | 27/12/2026 |
 | app-stg | [บิลขาย: modal รายละเอียด](app/sales-bills-detail/README.md) | 6 (บิลชำระแล้ว 4 แท็บ + บิลกำลังดำเนินการ) | 27/12/2026 |
@@ -43,7 +44,7 @@ link-stg ใช้บริษัท ARINCARE SHOP (For Test) ตรวจ DB �
 - 0 element: `/integrations/payment-methods`, `/reports/never-use`, `/users/:id` (น่าจะโหลดช้า/ว่าง)
 
 ## ยังไม่ครอบคลุม (ต้องใช้ flow คลิก เพราะ URL ไปไม่ถึง)
-- Auto GR ผูก PO: เปลี่ยน PO261200001 เป็นดำเนินการแล้ว แต่ค้นไม่เจอ (API list PO v2 ตอบ 0 รายการ, หน้ารายการ PO ยังแสดงสถานะเก่า) — ยังไม่ได้เก็บผลค้นที่มีแถว/การเลือก PO ดู [gr-modals/autogr-po](app/gr-modals/autogr-po/README.md)
+- หน้าจอ GR หลังกด "เพิ่มในใบรับสินค้า" จาก Auto GR (กดแล้วบันทึกลง GR ทันที — ต้องได้รับอนุมัติก่อน)
 
 ## เก็บใหม่
 รันคำสั่งที่อยู่ใน README ของแต่ละกลุ่มซ้ำ แล้วใช้ `git diff docs/selectors` ดูว่า UI ตรงไหนเปลี่ยน

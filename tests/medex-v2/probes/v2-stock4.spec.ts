@@ -1,0 +1,31 @@
+import 'dotenv/config';
+import { test } from '@playwright/test';
+import { LINK, linkPage } from '../link-helpers.js';
+import { dbQuery } from '../db.js';
+test('probe stock save 2804', async ({ page }) => {
+  test.setTimeout(180000);
+  const lp = await linkPage(page);
+  const logs: string[] = [];
+  lp.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') logs.push(m.text().slice(0, 200)); });
+  lp.on('pageerror', (e) => logs.push('PAGEERR ' + e.message.slice(0, 200)));
+  lp.on('response', async (r) => { if (r.request().method() !== 'GET') console.log('RESP', r.request().method(), r.url().replace(/^https?:\/\/[^/]+/, ''), r.status(), (await r.text().catch(() => '')).replace(/\s+/g, ' ').slice(0, 300)); });
+  lp.on('dialog', (d) => { console.log('DIALOG', d.message()); d.accept(); });
+  await lp.goto(`${LINK}/companies/FcHqAvszFm/product/1224`, { waitUntil: 'networkidle' });
+  await lp.getByRole('button', { name: 'บันทึก', exact: true }).waitFor();
+  await lp.waitForTimeout(1500);
+
+  await lp.keyboard.press('Tab');
+  await lp.waitForTimeout(800);
+  await lp.getByRole('button', { name: 'บันทึก', exact: true }).click();
+  await lp.waitForTimeout(2000);
+  console.log('DLG', (await lp.locator('.v-dialog:visible').allInnerTexts()).join(' / ').replace(/\s+/g, ' '));
+  const ok = lp.locator('.v-dialog:visible').getByRole('button', { name: /ตกลง|ยืนยัน/ });
+  if (await ok.count()) await ok.first().click();
+  await lp.waitForTimeout(3000);
+  console.log('ERRS', (await lp.locator('.v-messages__message:visible, .error--text:visible, .v-snack:visible').allInnerTexts()).join(' / '));
+  console.log('INVALID', JSON.stringify(await lp.locator('.v-input.error--text, .v-input--has-state.error--text').evaluateAll((es) => es.map((e) => (e as HTMLElement).innerText.replace(/\s+/g, ' ').slice(0, 150)))));
+  console.log('ALLERR', JSON.stringify(await lp.evaluate(() => Array.from(document.querySelectorAll('.error--text, .v-messages__message, [aria-invalid=true]')).map((e) => `${e.className.toString().slice(0, 40)}:${(e as HTMLElement).innerText?.replace(/\s+/g, ' ').slice(0, 80)}:${(e as HTMLInputElement).name ?? ''}:${e.getAttribute('data-vv-name') ?? ''}`))));
+  console.log('CONSOLE', logs.join(' | ').slice(0, 800));
+  console.log('DB', JSON.stringify(await dbQuery('SELECT quantity FROM link_catalogs WHERE id=1224')));
+  await lp.screenshot({ path: 'results/medex-v2/probe-stock.png', fullPage: true });
+});
